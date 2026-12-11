@@ -1092,7 +1092,7 @@ export class HivService {
       // Lab Results
       cd4Count, cd4Percentage, cd4TestDate,
       viralLoad, viralLoadUnit, viralLoadTestDate, viralLoadSampleCollectedDate, viralLoadResultReceivedDate, viralLoadSuppressed,
-      altResult, creatinineResult, otherDiagnostics,
+      altResult, creatinineResult, creatinineUnit, otherDiagnostics,
       // Adverse Events
       adverseEventsStatus,
       // Referrals & Follow-up
@@ -1103,6 +1103,22 @@ export class HivService {
       // WHO Smart Forms
       whoSmartFormData
     } = body;
+
+    // R5 / FX-015 (B-002, B-009): a recorded creatinine without a usable
+    // unit is rejected at capture — never stored ambiguous, never defaulted.
+    if (creatinineResult !== undefined && creatinineResult !== null && `${creatinineResult}`.trim() !== '') {
+      const { canonicaliseCreatinine } = await import('./renal-function');
+      try {
+        canonicaliseCreatinine(creatinineResult, creatinineUnit ?? null);
+      } catch (err: any) {
+        throw new BadRequestException(`Clinical visit rejected: ${err?.message ?? err}`);
+      }
+      if (!creatinineUnit) {
+        throw new BadRequestException(
+          'Clinical visit rejected: creatinine_result requires an explicit creatinine_unit ("mg/dL" or "umol/L")',
+        );
+      }
+    }
 
     const resolveRecorderIdentity = (...candidates: any[]): string | null => {
       for (const candidate of candidates) {
@@ -1405,7 +1421,7 @@ export class HivService {
         adverse_events_snomed,
         referral_reason_snomed_code, referral_reason_snomed_term,
         follow_up_actions_snomed,
-        who_smart_form_data
+        who_smart_form_data, creatinine_unit
       ) VALUES (
         $1, $2, $3, $4, $5, $6,
         $7, $8, $9, $10,
@@ -1436,7 +1452,7 @@ export class HivService {
         $82,
         $83, $84,
         $85,
-        $86::jsonb
+        $86::jsonb, $87
       )
       RETURNING *
     `, [
@@ -1483,6 +1499,7 @@ export class HivService {
       resolvedReferralReasonConcept?.term ?? null,
       JSON.stringify(followUpActionConceptsResolved ?? []),
       whoSmartFormData ? JSON.stringify(whoSmartFormData) : null,
+      creatinineUnit ?? null,
     ]);
 
     // Update enrollment with latest regimen if changed

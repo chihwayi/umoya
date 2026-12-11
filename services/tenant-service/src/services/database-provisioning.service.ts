@@ -23179,6 +23179,7 @@ RECOMMENDATIONS:
       `UPDATE ckd_staging_records SET creatinine_unit = 'umol/L' WHERE creatinine_unit IS NULL AND creatinine_umol_l IS NOT NULL`,
       `ALTER TABLE IF EXISTS sofa_scores ADD COLUMN IF NOT EXISTS creatinine_unit TEXT`,
       `UPDATE sofa_scores SET creatinine_unit = 'umol/L' WHERE creatinine_unit IS NULL AND creatinine_umol IS NOT NULL`,
+      `ALTER TABLE IF EXISTS hiv_clinical_visits ADD COLUMN IF NOT EXISTS creatinine_unit TEXT`,
       `ALTER TABLE IF EXISTS ckd_assessments DROP CONSTRAINT IF EXISTS ckd_assessments_egfr_formula_check`,
       `ALTER TABLE IF EXISTS ckd_assessments ADD CONSTRAINT ckd_assessments_egfr_formula_check CHECK (egfr_formula IN ('CKD_EPI','MDRD','Cockcroft_Gault','CKD_EPI_2021','SCHWARTZ_2009'))`,
     ];
