@@ -108,70 +108,93 @@ export class PrescriptionService {
     tenantDb: DataSource,
     prescriberId: string,
     tenantId?: string,
+    opts?: { role?: string; overrideReason?: string; confirmedAllergyUnknown?: boolean },
   ): Promise<Prescription & { cdssInsights?: any; medicationSafetyReview?: { reviewRequired: boolean; uncodedMedications: string[] } }> {
-    // Hard-stop contraindication check (Sprint 112 P0-4)
+    // R4 / FX-013 + FX-014 — THE prescribing-safety gate (single mechanism).
+    // Replaces the Sprint-112 advisory CDSS block (which could only ever
+    // match one seeded pair and never checked allergies). Unconditional:
+    // accessor and input are REQUIRED, omission throws (R2 lesson 1).
+    // Unknown allergy status blocks without explicit confirmation (E2E-007).
     let medicationSafetyReview: { reviewRequired: boolean; uncodedMedications: string[] } | undefined;
-    if (this.cdssService && createDto.patientId) {
-      const currentMeds = await tenantDb.query(
-        `SELECT medication_name FROM prescriptions WHERE patient_id = $1 AND status = 'active'`,
-        [createDto.patientId],
-      );
-      const allergies = await tenantDb.query(
-        `SELECT allergen FROM allergies WHERE patient_id = $1`,
-        [createDto.patientId],
-      );
-      const interactions = await this.cdssService.checkDrugInteractionsAdvanced({
-        patientId: createDto.patientId,
-        newDrug: createDto.medicationName,
-        currentMedications: currentMeds.map((m: any) => m.medication_name),
-        allergies: allergies.map((a: any) => a.allergen),
-        tenantDb,
-        tenantId,
-      });
-      // NOTE: the CDSS analyzer only ever emits severity 'major'/'moderate'/
-      // 'minor' plus a 0-10 `clinical_significance` score — there is no
-      // 'contraindicated' severity and no `severity_score` field, so a check
-      // against those (as this previously read) can never match anything.
-      // `clinical_significance >= 9` currently isolates the single most
-      // dangerous seeded interaction (warfarin+aspirin, 9.5).
-      const hardStop = interactions.interactions?.find(
-        (i: any) => i.severity === 'major' && i.clinical_significance >= 9,
-      );
-      if (hardStop) {
-        if (this.hipaaAuditService) {
-          await this.hipaaAuditService.logPhiAccess(
-            tenantDb,
-            prescriberId,
-            '',
-            '',
-            'prescription_contraindication_blocked' as any,
-            'prescription',
-            null,
-            createDto.patientId,
-            undefined,
-            undefined,
-            undefined,
-            { fields: ['drug_name', 'contraindication'] },
-          );
+    if (createDto.patientId) {
+      const { loadPrescribingSafetyContext } = await import('./prescribing-safety-context');
+      const { enforcePrescribingSafety } = await import('./prescribing-safety');
+      const ctx = await loadPrescribingSafetyContext(tenantDb, createDto.patientId);
+      try {
+        const verdict = enforcePrescribingSafety(
+          {
+            path: 'direct',
+            patientId: createDto.patientId,
+            newMedication: createDto.medicationName,
+            currentMedications: ctx.currentMedications,
+            allergies: ctx.allergies,
+          },
+          { userId: prescriberId, role: opts?.role ?? '' },
+          opts?.overrideReason || opts?.confirmedAllergyUnknown
+            ? {
+                reason: opts?.overrideReason ?? '',
+                confirmedAllergyUnknown: opts?.confirmedAllergyUnknown,
+                audit: (entry) => {
+                  this.logger.log(`Prescribing-safety override: ${JSON.stringify(entry)}`);
+                  if (this.hipaaAuditService) {
+                    this.hipaaAuditService
+                      .logPhiAccess(
+                        tenantDb,
+                        prescriberId,
+                        '',
+                        '',
+                        'prescription_contraindication_blocked' as any,
+                        'prescription',
+                        null,
+                        createDto.patientId,
+                        undefined,
+                        undefined,
+                        undefined,
+                        { fields: ['drug_name', 'contraindication'] },
+                      )
+                      .catch((e: any) => this.logger.warn(`Override audit log failed: ${e?.message}`));
+                  }
+                },
+              }
+            : undefined,
+        );
+        // A medication that could not be resolved to an ingredient identity
+        // was NOT actually checked — surface explicitly, never "verified
+        // clear".
+        if (verdict.interaction.reviewRequired) {
+          medicationSafetyReview = {
+            reviewRequired: true,
+            uncodedMedications: verdict.interaction.uncodedMedications,
+          };
         }
-        throw new BadRequestException({
-          code: 'CONTRAINDICATION_HARD_STOP',
-          message: `Cannot prescribe ${createDto.medicationName}: CONTRAINDICATED interaction with ${hardStop.interactingDrug}. ${hardStop.clinical_significance}`,
-          interaction: hardStop,
-          requiresOverride: true,
-          overrideEndpoint: '/pharmacy/prescriptions/override-contraindication',
-        });
-      }
-
-      // A-009/MOAS-10: a medication that could not be resolved to a
-      // catalogued ingredient identity was NOT actually checked for
-      // interactions — surface that explicitly rather than letting an empty
-      // `interactions` array read as "verified clear".
-      if (interactions.reviewRequired) {
-        medicationSafetyReview = {
-          reviewRequired: true,
-          uncodedMedications: interactions.uncodedMedications,
-        };
+      } catch (e: any) {
+        if (/PRESCRIBING_SAFETY|CONTRAINDICATED_INTERACTION|ALLERGY/.test(e?.message ?? '')) {
+          if (this.hipaaAuditService) {
+            await this.hipaaAuditService
+              .logPhiAccess(
+                tenantDb,
+                prescriberId,
+                '',
+                '',
+                'prescription_contraindication_blocked' as any,
+                'prescription',
+                null,
+                createDto.patientId,
+                undefined,
+                undefined,
+                undefined,
+                { fields: ['drug_name', 'contraindication'] },
+              )
+              .catch(() => undefined);
+          }
+          throw new BadRequestException({
+            code: 'CONTRAINDICATION_HARD_STOP',
+            message: e.message,
+            requiresOverride: true,
+            overrideEndpoint: '/pharmacy/prescriptions/override-contraindication',
+          });
+        }
+        throw e;
       }
     }
 

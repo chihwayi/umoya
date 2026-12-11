@@ -177,6 +177,41 @@ export class OfflineSyncService {
     this.assertSafeIdentifiers(op.payload);
 
     if (op.operationType === 'create') {
+      // R4 / FX-013 + FX-014 — offline-then-sync replay uses THE gate.
+      // A prescription queued offline is re-verified server-side at replay
+      // against CURRENT meds/allergies (which may have changed since capture).
+      // Blocks are terminal rejections surfaced to the clinician (FX-003
+      // pattern), never silent and never infinite-retry. The capturing
+      // client must record the prescriber's identity AND role in the payload;
+      // a missing role fails closed (see FX-023 on-device base / hard-block).
+      if (table === 'prescriptions') {
+        const p = op.payload ?? {};
+        const newMed = p.medication_name ?? p.medicationName ?? p.orderName;
+        const patientId = p.patient_id ?? p.patientId;
+        const prescriber = p.doctor_id ?? p.doctorId ?? p.prescriber_id ?? p.prescriberId ?? p.created_by ?? p.createdBy;
+        const role = p.prescriber_role ?? p.prescriberRole ?? p.role;
+        if (newMed && patientId) {
+          const { loadPrescribingSafetyContext } = await import('./prescribing-safety-context');
+          const { enforcePrescribingSafety } = await import('./prescribing-safety');
+          const ctx = await loadPrescribingSafetyContext(ds as any, String(patientId));
+          enforcePrescribingSafety(
+            {
+              path: 'offline-replay',
+              patientId: String(patientId),
+              newMedication: String(newMed),
+              currentMedications: ctx.currentMedications,
+              allergies: ctx.allergies,
+            },
+            { userId: prescriber ? String(prescriber) : '', role: role ? String(role) : '' },
+            p.override_reason ?? p.overrideReason
+              ? {
+                  reason: String(p.override_reason ?? p.overrideReason ?? ''),
+                  confirmedAllergyUnknown: Boolean(p.confirmed_allergy_unknown ?? p.confirmedAllergyUnknown),
+                }
+              : undefined,
+          );
+        }
+      }
       const cols = Object.keys(op.payload).join(', ');
       const vals = Object.values(op.payload);
       const placeholders = vals.map((_, i) => `$${i + 1}`).join(', ');

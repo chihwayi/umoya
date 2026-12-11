@@ -460,7 +460,11 @@ export class PharmacyController {
     @Body() dto: CreateDispensingDto,
     @Request() req: RequestWithTenant,
   ) {
-    return this.pharmacyService.dispensePrescription(req.tenantDb, id, dto, (req.user as any)?.userId ?? (req.user as any)?.id);
+    return this.pharmacyService.dispensePrescription(req.tenantDb, id, dto, (req.user as any)?.userId ?? (req.user as any)?.id, {
+      role: (req.user as any)?.role,
+      overrideReason: (dto as any)?.overrideReason,
+      confirmedAllergyUnknown: (dto as any)?.confirmedAllergyUnknown,
+    });
   }
 
   @Post('dispensings/:id/payment')
@@ -486,7 +490,9 @@ export class PharmacyController {
       throw new BadRequestException('Override reason must be at least 20 characters');
     }
     const userId = (req.user as any)?.userId ?? (req.user as any)?.id;
-    return this.pharmacyService.createPrescriptionWithContraindicationOverride(dto, userId, req.tenantDb);
+    return this.pharmacyService.createPrescriptionWithContraindicationOverride(dto, userId, req.tenantDb, {
+      role: (req.user as any)?.role,
+    });
   }
 
   // S240 — Pharmacy Intelligence Reports

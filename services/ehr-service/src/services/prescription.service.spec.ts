@@ -34,10 +34,15 @@ describe('PrescriptionService', () => {
       updated_at: new Date('2026-09-04T00:00:00.000Z'),
     };
 
+    // R4 STALE-TEST REPAIR (own commit): create() now runs the mandatory
+    // prescribing-safety gate, which REQUIRES a prescriber role and an
+    // explicitly-known allergy status. The mock supplies both (doctor role,
+    // documented "no known allergies") — the asserted INSERT shape is
+    // unchanged.
     const tenantDb = {
       query: jest.fn(async (sql: string) => {
         if (sql.includes('SELECT medication_name FROM prescriptions')) return [];
-        if (sql.includes('SELECT allergen FROM allergies')) return [];
+        if (sql.includes('FROM allergies')) return [{ allergen: 'No known allergies', severity: null, reaction: null }];
         if (sql.includes('INSERT INTO prescriptions')) return [insertedRow];
         return [];
       }),
@@ -61,6 +66,7 @@ describe('PrescriptionService', () => {
       tenantDb,
       'doctor-1',
       'e2e-clinic',
+      { role: 'doctor' },
     );
 
     const insertCall = tenantDb.query.mock.calls.find((c: any[]) => c[0].includes('INSERT INTO prescriptions'));

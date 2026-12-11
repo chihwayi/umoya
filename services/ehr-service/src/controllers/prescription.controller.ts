@@ -27,7 +27,11 @@ export class PrescriptionController {
   @Roles('doctor')
   @ApiOperation({ summary: 'Create prescription' })
   async createPrescription(@Body() createDto: any, @Request() req: RequestWithTenant) {
-    const saved = await this.prescriptionService.create(createDto, req.tenantDb, (req.user as any)?.userId ?? (req.user as any)?.id, req.tenantId);
+    const saved = await this.prescriptionService.create(createDto, req.tenantDb, (req.user as any)?.userId ?? (req.user as any)?.id, req.tenantId, {
+      role: (req.user as any)?.role,
+      overrideReason: createDto.overrideReason,
+      confirmedAllergyUnknown: createDto.confirmedAllergyUnknown,
+    });
 
     // ── PROACTIVE TRIGGER — drug interaction + allergy check ──
     if (createDto.patientId) {

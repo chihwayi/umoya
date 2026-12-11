@@ -24,7 +24,11 @@ export class OrderController {
     }
 
     try {
-      const order = await this.orderService.createOrder(body, doctorId, tenantId);
+      const order = await this.orderService.createOrder(body, doctorId, tenantId, {
+        role: (req.user as any)?.role,
+        overrideReason: (body as any).overrideReason,
+        confirmedAllergyUnknown: (body as any).confirmedAllergyUnknown,
+      });
       return { success: true, order };
     } catch (error: any) {
       // Surface readable error to client

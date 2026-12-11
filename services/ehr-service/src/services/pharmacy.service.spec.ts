@@ -9,6 +9,10 @@ describe('PharmacyService', () => {
     } as any, null as any);
 
   it('requires pharmacist acknowledgment before dispensing when pharmacy intelligence signals exist', async () => {
+    // R4 STALE-TEST REPAIR: dispense runs the prescribing-safety gate first,
+    // so the mock supplies gate context (known NKA allergies, no current
+    // meds) and a pharmacist role — the AI-ack BadRequest still fires after
+    // the clean gate passes.
     const queryRunner = {
       connect: jest.fn(),
       startTransaction: jest.fn(),
@@ -17,8 +21,10 @@ describe('PharmacyService', () => {
       release: jest.fn(),
       query: jest.fn(async (sql: string) => {
         if (sql.includes('SELECT * FROM prescriptions')) {
-          return [{ id: 'rx-1', patient_id: 'patient-1' }];
+          return [{ id: 'rx-1', patient_id: 'patient-1', medication_name: 'Amlodipine' }];
         }
+        if (sql.includes('SELECT medication_name FROM prescriptions')) return [];
+        if (sql.includes('FROM allergies')) return [{ allergen: 'No known allergies', severity: null, reaction: null }];
         if (sql.includes('FROM pharmacy_substitution_recommendations')) {
           return [{ id: 'sub-1', source_medication_name: 'Lipitor', generic_alternative: 'atorvastatin' }];
         }
@@ -45,6 +51,7 @@ describe('PharmacyService', () => {
           paymentMethod: 'cash',
         },
         'pharm-1',
+        { role: 'pharmacist' },
       ),
     ).rejects.toBeInstanceOf(BadRequestException);
 
@@ -61,8 +68,10 @@ describe('PharmacyService', () => {
       release: jest.fn(),
       query: jest.fn(async (sql: string, params?: any[]) => {
         if (sql.includes('SELECT * FROM prescriptions')) {
-          return [{ id: 'rx-1', patient_id: 'patient-1', quantity: 2 }];
+          return [{ id: 'rx-1', patient_id: 'patient-1', medication_name: 'Lipitor', quantity: 2 }];
         }
+        if (sql.includes('SELECT medication_name FROM prescriptions')) return [];
+        if (sql.includes('FROM allergies')) return [{ allergen: 'No known allergies', severity: null, reaction: null }];
         if (sql.includes('FROM pharmacy_substitution_recommendations')) {
           return [{ id: 'sub-1', source_medication_name: 'Lipitor', generic_alternative: 'atorvastatin' }];
         }
@@ -134,6 +143,7 @@ describe('PharmacyService', () => {
         aiReviewSummary: { source: 'ui' },
       },
       'pharm-1',
+      { role: 'pharmacist' },
     );
 
     const insertCall = queryRunner.query.mock.calls.find(([sql]: [string]) =>

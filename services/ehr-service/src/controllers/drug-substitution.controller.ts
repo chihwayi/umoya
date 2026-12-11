@@ -36,6 +36,11 @@ export class DrugSubstitutionController {
       parseInt(id),
       body.selectedDrug,
       req.user.sub,
+      {
+        role: req.user?.role,
+        overrideReason: (body as any).overrideReason,
+        confirmedAllergyUnknown: (body as any).confirmedAllergyUnknown,
+      },
     );
     return { ok: true };
   }
