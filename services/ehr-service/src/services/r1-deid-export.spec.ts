@@ -40,15 +40,23 @@ function schemaStrictDb() {
 
 describe('R1 FX-001 RES-003 export log columns (red→green)', () => {
   it('inserts only real deid_export_log columns', async () => {
+    // R6 STALE-SPEC REPAIR (own sprint): exportCohortDeidentified now takes
+    // the canonical accessor/tenant contract and suppresses small cells —
+    // minRows: 1 is the explicit test override for the single-row fixture.
+    // The R1 column alignment (requested_by, never exported_by) is unchanged.
+    const { randomBytes } = await import('crypto');
+    process.env.RESEARCH_PSEUDO_ID_SALT = randomBytes(32).toString('hex');
+    process.env.RESEARCH_DATE_SHIFT_SALT = randomBytes(32).toString('hex');
     const svc = new DeidExportService();
     const db: any = schemaStrictDb();
     const res = await svc.exportCohortDeidentified({
-      cohortPatients: [{ id: 'p1', age: 34 }],
-      fields: ['id', 'age'],
-      exportedBy: 'u1',
-      cohortName: 'c1',
-      cohortCriteria: {},
+      cohortPatients: [{ patient_id: 'p1', age: 34 }],
+      fields: ['patient_id', 'age'],
+      requestedBy: { userId: 'u1', role: 'researcher' },
+      tenantId: 'tenant-test',
+      cohortId: 'c1',
       purpose: 'research',
+      minRows: 1,
       db,
     });
     expect(res.rowCount).toBe(1);

@@ -146,10 +146,10 @@ export class ResearchController {
     return { exported: rows.length, records: rows };
   }
 
-  // ── De-id Export (legacy) ─────────────────────────────────────────────────
+  // ── De-id Export (canonical mechanism) ───────────────────────────────────
 
   @Post('export/deid')
-  @ApiOperation({ summary: 'Export de-identified cohort data (HIPAA Safe Harbor)' })
+  @ApiOperation({ summary: 'Export de-identified cohort data (canonical Safe Harbor mechanism; free text suspended unless scrub-approved)' })
   async exportDeid(
     @Body() body: {
       cohortPatients: any[];
@@ -159,19 +159,29 @@ export class ResearchController {
       purpose: string;
       approvedBy?: string;
       cohortId?: string | null;
+      freeText?: 'scrub' | 'drop';
+      linkageScope?: string;
+      minRows?: number;
     },
     @Req() req: any,
   ) {
+    // R6 / FX-020: free text defaults to dropped (suspended). Scrubbing is
+    // explicit opt-in with a stated purpose; cross-export linkage requires
+    // an ethics approval reference — otherwise pseudo-IDs are unlinkable
+    // per export.
     return this.deidSvc.exportCohortDeidentified({
       cohortPatients: body.cohortPatients,
       fields: body.fields,
-      exportedBy: req.user.sub,
-      cohortName: body.cohortName,
-      cohortCriteria: body.cohortCriteria,
-      purpose: body.purpose,
-      approvedBy: body.approvedBy,
+      requestedBy: { userId: req.user.sub, role: req.user.role ?? 'unknown' },
+      tenantId: req.tenantSubdomain ?? req.tenantId ?? 'unknown-tenant',
       cohortId: body.cohortId ?? null,
       db: req.tenantDb,
+      purpose: body.purpose,
+      freeText: body.freeText ?? 'drop',
+      linkage: body.linkageScope && body.approvedBy
+        ? { approvedBy: body.approvedBy, scope: body.linkageScope, purpose: body.purpose }
+        : undefined,
+      minRows: body.minRows ?? 5,
     });
   }
 

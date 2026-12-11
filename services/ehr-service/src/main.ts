@@ -12,6 +12,7 @@ import { HipaaAuditInterceptor } from './interceptors/hipaa-audit.interceptor';
 import { AllExceptionsFilter } from './filters/http-exception.filter';
 import { config as envConfig } from '@umoya/config';
 import { randomUUID } from 'crypto';
+import { requireResearchSalts } from './services/deidentify';
 import { Request, Response, NextFunction } from 'express';
 
 function parseBoolStrict(name: string, defaultValue: string): boolean {
@@ -61,6 +62,17 @@ function validateCriticalSecurityEnv(): void {
     if (!isDevLike && (authMode === 'jwt' || authMode === 'both') && serviceJwtSecret === 'dev_cdss_service_jwt_secret_change_in_production') {
       throw new Error('CDSS_SERVICE_JWT_SECRET is using insecure default in non-development environment.');
     }
+  }
+
+  // R6 / FX-020 (RES-002): fail closed on the research salts at boot — the
+  // same pattern R1 established for ENCRYPTION_KEY. Missing, short,
+  // default-shaped, or identical salts refuse to boot outside dev (the old
+  // 'default-pseudo-salt-change-in-prod' fallback recomputed bit-for-bit in
+  // a clean room — this check closes that re-identification path). Per-tenant
+  // derivation happens from these globals; a real secret-manager service
+  // does not exist in this codebase (see DECISIONS_NEEDED.md).
+  if (!isDevLike) {
+    requireResearchSalts(process.env);
   }
 
   // R1/FX-002 (S-004): fail closed on the field-encryption key. The transformer
