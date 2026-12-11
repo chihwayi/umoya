@@ -1,10 +1,24 @@
-import { BadRequestException, Injectable, ServiceUnavailableException } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
+import { deidentifyBatch, DeidLinkage, requireResearchSalts } from './deidentify';
+import { Accessor, PatientAccessService } from './patient-access.service';
 
-// R1 interim gate flag — R6 removes it with the authorization layer.
-const COHORT_EXECUTION_SUSPENDED_UNTIL_R6 = true;
+export interface CohortContext {
+  accessor: Accessor;
+  tenantId: string;
+  linkage?: DeidLinkage;
+  freeText?: 'drop' | 'scrub';
+  minRows?: number;
+}
 
 @Injectable()
 export class CohortBuilderService {
+  // Same salt pattern as DeidExportService (one mechanism): validated once,
+  // never defaulted; date salt reserved (year truncation needs no shift).
+  private readonly pseudoSalt: string;
+
+  constructor(private readonly access: PatientAccessService) {
+    this.pseudoSalt = requireResearchSalts(process.env).pseudoSalt;
+  }
   private readonly ALLOWED_FIELDS: Record<string, string> = {
     'age_min':           `DATE_PART('year', AGE(p.date_of_birth)) >= :value`,
     'age_max':           `DATE_PART('year', AGE(p.date_of_birth)) <= :value`,
@@ -30,7 +44,7 @@ export class CohortBuilderService {
 
     const where = clauses.length > 0 ? clauses.join(` ${criteria.logic} `) : 'TRUE';
     const sql = `
-      SELECT p.id, p.first_name || ' ' || p.last_name AS full_name, p.date_of_birth,
+      SELECT p.id AS patient_id, p.first_name || ' ' || p.last_name AS full_name, p.date_of_birth,
              p.gender AS sex, p.city AS district,
              e.art_status, e.art_start_date, e.current_regimen
       FROM patients p
@@ -41,19 +55,35 @@ export class CohortBuilderService {
     return { sql, params };
   }
 
-  async runCohort(criteria: any, db: any): Promise<{ count: number; patients: any[] }> {
-    // R1 interim (RES-004): row-returning cohort execution is suspended until
-    // R6/FX-020 lands the authorization layer — the audit proved identified
-    // rows reach any role. Reactivating this without the R6 gate would turn a
-    // 500 into a leak. R6 deletes this flag block.
-    if (COHORT_EXECUTION_SUSPENDED_UNTIL_R6) {
-      throw new ServiceUnavailableException(
-        'Cohort execution is suspended pending R6 (FX-020) authorization',
-      );
+  // R6 / FX-020 (RES-004): the real cohort execution. Role-gated through
+  // R2's PatientAccessService, rows returned ONLY via the canonical
+  // de-identification mechanism — identified rows can never reach the caller.
+  async runCohort(
+    criteria: any,
+    db: any,
+    ctx: CohortContext,
+  ): Promise<{ count: number; patients: any[]; suppressed: boolean }> {
+    if (!ctx || !ctx.accessor) {
+      throw new BadRequestException('Cohort execution requires an accessor — refusing to run ungated');
     }
+    if (!ctx.tenantId) {
+      throw new BadRequestException('Cohort execution requires a tenant — refusing to run ungated');
+    }
+    await this.access.assertCanRunResearchCohort(db, ctx.accessor);
     const { sql, params } = this.buildQuery(criteria);
-    const patients = await db.query(sql, params);
-    return { count: patients.length, patients };
+    const rows = await db.query(sql, params);
+    const deid = deidentifyBatch(
+      rows,
+      {
+        accessor: ctx.accessor,
+        tenantId: ctx.tenantId,
+        salts: { pseudoSalt: this.pseudoSalt, dateSalt: 'reserved-unused' },
+        linkage: ctx.linkage,
+        freeText: ctx.freeText,
+      },
+      ctx.minRows,
+    );
+    return { count: deid.records.length, patients: deid.records, suppressed: deid.suppressed };
   }
 
   async saveCohort(dto: {
@@ -67,16 +97,17 @@ export class CohortBuilderService {
     return row;
   }
 
-  async runSavedCohort(cohortId: string, db: any): Promise<any> {
-    // Same R1 interim suspension as runCohort (checked before any query).
-    if (COHORT_EXECUTION_SUSPENDED_UNTIL_R6) {
-      throw new ServiceUnavailableException(
-        'Cohort execution is suspended pending R6 (FX-020) authorization',
-      );
+  async runSavedCohort(cohortId: string, db: any, ctx: CohortContext): Promise<any> {
+    if (!ctx || !ctx.accessor) {
+      throw new BadRequestException('Cohort execution requires an accessor — refusing to run ungated');
     }
+    if (!ctx.tenantId) {
+      throw new BadRequestException('Cohort execution requires a tenant — refusing to run ungated');
+    }
+    await this.access.assertCanRunResearchCohort(db, ctx.accessor);
     const [def] = await db.query(`SELECT * FROM cohort_definitions WHERE id = $1`, [cohortId]);
     if (!def) throw new BadRequestException('Cohort not found');
-    const result = await this.runCohort(def.criteria, db);
+    const result = await this.runCohort(def.criteria, db, ctx);
     await db.query(
       `UPDATE cohort_definitions SET last_run_at = now(), last_run_count = $1 WHERE id = $2`,
       [result.count, cohortId],

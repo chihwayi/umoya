@@ -28,6 +28,7 @@ export type AccessDecision =
   | { allowed: false; reason: string };
 
 const RESTRICTED_TIERS = new Set(['restricted', 'confidential']);
+const RESEARCH_COHORT_ROLES = new Set(['researcher', 'admin']);
 const BREAK_GLASS_MIN_MINUTES = 1;
 const BREAK_GLASS_MAX_MINUTES = 480; // 8h shift
 
@@ -129,6 +130,45 @@ export class PatientAccessService {
     const d = await this.canAccessPatient(db, accessor, patientId, purpose);
     if (!d.allowed) {
       throw new ForbiddenException('Access denied: no established relationship to this patient');
+    }
+  }
+
+  // R6 / FX-020 (RES-004): the SINGLE role gate for population research
+  // cohort execution. Per-patient relationship checks cannot apply to a
+  // population query (a researcher has no treating relationship with the
+  // cohort), so the gate is: known caller + research-authorized role.
+  // Cohort rows additionally pass through the canonical de-identification
+  // mechanism, so even an authorized caller never sees identified rows.
+  // Fail closed: unknown callers, unknown roles, and check errors deny.
+  // The allowlist (researcher, admin) is intentionally narrow — clinician
+  // roles needing research cohorts must be provisioned as researchers.
+  // Owner to confirm: recorded in remediation/DECISIONS_NEEDED.md (R6).
+  async canRunResearchCohort(
+    db: any,
+    accessor: Accessor,
+  ): Promise<{ allowed: true } | { allowed: false; reason: string }> {
+    try {
+      if (!accessor || typeof accessor.userId !== 'string' || !accessor.userId) {
+        return { allowed: false, reason: 'missing-accessor' };
+      }
+      const [user] = await db.query(`SELECT id, role, facility_id FROM users WHERE id = $1`, [
+        accessor.userId,
+      ]);
+      if (!user) return { allowed: false, reason: 'unknown-caller' };
+      const role = String(user.role ?? '');
+      if (RESEARCH_COHORT_ROLES.has(role)) return { allowed: true };
+      return { allowed: false, reason: `role-not-authorized:${role || 'missing'}` };
+    } catch (e: any) {
+      this.logger.error(`cohort gate failed closed: ${e?.message}`);
+      return { allowed: false, reason: 'check-error' };
+    }
+  }
+
+  async assertCanRunResearchCohort(db: any, accessor: Accessor): Promise<void> {
+    const d = await this.canRunResearchCohort(db, accessor);
+    if (!d.allowed) {
+      const reason = d.allowed === false ? d.reason : 'denied';
+      throw new ForbiddenException(`Research cohort execution denied: ${reason}`);
     }
   }
 
