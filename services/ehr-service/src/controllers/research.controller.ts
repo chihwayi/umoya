@@ -129,8 +129,15 @@ export class ResearchController {
     return row;
   }
 
+  // R6 / FX-020 (RES-006): HONEST REGISTER. There is no validated E2B(R3)
+  // pipeline and no UMC/VigiFlow credentials in this repo (see
+  // remediation/DECISIONS_NEEDED.md), so this endpoint MUST NOT claim a
+  // VigiBase submission. It returns the pending register for MANUAL VigiFlow
+  // entry and never sets vigibase_exported — that flag means "submitted to
+  // VigiBase" and may only be set by a validated submission path (R6
+  // deliberately does not build an unvalidatable one).
   @Get('adverse-events/unreported')
-  @ApiOperation({ summary: 'List adverse events not yet exported to VigiBase' })
+  @ApiOperation({ summary: 'List adverse events pending manual VigiFlow entry (NOT submitted to VigiBase)' })
   getUnreportedEvents(@Req() req: any) {
     return req.tenantDb.query(
       `SELECT * FROM art_adverse_events WHERE vigibase_exported = false ORDER BY report_date DESC`,
@@ -138,18 +145,20 @@ export class ResearchController {
   }
 
   @Get('adverse-events/export-vigibase')
-  @ApiOperation({ summary: 'Export pending adverse events in VigiBase E2B format and mark as exported' })
+  @ApiOperation({ summary: 'Adverse-event register for MANUAL VigiFlow entry — does not submit to VigiBase' })
   async exportVigibase(@Req() req: any) {
     const rows = await req.tenantDb.query(
       `SELECT * FROM art_adverse_events WHERE vigibase_exported = false`,
     );
-    if (rows.length === 0) return { exported: 0, records: [] };
-    const ids = rows.map((r: any) => r.id);
-    await req.tenantDb.query(
-      `UPDATE art_adverse_events SET vigibase_exported = true WHERE id = ANY($1)`,
-      [ids],
-    );
-    return { exported: rows.length, records: rows };
+    return {
+      pending: rows.length,
+      records: rows,
+      vigibase_submitted: false,
+      submission: 'manual-vigiflow-entry-required',
+      notice:
+        'These records have NOT been submitted to VigiBase. Enter each case manually in VigiFlow; ' +
+        'do not treat the register extract as an E2B submission.',
+    };
   }
 
   // ── De-id Export (canonical mechanism) ───────────────────────────────────
