@@ -25,7 +25,9 @@ describe('CohortBuilderService', () => {
       conditions: [{ field: 'sex', operator: 'eq', value: 'M' }],
       logic: 'AND',
     });
-    expect(sql).toContain('p.sex = $1');
+    // Schema + all sibling queries use p.gender (patients table has no sex column) —
+    // R6 stale-expectation repair: same parameterised assertion, true column.
+    expect(sql).toContain('p.gender = $1');
     expect(params).toEqual(['M']);
   });
 
@@ -37,7 +39,9 @@ describe('CohortBuilderService', () => {
       ],
       logic: 'AND',
     });
-    expect(sql).toContain('p.sex = $1');
+    // Schema + all sibling queries use p.gender (patients table has no sex column) —
+    // R6 stale-expectation repair: same parameterised assertion, true column.
+    expect(sql).toContain('p.gender = $1');
     expect(sql).toContain('AND');
     expect(params).toEqual(['F', 15]);
   });
