@@ -265,13 +265,45 @@ export class NcdComplicationService {
   ): Promise<{ record: CkdStagingRecord; management: Record<string, any> }> {
     const db = await this.getTenantDb(tenantId);
     const repo = db.getRepository(CkdStagingRecord);
-    const egfr = dto.egfrMlMin173m2 !== null && dto.egfrMlMin173m2 !== undefined
+    // R5 / FX-015 (B-002, B-013): eGFR is computed server-side from
+    // creatinine (+unit) and patient age/sex when available. A
+    // client-supplied eGFR without a computed basis is labelled
+    // USER_ENTERED_UNVERIFIED — the old default 'CKD-EPI' label for an
+    // uncomputed number is retired at this write path.
+    let egfr = dto.egfrMlMin173m2 !== null && dto.egfrMlMin173m2 !== undefined
       ? Number(dto.egfrMlMin173m2)
       : null;
+    let egfrEquation = 'USER_ENTERED_UNVERIFIED';
+    const scrRaw = dto.creatinineUmolL ?? (dto as any).creatinine_umol_l ?? null;
+    const scrUnit = (dto as any).creatinineUnit ?? (dto as any).creatinine_unit ?? null;
+    if (scrRaw !== null && scrRaw !== undefined) {
+      try {
+        const { canonicaliseCreatinine, ckdEpi2021 } = await import('./renal-function');
+        const canon = canonicaliseCreatinine(scrRaw, scrUnit);
+        const person: any[] = await db.query(
+          `SELECT date_of_birth, gender FROM patients WHERE id = $1 LIMIT 1`,
+          [(dto as any).patientId ?? dto.patientId],
+        ).catch(() => []);
+        const dob = person[0]?.date_of_birth ? new Date(person[0].date_of_birth) : null;
+        const age = dob && !Number.isNaN(dob.getTime())
+          ? Math.floor((Date.now() - dob.getTime()) / (365.25 * 24 * 3600 * 1000))
+          : null;
+        if (age !== null && age >= 18) {
+          egfr = ckdEpi2021(age, person[0]?.gender ?? null, canon.mgdl, 'mg/dL');
+          egfrEquation = 'CKD_EPI_2021';
+        }
+      } catch (err: any) {
+        this.logger?.warn?.(`CKD staging creatinine rejected: ${err?.message}`);
+        throw err;
+      }
+    }
     const entity = repo.create({
       ...dto,
       recordedBy,
       recordDate: dto.recordDate ?? this.today(),
+      egfrMlMin173m2: egfr,
+      egfrEquation,
+      creatinineUnit: scrUnit ?? (dto as any).creatinineUnit ?? null,
       albuminuriaCategory: dto.albuminuriaCategory ?? this.localAlbuminuriaCategory(dto.uacrMgG),
       doseAdjustedDrugs: dto.doseAdjustedDrugs ?? [],
     } as Partial<CkdStagingRecord>);

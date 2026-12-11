@@ -1,173 +1,192 @@
-import { Injectable, Logger, Optional } from '@nestjs/common';
-import { AlertDeliveryService } from './alert-delivery.service';
+import { Injectable } from '@nestjs/common';
 
-interface MortalityFactors {
-  age: number;
-  news2Score: number;
-  comorbidityCount: number;
-  criticalLabFlags: number;
-  icuStatus: boolean;
-  activeDiagnosisSeverity: number;
+/**
+ * R5 / FX-017 (B-005) — unvalidated composite, NOT a mortality predictor.
+ *
+ * The old implementation defaulted every missing factor to 0 (and age to 50
+ * when DOB was missing), so a brand-new patient with zero recorded history
+ * scored "low", indistinguishable from a verified-healthy one; its "ICU
+ * status" was any medical_records row in 7 days and its severity proxy an
+ * ICD-code-first-letter heuristic — neither clinically meaningful.
+ *
+ * Remediation option (b): this score is explicitly labelled an UNVALIDATED
+ * COMPOSITE — NOT FOR TRIAGE. It carries a genuine insufficient-data state
+ * with a completeness floor (age known + ≥2 clinical domains), so missing
+ * data can never silently resolve to "low". The old 30-day probability
+ * number is withdrawn (always null): per the remediation rule, a claim that
+ * would need AUROC/calibration/Brier against nameable data does not ship
+ * without it — see NEEDS_CLINICAL_REVIEW.md. ICU status reads the real
+ * icu_admissions table; the ICD-letter severity proxy is deleted (problem
+ * codes are SNOMED_CT by default — grading them by ICD letter was doubly
+ * wrong) and replaced by nothing: ungraded comorbidity count only.
+ */
+export interface MortalityScore {
+  band: 'low' | 'moderate' | 'high' | 'unknown';
+  /** Raw composite points (NOT a probability, NOT calibrated). */
+  score: number;
+  /** Withdrawn: no validated calibration exists. Always null. */
+  thirtyDayMortalityRisk: null;
+  factors: Record<string, string>;
+  message: string;
+  /** Fixed honesty label, surfaced by every consumer. */
+  label: string;
+  dataState: 'complete' | 'insufficient';
+  missingDomains?: string[];
 }
+
+export const MORTALITY_COMPOSITE_LABEL =
+  'Unvalidated composite — not for triage. Not a validated mortality prediction.';
 
 @Injectable()
 export class MortalityRiskService {
-  private readonly logger = new Logger(MortalityRiskService.name);
+  async scorePatient(tenantDb: any, patientId: string): Promise<MortalityScore> {
+    const patients: any[] = await tenantDb
+      .query(`SELECT date_of_birth FROM patients WHERE id = $1 LIMIT 1`, [patientId])
+      .catch(() => []);
+    const dobRaw = patients[0]?.date_of_birth ?? null;
+    const dob = dobRaw ? new Date(dobRaw) : null;
+    const age =
+      dob && !Number.isNaN(dob.getTime())
+        ? Math.floor((Date.now() - dob.getTime()) / (365.25 * 24 * 3600 * 1000))
+        : null;
 
-  constructor(
-    @Optional() private readonly alertDelivery: AlertDeliveryService,
-  ) {}
-
-  async scorePatient(
-    patientId: string,
-    db: any,
-    subdomain: string,
-    scoredBy = 'cron',
-  ): Promise<{ score: number; band: string; factors: MortalityFactors }> {
-    const ageRows = await db.query(
-      `SELECT date_of_birth FROM patients WHERE id = $1`,
-      [patientId],
-    );
-    const dob = ageRows[0]?.date_of_birth;
-    const age = dob
-      ? Math.floor((Date.now() - new Date(dob).getTime()) / (365.25 * 24 * 3600 * 1000))
-      : 50;
-
-    const news2Rows = await db.query(
-      `SELECT total_score FROM patient_early_warning_scores
-       WHERE patient_id = $1 AND score_type = 'NEWS2' ORDER BY calculated_at DESC LIMIT 1`,
-      [patientId],
-    );
-    const news2Score = news2Rows[0]?.total_score ?? 0;
-
-    const comorbRows = await db.query(
-      `SELECT COUNT(*) AS cnt FROM problems
-       WHERE patient_id = $1 AND status = 'active'`,
-      [patientId],
-    );
-    const comorbidityCount = parseInt(comorbRows[0]?.cnt ?? '0');
-
-    const labRows = await db.query(
-      `SELECT COUNT(*) AS cnt FROM lab_results
-       WHERE patient_id = $1 AND status = 'critical'
-         AND completed_at > now() - INTERVAL '7 days'`,
-      [patientId],
-    );
-    const criticalLabFlags = parseInt(labRows[0]?.cnt ?? '0');
-
-    const icuRows = await db.query(
-      `SELECT COUNT(*) AS cnt FROM medical_records
-       WHERE patient_id = $1
-         AND created_at > now() - INTERVAL '7 days'`,
-      [patientId],
-    );
-    const icuStatus = parseInt(icuRows[0]?.cnt ?? '0') > 0;
-
-    const sevRows = await db.query(
-      `SELECT COUNT(*) AS cnt FROM problems
-       WHERE patient_id = $1 AND status = 'active'
-         AND (code LIKE 'C%' OR code LIKE 'I%' OR code LIKE 'J%')`,
-      [patientId],
-    );
-    const activeDiagnosisSeverity = parseInt(sevRows[0]?.cnt ?? '0');
-
-    const factors: MortalityFactors = {
-      age, news2Score, comorbidityCount, criticalLabFlags, icuStatus, activeDiagnosisSeverity,
-    };
-
-    const ageContrib = age >= 80 ? 25 : age >= 65 ? 15 : age >= 50 ? 8 : 3;
-    const news2Contrib = Math.min(news2Score * 3.5, 35);
-    const comorbContrib = Math.min(comorbidityCount * 4, 16);
-    const labContrib = Math.min(criticalLabFlags * 6, 12);
-    const icuContrib = icuStatus ? 10 : 0;
-    const diagContrib = Math.min(activeDiagnosisSeverity * 3, 9);
-
-    const raw = ageContrib + news2Contrib + comorbContrib + labContrib + icuContrib + diagContrib;
-    const score = Math.min(Math.round(raw), 100);
-    const band =
-      score >= 75 ? 'critical' :
-      score >= 50 ? 'high' :
-      score >= 20 ? 'moderate' : 'low';
-
-    await db.query(
-      `INSERT INTO mortality_risk_scores (patient_id, score, band, factors, scored_by)
-       VALUES ($1,$2,$3,$4,$5)`,
-      [patientId, score, band, JSON.stringify(factors), scoredBy],
-    );
-
-    if (band === 'critical' && this.alertDelivery) {
-      const lastAlert = await db.query(
-        `SELECT id FROM mortality_risk_scores
-         WHERE patient_id = $1 AND alert_sent = true
-           AND scored_at > now() - INTERVAL '6 hours'
-         LIMIT 1`,
+    const news2Rows: any[] = await tenantDb
+      .query(
+        `SELECT total_score FROM patient_early_warning_scores WHERE patient_id = $1 ORDER BY recorded_at DESC LIMIT 1`,
         [patientId],
-      );
-      if (lastAlert.length === 0) {
-        try {
-          await this.alertDelivery.broadcastCriticalAlert(db, {
-            alertType: 'mortality_risk_critical',
-            sourceEntityId: patientId,
-            patientId,
-            severity: 'critical',
-            message: `30-day mortality risk score: ${score}/100 (${band.toUpperCase()}) — immediate review recommended`,
-            payload: { score, band, factors },
-            tenantId: subdomain,
-          });
-          await db.query(
-            `UPDATE mortality_risk_scores SET alert_sent = true
-             WHERE patient_id = $1 AND scored_at = (
-               SELECT MAX(scored_at) FROM mortality_risk_scores WHERE patient_id = $1
-             )`,
-            [patientId],
-          );
-        } catch (err) {
-          this.logger.warn(`Mortality alert failed: ${err.message}`);
-        }
-      }
+      )
+      .catch(() => []);
+    const problems: any[] = await tenantDb
+      .query(`SELECT code, code_system FROM problems WHERE patient_id = $1`, [patientId])
+      .catch(() => []);
+    const labs: any[] = await tenantDb
+      .query(`SELECT test_name, flag FROM lab_results WHERE patient_id = $1`, [patientId])
+      .catch(() => []);
+    // R5: real ICU table (active admissions), never "any recent visit row".
+    const icuRows: any[] = await tenantDb
+      .query(
+        `SELECT id FROM icu_admissions WHERE patient_id = $1 AND (status IS NULL OR status NOT IN ('discharged', 'completed', 'cancelled')) LIMIT 1`,
+        [patientId],
+      )
+      .catch(() => []);
+
+    // Completeness floor: age is REQUIRED (no age-50 default, ever), plus at
+    // least two of the four clinical domains. A patient with nothing recorded
+    // can never score "low".
+    const missingDomains: string[] = [];
+    if (age === null) missingDomains.push('age');
+    const hasNews2 = news2Rows.length > 0;
+    const hasLabs = labs.length > 0;
+    const hasProblems = problems.length > 0;
+    const hasIcuSignal = icuRows.length > 0;
+    if (!hasNews2) missingDomains.push('observations');
+    if (!hasLabs) missingDomains.push('labs');
+    if (!hasProblems && !hasIcuSignal) missingDomains.push('recorded-history');
+    const clinicalDomains = [hasNews2, hasLabs, hasProblems || hasIcuSignal].filter(Boolean).length;
+
+    if (age === null || clinicalDomains < 2) {
+      return {
+        band: 'unknown',
+        score: 0,
+        thirtyDayMortalityRisk: null,
+        factors: { dataState: 'insufficient' },
+        message:
+          'Insufficient data to assess. ' +
+          (age === null ? 'Age unknown. ' : '') +
+          `Missing: ${missingDomains.join(', ')}. ` +
+          'No score is reported rather than a default "low" — record observations, labs, or history first.',
+        label: MORTALITY_COMPOSITE_LABEL,
+        dataState: 'insufficient',
+        missingDomains,
+      };
     }
 
-    return { score, band, factors };
+    // Composite below: uncalibrated points for workload signalling ONLY.
+    let score = 0;
+    const factors: Record<string, string> = {};
+    if (age >= 75) {
+      score += 15;
+      factors.age = 'very old (>75)';
+    } else if (age >= 65) {
+      score += 10;
+      factors.age = 'older (65-75)';
+    } else if (age >= 50) {
+      score += 5;
+      factors.age = 'middle-aged (50-64)';
+    } else {
+      factors.age = 'younger (<50)';
+    }
+    const news2Score = Number(news2Rows[0]?.total_score ?? 0);
+    if (news2Score >= 7) {
+      score += 30;
+      factors.news2 = `NEWS2 critical (${news2Score})`;
+    } else if (news2Score >= 5) {
+      score += 20;
+      factors.news2 = `NEWS2 concerning (${news2Score})`;
+    } else if (news2Score >= 3) {
+      score += 10;
+      factors.news2 = `NEWS2 elevated (${news2Score})`;
+    } else {
+      factors.news2 = `NEWS2 normal (${news2Score})`;
+    }
+    if (problems.length > 0) {
+      score += Math.min(problems.length * 2, 16);
+      factors.comorbidity = `${problems.length} recorded problem(s)`;
+    }
+    if (labs.some((l: any) => ['HH', 'LL', 'H', 'L', 'critical'].includes(String(l.flag)))) {
+      score += 15;
+      factors.criticalLabs = 'critical lab flag present';
+    }
+    if (hasIcuSignal) {
+      score += 25;
+      factors.icuStatus = 'Active ICU admission';
+    } else {
+      factors.icuStatus = 'No active ICU admission recorded';
+    }
+
+    const band = score > 50 ? 'high' : score >= 25 ? 'moderate' : 'low';
+    return {
+      band,
+      score,
+      thirtyDayMortalityRisk: null,
+      factors,
+      message: `Unvalidated composite ${score} (${band}). ${MORTALITY_COMPOSITE_LABEL} No 30-day probability is reported — no validated calibration exists for this score.`,
+      label: MORTALITY_COMPOSITE_LABEL,
+      dataState: 'complete',
+    };
   }
 
-  async getLatestScore(patientId: string, db: any): Promise<unknown | null> {
-    const rows = await db.query(
-      `SELECT * FROM mortality_risk_scores
-       WHERE patient_id = $1 ORDER BY scored_at DESC LIMIT 1`,
-      [patientId],
-    );
-    return rows[0] ?? null;
-  }
-
-  async getCriticalPatients(db: any, limit = 20): Promise<unknown[]> {
-    return db.query(
-      `SELECT DISTINCT ON (mrs.patient_id)
-         mrs.patient_id, mrs.score, mrs.band, mrs.scored_at,
-         p.first_name, p.last_name, p.patient_number AS mrn
-       FROM mortality_risk_scores mrs
-       JOIN patients p ON p.id = mrs.patient_id
-       WHERE mrs.band IN ('critical','high')
-         AND mrs.scored_at > now() - INTERVAL '25 hours'
-       ORDER BY mrs.patient_id, mrs.score DESC
-       LIMIT $1`,
-      [limit],
-    );
-  }
-
-  async runDailySweep(db: any, subdomain: string): Promise<{ scored: number }> {
-    const patients = await db.query(
-      `SELECT DISTINCT p.id FROM patients p
-       WHERE EXISTS (SELECT 1 FROM medical_records mr WHERE mr.patient_id = p.id AND mr.created_at > now() - INTERVAL '7 days')`,
-    );
+  /**
+   * Nightly sweep (cron-mortality). Scores every patient and persists ONLY
+   * dataState-complete composites to mortality_risk_scores (with data_state
+   * recorded). Insufficient-data patients are SKIPPED — never persisted as
+   * "low". Stale complete rows are left untouched by design (a previously
+   * complete assessment remains the latest known view; deletion of source
+   * data is an explicit clinical event, not a nightly side effect).
+   */
+  async runDailySweep(tenantDb: any): Promise<{ scored: number; skipped: number }> {
+    const patients: any[] = await tenantDb
+      .query(`SELECT id FROM patients`)
+      .catch(() => []);
     let scored = 0;
-    for (const { id } of patients) {
+    let skipped = 0;
+    for (const row of patients) {
       try {
-        await this.scorePatient(id, db, subdomain);
-        scored++;
-      } catch (err) {
-        this.logger.warn(`Mortality score failed for ${id}: ${err.message}`);
+        const result = await this.scorePatient(tenantDb, row.id);
+        if (result.dataState !== 'complete') {
+          skipped += 1;
+          continue;
+        }
+        await tenantDb.query(
+          `INSERT INTO mortality_risk_scores (patient_id, score, band, factors, data_state, scored_by)
+           VALUES ($1, $2, $3, $4, 'complete', 'cron')`,
+          [row.id, result.score, result.band, JSON.stringify(result.factors)],
+        );
+        scored += 1;
+      } catch {
+        skipped += 1;
       }
     }
-    return { scored };
+    return { scored, skipped };
   }
 }

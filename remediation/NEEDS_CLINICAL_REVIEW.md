@@ -38,3 +38,45 @@ gate opens. The implementer does not self-certify.
   per FX-023, whether to bundle a compact critical-interaction base on-device
   for high-risk offline prescribing.
 - Status: PENDING (product + clinical input).
+
+## R5 — Max-daily-dose table + hepatic fractions (FX-015)
+
+- What: `MAX_DAILY_DOSE_MG` in `services/cdss-service/dosing_calculator.py`
+  and the Child-Pugh A/B/C dose fractions (B/C: 50% + warning) in
+  `recommend_dosing`.
+- Sources used: BNF 87 (2024) monograph maxima, SPC ranges, ASHP/IDSA 2020
+  (vancomycin bands), Pugh et al. 1973 (classes). Fractions are conservative
+  operational defaults, NOT drug-specific guidance.
+- Needed: named pharmacist verifies every cap and fraction before pilot;
+  confirms the weight (300 kg) and creatinine (30 mg/dL) reject gates.
+- Status: PENDING.
+
+## R5 — Post-DTG-failure switch pathway (FX-016)
+
+- What: after confirmed INSTI failure the service routes to specialist +
+  resistance test instead of a hardcoded regimen — WHO 2021 does not
+  standardize the exact DTG-failure switch backbone.
+- Needed: named clinician confirms the referral wording and the DTG 50 mg
+  BID-with-rifampicin output; confirms pregnancy LPV/r retention vs current
+  WHO DTG-in-pregnancy preference for this setting.
+- Status: PENDING.
+
+## R5 — Mortality + CVD validation gates (FX-017, FX-027)
+
+- What: the mortality composite and the Framingham ATP III estimate ship
+  explicitly UNVALIDATED (no probability emitted; disclaimers on every
+  output). Any future validated claim needs documented validation
+  (AUROC/calibration/Brier) against nameable data, per the prompt's
+  prefer-withdrawing-a-false-claim rule.
+- Needed: named clinician confirms the completeness floor, the ICU-table
+  definition, and the CVD insufficient-data behaviour before pilot.
+- Status: PENDING.
+
+## R5 — Licensed content reuse clearance (FX-015/016/027)
+
+- What: equations and thresholds above are re-expressed from the cited
+  publications (not copied text/tables); BNF maxima are paraphrased values.
+- Needed: confirm with UMB/legal that re-expressed clinical equations and
+  paraphrased dose maxima are cleared for this deployment (same class of
+  question as R4's interaction-KB licensing in DECISIONS_NEEDED.md).
+- Status: PENDING — flag, do not guess.

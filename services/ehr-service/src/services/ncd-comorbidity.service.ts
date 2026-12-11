@@ -3,64 +3,10 @@ import { TenantService } from './tenant.service';
 import { CdssService } from './cdss.service';
 import { NcdComorbidityProfile } from '../entities/ncd-comorbidity-profile.entity';
 
-// Framingham 10-year CVD risk (simplified — points table approximation)
-function framinghamRisk(p: { age: number; gender: string; sbp: number; onBpMeds: boolean; totalChol: number; hdl: number; smoking: boolean; diabetes: boolean }): number {
-  const { age, gender, sbp, onBpMeds, totalChol, hdl, smoking, diabetes } = p;
-  const isMale = gender?.toLowerCase() === 'male';
-  let points = 0;
-
-  if (isMale) {
-    if (age >= 70) points += 11;
-    else if (age >= 65) points += 10;
-    else if (age >= 60) points += 9;
-    else if (age >= 55) points += 8;
-    else if (age >= 50) points += 6;
-    else if (age >= 45) points += 5;
-    else if (age >= 40) points += 4;
-    else points += 3;
-    if (totalChol >= 7.2) points += 4;
-    else if (totalChol >= 6.2) points += 3;
-    else if (totalChol >= 5.2) points += 2;
-    else if (totalChol >= 4.1) points += 1;
-    if (hdl < 0.9) points += 2;
-    else if (hdl < 1.2) points += 1;
-    else if (hdl >= 1.6) points -= 1;
-    const sbpPts = onBpMeds
-      ? sbp >= 160 ? 3 : sbp >= 130 ? 2 : sbp >= 120 ? 1 : -1
-      : sbp >= 160 ? 2 : sbp >= 130 ? 1 : 0;
-    points += sbpPts;
-    if (smoking) points += 4;
-    if (diabetes) points += 3;
-    const riskMap: Record<number, number> = { 0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 2, 6: 2, 7: 3, 8: 4, 9: 5, 10: 6, 11: 8, 12: 10, 13: 12, 14: 16, 15: 20 };
-    return riskMap[Math.min(points, 15)] ?? (points > 15 ? 30 : 1);
-  }
-
-  if (age >= 75) points += 16;
-  else if (age >= 70) points += 14;
-  else if (age >= 65) points += 13;
-  else if (age >= 60) points += 12;
-  else if (age >= 55) points += 11;
-  else if (age >= 50) points += 10;
-  else if (age >= 45) points += 8;
-  else if (age >= 40) points += 7;
-  else points += 6;
-  if (totalChol >= 7.2) points += 3;
-  else if (totalChol >= 6.2) points += 2;
-  else if (totalChol >= 5.2) points += 1;
-  if (hdl < 0.9) points += 3;
-  else if (hdl < 1.3) points += 2;
-  else if (hdl < 1.6) points += 1;
-  else if (hdl >= 2.0) points -= 2;
-  const sbpPtsF = onBpMeds
-    ? sbp >= 160 ? 6 : sbp >= 130 ? 5 : sbp >= 120 ? 3 : sbp >= 110 ? 1 : -1
-    : sbp >= 160 ? 4 : sbp >= 130 ? 3 : sbp >= 120 ? 1 : 0;
-  points += sbpPtsF;
-  if (smoking) points += 3;
-  if (diabetes) points += 4;
-  const riskMapF: Record<number, number> = { 9: 1, 10: 1, 11: 1, 12: 1, 13: 2, 14: 2, 15: 3, 16: 4, 17: 5, 18: 6, 19: 8, 20: 11, 21: 14, 22: 17, 23: 22, 24: 27 };
-  return riskMapF[Math.min(points, 24)] ?? (points > 24 ? 30 : 1);
-}
-
+// R5 / FX-027 (B-014): the inline hand-table (with its dead cap) is deleted.
+// The single Framingham implementation lives in ./cvd-risk (Framingham ATP
+// III points table, mmol/L inputs); this boundary converts and delegates.
+import { framinghamRisk as framinghamPointsRisk } from './cvd-risk';
 @Injectable()
 export class NcdComorbidityService {
   private readonly logger = new Logger(NcdComorbidityService.name);
@@ -184,25 +130,33 @@ export class NcdComorbidityService {
   }
 
   async cvdRisk(tenantId: string, payload: Record<string, any>): Promise<any> {
-    const risk10yr = framinghamRisk({
-      age: Number(payload.age ?? 50),
-      gender: payload.gender ?? 'male',
-      sbp: Number(payload.sbp ?? 120),
-      onBpMeds: payload.onBpMeds === true,
-      totalChol: Number(payload.totalCholMmolL ?? 5),
-      hdl: Number(payload.hdlMmolL ?? 1.3),
-      smoking: payload.smoking === true,
-      diabetes: payload.diabetes === true,
-    });
-
-    const riskCategory = risk10yr >= 20 ? 'very_high' : risk10yr >= 10 ? 'high' : risk10yr >= 5 ? 'moderate' : 'low';
-    const recommendation = riskCategory === 'very_high'
-      ? 'Very high CVD risk — statin therapy + aspirin (if no contraindication) + intensive BP control target <130/80 mmHg. Lifestyle: smoking cessation, diet, exercise'
-      : riskCategory === 'high'
-      ? 'High CVD risk — statin therapy, BP target <140/90 mmHg, lifestyle modification'
-      : riskCategory === 'moderate'
-      ? 'Moderate CVD risk — lifestyle modification; consider statin if LDL ≥3.5 mmol/L'
-      : 'Low CVD risk — lifestyle advice; reassess in 5 years';
+    // R5 / FX-027: no silent defaults (the old age-50/SBP-120/chol-5
+    // fallbacks made "low" the answer for missing data). Missing inputs
+    // return insufficient-data; diabetes is recorded as outside the ATP III
+    // points model, not folded in silently.
+    let estimate;
+    try {
+      estimate = framinghamPointsRisk({
+        age: payload.age ?? null,
+        gender: payload.gender ?? null,
+        smoker: payload.smoking ?? null,
+        sbp: payload.sbp ?? null,
+        treated: payload.onBpMeds ?? null,
+        totalCholesterolMmolL: payload.totalCholMmolL ?? null,
+        hdlMmolL: payload.hdlMmolL ?? null,
+      });
+    } catch (err: any) {
+      return {
+        status: 'insufficient-data',
+        requiredData: ['age', 'gender', 'smoker', 'sbp', 'treated', 'totalCholesterolMmolL', 'hdlMmolL'],
+        detail: err?.message ?? String(err),
+      };
+    }
+    const recommendation = estimate.riskCategory === 'high'
+      ? 'High estimated CVD risk — discuss statin therapy, BP control, smoking cessation, diet, exercise with a clinician (estimate only, not a validated prediction)'
+      : estimate.riskCategory === 'moderate'
+      ? 'Moderate estimated CVD risk — lifestyle modification; discuss statin if indicated (estimate only)'
+      : 'Low estimated CVD risk — lifestyle advice; reassess in 5 years (estimate only)';
 
     const cdss = await this.cdssService.riskAssessment({
       patientId: payload.patientId,
@@ -216,6 +170,17 @@ export class NcdComorbidityService {
       return null;
     });
 
-    return { framinghamRisk10yr: risk10yr, riskCategory, recommendation, cdss: cdss ?? { cdssUnavailable: true } };
+    return {
+      framinghamRisk10yr: estimate.riskPercent,
+      points: estimate.points,
+      label: estimate.label,
+      riskCategory: estimate.riskCategory,
+      disclaimer: estimate.disclaimer,
+      diabetesNote: payload.diabetes === true
+        ? 'Diabetes is a major CVD risk factor outside the ATP III points model — manage per diabetes guidance regardless of this estimate.'
+        : undefined,
+      recommendation,
+      cdss: cdss ?? { cdssUnavailable: true },
+    };
   }
 }

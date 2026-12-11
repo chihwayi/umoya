@@ -17,6 +17,10 @@ export class CkdStagingRecord {
   @Column({ name: 'creatinine_umol_l', type: 'decimal', precision: 8, scale: 2, nullable: true })
   creatinineUmolL: number | null;
 
+  // R5 / FX-015 (B-002): unit stored alongside the value (canonical umol/L).
+  @Column({ name: 'creatinine_unit', type: 'text', nullable: true })
+  creatinineUnit?: string | null;
+
   @Column({ name: 'egfr_ml_min_1_73m2', type: 'decimal', precision: 6, scale: 2, nullable: true })
   egfrMlMin173m2: number | null;
 

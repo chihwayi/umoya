@@ -4733,9 +4733,35 @@ export class CdssService {
   }
 
   /**
-   * Get dosing recommendations from Python CDSS service
+   * Get dosing recommendations from Python CDSS service.
+   * R5 / FX-015 (B-002): creatinine is canonicalised to mg/dL at THIS
+   * boundary via renal-function — unitless/ambiguous values fail closed
+   * (recommended_dose null, never a guessed conversion forwarded).
    */
   async getDosingRecommendation(dosingRequest: any, tenantId?: string) {
+    // Unit canonicalization happens BEFORE the try: an ambiguous creatinine
+    // must fail closed with a precise message, not the generic
+    // "CDSS unavailable" shape.
+    let serumCreatinineMgdl: number | undefined;
+    if (dosingRequest.serum_creatinine !== undefined && dosingRequest.serum_creatinine !== null) {
+      try {
+        const { canonicaliseCreatinine } = await import('./renal-function');
+        serumCreatinineMgdl = canonicaliseCreatinine(
+          dosingRequest.serum_creatinine,
+          dosingRequest.serum_creatinine_unit,
+        ).mgdl;
+      } catch (err: any) {
+        return {
+          recommended_dose: null,
+          frequency: 'unknown',
+          adjustments: [],
+          warnings: [`Creatinine rejected at dosing boundary — no dose computed: ${err?.message ?? err}`],
+          monitoring: [],
+          drug_name: dosingRequest.drug_name,
+          source: 'validation',
+        };
+      }
+    }
     try {
       const responseData = await this.postWithPolicy<any>(
         'dosing_recommendation',
@@ -4746,7 +4772,8 @@ export class CdssService {
         patient_weight_kg: dosingRequest.patient_weight_kg,
         patient_gender: dosingRequest.patient_gender,
         eGFR: dosingRequest.eGFR,
-        serum_creatinine: dosingRequest.serum_creatinine,
+        serum_creatinine: serumCreatinineMgdl ?? dosingRequest.serum_creatinine,
+        serum_creatinine_unit: serumCreatinineMgdl !== undefined ? 'mg/dL' : (dosingRequest.serum_creatinine_unit ?? 'mg/dL'),
         crCl: dosingRequest.crCl,
         hepatic_function: dosingRequest.hepatic_function,
         standard_dose: dosingRequest.standard_dose,

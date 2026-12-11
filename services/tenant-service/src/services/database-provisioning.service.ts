@@ -2841,6 +2841,16 @@ export class DatabaseProvisioningService {
         statements: TENANT_VHF_CASE_MANAGEMENT_STATEMENTS,
       },
       {
+        id: 'r5_renal_units',
+        label: 'R5 Renal — creatinine unit columns + eGFR formula labels',
+        version: '2026.12.11',
+        description:
+          'R5 / FX-015 (B-002, B-013): creatinine_unit on ckd_assessments, ' +
+          'ckd_staging_records, sofa_scores (backfilled umol/L where umol values exist); ' +
+          'widens ckd_assessments.egfr_formula to CKD_EPI_2021 / SCHWARTZ_2009',
+        statements: () => this.getR5RenalUnitsStatements(),
+      },
+      {
         id: 'tenant_entity_alignment',
         label: 'Tenant Entity Alignment',
         version: TENANT_ENTITY_ALIGNMENT_BUNDLE_VERSION,
@@ -23150,6 +23160,30 @@ RECOMMENDATIONS:
         notes TEXT,
         created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
       )`,
+    ];
+  }
+
+  /**
+   * R5 / FX-015 (B-002, B-013): store the creatinine unit alongside every
+   * creatinine value. All statements are idempotent (IF NOT EXISTS / guarded
+   * UPDATEs / DROP CONSTRAINT IF EXISTS). Backfill assumes the
+   * audit-confirmed legacy store unit (umol/L) only where a umol-suffixed
+   * column already holds the value; serumCreatinine-only rows are left
+   * unitless (NULL) rather than guessed.
+   */
+  private getR5RenalUnitsStatements(): string[] {
+    return [
+      `ALTER TABLE IF EXISTS ckd_assessments ADD COLUMN IF NOT EXISTS creatinine_unit TEXT`,
+      `UPDATE ckd_assessments SET creatinine_unit = 'umol/L' WHERE creatinine_unit IS NULL AND creatinine_umol IS NOT NULL`,
+      `ALTER TABLE IF EXISTS ckd_staging_records ADD COLUMN IF NOT EXISTS creatinine_unit TEXT`,
+      `UPDATE ckd_staging_records SET creatinine_unit = 'umol/L' WHERE creatinine_unit IS NULL AND creatinine_umol_l IS NOT NULL`,
+      `ALTER TABLE IF EXISTS sofa_scores ADD COLUMN IF NOT EXISTS creatinine_unit TEXT`,
+      `UPDATE sofa_scores SET creatinine_unit = 'umol/L' WHERE creatinine_unit IS NULL AND creatinine_umol IS NOT NULL`,
+      `ALTER TABLE IF EXISTS hiv_clinical_visits ADD COLUMN IF NOT EXISTS creatinine_unit TEXT`,
+      `ALTER TABLE IF EXISTS mortality_risk_scores ADD COLUMN IF NOT EXISTS data_state TEXT`,
+      `UPDATE mortality_risk_scores SET data_state = 'unknown-legacy' WHERE data_state IS NULL`,
+      `ALTER TABLE IF EXISTS ckd_assessments DROP CONSTRAINT IF EXISTS ckd_assessments_egfr_formula_check`,
+      `ALTER TABLE IF EXISTS ckd_assessments ADD CONSTRAINT ckd_assessments_egfr_formula_check CHECK (egfr_formula IN ('CKD_EPI','MDRD','Cockcroft_Gault','CKD_EPI_2021','SCHWARTZ_2009'))`,
     ];
   }
 

@@ -1092,7 +1092,7 @@ export class HivService {
       // Lab Results
       cd4Count, cd4Percentage, cd4TestDate,
       viralLoad, viralLoadUnit, viralLoadTestDate, viralLoadSampleCollectedDate, viralLoadResultReceivedDate, viralLoadSuppressed,
-      altResult, creatinineResult, otherDiagnostics,
+      altResult, creatinineResult, creatinineUnit, otherDiagnostics,
       // Adverse Events
       adverseEventsStatus,
       // Referrals & Follow-up
@@ -1103,6 +1103,22 @@ export class HivService {
       // WHO Smart Forms
       whoSmartFormData
     } = body;
+
+    // R5 / FX-015 (B-002, B-009): a recorded creatinine without a usable
+    // unit is rejected at capture — never stored ambiguous, never defaulted.
+    if (creatinineResult !== undefined && creatinineResult !== null && `${creatinineResult}`.trim() !== '') {
+      const { canonicaliseCreatinine } = await import('./renal-function');
+      try {
+        canonicaliseCreatinine(creatinineResult, creatinineUnit ?? null);
+      } catch (err: any) {
+        throw new BadRequestException(`Clinical visit rejected: ${err?.message ?? err}`);
+      }
+      if (!creatinineUnit) {
+        throw new BadRequestException(
+          'Clinical visit rejected: creatinine_result requires an explicit creatinine_unit ("mg/dL" or "umol/L")',
+        );
+      }
+    }
 
     const resolveRecorderIdentity = (...candidates: any[]): string | null => {
       for (const candidate of candidates) {
@@ -1405,7 +1421,7 @@ export class HivService {
         adverse_events_snomed,
         referral_reason_snomed_code, referral_reason_snomed_term,
         follow_up_actions_snomed,
-        who_smart_form_data
+        who_smart_form_data, creatinine_unit
       ) VALUES (
         $1, $2, $3, $4, $5, $6,
         $7, $8, $9, $10,
@@ -1436,7 +1452,7 @@ export class HivService {
         $82,
         $83, $84,
         $85,
-        $86::jsonb
+        $86::jsonb, $87
       )
       RETURNING *
     `, [
@@ -1483,6 +1499,7 @@ export class HivService {
       resolvedReferralReasonConcept?.term ?? null,
       JSON.stringify(followUpActionConceptsResolved ?? []),
       whoSmartFormData ? JSON.stringify(whoSmartFormData) : null,
+      creatinineUnit ?? null,
     ]);
 
     // Update enrollment with latest regimen if changed
@@ -2902,6 +2919,160 @@ export class HivService {
     }
 
     return { matched: true, missingData };
+  }
+
+  /**
+   * R5 / FX-015 (B-009): server-computed regimen recommendation. The old
+   * endpoint accepted a client-supplied resistanceAssessment, defaulted
+   * creatinine to 1.0, and skipped the EAC/precheck gates. This method
+   * loads everything from the patient's own records: assessment is computed
+   * here, renal/pregnancy/TB status are required real inputs (missing data
+   * returns insufficient-data, never a guessed default), and a switch
+   * recommendation for unsuppressed VL requires the same completed-EAC
+   * gate as createArvChangeRequest (server-verified non-failure signals:
+   * pregnancy, active TB treatment).
+   */
+  async recommendRegimenForPatient(patientId: string, tenantDb: DataSource) {
+    const { HivResistanceService } = await import('./hiv-resistance.service');
+    const { canonicaliseCreatinine } = await import('./renal-function');
+    const resistance = new HivResistanceService();
+
+    const enrollments: any[] = await tenantDb.query(
+      `SELECT id, art_start_date, current_regimen FROM hiv_care_enrollments WHERE patient_id = $1 ORDER BY enrollment_date DESC NULLS LAST LIMIT 1`,
+      [patientId],
+    ).catch(() => []);
+    const enrollment = enrollments[0] ?? null;
+    if (!enrollment) {
+      throw new NotFoundException('No HIV care enrollment found for patient');
+    }
+    const requiredData: string[] = [];
+
+    const visits: any[] = await tenantDb.query(
+      `SELECT id, pregnancy_lactating_status, tb_treatment_started, creatinine_result, alt_result, visit_date FROM hiv_clinical_visits WHERE enrollment_id = $1 ORDER BY visit_date DESC, visit_number DESC LIMIT 1`,
+      [enrollment.id],
+    ).catch(() => []);
+    const latestVisit = visits[0] ?? null;
+    let creatinineUnit: string | null = null;
+    if (latestVisit) {
+      const [unitRow] = await tenantDb.query(
+        `SELECT creatinine_unit FROM hiv_clinical_visits WHERE id = $1`,
+        [latestVisit.id],
+      ).catch(() => [{}]);
+      creatinineUnit = unitRow?.creatinine_unit ?? null;
+    }
+
+    const pregnancyStatus = latestVisit?.pregnancy_lactating_status ?? null;
+    if (!pregnancyStatus) requiredData.push('pregnancy_status');
+    const isPregnant =
+      String(pregnancyStatus || '').trim().toUpperCase() === 'P' ||
+      String(pregnancyStatus || '').toUpperCase().includes('PREG');
+
+    const tbKnown = latestVisit !== null &&
+      latestVisit.tb_treatment_started !== null &&
+      latestVisit.tb_treatment_started !== undefined;
+    if (!tbKnown) requiredData.push('tb_status');
+    const tbTreatmentStarted = Boolean(latestVisit?.tb_treatment_started);
+
+    const creatinineRaw = latestVisit?.creatinine_result;
+    if (creatinineRaw === null || creatinineRaw === undefined) {
+      requiredData.push('creatinine_result');
+    } else if (!creatinineUnit) {
+      requiredData.push('creatinine_unit');
+    }
+    let creatinineMgdl: number | null = null;
+    if (creatinineRaw !== null && creatinineRaw !== undefined && creatinineUnit) {
+      try {
+        creatinineMgdl = canonicaliseCreatinine(creatinineRaw, creatinineUnit).mgdl;
+      } catch (err: any) {
+        return {
+          status: 'insufficient-data',
+          requiredData: ['creatinine_result'],
+          dataIssue: `Recorded creatinine failed validation: ${err?.message ?? err}`,
+        };
+      }
+    }
+
+    const currentRegimen = enrollment.current_regimen ?? null;
+    if (!currentRegimen) requiredData.push('current_regimen');
+    const artStart = enrollment.art_start_date ? new Date(enrollment.art_start_date) : null;
+    if (!artStart || Number.isNaN(artStart.getTime())) requiredData.push('art_start_date');
+
+    const vlRows: any[] = await tenantDb.query(
+      `SELECT viral_load, viral_load_test_date, visit_date, arv_status FROM hiv_clinical_visits WHERE enrollment_id = $1 AND viral_load IS NOT NULL ORDER BY COALESCE(viral_load_test_date, visit_date) DESC LIMIT 2`,
+      [enrollment.id],
+    ).catch(() => []);
+    if (vlRows.length === 0) requiredData.push('viral_load');
+
+    if (requiredData.length > 0) {
+      return { status: 'insufficient-data', requiredData };
+    }
+
+    const monthsOnArt = (Date.now() - artStart!.getTime()) / (1000 * 60 * 60 * 24 * 30);
+    const recentVl = Number(vlRows[0].viral_load);
+    const previousVl = vlRows.length > 1 ? Number(vlRows[1].viral_load) : null;
+    const assessment = resistance.assessResistance({
+      currentRegimen,
+      regimenDurationMonths: monthsOnArt,
+      recentVl,
+      previousVl: Number.isFinite(previousVl as number) ? (previousVl as number) : null,
+    });
+
+    // EAC gate — shared with createArvChangeRequest: unsuppressed VL needs
+    // completed EAC (or >=3 sessions) unless a server-verified non-failure
+    // signal exists (pregnancy, active TB treatment). Client claims are not
+    // consulted.
+    const vlPathway = await this.getVlPathway(enrollment.id, tenantDb);
+    const unsuppressed = ['high_vl', 'high_vl_needs_eac', 'failure_after_eac', 'high_vl_on_eac'].includes(vlPathway.status);
+    const eacInfo = await this.checkEacEligibility(enrollment.id, tenantDb);
+    const sessionRows: any[] = await tenantDb.query(
+      `SELECT COUNT(*) as count FROM hiv_eac_sessions WHERE enrollment_id = $1`,
+      [enrollment.id],
+    ).catch(() => [{ count: '0' }]);
+    const eacSessions = parseInt(sessionRows[0]?.count || '0', 10);
+    const eacDone = Boolean(eacInfo?.eacCompleted) || eacSessions >= 3;
+    const tbMeds: any[] = await tenantDb.query(
+      `SELECT medication_name FROM prescriptions WHERE patient_id = $1 AND (status IS NULL OR LOWER(status) NOT IN ('cancelled','completed','discontinued','stopped','rejected'))`,
+      [patientId],
+    ).catch(() => []);
+    const onRifampicin = (tbMeds || []).some((row: any) =>
+      ['rifampicin', 'rifampin', 'rifabutin'].some((keyword) =>
+        String(row.medication_name || '').toLowerCase().includes(keyword)),
+    ) || tbTreatmentStarted;
+    if (unsuppressed && !eacDone && !isPregnant && !tbTreatmentStarted) {
+      return {
+        status: 'eac-required',
+        requiredData: [],
+        vlPathway: vlPathway.status,
+        eacSessionsCompleted: eacSessions,
+        assessment,
+      };
+    }
+
+    const recommendation = resistance.recommendRegimenSwitch({
+      currentRegimen,
+      resistanceAssessment: assessment,
+      isPregnant,
+      creatinine: creatinineMgdl as number,
+      isThirdLine: /DRV/i.test(currentRegimen),
+      onRifampicin,
+    });
+
+    return {
+      status: 'ready',
+      assessment,
+      recommendation,
+      vlPathway: vlPathway.status,
+      onRifampicin,
+      context: {
+        currentRegimen,
+        regimenDurationMonths: Math.round(monthsOnArt * 10) / 10,
+        recentVl,
+        previousVl,
+        isPregnant,
+        tbTreatmentStarted,
+        creatinineMgdl,
+      },
+    };
   }
 
   async precheckRegimenChange(body: any, tenantDb: DataSource) {

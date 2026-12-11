@@ -7,23 +7,18 @@ import { MortalityRiskService } from '../services/mortality-risk.service';
 export class MortalityRiskController {
   constructor(private readonly mortality: MortalityRiskService) {}
 
-  @Get('mortality-risk/critical')
-  async getCritical(@Req() req: any): Promise<unknown[]> {
-    return this.mortality.getCriticalPatients(req.tenantDb);
-  }
+  // R5 / FX-017: the old 'mortality-risk/critical' triage-list endpoint is
+  // WITHDRAWN with the unvalidated mortality claim — a list of "critical"
+  // patients from an uncalibrated composite is exactly the false claim the
+  // remediation retires. High-band patients remain visible inside the
+  // per-patient score (labelled unvalidated, not for triage).
 
   @Get(':patientId/mortality-risk')
   async getScore(
     @Param('patientId') patientId: string,
     @Req() req: any,
   ): Promise<unknown> {
-    let score = await this.mortality.getLatestScore(patientId, req.tenantDb);
-    if (!score) {
-      score = await this.mortality.scorePatient(
-        patientId, req.tenantDb, req.tenantSubdomain ?? '', req.user?.sub ?? 'api',
-      );
-    }
-    return score;
+    return this.mortality.scorePatient(req.tenantDb, patientId);
   }
 
   @Post(':patientId/mortality-risk/rescore')
@@ -31,8 +26,6 @@ export class MortalityRiskController {
     @Param('patientId') patientId: string,
     @Req() req: any,
   ): Promise<unknown> {
-    return this.mortality.scorePatient(
-      patientId, req.tenantDb, req.tenantSubdomain ?? '', req.user?.sub ?? 'api',
-    );
+    return this.mortality.scorePatient(req.tenantDb, patientId);
   }
 }

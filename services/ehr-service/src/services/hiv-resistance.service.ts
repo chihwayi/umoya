@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 
 interface ResistanceInput {
   currentRegimen: string;
@@ -36,11 +36,23 @@ const RESISTANCE_RULES = [
     note: 'Long-term PI use with rebound VL - PI mutations possible but uncommon with boosted regimen',
   },
   {
+    // R5 / FX-016 (B-008): the old rule matched RAL only (and needlessly
+    // required 12 months), so DTG failure was invisible and fell through to
+    // the hardcoded "low" default. DTG has a high resistance barrier, but
+    // failure with emergent INSTI mutations (R263K, G118R) is documented —
+    // verify adherence first (WHO EAC pathway), then treat as INSTI failure,
+    // not "low risk". Second-generation INSTIs (BIC, CAB) and EVG share it.
     drugClass: 'INSTI',
-    check: (data: ResistanceInput) => data.regimenContains('RAL') && data.regimenDurationMonths >= 12,
+    check: (data: ResistanceInput) =>
+      (data.regimenContains('RAL') ||
+        data.regimenContains('EVG') ||
+        data.regimenContains('DTG') ||
+        data.regimenContains('BIC') ||
+        data.regimenContains('CAB')) &&
+      data.regimenDurationMonths >= 6,
     vlTrend: 'failing',
-    risk: 'moderate' as const,
-    note: 'Prior RAL exposure + failure - INSTI resistance possible',
+    risk: 'high' as const,
+    note: 'INSTI failure (DTG included): verify adherence, then test for R263K/G118R (DTG) or N155H/Q148H/K/R (first-generation)',
   },
 ];
 
@@ -104,9 +116,33 @@ export class HivResistanceService {
     currentRegimen: string;
     resistanceAssessment: ReturnType<HivResistanceService['assessResistance']>;
     isPregnant: boolean;
-    creatinine: number;
+    creatinine: number | null;
     isThirdLine: boolean;
+    /** R5 / FX-016 (B-010): rifamycin co-administration drives DTG 50 mg BID output. */
+    onRifampicin?: boolean;
   }): { recommendation: string; rationale: string; requiresSpecialistApproval: boolean } {
+    // R5 / FX-015 (B-009): creatinine is a required real input — null/NaN
+    // must throw, never silently become a "normal" value that could mask
+    // renal impairment behind a TDF-containing recommendation.
+    if (
+      params.creatinine === null ||
+      params.creatinine === undefined ||
+      !Number.isFinite(params.creatinine)
+    ) {
+      throw new BadRequestException(
+        'Regimen recommendation requires a validated serum creatinine (mg/dL) — refusing to recommend a backbone without renal data.',
+      );
+    }
+    const creatinine = params.creatinine as number;
+    // R5 / FX-016 (B-010): actionable DTG 50 mg twice-daily dosing for
+    // rifamycin co-treatment (WHO consolidated guidelines on HIV, 2021:
+    // double dolutegravir to 50 mg twice daily with rifampicin), appended to
+    // every DTG-containing recommendation. Revert to once daily when the
+    // rifamycin stops.
+    const withBid = (text: string) =>
+      params.onRifampicin && /DTG/i.test(text)
+        ? `${text} NOTE: with rifampicin co-treatment, give DTG 50 mg twice daily (not once daily); revert to 50 mg once daily when rifampicin stops.`
+        : text;
     if (params.isThirdLine) {
       return {
         recommendation: 'Third-line regimen - refer to National ART Technical Committee',
@@ -115,13 +151,42 @@ export class HivResistanceService {
       };
     }
 
+    // R5 / FX-016 (B-010): NNRTI-failure second line is DTG-based, per WHO
+    // consolidated guidelines on HIV (2021): dolutegravir with an optimized
+    // NRTI backbone is the preferred second-line ART. TDF stays only with
+    // acceptable renal function; pregnancy keeps LPV/r per local protocol.
     if (params.resistanceAssessment.nnrtiRisk === 'high' && params.currentRegimen.match(/EFV|NVP/i)) {
-      const piBase = params.isPregnant ? 'LPV/r 400/100mg BD' : 'ATV/r 300/100mg OD';
-      const backboneA = params.creatinine > 1.5 ? 'AZT 300mg BD' : 'TDF 300mg OD';
+      if (params.isPregnant) {
+        const backboneA = creatinine > 1.5 ? 'AZT 300mg BD' : 'TDF 300mg OD';
+        return {
+          recommendation: `${backboneA} + 3TC 300mg OD + LPV/r 400/100mg BD (LPV/r preferred in pregnancy per local protocol)`,
+          rationale: `NNRTI failure on first-line in pregnancy. ${creatinine > 1.5 ? 'TDF avoided (creatinine > 1.5).' : ''}`,
+          requiresSpecialistApproval: true,
+        };
+      }
+      const backbone = creatinine > 1.5 ? 'AZT+3TC' : 'TDF+3TC';
       return {
-        recommendation: `${backboneA} + 3TC 300mg OD + ${piBase}`,
-        rationale: `NNRTI failure on first-line. Switching to PI-based second-line. ${params.creatinine > 1.5 ? 'TDF avoided (creatinine > 1.5).' : ''} ${params.isPregnant ? 'LPV/r preferred in pregnancy.' : ''}`,
-        requiresSpecialistApproval: false,
+        recommendation: withBid(
+          `Second-line: ${backbone} + DTG 50mg once daily (preferred per WHO 2021 consolidated guidelines)`,
+        ),
+        rationale: `NNRTI failure on first-line. Switch to DTG-based second-line with optimized NRTI backbone per current WHO guidance. ${creatinine > 1.5 ? 'TDF avoided (creatinine > 1.5).' : ''}`,
+        requiresSpecialistApproval: true,
+      };
+    }
+
+    // R5 / FX-016 (B-008): confirmed INSTI failure (DTG included) gets an
+    // explicit referral-and-test pathway — never the old silent default.
+    if (
+      params.resistanceAssessment.instiRisk === 'high' ||
+      params.resistanceAssessment.instiRisk === 'moderate'
+    ) {
+      return {
+        recommendation: withBid(
+          `Suspected INSTI failure on ${params.currentRegimen}: verify adherence, obtain HIV drug-resistance test (DTG: R263K/G118R; first-generation INSTI: N155H/Q148H/K/R), and refer to an HIV specialist — do not continue a failing INSTI regimen without optimization. Resistance risk is ${params.resistanceAssessment.overallRisk}.`,
+        ),
+        rationale:
+          'Confirmed virologic failure on an INSTI. DTG failure is uncommon (verify adherence via the EAC pathway first), but documented — treat as INSTI failure with resistance testing, not as low risk.',
+        requiresSpecialistApproval: true,
       };
     }
 
@@ -133,10 +198,16 @@ export class HivResistanceService {
       };
     }
 
+    // R5 / FX-016 (B-008): the default branch echoes the ACTUALLY-ASSESSED
+    // risk — it never hardcodes "low". Anything non-low requires a
+    // specialist, not a silent continue.
+    const assessed = params.resistanceAssessment.overallRisk;
     return {
-      recommendation: 'Continue current regimen. Intensify adherence counselling (EAC).',
-      rationale: 'Resistance risk is low. No regimen switch indicated at this time.',
-      requiresSpecialistApproval: false,
+      recommendation: withBid(
+        `Continue current regimen with EAC reinforcement and repeat viral load. Resistance risk is ${assessed}.`,
+      ),
+      rationale: `No specific switch rule fired; assessed overall resistance risk is ${assessed}. Non-low risk requires specialist review, not a silent continue.`,
+      requiresSpecialistApproval: assessed !== 'low',
     };
   }
 }

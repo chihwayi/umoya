@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import { TenantService } from './tenant.service';
 import { CdssService } from './cdss.service';
@@ -20,8 +20,52 @@ export class NephrologyService {
   // ── CKD ────────────────────────────────────────────────────────────────────
 
   async addCkdAssessment(ds: DataSource, dto: any) {
+    // R5 / FX-015 (B-002, B-013): creatinine is canonicalised at ingestion.
+    // A creatinine value without an explicit unit is rejected (never
+    // guessed); the canonical umol/L value and the source unit are stored
+    // side by side, and eGFR is computed server-side (CKD-EPI 2021, adults)
+    // instead of trusting a client-supplied number.
     const repo = ds.getRepository(CkdAssessment);
-    return repo.save(repo.create({ assessmentDate: new Date(), ...dto }));
+    const raw =
+      dto.creatinineUmol ?? dto.creatinine_umol ?? dto.creatinineUmolL ??
+      dto.serumCreatinine ?? dto.serum_creatinine ?? dto.creatinine ?? null;
+    const unit = dto.creatinineUnit ?? dto.creatinine_unit ?? null;
+    const patch: any = { assessmentDate: new Date(), ...dto };
+    if (raw !== null && raw !== undefined) {
+      const { canonicaliseCreatinine, ckdEpi2021 } = await import('./renal-function');
+      let canon;
+      try {
+        canon = canonicaliseCreatinine(raw, unit);
+      } catch (err: any) {
+        throw new BadRequestException(
+          `CKD assessment rejected: ${err?.message ?? err}`,
+        );
+      }
+      patch.creatinineUmol = Math.round(canon.umol * 100) / 100;
+      patch.serumCreatinine = Math.round(canon.mgdl * 1000) / 1000;
+      patch.creatinineUnit = canon.sourceUnit.startsWith('mg/dL (assumed')
+        ? 'mg/dL'
+        : (unit ?? null);
+      // Server-side eGFR when age/sex are known (adults only).
+      try {
+        const rows: any[] = await ds.query(
+          `SELECT date_of_birth, gender FROM patients WHERE id = $1 LIMIT 1`,
+          [dto.patientId],
+        ).catch(() => []);
+        const dob = rows[0]?.date_of_birth ? new Date(rows[0].date_of_birth) : null;
+        const age = dob && !Number.isNaN(dob.getTime())
+          ? Math.floor((Date.now() - dob.getTime()) / (365.25 * 24 * 3600 * 1000))
+          : null;
+        const gender = rows[0]?.gender ?? null;
+        if (age !== null && age >= 18) {
+          patch.egfrMlMin = ckdEpi2021(age, gender, canon.mgdl, 'mg/dL');
+          patch.egfrFormula = 'CKD_EPI_2021';
+        }
+      } catch (err: any) {
+        this.logger.warn(`CKD eGFR auto-computation skipped: ${err?.message}`);
+      }
+    }
+    return repo.save(repo.create(patch));
   }
 
   async getCkdAssessments(ds: DataSource, patientId: string) {
@@ -132,11 +176,34 @@ export class NephrologyService {
 
   async renalDrugDosing(body: any) {
     try {
-      return await this.cdssService.getDosingRecommendation(body);
+      return await this.cdssService.getDosingRecommendation(this.withCanonicalCreatinine(body));
     } catch (err: any) {
       this.logger.warn(`[Nephrology] CDSS renal drug dosing unavailable: ${err?.message}`);
       return this.localRenalDosing(body);
     }
+  }
+
+  /**
+   * R5 / FX-015 (B-002): single unit-canonicalization point for this
+   * boundary. Accepts common creatinine field spellings (with or without an
+   * explicit unit) and forwards ONE canonical mg/dL value + explicit unit.
+   * Ambiguous values are left for getDosingRecommendation to reject —
+   * never guessed here.
+   */
+  private withCanonicalCreatinine(body: any): any {
+    const raw =
+      body.serum_creatinine ?? body.creatinine ?? body.creatinine_umol ??
+      body.creatinineUmol ?? body.scr ?? null;
+    const unit =
+      body.serum_creatinine_unit ?? body.creatinine_unit ?? body.creatinineUnit ?? null;
+    if (raw === null || raw === undefined) return body;
+    // umol-suffixed fields carry their unit implicitly.
+    const implicitUmol = body.creatinine_umol !== undefined || body.creatinineUmol !== undefined;
+    return {
+      ...body,
+      serum_creatinine: raw,
+      serum_creatinine_unit: unit ?? (implicitUmol ? 'umol/L' : undefined),
+    };
   }
 
   /** KDIGO 2022 CKD staging by eGFR + albuminuria. */
