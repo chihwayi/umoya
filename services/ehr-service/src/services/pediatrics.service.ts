@@ -127,7 +127,23 @@ export class PediatricsService {
   // ── CDSS ──────────────────────────────────────────────────────────────────
 
   async pediatricDosing(payload: Record<string, any>): Promise<any> {
-    return this.cdssService.getDosingRecommendation(payload);
+    // R5 / FX-015 (B-002): same single canonicalization point as the renal
+    // boundary — umol-suffixed fields carry their unit, everything else must
+    // state it explicitly or fail closed downstream.
+    const raw =
+      payload.serum_creatinine ?? payload.creatinine ?? payload.creatinine_umol ??
+      payload.creatinineUmol ?? payload.scr ?? null;
+    if (raw === null || raw === undefined) {
+      return this.cdssService.getDosingRecommendation(payload);
+    }
+    const unit =
+      payload.serum_creatinine_unit ?? payload.creatinine_unit ?? payload.creatinineUnit ?? null;
+    const implicitUmol = payload.creatinine_umol !== undefined || payload.creatinineUmol !== undefined;
+    return this.cdssService.getDosingRecommendation({
+      ...payload,
+      serum_creatinine: raw,
+      serum_creatinine_unit: unit ?? (implicitUmol ? 'umol/L' : undefined),
+    });
   }
 
   async assessGrowth(payload: Record<string, any>): Promise<any> {

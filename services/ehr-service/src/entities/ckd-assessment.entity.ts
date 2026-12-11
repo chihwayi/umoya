@@ -31,6 +31,12 @@ export class CkdAssessment {
   @Column({ name: 'creatinine_umol', type: 'numeric', precision: 7, scale: 2, nullable: true })
   creatinineUmol?: number;
 
+  // R5 / FX-015 (B-002): the unit the creatinine value arrived in, stored
+  // alongside the value. Canonical store unit is umol/L (see bundle
+  // r5_renal_units backfill); readers must still convert explicitly.
+  @Column({ name: 'creatinine_unit', type: 'text', nullable: true })
+  creatinineUnit?: string;
+
   @Column({ name: 'egfr_formula', type: 'text', nullable: true })
   egfrFormula?: string;
 

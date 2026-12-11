@@ -17,6 +17,8 @@ export class SofaScore {
   @Column({ type: 'smallint', nullable: true }) gcs: number;
   @Column({ type: 'smallint', nullable: true }) cns: number;
   @Column({ name: 'creatinine_umol', type: 'numeric', precision: 7, scale: 1, nullable: true }) creatinineUmol: number;
+  // R5 / FX-015 (B-002): unit stored alongside the value (canonical umol/L).
+  @Column({ name: 'creatinine_unit', type: 'text', nullable: true }) creatinineUnit?: string;
   @Column({ name: 'urine_output_ml', type: 'numeric', precision: 7, scale: 1, nullable: true }) urineOutputMl: number;
   @Column({ type: 'smallint', nullable: true }) renal: number;
   @Column({ name: 'total_sofa', type: 'smallint', nullable: true }) totalSofa: number;
