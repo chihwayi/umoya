@@ -450,7 +450,14 @@ export function enforcePrescribingSafety(
 /**
  * Pre-authorized system caller (order-set / protocol-driven prescribing).
  * Named explicitly — greppable, reason-logged — never an omitted argument.
- * Still runs the FULL gate; hits still block (fail closed).
+ *
+ * This path can NEVER override: it runs the FULL gate with NO override
+ * material, so any contraindicated interaction, allergy BLOCK, or unknown
+ * allergy status throws. A system/order-set caller that hits a block must
+ * surface it up to a real interactive clinician, who resolves it through
+ * the normal `enforcePrescribingSafety` + role-checked override path.
+ * (Deliberately no accessor/role parameter here — there is no stand-in
+ * role that could satisfy `checkOverride`, by design.)
  */
 export function enforcePrescribingSafetyPreAuthorized(
   input: PrescribingSafetyInput,
@@ -459,20 +466,17 @@ export function enforcePrescribingSafetyPreAuthorized(
   if (!opts || typeof opts.reason !== 'string' || opts.reason.trim().length < 20) {
     throw new Error('PRESCRIBING_SAFETY: pre-authorized calls require a logged reason (≥ 20 characters).');
   }
-  // System callers authenticate as the ordering protocol; the gate still
-  // enforces. The audit records the pre-authorization reason either way.
-  const accessor: PrescribingAccessor = { userId: 'system:order-set', role: 'doctor' };
-  const result = enforcePrescribingSafety(input, accessor, {
-    reason: opts.reason,
-    confirmedAllergyUnknown: false,
-    audit: opts.audit,
-  });
+  // No clinician identity exists on this path, so no override is possible.
+  // The audit records the pre-authorization reason and the verdict either way.
+  const accessor: PrescribingAccessor = { userId: 'system:order-set', role: 'system' };
+  const result = enforcePrescribingSafety(input, accessor);
   opts.audit?.({
     kind: 'PRE_AUTHORIZED_SYSTEM_CALL',
     detail: opts.reason.trim(),
     path: input.path,
     patientId: input.patientId,
     medication: input.newMedication,
+    overridden: result.overridden,
   });
   return result;
 }

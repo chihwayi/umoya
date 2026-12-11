@@ -322,6 +322,26 @@ describe('R4 one-mechanism gate across every prescribing path (red)', () => {
       { reason: 'Order-set protocol capital ward round, safety-screened formulary item.' },
     );
     expect(result.verified).toBe(true);
+    expect(result.overridden).toBe(false);
+  });
+
+  // Landmine regression: the pre-authorized path must NEVER auto-override.
+  // No reason string, however long, may carry a blocked order through —
+  // blocks surface up to a real clinician on the interactive path instead.
+  test.each([
+    ['contraindicated interaction', { newMedication: 'rifampicin', currentMedications: ['dolutegravir'] }],
+    ['allergy block', { newMedication: 'amoxicillin', allergies: [{ allergen: 'penicillin', severity: 'severe' }] }],
+    ['unknown allergy status', { newMedication: 'amoxicillin', allergies: null }],
+  ])('pre-authorized call with %s throws and cannot be overridden', (_label, patch) => {
+    const audits: any[] = [];
+    expect(() =>
+      enforcePrescribingSafetyPreAuthorized(input({ path: 'order-set', ...patch } as any), {
+        reason:
+          'A very long and thoroughly documented pre-authorization reason that would previously have sailed through checkOverride on the hardcoded doctor role without any real role check happening at all.',
+        audit: (e) => audits.push(e),
+      }),
+    ).toThrow();
+    expect(audits.filter((e) => e.kind === 'CONTRAINDICATED_INTERACTION' || e.kind === 'ALLERGY_CONTRAINDICATION').length).toBe(0);
   });
 });
 
