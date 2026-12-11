@@ -32,6 +32,30 @@ Until decided, `CURATED_KB_VERSION` stays `r4.0-interim` and
 `NEEDS_CLINICAL_REVIEW.md` records the human sign-off gate before the
 real-patient-pilot gate opens.
 
+### Decision (owner, 2026-12-11)
+
+- **Pilot**: in-house curated KB, restricted to the pilot formulary.
+- **Owner**: `<named pharmacist>`. Review quarterly, and immediately on
+  safety alerts or guideline changes.
+- **Coverage honesty requirement**: drugs/pairs outside the curated KB's
+  coverage must return `NOT_CHECKED`, never an implicit clean/pass result.
+  This is a new, binding requirement on `evaluateInteractions` — **the
+  current R4 implementation does not yet satisfy it** (see note below);
+  must be closed before this decision counts as implemented, not just
+  recorded.
+- **Before pilot**: source reuse terms cleared for everything the curated
+  table draws from (WHO/BNF/CredibleMeds/national guidance — confirm each
+  is reuse-permitted, not just citable); gold set and allergy gate signed
+  off by `<named reviewer>`.
+- **In parallel**: request terms from Liverpool, Stockley's, Medi-Span, FDB
+  — offline use, Zimbabwe/SADC pricing, redistribution rights, update
+  cadence. This does not block the in-house pilot path above.
+- **Revisit**: before expanding beyond the pilot formulary, or by `<date>`.
+
+**Status: coverage-honesty requirement open — see follow-up note in R4's
+PR review.** Everything else above is a recorded decision, not yet an
+implementation checklist item.
+
 ## R4 — Clinical reviewer sign-off (FX-013 gold set, FX-014 gate) — OPEN
 
 The rebuilt gold set and the allergy-gate behavior require review by a named
