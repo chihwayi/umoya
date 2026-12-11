@@ -14,11 +14,15 @@ describe('HivResistanceService', () => {
     expect(result.resistanceTestRecommended).toBe(true);
   });
 
-  it('recommends PI-based second-line for NNRTI failure', () => {
+  // R5 STALE-TEST REPAIR (own sprint): B-010 changed NNRTI-failure
+  // second-line from ATV/r-based to DTG-based per WHO consolidated
+  // guidelines on HIV (2021). The old ATV/r expectation encoded the bug.
+  it('recommends DTG-based second-line for NNRTI failure', () => {
     const assessment = svc.assessResistance({ currentRegimen: 'TDF+3TC+EFV', regimenDurationMonths: 18, recentVl: 50000, previousVl: 200 });
     const rec = svc.recommendRegimenSwitch({ currentRegimen: 'TDF+3TC+EFV', resistanceAssessment: assessment, isPregnant: false, creatinine: 1.0, isThirdLine: false });
-    expect(rec.recommendation).toContain('ATV/r');
-    expect(rec.requiresSpecialistApproval).toBe(false);
+    expect(rec.recommendation).toContain('DTG');
+    expect(rec.recommendation).not.toContain('ATV');
+    expect(rec.requiresSpecialistApproval).toBe(true);
   });
 
   it('recommends LPV/r for pregnant patient with NNRTI failure', () => {
