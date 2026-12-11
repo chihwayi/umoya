@@ -23,8 +23,10 @@ export class CronMortalityService {
       try {
         const db = await this.tenantService.getTenantDatabase(tenant.subdomain);
         if (!db) continue;
-        const { scored } = await this.mortality.runDailySweep(db, tenant.subdomain);
-        this.logger.log(`${tenant.subdomain}: ${scored} mortality scores computed`);
+        // R5 / FX-017: sweep persists complete composites only; insufficient
+        // patients are skipped, never stored as "low".
+        const { scored, skipped } = await this.mortality.runDailySweep(db);
+        this.logger.log(`${tenant.subdomain}: ${scored} mortality scores computed, ${skipped} skipped (insufficient data)`);
       } catch (err: any) {
         this.logger.error(`Mortality sweep failed for ${tenant.subdomain}: ${err.message}`);
       }

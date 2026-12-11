@@ -43,10 +43,14 @@ export class ClinicalSummaryService {
         [patientId],
       ),
       db.query(
+        `SELECT score, band, data_state FROM mortality_risk_scores
+         WHERE patient_id = $1 ORDER BY scored_at DESC LIMIT 1`,
+        [patientId],
+      ).catch(() => db.query(
         `SELECT score, band FROM mortality_risk_scores
          WHERE patient_id = $1 ORDER BY scored_at DESC LIMIT 1`,
         [patientId],
-      ),
+      )),
       db.query(
         `SELECT one_line_summary FROM patient_ai_timeline WHERE patient_id = $1`,
         [patientId],
@@ -97,9 +101,12 @@ export class ClinicalSummaryService {
             .join('; ')}.`
         : 'No recent lab results.';
     const risk = riskScore[0];
-    const s4 = risk
-      ? `30-day mortality risk: ${risk.score}/100 (${risk.band}).`
-      : 'Mortality risk not yet assessed.';
+    // R5 / FX-017: never render an unvalidated composite as a "low" risk.
+    // Legacy rows without a dataState are unknown provenance — withdrawn,
+    // not shown (prefer withdrawing a false claim).
+    const s4 = !risk || risk.dataState !== 'complete' || risk.band === 'unknown'
+      ? 'Mortality risk: insufficient data to assess (unvalidated composite — not for triage).'
+      : `Mortality signal (unvalidated composite, not a prediction): ${risk.score} points (${risk.band}).`;
     const s5 = timeline[0]?.one_line_summary ?? 'No AI timeline summary available.';
 
     const sentences = [s1, s2, s3, s4, s5];
@@ -118,7 +125,7 @@ export class ClinicalSummaryService {
             `${l.test_name} ${l.value}${l.unit ?? ''}${l.flag ? ` [${l.flag}]` : ''}`,
           ).join('; ') || 'none'
         }\n` +
-        `30-day mortality risk: ${risk ? `${risk.score}/100 (${risk.band})` : 'not assessed'}\n` +
+        `Mortality signal: ${risk && risk.dataState === 'complete' && risk.band !== 'unknown' ? `unvalidated composite ${risk.score} points (${risk.band}), not a prediction` : 'insufficient data to assess'}\n` +
         `AI timeline: ${timeline[0]?.one_line_summary ?? 'none'}\n` +
         `Focus on clinically actionable findings. Do not start with "Patient".`;
 
