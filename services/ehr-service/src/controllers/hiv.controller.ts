@@ -1,4 +1,4 @@
-import { Controller, Post, Get, Patch, Body, Param, Query, Request, UseGuards, UsePipes, ValidationPipe, ForbiddenException, Logger } from '@nestjs/common';
+import { Controller, Post, Get, Patch, Body, Param, Query, Request, Req, UseGuards, UsePipes, ValidationPipe, ForbiddenException, Logger, BadRequestException } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../guards/jwt-auth.guard';
 import { HivService } from '../services/hiv.service';
@@ -579,18 +579,22 @@ export class HivController {
   }
 
   @Post('patients/:id/recommend-regimen')
-  @ApiOperation({ summary: 'Recommend regimen switch based on resistance assessment' })
+  @ApiOperation({ summary: 'Recommend ARV regimen switch — fully server-computed from patient records' })
   async recommendRegimen(
-    @Param('id') _id: string,
-    @Body() body: { currentRegimen: string; isPregnant?: boolean; creatinine?: number; isThirdLine?: boolean; resistanceAssessment: any },
+    @Param('id') id: string,
+    @Req() req: any,
   ) {
-    return this.hivResistanceService.recommendRegimenSwitch({
-      currentRegimen: body.currentRegimen,
-      resistanceAssessment: body.resistanceAssessment,
-      isPregnant: body.isPregnant ?? false,
-      creatinine: body.creatinine ?? 1.0,
-      isThirdLine: body.isThirdLine ?? false,
-    });
+    // R5 / FX-015 (B-009): no client-supplied assessment, regimen, or
+    // creatinine — the old body fields (resistanceAssessment verdict,
+    // creatinine defaulting to 1.0) are gone. Everything loads from the
+    // patient's own records; missing renal/pregnancy/TB data returns
+    // insufficient-data, and unsuppressed VL without completed EAC returns
+    // eac-required. A switch recommendation is never obtainable from
+    // crafted JSON.
+    if (!id) {
+      throw new BadRequestException('Patient id is required');
+    }
+    return this.hivService.recommendRegimenForPatient(id, req.tenantDb);
   }
 
   // NC-S04 — MMD Tracking

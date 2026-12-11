@@ -104,8 +104,10 @@ export class HivResistanceService {
     currentRegimen: string;
     resistanceAssessment: ReturnType<HivResistanceService['assessResistance']>;
     isPregnant: boolean;
-    creatinine: number;
+    creatinine: number | null;
     isThirdLine: boolean;
+    /** R5 / FX-016 (B-010): rifamycin co-administration drives DTG 50 mg BID output. */
+    onRifampicin?: boolean;
   }): { recommendation: string; rationale: string; requiresSpecialistApproval: boolean } {
     if (params.isThirdLine) {
       return {
