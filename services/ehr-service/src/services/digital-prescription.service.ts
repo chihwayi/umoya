@@ -213,7 +213,7 @@ export class DigitalPrescriptionService {
     tenantDb: DataSource,
     prescriptionId: string,
     pharmacyId?: string,
-    opts?: { userId?: string; role?: string; overrideReason?: string; confirmedAllergyUnknown?: boolean },
+    opts?: { userId?: string; role?: string; overrideReason?: string; confirmedAllergyUnknown?: boolean; confirmedInteractionsNotChecked?: boolean },
   ) {
     this.ensureTenantDb(tenantDb);
 
@@ -248,8 +248,8 @@ export class DigitalPrescriptionService {
               allergies: ctx.allergies,
             },
             { userId: opts?.userId ?? '', role: opts?.role ?? '' },
-            opts?.overrideReason || opts?.confirmedAllergyUnknown
-              ? { reason: opts?.overrideReason ?? '', confirmedAllergyUnknown: opts?.confirmedAllergyUnknown }
+            opts?.overrideReason || opts?.confirmedAllergyUnknown || opts?.confirmedInteractionsNotChecked
+              ? { reason: opts?.overrideReason ?? '', confirmedAllergyUnknown: opts?.confirmedAllergyUnknown, confirmedInteractionsNotChecked: opts?.confirmedInteractionsNotChecked }
               : undefined,
           );
         } catch (e: any) {

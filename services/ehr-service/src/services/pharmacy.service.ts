@@ -996,7 +996,7 @@ export class PharmacyService {
     prescriptionId: string,
     dto: CreateDispensingDto,
     userId: string,
-    opts?: { role?: string; overrideReason?: string; confirmedAllergyUnknown?: boolean },
+    opts?: { role?: string; overrideReason?: string; confirmedAllergyUnknown?: boolean; confirmedInteractionsNotChecked?: boolean },
   ) {
     this.ensureTenantDb(tenantDb);
     const queryRunner = tenantDb.createQueryRunner();
@@ -1046,12 +1046,12 @@ export class PharmacyService {
                 allergies: ctx.allergies,
               },
               { userId, role: opts?.role ?? '' },
-              opts?.overrideReason || opts?.confirmedAllergyUnknown
-                ? { reason: opts?.overrideReason ?? '', confirmedAllergyUnknown: opts?.confirmedAllergyUnknown }
+              opts?.overrideReason || opts?.confirmedAllergyUnknown || opts?.confirmedInteractionsNotChecked
+                ? { reason: opts?.overrideReason ?? '', confirmedAllergyUnknown: opts?.confirmedAllergyUnknown, confirmedInteractionsNotChecked: opts?.confirmedInteractionsNotChecked }
                 : undefined,
             );
           } catch (e: any) {
-            if (/CONTRAINDICATED_INTERACTION|ALLERGY/.test(e?.message ?? '')) {
+            if (/CONTRAINDICATED_INTERACTION|ALLERGY|NOT_CHECKED/.test(e?.message ?? '')) {
               throw new BadRequestException({
                 code: 'CONTRAINDICATION_HARD_STOP',
                 message: e.message,
@@ -2020,6 +2020,7 @@ export class PharmacyService {
       {
         reason: String(dto.overrideReason),
         confirmedAllergyUnknown: dto.confirmedAllergyUnknown,
+        confirmedInteractionsNotChecked: dto.confirmedInteractionsNotChecked,
         audit: (entry) => {
           this.logger.log(`Contraindication override: ${JSON.stringify(entry)}`);
           tenantDb.query(

@@ -108,7 +108,7 @@ export class PrescriptionService {
     tenantDb: DataSource,
     prescriberId: string,
     tenantId?: string,
-    opts?: { role?: string; overrideReason?: string; confirmedAllergyUnknown?: boolean },
+    opts?: { role?: string; overrideReason?: string; confirmedAllergyUnknown?: boolean; confirmedInteractionsNotChecked?: boolean },
   ): Promise<Prescription & { cdssInsights?: any; medicationSafetyReview?: { reviewRequired: boolean; uncodedMedications: string[] } }> {
     // R4 / FX-013 + FX-014 — THE prescribing-safety gate (single mechanism).
     // Replaces the Sprint-112 advisory CDSS block (which could only ever
@@ -130,10 +130,11 @@ export class PrescriptionService {
             allergies: ctx.allergies,
           },
           { userId: prescriberId, role: opts?.role ?? '' },
-          opts?.overrideReason || opts?.confirmedAllergyUnknown
+          opts?.overrideReason || opts?.confirmedAllergyUnknown || opts?.confirmedInteractionsNotChecked
             ? {
                 reason: opts?.overrideReason ?? '',
                 confirmedAllergyUnknown: opts?.confirmedAllergyUnknown,
+                confirmedInteractionsNotChecked: opts?.confirmedInteractionsNotChecked,
                 audit: (entry) => {
                   this.logger.log(`Prescribing-safety override: ${JSON.stringify(entry)}`);
                   if (this.hipaaAuditService) {
@@ -168,7 +169,7 @@ export class PrescriptionService {
           };
         }
       } catch (e: any) {
-        if (/PRESCRIBING_SAFETY|CONTRAINDICATED_INTERACTION|ALLERGY/.test(e?.message ?? '')) {
+        if (/PRESCRIBING_SAFETY|CONTRAINDICATED_INTERACTION|ALLERGY|NOT_CHECKED/.test(e?.message ?? '')) {
           if (this.hipaaAuditService) {
             await this.hipaaAuditService
               .logPhiAccess(

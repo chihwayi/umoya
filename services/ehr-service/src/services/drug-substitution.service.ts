@@ -138,7 +138,7 @@ export class DrugSubstitutionService {
     suggestionId: number,
     selectedDrug: string,
     selectedBy: number,
-    opts?: { role?: string; overrideReason?: string; confirmedAllergyUnknown?: boolean },
+    opts?: { role?: string; overrideReason?: string; confirmedAllergyUnknown?: boolean; confirmedInteractionsNotChecked?: boolean },
   ): Promise<void> {
     // R4 / FX-013 + FX-014 — pharmacy substitution uses THE gate. A
     // substitute is a NEW prescribing decision: verify it against the
@@ -162,12 +162,12 @@ export class DrugSubstitutionService {
             allergies: ctx.allergies,
           },
           { userId: String(selectedBy), role: opts?.role ?? '' },
-          opts?.overrideReason || opts?.confirmedAllergyUnknown
-            ? { reason: opts?.overrideReason ?? '', confirmedAllergyUnknown: opts?.confirmedAllergyUnknown }
+          opts?.overrideReason || opts?.confirmedAllergyUnknown || opts?.confirmedInteractionsNotChecked
+            ? { reason: opts?.overrideReason ?? '', confirmedAllergyUnknown: opts?.confirmedAllergyUnknown, confirmedInteractionsNotChecked: opts?.confirmedInteractionsNotChecked }
             : undefined,
         );
       } catch (e: any) {
-        if (/CONTRAINDICATED_INTERACTION|ALLERGY/.test(e?.message ?? '')) {
+        if (/CONTRAINDICATED_INTERACTION|ALLERGY|NOT_CHECKED/.test(e?.message ?? '')) {
           const { BadRequestException } = await import('@nestjs/common');
           throw new BadRequestException({
             code: 'CONTRAINDICATION_HARD_STOP',

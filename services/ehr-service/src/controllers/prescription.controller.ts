@@ -31,6 +31,7 @@ export class PrescriptionController {
       role: (req.user as any)?.role,
       overrideReason: createDto.overrideReason,
       confirmedAllergyUnknown: createDto.confirmedAllergyUnknown,
+      confirmedInteractionsNotChecked: createDto.confirmedInteractionsNotChecked,
     });
 
     // ── PROACTIVE TRIGGER — drug interaction + allergy check ──

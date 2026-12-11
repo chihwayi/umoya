@@ -40,6 +40,7 @@ export class DrugSubstitutionController {
         role: req.user?.role,
         overrideReason: (body as any).overrideReason,
         confirmedAllergyUnknown: (body as any).confirmedAllergyUnknown,
+        confirmedInteractionsNotChecked: (body as any).confirmedInteractionsNotChecked,
       },
     );
     return { ok: true };

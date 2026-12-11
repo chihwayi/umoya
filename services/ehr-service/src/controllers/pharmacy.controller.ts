@@ -464,6 +464,7 @@ export class PharmacyController {
       role: (req.user as any)?.role,
       overrideReason: (dto as any)?.overrideReason,
       confirmedAllergyUnknown: (dto as any)?.confirmedAllergyUnknown,
+      confirmedInteractionsNotChecked: (dto as any)?.confirmedInteractionsNotChecked,
     });
   }
 

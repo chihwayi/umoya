@@ -42,7 +42,7 @@ export class OrderService {
     return connection.getRepository(Order);
   }
 
-  async createOrder(data: CreateOrderDto, doctorId: string, tenantId: string, opts?: { role?: string; overrideReason?: string; confirmedAllergyUnknown?: boolean }): Promise<Order> {
+  async createOrder(data: CreateOrderDto, doctorId: string, tenantId: string, opts?: { role?: string; overrideReason?: string; confirmedAllergyUnknown?: boolean; confirmedInteractionsNotChecked?: boolean }): Promise<Order> {
     try {
       const repo = await this.getRepository(tenantId);
       const tenantDb = await this.tenantService.getTenantDatabase(tenantId);
@@ -65,12 +65,12 @@ export class OrderService {
               allergies: ctx.allergies,
             },
             { userId: doctorId, role: opts?.role ?? '' },
-            opts?.overrideReason || opts?.confirmedAllergyUnknown
-              ? { reason: opts?.overrideReason ?? '', confirmedAllergyUnknown: opts?.confirmedAllergyUnknown }
+            opts?.overrideReason || opts?.confirmedAllergyUnknown || opts?.confirmedInteractionsNotChecked
+              ? { reason: opts?.overrideReason ?? '', confirmedAllergyUnknown: opts?.confirmedAllergyUnknown, confirmedInteractionsNotChecked: opts?.confirmedInteractionsNotChecked }
               : undefined,
           );
         } catch (e: any) {
-          if (/CONTRAINDICATED_INTERACTION|ALLERGY/.test(e?.message ?? '')) {
+          if (/CONTRAINDICATED_INTERACTION|ALLERGY|NOT_CHECKED/.test(e?.message ?? '')) {
             throw new BadRequestException({
               code: 'CONTRAINDICATION_HARD_STOP',
               message: e.message,

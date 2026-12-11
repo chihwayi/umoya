@@ -474,6 +474,9 @@ export class TelemedicineController {
     return this.digitalPrescriptionService.sendPrescriptionToPharmacy(req.tenantDb, id, pharmacyId, {
       userId: (req.user as any)?.userId ?? (req.user as any)?.id,
       role: (req.user as any)?.role,
+      overrideReason: (req.query as any)?.overrideReason ?? (req.body as any)?.overrideReason,
+      confirmedAllergyUnknown: (req.query as any)?.confirmedAllergyUnknown ?? (req.body as any)?.confirmedAllergyUnknown,
+      confirmedInteractionsNotChecked: (req.query as any)?.confirmedInteractionsNotChecked ?? (req.body as any)?.confirmedInteractionsNotChecked,
     });
   }
 }

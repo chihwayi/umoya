@@ -39,7 +39,7 @@ import {
   type CuratedInteraction,
 } from '../config/curated-interactions';
 
-export const CURATED_KB_VERSION = 'r4.0-interim';
+export const CURATED_KB_VERSION = 'r4.1-interim';
 
 export const NIL_UUID = '00000000-0000-0000-0000-000000000000';
 
@@ -82,6 +82,11 @@ export interface SafetyOverride {
   reason: string;
   /** Explicit prescriber confirmation after the unknown-allergy prompt. */
   confirmedAllergyUnknown?: boolean;
+  /**
+   * Explicit prescriber confirmation after the NOT_CHECKED prompt (pairs
+   * outside the curated KB's coverage — owner decision, DECISIONS_NEEDED.md).
+   */
+  confirmedInteractionsNotChecked?: boolean;
   audit?: (entry: Record<string, any>) => void;
 }
 
@@ -96,6 +101,15 @@ export interface InteractionResult {
   uncodedMedications: string[];
   /** True when the check could NOT verify clear (uncoded names present). */
   reviewRequired: boolean;
+  /**
+   * Pairs involving the new medication where BOTH sides resolved to real
+   * ingredient keys but the curated KB holds no entry for the pair.
+   * Owner decision (DECISIONS_NEEDED.md, 2026-12-11): this is NOT_CHECKED —
+   * explicitly distinct from both "blocked" and "verified clear".
+   */
+  uncheckedPairs: Array<[string, string]>;
+  /** True when any new-medication pair is outside KB coverage. */
+  notChecked: boolean;
 }
 
 export type AllergyDecision = 'PASS' | 'BLOCK' | 'PROMPT_UNKNOWN';
@@ -206,6 +220,9 @@ const CURATED_PAIRS: Map<string, CuratedInteraction> = new Map(
  * Pure interaction check over normalized ingredient concepts.
  * Contraindicated severity ⇒ blocked. Unresolvable names are reported via
  * uncodedMedications + reviewRequired and NEVER count as "checked clear".
+ * Resolved-but-unlisted pairs are reported via uncheckedPairs + notChecked
+ * and NEVER count as "verified clear" either (owner coverage-honesty
+ * requirement, DECISIONS_NEEDED.md 2026-12-11).
  */
 export function evaluateInteractions(
   newMedication: string,
@@ -217,6 +234,7 @@ export function evaluateInteractions(
   const keys = resolved.filter((r) => r.key).map((r) => r.key);
 
   const hits: InteractionHit[] = [];
+  const uncheckedPairs: Array<[string, string]> = [];
   const seen = new Set<string>();
   for (let i = 0; i < keys.length; i++) {
     for (let j = i + 1; j < keys.length; j++) {
@@ -232,16 +250,30 @@ export function evaluateInteractions(
   }
   // The new medication must participate in the hit — pairs purely between
   // current meds are pre-existing therapy, not this order's decision. (They
-  // are still returned for display, but do not block this order.)
+  // are still returned for display, but do not block this order.) The same
+  // scope applies to coverage: only pairs involving the new medication can
+  // be NOT_CHECKED for this order.
   const newKey = resolved[0]?.key ?? '';
   const blocking = hits.filter(
     (h) => h.severity === 'contraindicated' && h.matchedPair.includes(newKey),
   );
+  if (newKey) {
+    const seenUnchecked = new Set<string>();
+    for (const key of keys.slice(1)) {
+      if (key === newKey) continue;
+      const k = pairKey(newKey, key);
+      if (CURATED_PAIRS.has(k) || seenUnchecked.has(k)) continue;
+      seenUnchecked.add(k);
+      uncheckedPairs.push([newKey, key]);
+    }
+  }
   return {
     blocked: blocking.length > 0,
     hits,
     uncodedMedications,
     reviewRequired: uncodedMedications.length > 0,
+    uncheckedPairs,
+    notChecked: uncheckedPairs.length > 0,
   };
 }
 
@@ -382,8 +414,12 @@ function checkOverride(
  * call. Contraindicated interactions and allergy BLOCKs throw unless a
  * role-checked, reasoned (≥20 chars), audited override is supplied. Unknown
  * allergy status throws ALLERGY_STATUS_UNKNOWN unless the prescriber passes
- * confirmedAllergyUnknown: true (the explicit prompt, E2E-007). Uncoded
- * medication identities force reviewRequired on the result (never "clear").
+ * confirmedAllergyUnknown: true (the explicit prompt, E2E-007). Pairs
+ * outside the curated KB's coverage throw INTERACTION_NOT_CHECKED unless
+ * the prescriber passes confirmedInteractionsNotChecked: true (the same
+ * explicit-acknowledgment model — owner coverage-honesty requirement,
+ * DECISIONS_NEEDED.md 2026-12-11). Uncoded medication identities force
+ * reviewRequired on the result (never "clear").
  */
 export function enforcePrescribingSafety(
   input: PrescribingSafetyInput,
@@ -438,6 +474,32 @@ export function enforcePrescribingSafety(
       kind: 'ALLERGY_STATUS_CONFIRMED_UNKNOWN',
       detail: allergy.message,
       overrideReason: override.reason ?? 'prescriber confirmed allergy history asked; proceeding with monitoring',
+      path: input.path,
+      patientId: input.patientId,
+      medication: input.newMedication,
+    });
+  }
+
+  // Owner coverage-honesty requirement: a resolved pair with no curated
+  // entry is NOT_CHECKED, never "verified clear" — same explicit-prompt
+  // model as unknown allergy status. The prescriber acknowledges the gap
+  // (confirmedInteractionsNotChecked) and the acknowledgment is audited.
+  if (interaction.notChecked && !override?.confirmedInteractionsNotChecked) {
+    const uncovered = interaction.uncheckedPairs
+      .map(([a, b]) => `${a} + ${b}`)
+      .join('; ');
+    throw new Error(
+      `INTERACTION_NOT_CHECKED validation: "${input.newMedication}" has no curated interaction coverage against: ${uncovered}. ` +
+        `This is NOT a clean result — the pair is outside the pilot knowledge base. ` +
+        `Re-submit with explicit confirmation (confirmedInteractionsNotChecked) after clinical review — never treat uncovered pairs as verified clear.`,
+    );
+  }
+
+  if (interaction.notChecked && override?.confirmedInteractionsNotChecked) {
+    override.audit?.({
+      kind: 'INTERACTION_NOT_CHECKED_CONFIRMED',
+      detail: `Uncovered pairs acknowledged: ${interaction.uncheckedPairs.map(([a, b]) => `${a} + ${b}`).join('; ')}`,
+      overrideReason: override.reason ?? 'prescriber reviewed uncovered pairs; proceeding with monitoring',
       path: input.path,
       patientId: input.patientId,
       medication: input.newMedication,

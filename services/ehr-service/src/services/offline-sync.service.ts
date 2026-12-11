@@ -203,10 +203,11 @@ export class OfflineSyncService {
               allergies: ctx.allergies,
             },
             { userId: prescriber ? String(prescriber) : '', role: role ? String(role) : '' },
-            p.override_reason ?? p.overrideReason
+            p.override_reason ?? p.overrideReason ?? p.confirmed_interactions_not_checked ?? p.confirmedInteractionsNotChecked
               ? {
                   reason: String(p.override_reason ?? p.overrideReason ?? ''),
                   confirmedAllergyUnknown: Boolean(p.confirmed_allergy_unknown ?? p.confirmedAllergyUnknown),
+                  confirmedInteractionsNotChecked: Boolean(p.confirmed_interactions_not_checked ?? p.confirmedInteractionsNotChecked),
                 }
               : undefined,
           );

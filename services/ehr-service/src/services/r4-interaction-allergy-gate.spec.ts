@@ -195,11 +195,62 @@ describe('R4 FX-013 rebuilt gold set (red)', () => {
     expect(detected / majors.length).toBeGreaterThanOrEqual(0.8);
   });
 
-  test('true negatives stay clear (no alert fatigue)', () => {
-    for (const [a, b] of GOLD_SET.filter(([, , e]) => e === 'none')) {
-      const r = evaluateInteractions(a, [b]);
-      expect(r.hits).toEqual([]);
-    }
+  // Owner decision (DECISIONS_NEEDED.md, 2026-12-11): pairs outside the
+  // pilot KB's coverage must return NOT_CHECKED, never an implicit clean.
+  // These are genuine, clinically plausible pairs with no KB entry — not
+  // edge-case garbage — and the evaluator must say so explicitly.
+  test.each([
+    ['amoxicillin', 'paracetamol'],
+    ['metformin', 'lisinopril'],
+    ['omeprazole', 'salbutamol'],
+    ['hydrochlorothiazide', 'amlodipine'],
+    ['atenolol', 'amoxicillin'],
+  ])('uncovered pair %s + %s is NOT_CHECKED, never implicit clear', (a, b) => {
+    const r = evaluateInteractions(a, [b]);
+    expect(r.blocked).toBe(false);
+    expect(r.hits).toEqual([]);
+    expect(r.notChecked).toBe(true);
+    expect(r.uncheckedPairs).toContainEqual([expect.any(String), expect.any(String)]);
+  });
+
+  test('pairs inside KB coverage are CHECKED (notChecked false)', () => {
+    expect(evaluateInteractions('rifampicin', ['dolutegravir']).notChecked).toBe(false);
+    expect(evaluateInteractions('warfarin', ['fluconazole']).notChecked).toBe(false);
+  });
+});
+
+// ── FX-013 coverage honesty: NOT_CHECKED surfaces like PROMPT_UNKNOWN ─────
+
+describe('R4 FX-013 NOT_CHECKED enforcement (red)', () => {
+  test('uncovered pair blocks without explicit confirmation', () => {
+    expect(() =>
+      enforcePrescribingSafety(
+        input({ newMedication: 'amlodipine', currentMedications: ['hydrochlorothiazide'] }),
+        DOCTOR,
+      ),
+    ).toThrow(/INTERACTION_NOT_CHECKED/);
+  });
+
+  test('uncovered pair proceeds with explicit confirmation + audit', () => {
+    const audits: any[] = [];
+    const result = enforcePrescribingSafety(
+      input({ newMedication: 'amlodipine', currentMedications: ['hydrochlorothiazide'] }),
+      DOCTOR,
+      {
+        reason: VALID_OVERRIDE.reason,
+        confirmedInteractionsNotChecked: true,
+        audit: (e) => audits.push(e),
+      },
+    );
+    expect(result.verified).toBe(true);
+    expect(result.interaction.notChecked).toBe(true);
+    expect(audits.some((e) => e.kind === 'INTERACTION_NOT_CHECKED_CONFIRMED')).toBe(true);
+  });
+
+  test('single-drug order with no pairs is not NOT_CHECKED', () => {
+    const r = evaluateInteractions('amlodipine', []);
+    expect(r.notChecked).toBe(false);
+    expect(r.blocked).toBe(false);
   });
 });
 
@@ -332,6 +383,7 @@ describe('R4 one-mechanism gate across every prescribing path (red)', () => {
     ['contraindicated interaction', { newMedication: 'rifampicin', currentMedications: ['dolutegravir'] }],
     ['allergy block', { newMedication: 'amoxicillin', allergies: [{ allergen: 'penicillin', severity: 'severe' }] }],
     ['unknown allergy status', { newMedication: 'amoxicillin', allergies: null }],
+    ['uncovered interaction pair', { newMedication: 'amlodipine', currentMedications: ['hydrochlorothiazide'] }],
   ])('pre-authorized call with %s throws and cannot be overridden', (_label, patch) => {
     const audits: any[] = [];
     expect(() =>

@@ -28,6 +28,7 @@ export class OrderController {
         role: (req.user as any)?.role,
         overrideReason: (body as any).overrideReason,
         confirmedAllergyUnknown: (body as any).confirmedAllergyUnknown,
+        confirmedInteractionsNotChecked: (body as any).confirmedInteractionsNotChecked,
       });
       return { success: true, order };
     } catch (error: any) {
