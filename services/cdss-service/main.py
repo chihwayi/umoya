@@ -4283,9 +4283,11 @@ class DosingRequest(BaseModel):
     patient_weight_kg: Optional[float] = Field(None, description="Patient weight in kg")
     patient_gender: Optional[str] = Field(None, description="Patient gender")
     eGFR: Optional[float] = Field(None, description="Estimated GFR (mL/min/1.73m²)")
-    serum_creatinine: Optional[float] = Field(None, description="Serum creatinine (mg/dL)")
+    serum_creatinine: Optional[float] = Field(None, description="Serum creatinine value")
+    serum_creatinine_unit: Optional[str] = Field('mg/dL', description='Serum creatinine unit: "mg/dL" or "umol/L" (R5 FX-015: unit is required to be explicit)')
     crCl: Optional[float] = Field(None, description="Creatinine clearance (mL/min)")
-    hepatic_function: Optional[str] = Field(None, description="Hepatic function status")
+    hepatic_function: Optional[str] = Field(None, description="Hepatic function status (Child-Pugh A/B/C understood)")
+    height_cm: Optional[float] = Field(None, description="Height in cm (paediatric Schwartz eGFR)")
     standard_dose: Optional[float] = Field(None, description="Standard dose to adjust from")
 
 
@@ -4310,9 +4312,11 @@ async def recommend_dosing(request: DosingRequest):
         patient_gender=request.patient_gender,
         eGFR=request.eGFR,
         serum_creatinine=request.serum_creatinine,
+        serum_creatinine_unit=request.serum_creatinine_unit or 'mg/dL',
         crCl=request.crCl,
         hepatic_function=request.hepatic_function,
-        standard_dose=request.standard_dose
+        standard_dose=request.standard_dose,
+        height_cm=request.height_cm
     )
     
     return {
