@@ -213,6 +213,7 @@ export class DigitalPrescriptionService {
     tenantDb: DataSource,
     prescriptionId: string,
     pharmacyId?: string,
+    opts?: { userId?: string; role?: string; overrideReason?: string; confirmedAllergyUnknown?: boolean; confirmedInteractionsNotChecked?: boolean },
   ) {
     this.ensureTenantDb(tenantDb);
 
@@ -223,6 +224,42 @@ export class DigitalPrescriptionService {
 
     if (!prescription) {
       throw new NotFoundException(`Digital prescription ${prescriptionId} not found`);
+    }
+
+    // R4 / FX-013 + FX-014 — telemedicine mid-call Rx uses THE gate. The
+    // linked clinical prescription is re-verified here, at the moment it
+    // becomes pharmacy-dispensable (pharmacy dispense re-gates downstream).
+    if (prescription.prescription_id) {
+      const [linked] = await tenantDb.query(
+        `SELECT id, patient_id, medication_name FROM prescriptions WHERE id = $1`,
+        [prescription.prescription_id],
+      ).catch(() => [null]);
+      if (linked) {
+        const { loadPrescribingSafetyContext } = await import('./prescribing-safety-context');
+        const { enforcePrescribingSafety } = await import('./prescribing-safety');
+        const ctx = await loadPrescribingSafetyContext(tenantDb, linked.patient_id);
+        try {
+          enforcePrescribingSafety(
+            {
+              path: 'telemedicine',
+              patientId: linked.patient_id,
+              newMedication: linked.medication_name,
+              currentMedications: ctx.currentMedications.filter((m) => m !== linked.medication_name),
+              allergies: ctx.allergies,
+            },
+            { userId: opts?.userId ?? '', role: opts?.role ?? '' },
+            opts?.overrideReason || opts?.confirmedAllergyUnknown || opts?.confirmedInteractionsNotChecked
+              ? { reason: opts?.overrideReason ?? '', confirmedAllergyUnknown: opts?.confirmedAllergyUnknown, confirmedInteractionsNotChecked: opts?.confirmedInteractionsNotChecked }
+              : undefined,
+          );
+        } catch (e: any) {
+          throw new BadRequestException({
+            code: 'CONTRAINDICATION_HARD_STOP',
+            message: e?.message ?? 'Telemedicine prescription blocked by prescribing-safety gate.',
+            requiresOverride: true,
+          });
+        }
+      }
     }
 
     if (!prescription.is_valid) {

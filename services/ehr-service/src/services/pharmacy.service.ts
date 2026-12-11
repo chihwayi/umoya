@@ -996,6 +996,7 @@ export class PharmacyService {
     prescriptionId: string,
     dto: CreateDispensingDto,
     userId: string,
+    opts?: { role?: string; overrideReason?: string; confirmedAllergyUnknown?: boolean; confirmedInteractionsNotChecked?: boolean },
   ) {
     this.ensureTenantDb(tenantDb);
     const queryRunner = tenantDb.createQueryRunner();
@@ -1013,6 +1014,53 @@ export class PharmacyService {
       }
       if (prescription.dispensed_at) {
         throw new BadRequestException('Prescription already dispensed');
+      }
+
+      // R4 / FX-013 + FX-014 — pharmacy dispense uses THE gate (re-gate at
+      // the last human checkpoint before the drug leaves the pharmacy).
+      // Substituted products are gated under their OWN names, not the
+      // originally prescribed name.
+      {
+        const { loadPrescribingSafetyContext } = await import('./prescribing-safety-context');
+        const { enforcePrescribingSafety } = await import('./prescribing-safety');
+        const substitutedNames: string[] = [];
+        if (Array.isArray((dto as any)?.selectedSubstitutionRecommendationIds)) {
+          for (const recId of (dto as any).selectedSubstitutionRecommendationIds) {
+            const [rec] = await queryRunner.query(
+              `SELECT generic_alternative FROM pharmacy_substitution_recommendations WHERE id = $1`,
+              [recId],
+            ).catch(() => [null]);
+            if (rec?.generic_alternative) substitutedNames.push(String(rec.generic_alternative));
+          }
+        }
+        const medsToGate = substitutedNames.length > 0 ? substitutedNames : [prescription.medication_name];
+        const ctx = await loadPrescribingSafetyContext(queryRunner as any, prescription.patient_id);
+        for (const med of medsToGate) {
+          try {
+            enforcePrescribingSafety(
+              {
+                path: 'dispense',
+                patientId: prescription.patient_id,
+                newMedication: med,
+                currentMedications: ctx.currentMedications.filter((m) => m !== prescription.medication_name),
+                allergies: ctx.allergies,
+              },
+              { userId, role: opts?.role ?? '' },
+              opts?.overrideReason || opts?.confirmedAllergyUnknown || opts?.confirmedInteractionsNotChecked
+                ? { reason: opts?.overrideReason ?? '', confirmedAllergyUnknown: opts?.confirmedAllergyUnknown, confirmedInteractionsNotChecked: opts?.confirmedInteractionsNotChecked }
+                : undefined,
+            );
+          } catch (e: any) {
+            if (/CONTRAINDICATED_INTERACTION|ALLERGY|NOT_CHECKED/.test(e?.message ?? '')) {
+              throw new BadRequestException({
+                code: 'CONTRAINDICATION_HARD_STOP',
+                message: e.message,
+                requiresOverride: true,
+              });
+            }
+            throw e;
+          }
+        }
       }
 
       const openSubstitutionRecommendations = await queryRunner.query(
@@ -1943,45 +1991,77 @@ export class PharmacyService {
     return row;
   }
 
-  async createPrescriptionWithContraindicationOverride(dto: any, userId: string, tenantDb: DataSource): Promise<any> {
+  async createPrescriptionWithContraindicationOverride(dto: any, userId: string, tenantDb: DataSource, opts?: { role?: string }): Promise<any> {
     this.ensureTenantDb(tenantDb);
-    // Log the override decision to cdss_decision_log
-    await tenantDb.query(
-      `INSERT INTO cdss_decision_log (patient_id, decision_type, clinician_action, override_reason, created_at, updated_at)
-       VALUES ($1, 'contraindication_override', 'overridden', $2, NOW(), NOW())
-       ON CONFLICT DO NOTHING`,
-      [dto.patientId, dto.overrideReason],
-    ).catch(() => {
-      // cdss_decision_log may have different schema; log warning and continue
-      this.logger.warn('Could not write contraindication override to cdss_decision_log');
-    });
-
-    // Create the prescription bypassing the contraindication block
-    const count = await tenantDb.query('SELECT COUNT(*) as count FROM prescriptions');
-    const prescriptionNumber = `RX${String(parseInt(count[0].count) + 1).padStart(8, '0')}`;
+    // R4 — the override endpoint NO LONGER bypasses the gate with divergent
+    // SQL (the old INSERT referenced columns that do not exist in the real
+    // schema). It re-runs THE gate with the override supplied, so role,
+    // reason-length, and audit requirements are enforced identically, then
+    // creates through the single real-columns prescription INSERT.
+    const { loadPrescribingSafetyContext } = await import('./prescribing-safety-context');
+    const { enforcePrescribingSafety } = await import('./prescribing-safety');
+    const medication = dto.drugName ?? dto.medicationName;
+    if (!dto.patientId || !medication) {
+      throw new BadRequestException('patientId and medication name are required');
+    }
+    if (!dto.overrideReason || String(dto.overrideReason).trim().length < 20) {
+      throw new BadRequestException('Override reason must be at least 20 characters');
+    }
+    const ctx = await loadPrescribingSafetyContext(tenantDb, dto.patientId);
+    const verdict = enforcePrescribingSafety(
+      {
+        path: 'direct',
+        patientId: dto.patientId,
+        newMedication: medication,
+        currentMedications: ctx.currentMedications,
+        allergies: ctx.allergies,
+      },
+      { userId, role: opts?.role ?? '' },
+      {
+        reason: String(dto.overrideReason),
+        confirmedAllergyUnknown: dto.confirmedAllergyUnknown,
+        confirmedInteractionsNotChecked: dto.confirmedInteractionsNotChecked,
+        audit: (entry) => {
+          this.logger.log(`Contraindication override: ${JSON.stringify(entry)}`);
+          tenantDb.query(
+            `INSERT INTO cdss_decision_log (patient_id, decision_type, clinician_action, override_reason, created_at, updated_at)
+             VALUES ($1, 'contraindication_override', 'overridden', $2, NOW(), NOW())
+             ON CONFLICT DO NOTHING`,
+            [dto.patientId, `${entry.kind}: ${entry.overrideReason}`],
+          ).catch(() => {
+            this.logger.warn('Could not write contraindication override to cdss_decision_log');
+          });
+        },
+      },
+    );
+    if (!verdict.interaction.blocked && verdict.allergy.decision === 'PASS') {
+      // Gate passed clean with no prompt — nothing to override.
+      throw new BadRequestException('No contraindication or allergy block applies to this order; create it via the normal prescribing endpoint.');
+    }
 
     const result = await tenantDb.query(
       `INSERT INTO prescriptions (
-        prescription_number, patient_id, prescriber_id, medication_name,
-        generic_name, strength, form, dosage, frequency, route, quantity,
-        start_date, instructions, status, pharmacy_notes
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, 'active', $14)
+        patient_id, doctor_id, medical_record_id,
+        medication_name, dosage, frequency, duration, quantity, refills, instructions,
+        is_controlled, controlled_schedule, status
+      )
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, 'active')
       RETURNING *`,
       [
-        prescriptionNumber,
         dto.patientId,
         userId,
-        dto.drugName ?? dto.medicationName,
-        dto.genericName ?? null,
-        dto.strength ?? null,
-        dto.form ?? null,
+        dto.medicalRecordId ?? null,
+        medication,
         dto.dosage ?? null,
         dto.frequency ?? null,
-        dto.route ?? null,
+        dto.duration ?? null,
         dto.quantity ?? null,
-        new Date(),
-        dto.instructions ?? null,
-        `CONTRAINDICATION OVERRIDE: ${dto.overrideReason}`,
+        dto.refills ?? 0,
+        dto.instructions
+          ? `${dto.instructions}\n[CONTRAINDICATION OVERRIDE by ${userId}: ${String(dto.overrideReason).trim()}]`
+          : `[CONTRAINDICATION OVERRIDE by ${userId}: ${String(dto.overrideReason).trim()}]`,
+        dto.isControlled ?? false,
+        dto.controlledSchedule ?? null,
       ],
     );
     return result[0];

@@ -138,7 +138,46 @@ export class DrugSubstitutionService {
     suggestionId: number,
     selectedDrug: string,
     selectedBy: number,
+    opts?: { role?: string; overrideReason?: string; confirmedAllergyUnknown?: boolean; confirmedInteractionsNotChecked?: boolean },
   ): Promise<void> {
+    // R4 / FX-013 + FX-014 — pharmacy substitution uses THE gate. A
+    // substitute is a NEW prescribing decision: verify it against the
+    // patient's current meds and canonical allergy store before recording.
+    const [suggestion] = await db.query(
+      `SELECT original_drug, patient_id FROM drug_substitution_suggestions WHERE id = $1`,
+      [suggestionId],
+    ).catch(() => [null]);
+    const patientId = suggestion?.patient_id;
+    if (patientId !== undefined && patientId !== null) {
+      const { loadPrescribingSafetyContext } = await import('./prescribing-safety-context');
+      const { enforcePrescribingSafety } = await import('./prescribing-safety');
+      const ctx = await loadPrescribingSafetyContext(db, String(patientId));
+      try {
+        enforcePrescribingSafety(
+          {
+            path: 'substitution',
+            patientId: String(patientId),
+            newMedication: selectedDrug,
+            currentMedications: [...ctx.currentMedications, suggestion?.original_drug].filter(Boolean),
+            allergies: ctx.allergies,
+          },
+          { userId: String(selectedBy), role: opts?.role ?? '' },
+          opts?.overrideReason || opts?.confirmedAllergyUnknown || opts?.confirmedInteractionsNotChecked
+            ? { reason: opts?.overrideReason ?? '', confirmedAllergyUnknown: opts?.confirmedAllergyUnknown, confirmedInteractionsNotChecked: opts?.confirmedInteractionsNotChecked }
+            : undefined,
+        );
+      } catch (e: any) {
+        if (/CONTRAINDICATED_INTERACTION|ALLERGY|NOT_CHECKED/.test(e?.message ?? '')) {
+          const { BadRequestException } = await import('@nestjs/common');
+          throw new BadRequestException({
+            code: 'CONTRAINDICATION_HARD_STOP',
+            message: e.message,
+            requiresOverride: true,
+          });
+        }
+        throw e;
+      }
+    }
     await db.query(
       `UPDATE drug_substitution_suggestions
          SET selected_drug = $1, selected_by = $2, selected_at = NOW(),

@@ -42,10 +42,44 @@ export class OrderService {
     return connection.getRepository(Order);
   }
 
-  async createOrder(data: CreateOrderDto, doctorId: string, tenantId: string): Promise<Order> {
+  async createOrder(data: CreateOrderDto, doctorId: string, tenantId: string, opts?: { role?: string; overrideReason?: string; confirmedAllergyUnknown?: boolean; confirmedInteractionsNotChecked?: boolean }): Promise<Order> {
     try {
       const repo = await this.getRepository(tenantId);
       const tenantDb = await this.tenantService.getTenantDatabase(tenantId);
+
+      // R4 / FX-013 + FX-014 — order-set prescribing path uses THE gate.
+      // Medication orders are prescribing: block here (fail fast), and the
+      // authorize-time auto-prescription below reuses the same verdict shape
+      // via the dispense/prescription gates downstream.
+      if (data.orderType === OrderType.MEDICATION && data.patientId && data.orderName) {
+        const { loadPrescribingSafetyContext } = await import('./prescribing-safety-context');
+        const { enforcePrescribingSafety } = await import('./prescribing-safety');
+        const ctx = await loadPrescribingSafetyContext(tenantDb, data.patientId);
+        try {
+          enforcePrescribingSafety(
+            {
+              path: 'order-set',
+              patientId: data.patientId,
+              newMedication: data.orderName,
+              currentMedications: ctx.currentMedications,
+              allergies: ctx.allergies,
+            },
+            { userId: doctorId, role: opts?.role ?? '' },
+            opts?.overrideReason || opts?.confirmedAllergyUnknown || opts?.confirmedInteractionsNotChecked
+              ? { reason: opts?.overrideReason ?? '', confirmedAllergyUnknown: opts?.confirmedAllergyUnknown, confirmedInteractionsNotChecked: opts?.confirmedInteractionsNotChecked }
+              : undefined,
+          );
+        } catch (e: any) {
+          if (/CONTRAINDICATED_INTERACTION|ALLERGY|NOT_CHECKED/.test(e?.message ?? '')) {
+            throw new BadRequestException({
+              code: 'CONTRAINDICATION_HARD_STOP',
+              message: e.message,
+              requiresOverride: true,
+            });
+          }
+          throw e;
+        }
+      }
 
       const conceptCandidate =
         data.snomedConceptId ??
