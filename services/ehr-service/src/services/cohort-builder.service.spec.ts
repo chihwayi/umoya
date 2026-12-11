@@ -2,7 +2,17 @@ import { BadRequestException } from '@nestjs/common';
 import { CohortBuilderService } from './cohort-builder.service';
 
 describe('CohortBuilderService', () => {
-  const svc = new CohortBuilderService();
+  // buildQuery is pure SQL construction — no access layer needed. Salts are
+  // fresh random test values (never real); construction validates their shape.
+  beforeEach(() => {
+    const { randomBytes } = require('crypto');
+    process.env.RESEARCH_PSEUDO_ID_SALT = randomBytes(32).toString('hex');
+    process.env.RESEARCH_DATE_SHIFT_SALT = randomBytes(32).toString('hex');
+  });
+  let svc: CohortBuilderService;
+  beforeEach(() => {
+    svc = new CohortBuilderService(undefined as any);
+  });
 
   it('rejects unknown cohort fields', () => {
     expect(() =>

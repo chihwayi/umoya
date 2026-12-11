@@ -69,7 +69,10 @@ export class ResearchController {
   @Post('cohorts/run')
   @ApiOperation({ summary: 'Run ad-hoc cohort query' })
   runCohort(@Body() body: { conditions: any[]; logic: 'AND' | 'OR' }, @Req() req: any) {
-    return this.cohortSvc.runCohort(body, req.tenantDb);
+    return this.cohortSvc.runCohort(body, req.tenantDb, {
+      accessor: { userId: req.user.sub, role: req.user.role ?? 'unknown' },
+      tenantId: req.tenantSubdomain ?? req.tenantId ?? 'unknown-tenant',
+    });
   }
 
   @Post('cohorts')
@@ -87,7 +90,10 @@ export class ResearchController {
   @Post('cohorts/:id/run')
   @ApiOperation({ summary: 'Run saved cohort definition' })
   runSavedCohort(@Param('id') id: string, @Req() req: any) {
-    return this.cohortSvc.runSavedCohort(id, req.tenantDb);
+    return this.cohortSvc.runSavedCohort(id, req.tenantDb, {
+      accessor: { userId: req.user.sub, role: req.user.role ?? 'unknown' },
+      tenantId: req.tenantSubdomain ?? req.tenantId ?? 'unknown-tenant',
+    });
   }
 
   @Get('kaplan-meier')
