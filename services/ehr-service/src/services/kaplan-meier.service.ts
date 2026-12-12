@@ -11,9 +11,20 @@ export interface KmPoint {
   atRisk: number;
   events: number;
   censored: number;
-  lowerCI: number;
-  upperCI: number;
+  // R6 / FX-025 (RES-005): null is the EXPLICIT "variance undefined" marker
+  // for degenerate inputs (all remaining subjects have the event at one
+  // time, so Greenwood divides by zero and S hits exactly 0). It is set
+  // deliberately here — never an accidental NaN that only becomes null in
+  // JSON. Consumers must handle null before doing CI arithmetic.
+  lowerCI: number | null;
+  upperCI: number | null;
 }
+
+// Output precision is 1e-3 (3dp) BY CONSTRUCTION — the Math.round below.
+// Do not advertise 1e-6 agreement with lifelines/R off this output; it
+// fails on rounding alone (audit RES-005). Either stop rounding or keep
+// this comment and the 1e-3 claim together.
+const KM_OUTPUT_DP = 1000;
 
 @Injectable()
 export class KaplanMeierService {
@@ -23,6 +34,7 @@ export class KaplanMeierService {
 
     let survivalProb = 1.0;
     let greenwood = 0.0;
+    let varianceUndefined = false;
     const points: KmPoint[] = [];
     let remaining = sorted.length;
 
@@ -33,8 +45,15 @@ export class KaplanMeierService {
       const atRisk = remaining;
 
       if (eventCount > 0) {
+        if (atRisk - eventCount === 0) {
+          // Degenerate: everyone left at risk has the event — Greenwood's
+          // d/(n(n-d)) term divides by zero and S hits 0. Variance is
+          // undefined from here on (S stays 0), so CIs stay explicitly null.
+          varianceUndefined = true;
+        } else {
+          greenwood += eventCount / (atRisk * (atRisk - eventCount));
+        }
         survivalProb *= (atRisk - eventCount) / atRisk;
-        greenwood += eventCount / (atRisk * (atRisk - eventCount));
       }
 
       const se   = survivalProb * Math.sqrt(greenwood);
@@ -42,12 +61,12 @@ export class KaplanMeierService {
 
       points.push({
         time: t,
-        survivalProbability: Math.round(survivalProb * 1000) / 1000,
+        survivalProbability: Math.round(survivalProb * KM_OUTPUT_DP) / KM_OUTPUT_DP,
         atRisk,
         events:   eventCount,
         censored: censoredCount,
-        lowerCI:  Math.max(0, Math.round((survivalProb - z95 * se) * 1000) / 1000),
-        upperCI:  Math.min(1, Math.round((survivalProb + z95 * se) * 1000) / 1000),
+        lowerCI:  varianceUndefined ? null : Math.max(0, Math.round((survivalProb - z95 * se) * KM_OUTPUT_DP) / KM_OUTPUT_DP),
+        upperCI:  varianceUndefined ? null : Math.min(1, Math.round((survivalProb + z95 * se) * KM_OUTPUT_DP) / KM_OUTPUT_DP),
       });
 
       remaining -= atT.length;

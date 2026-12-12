@@ -80,3 +80,29 @@ gate opens. The implementer does not self-certify.
   paraphrased dose maxima are cleared for this deployment (same class of
   question as R4's interaction-KB licensing in DECISIONS_NEEDED.md).
 - Status: PENDING — flag, do not guess.
+
+## R6 — Free-text scrubber recall target + default-drop (FX-020)
+
+- What: `services/ehr-service/src/services/r6-deidentify.spec.ts` seeds
+  synthetic PHI across all 18 Safe Harbor categories and floors measured
+  scrubber recall at 0.95 (currently 22/22 = 1.000). Free-text export is
+  SUSPENDED (dropped) by default; `scrub` is explicit opt-in per call.
+- Needed: named reviewer/owner confirms (a) the 0.95 floor is the agreed
+  target for pilot, (b) the seeded battery adequately represents real
+  clinical-note PHI (shorthand, local names, mixed languages), and
+  (c) any future switch of a real export path from `drop` to `scrub` gets
+  fresh sign-off. Until then, `drop` stays the default.
+- Status: PENDING — no reviewer yet. Do not open the pilot gate.
+
+## R6 — VigiBase relabel: manual-VigiFlow-entry register (FX-020/RES-006)
+
+- What: `GET research/adverse-events/export-vigibase` no longer claims a
+  VigiBase/E2B submission and never sets `vigibase_exported`. It returns
+  the pending register explicitly labelled for MANUAL VigiFlow entry
+  (`vigibase_submitted: false`). No MedDRA coding, no WHO-UMC causality
+  categories, no E2B(R3) XML — none is implemented.
+- Needed: named pharmacist/clinician confirms the manual-entry workflow is
+  acceptable for pilot pharmacovigilance, and that the register extract
+  cannot be mistaken for a submitted ICSR batch. If real E2B is ever
+  pursued, it needs schema validation + credentials (DECISIONS_NEEDED.md).
+- Status: PENDING — no reviewer yet. Do not open the pilot gate.

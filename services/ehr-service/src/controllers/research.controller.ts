@@ -69,7 +69,10 @@ export class ResearchController {
   @Post('cohorts/run')
   @ApiOperation({ summary: 'Run ad-hoc cohort query' })
   runCohort(@Body() body: { conditions: any[]; logic: 'AND' | 'OR' }, @Req() req: any) {
-    return this.cohortSvc.runCohort(body, req.tenantDb);
+    return this.cohortSvc.runCohort(body, req.tenantDb, {
+      accessor: { userId: req.user.sub, role: req.user.role ?? 'unknown' },
+      tenantId: req.tenantSubdomain ?? req.tenantId ?? 'unknown-tenant',
+    });
   }
 
   @Post('cohorts')
@@ -87,7 +90,10 @@ export class ResearchController {
   @Post('cohorts/:id/run')
   @ApiOperation({ summary: 'Run saved cohort definition' })
   runSavedCohort(@Param('id') id: string, @Req() req: any) {
-    return this.cohortSvc.runSavedCohort(id, req.tenantDb);
+    return this.cohortSvc.runSavedCohort(id, req.tenantDb, {
+      accessor: { userId: req.user.sub, role: req.user.role ?? 'unknown' },
+      tenantId: req.tenantSubdomain ?? req.tenantId ?? 'unknown-tenant',
+    });
   }
 
   @Get('kaplan-meier')
@@ -123,8 +129,15 @@ export class ResearchController {
     return row;
   }
 
+  // R6 / FX-020 (RES-006): HONEST REGISTER. There is no validated E2B(R3)
+  // pipeline and no UMC/VigiFlow credentials in this repo (see
+  // remediation/DECISIONS_NEEDED.md), so this endpoint MUST NOT claim a
+  // VigiBase submission. It returns the pending register for MANUAL VigiFlow
+  // entry and never sets vigibase_exported — that flag means "submitted to
+  // VigiBase" and may only be set by a validated submission path (R6
+  // deliberately does not build an unvalidatable one).
   @Get('adverse-events/unreported')
-  @ApiOperation({ summary: 'List adverse events not yet exported to VigiBase' })
+  @ApiOperation({ summary: 'List adverse events pending manual VigiFlow entry (NOT submitted to VigiBase)' })
   getUnreportedEvents(@Req() req: any) {
     return req.tenantDb.query(
       `SELECT * FROM art_adverse_events WHERE vigibase_exported = false ORDER BY report_date DESC`,
@@ -132,24 +145,26 @@ export class ResearchController {
   }
 
   @Get('adverse-events/export-vigibase')
-  @ApiOperation({ summary: 'Export pending adverse events in VigiBase E2B format and mark as exported' })
+  @ApiOperation({ summary: 'Adverse-event register for MANUAL VigiFlow entry — does not submit to VigiBase' })
   async exportVigibase(@Req() req: any) {
     const rows = await req.tenantDb.query(
       `SELECT * FROM art_adverse_events WHERE vigibase_exported = false`,
     );
-    if (rows.length === 0) return { exported: 0, records: [] };
-    const ids = rows.map((r: any) => r.id);
-    await req.tenantDb.query(
-      `UPDATE art_adverse_events SET vigibase_exported = true WHERE id = ANY($1)`,
-      [ids],
-    );
-    return { exported: rows.length, records: rows };
+    return {
+      pending: rows.length,
+      records: rows,
+      vigibase_submitted: false,
+      submission: 'manual-vigiflow-entry-required',
+      notice:
+        'These records have NOT been submitted to VigiBase. Enter each case manually in VigiFlow; ' +
+        'do not treat the register extract as an E2B submission.',
+    };
   }
 
-  // ── De-id Export (legacy) ─────────────────────────────────────────────────
+  // ── De-id Export (canonical mechanism) ───────────────────────────────────
 
   @Post('export/deid')
-  @ApiOperation({ summary: 'Export de-identified cohort data (HIPAA Safe Harbor)' })
+  @ApiOperation({ summary: 'Export de-identified cohort data (canonical Safe Harbor mechanism; free text suspended unless scrub-approved)' })
   async exportDeid(
     @Body() body: {
       cohortPatients: any[];
@@ -159,19 +174,29 @@ export class ResearchController {
       purpose: string;
       approvedBy?: string;
       cohortId?: string | null;
+      freeText?: 'scrub' | 'drop';
+      linkageScope?: string;
+      minRows?: number;
     },
     @Req() req: any,
   ) {
+    // R6 / FX-020: free text defaults to dropped (suspended). Scrubbing is
+    // explicit opt-in with a stated purpose; cross-export linkage requires
+    // an ethics approval reference — otherwise pseudo-IDs are unlinkable
+    // per export.
     return this.deidSvc.exportCohortDeidentified({
       cohortPatients: body.cohortPatients,
       fields: body.fields,
-      exportedBy: req.user.sub,
-      cohortName: body.cohortName,
-      cohortCriteria: body.cohortCriteria,
-      purpose: body.purpose,
-      approvedBy: body.approvedBy,
+      requestedBy: { userId: req.user.sub, role: req.user.role ?? 'unknown' },
+      tenantId: req.tenantSubdomain ?? req.tenantId ?? 'unknown-tenant',
       cohortId: body.cohortId ?? null,
       db: req.tenantDb,
+      purpose: body.purpose,
+      freeText: body.freeText ?? 'drop',
+      linkage: body.linkageScope && body.approvedBy
+        ? { approvedBy: body.approvedBy, scope: body.linkageScope, purpose: body.purpose }
+        : undefined,
+      minRows: body.minRows ?? 5,
     });
   }
 

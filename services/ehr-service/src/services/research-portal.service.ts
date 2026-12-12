@@ -134,17 +134,29 @@ export class ResearchPortalService {
       };
     }
 
+    // R6 / FX-020: portal execution shares the canonical mechanism.
+    // patient_id / date_of_birth / district / province survive the
+    // permitted-fields filter deliberately — the canonical function converts
+    // them (pseudo-ID, age band, dropped geography) or drops them; free text
+    // stays suspended (dropped) on this path.
     const deidentified = this.deid.deidentifyBatch(
       rows.map(r => this.filterToPermittedFields(r, permitted)),
+      {
+        tenantId: ctx.tenantId,
+        accessor: { userId: query.created_by ?? 'research-portal', role: 'researcher' },
+        freeText: 'drop',
+        exportId: token,
+      },
     );
 
-    await this.logAccess(db, queryId, token, deidentified.length, 'json');
+    await this.logAccess(db, queryId, token, deidentified.records.length, 'json');
     await this.decrementToken(db, token);
 
     return {
-      records: deidentified,
+      records: deidentified.records,
       cohort_summary: {
-        total_records: deidentified.length,
+        total_records: deidentified.records.length,
+        freeTextSuspended: deidentified.freeTextSuspended,
         period_start: def.period_start,
         period_end: def.period_end,
         suppressed: false,

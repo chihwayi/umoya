@@ -67,3 +67,43 @@ test file carries `CLINICAL_REVIEWER: PENDING`.
 
 See `remediation/R3_CURRENCY_DECISION.md`. ZiG support deferred until a
 licensed rate source + finance sign-off exist. Unchanged by R4.
+
+## R6 — Per-tenant secret store for research salts (RES-002/R-003) — OPEN
+
+Salts fail closed at boot (missing/default/short/identical refuse non-dev
+boot, per R1's ENCRYPTION_KEY pattern), and pseudo-IDs use per-tenant
+HMAC-derived salts — but the globals come from environment variables.
+No secret-manager service exists in this codebase. Per-tenant env vars or
+a real secret store (rotation, audit, access control) is needed before
+pilot. Until decided, the boot gate + derivation is the shipped control;
+it is NOT a substitute for a managed secret store.
+
+## R6 — VigiFlow/UMC credentials gap (RES-006) — OPEN
+
+No UMC/VigiFlow registration or credentials exist in this repo, so real
+E2B(R3) ICSR generation was deliberately NOT built (an unvalidatable
+submission path would be a new false claim). The endpoint is relabelled
+as a manual-entry register and never sets `vigibase_exported`. If the
+programme obtains credentials + a validation path, E2B can be built then.
+
+## R6 — Cohort role allowlist (RES-004) — OWNER CONFIRM
+
+`PatientAccessService.canRunResearchCohort` authorises `researcher` and
+`admin` only; clinician roles needing research cohorts must be provisioned
+as researchers. Owner to confirm this allowlist (or widen it explicitly).
+
+## R6 — Scrubber recall floor + default-drop (RES-001) — OWNER CONFIRM
+
+In-spec recall floor is 0.95 (measured 22/22 = 1.000); free text defaults
+to `drop`. Owner/reviewer to confirm the target and the battery's
+adequacy (NEEDS_CLINICAL_REVIEW.md); any real export switching to
+`scrub` needs fresh sign-off.
+
+## R6 — Date-shift salt reserved (RES-002) — RECORDED
+
+There is deliberately NO date shifting: Safe Harbor year-truncation needs
+no salt, and shifting would create linkable longitudinal patterns. The
+date-shift env var is still REQUIRED at boot (fail-closed pair) but the
+canonical mechanism marks it reserved-unused. Owner note: if a future use
+case needs date shifting, it must come back as a new decision, not a
+silent reuse.

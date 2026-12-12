@@ -75,3 +75,31 @@ behaviour instead of a guess.
   boundary). Output is an UNVALIDATED estimate — validation against
   published Framingham tables (or WHO/ISH/SCORE2 if adopted) is a
   NEEDS_CLINICAL_REVIEW.md human gate.
+
+## R6 — De-identification Safe Harbor basis (FX-020)
+
+- Identifier set, year-only dates, 90+ age aggregation: HIPAA Privacy Rule
+  Safe Harbor method, 45 CFR 164.514(b)(2) — 18 identifier categories
+  removed; all elements of dates except year; ages 90+ aggregated into a
+  single category. See HHS Office for Civil Rights, Guidance Regarding
+  Methods for De-identification of Protected Health Information (2012,
+  updated online). The canonical drop-list
+  (`services/ehr-service/src/services/deidentify.ts`, `IDENTIFIER_KEYS`)
+  is a superset of that list; small-cell suppression (minRows 5) is an
+  operational disclosure control, not part of Safe Harbor.
+- Free-text scrubber recall battery: seeded synthetic PHI across all 18
+  Safe Harbor categories; measured recall 22/22 = 1.000 against the 0.95
+  in-spec floor. The 0.95 floor is an implementer-set operational bar, NOT
+  a regulatory threshold — reviewer sign-off recorded in
+  NEEDS_CLINICAL_REVIEW.md.
+
+## R6 — Kaplan-Meier Greenwood CI (FX-025)
+
+- Estimator + Greenwood variance: Greenwood M. The natural duration of
+  cancer. Reports on Public Health and Medical Subjects, No. 33. London:
+  HMSO; 1926. Implemented CI is the PLAIN (linear) Greenwood interval
+  clamped to [0,1] — not the log or log-log transform lifelines uses by
+  default, so point-by-point agreement with lifelines holds only to the
+  shared 1e-3 output precision, and tail CIs may differ by transform.
+- Output precision 1e-3 (3dp) by construction; no 1e-6 claim is made or
+  supportable off this output (audit RES-005).
