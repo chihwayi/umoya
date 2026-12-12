@@ -103,3 +103,23 @@ behaviour instead of a guess.
   shared 1e-3 output precision, and tail CIs may differ by transform.
 - Output precision 1e-3 (3dp) by construction; no 1e-6 claim is made or
   supportable off this output (audit RES-005).
+
+## R7 — Canonical HIV cascade (B-007, I-012)
+
+- Cascade definitions (diagnosed -> on treatment -> virally suppressed,
+  suppression threshold <1000 copies/mL, strata disaggregation):
+  WHO consolidated guidelines on HIV. Geneva: World Health Organization;
+  2021 (strategic-information chapter: the 95-95-95 cascade).
+- Numerator rule ("currently receiving ART at end of reporting period";
+  deaths, transfers out, and stopped/lost-to-follow-up not counted as
+  currently on treatment): PEPFAR Monitoring, Evaluation, and Reporting
+  (MER) Indicator Reference Guide, TX_CURR definition. Exact MER guide
+  version to be pinned by the programme (this register records the
+  definition, not a version number — no version is invented here); the
+  exclusion SET is what the canonical service guarantees and it matches
+  the audit's expected behaviour (deaths/LTFU/discontinued/transferred
+  excluded from every denominator).
+- VL window: 12 months ending the period date for the 95-95-95 cascade
+  (programme convention shared with the prior dashboard); explicit
+  per-call parameter for aggregate-month use. Window choice is a
+  reporting convention, not a clinical threshold.
