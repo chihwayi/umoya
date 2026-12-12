@@ -52,9 +52,15 @@ export class RegistrationAiService {
             SIMILARITY(LOWER(last_name), LOWER($2)) * 0.6
           ) AS similarity
         FROM patients
+        -- R7 / FX-022 MPI: the name-OR group is parenthesised so the DOB
+        -- gate (AND) applies to BOTH arms. Unparenthesised, AND binds
+        -- tighter and DOB gated only the SOUNDEX arm — same-name/
+        -- different-DOB patients (DOB swaps) matched via SIMILARITY.
         WHERE
-          SIMILARITY(LOWER(last_name), LOWER($2)) > 0.5
-          OR SOUNDEX(last_name) = SOUNDEX($2)
+          (
+            SIMILARITY(LOWER(last_name), LOWER($2)) > 0.5
+            OR SOUNDEX(last_name) = SOUNDEX($2)
+          )
       `;
       const params: (string | undefined)[] = [firstName, lastName];
 

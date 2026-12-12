@@ -2862,6 +2862,16 @@ export class DatabaseProvisioningService {
         statements: () => this.getR7FhirInboundIdempotencyStatements(),
       },
       {
+        id: 'r7_mpi_trigram',
+        label: 'R7 MPI — pg_trgm + trigram GIN indexes on patient names',
+        version: '2026.12.12',
+        description:
+          'R7 / FX-022 MPI: pg_trgm extension and GIN trigram indexes ' +
+          'powering the registration-ai phonetic duplicate query ' +
+          '(SIMILARITY on last_name; full-name composite)',
+        statements: () => this.getR7MpiTrigramStatements(),
+      },
+      {
         id: 'tenant_entity_alignment',
         label: 'Tenant Entity Alignment',
         version: TENANT_ENTITY_ALIGNMENT_BUNDLE_VERSION,
@@ -23182,6 +23192,14 @@ RECOMMENDATIONS:
    * column already holds the value; serumCreatinine-only rows are left
    * unitless (NULL) rather than guessed.
    */
+  private getR7MpiTrigramStatements(): string[] {
+    return [
+      `CREATE EXTENSION IF NOT EXISTS pg_trgm`,
+      `CREATE INDEX IF NOT EXISTS idx_patients_last_name_trgm ON patients USING gin (last_name gin_trgm_ops)`,
+      `CREATE INDEX IF NOT EXISTS idx_patients_full_name_trgm ON patients USING gin ((LOWER(first_name || ' ' || last_name)) gin_trgm_ops)`,
+    ];
+  }
+
   private getR7FhirInboundIdempotencyStatements(): string[] {
     return [
       `CREATE TABLE IF NOT EXISTS fhir_inbound_keys (
