@@ -1,7 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, Optional } from '@nestjs/common';
 import axios from 'axios';
 import { TenantService } from '../services/tenant.service';
 import { CdssService } from '../services/cdss.service';
+import { ConsentEnforcementService } from '../services/consent-enforcement.service';
 import { DisaSyncLog } from './entities/disa-sync-log.entity';
 import { SmartcarePatientLink } from './entities/smartcare-patient-link.entity';
 import { CrossBorderPatientFlag } from './entities/cross-border-patient-flag.entity';
@@ -12,11 +13,33 @@ export class DisaSmartcareService {
   constructor(
     private readonly tenantService: TenantService,
     private readonly cdssService: CdssService,
+    @Optional() private readonly consentEnforcement?: ConsentEnforcementService,
   ) {}
 
   async pullDisaVlResults(tenantId: string, nid: string, patientId?: string): Promise<DisaSyncLog[]> {
     const db = await this.tenantService.getTenantDatabase(tenantId);
     const repo = db.getRepository(DisaSyncLog);
+    // R7 / S-010: pulling another facility's VL results across the
+    // national exchange is PHI crossing a storage boundary — data-sharing
+    // consent is required when the pull is linked to a local patient.
+    // Fail closed: denial is logged as a sync row, nothing is fetched.
+    if (patientId) {
+      const enforcement = this.consentEnforcement ?? new ConsentEnforcementService();
+      const decision = await enforcement.checkConsent(db, patientId, 'data-sharing');
+      if (!decision.allowed) {
+        return [
+          await repo.save(
+            repo.create({
+              nid,
+              patientId,
+              syncType: 'vl_result',
+              syncStatus: 'consent-blocked',
+              errorMessage: `Data-sharing consent required: ${decision.reason}`,
+            }),
+          ) as unknown as DisaSyncLog,
+        ];
+      }
+    }
     const disaUrl = String(process.env.DISA_BASE_URL || '').trim().replace(/\/$/, '');
     const disaToken = String(process.env.DISA_API_TOKEN || '').trim();
 

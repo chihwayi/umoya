@@ -53,8 +53,11 @@ describe('R1 FX-001 F-004 $everything column names (red→green)', () => {
     // R2: getPatientEverything now requires an accessor; the layer is stubbed
     // to allow so this test keeps asserting the SQL shape, not authz (the
     // r2-authz-matrix suite owns the access decision).
+    // R7: $everything additionally requires export-scope consent; stubbed
+    // to allow for the same reason (r7-consent-enforcement owns the gate).
     const layerStub: any = { assertCanAccess: async () => undefined };
-    const svc = new FhirService(undefined, undefined, layerStub);
+    const consentStub: any = { requireConsent: async () => undefined };
+    const svc = new FhirService(undefined, undefined, layerStub, consentStub);
     const repo: any = schemaStrictRepo();
     const tenantDb: any = { getRepository: () => repo };
     await svc.getPatientEverything('p1', tenantDb, 't1', { userId: 'u1', role: 'doctor' });

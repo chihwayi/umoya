@@ -7,6 +7,10 @@ export const CONSENT_TYPES = {
   TREATMENT: 'treatment',
   PHOTOGRAPHY: 'photography',
   MINOR_ASSENT: 'minor_assent',
+  // R7 / S-010: additive scope vocabulary for the central enforcement
+  // point (recording endpoints accept these with no other change).
+  TELEHEALTH: 'telehealth',
+  AI_PROCESSING: 'ai_processing',
 } as const;
 
 export type ConsentType = typeof CONSENT_TYPES[keyof typeof CONSENT_TYPES];

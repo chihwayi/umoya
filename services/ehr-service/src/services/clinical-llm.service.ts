@@ -1,5 +1,6 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { createHash } from 'crypto';
+import { ConsentEnforcementService } from './consent-enforcement.service';
 import { readFileSync } from 'fs';
 import { homedir } from 'os';
 import { join } from 'path';
@@ -9,6 +10,11 @@ export interface LlmGenerateOptions {
   context: string;
   maxTokens?: number;
   temperature?: number;
+  // R7 / S-010: when the prompt carries a specific patient's PHI, set
+  // patientId so the ai-processing consent gate can enforce. Callers that
+  // pass patient text without an id cannot be gated — pass the id.
+  patientId?: string;
+  accessor?: { userId: string; role: string; facilityId?: string | null };
 }
 
 export interface LlmGenerateResult {
@@ -28,6 +34,7 @@ export class ClinicalLlmService {
 
   constructor(
     @Optional() private readonly abstentionLog: AbstentionLogService,
+    @Optional() private readonly consentEnforcement?: ConsentEnforcementService,
   ) {
     this.backend = (process.env.CLINICAL_LLM_BACKEND ?? 'ollama') as Backend;
   }
@@ -39,6 +46,34 @@ export class ClinicalLlmService {
   ): Promise<LlmGenerateResult | null> {
     const start = Date.now();
     const promptHash = createHash('sha256').update(prompt).digest('hex').slice(0, 16);
+
+    // R7 / S-010: patient-PHI prompts sent to an LLM provider cross a
+    // storage boundary (provider-side data). ai-processing consent is
+    // required; denial abstains visibly (null + audit + abstention log) —
+    // the generate() contract already returns null on failure paths.
+    if (opts?.patientId && db) {
+      const enforcement = this.consentEnforcement ?? new ConsentEnforcementService();
+      try {
+        await enforcement.requireConsent(
+          db,
+          opts.accessor ?? { userId: 'system-llm-call', role: 'system', facilityId: null },
+          opts.patientId,
+          'ai-processing',
+          `llm:${opts.context}`,
+        );
+      } catch (consentError: any) {
+        const latencyMs = Date.now() - start;
+        this.logger.warn(`ClinicalLlmService consent-blocked: ${consentError?.message}`);
+        await this.auditLog(
+          db, opts.context, this.backend, 'consent-blocked',
+          promptHash, null, latencyMs, false, consentError?.message ?? 'consent denied',
+        );
+        await this.abstentionLog?.log(db, `clinical_llm:${opts.context}`, 'consent-blocked', {
+          errorDetail: consentError?.message,
+        });
+        return null;
+      }
+    }
 
     try {
       const result = await this.withTimeout(

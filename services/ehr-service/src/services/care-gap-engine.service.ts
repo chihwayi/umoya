@@ -170,7 +170,7 @@ export class CareGapEngineService {
       }
     }
 
-    return this.enrichGapsWithLlm(gaps, { age, sex, diagnoses }, db);
+    return this.enrichGapsWithLlm(gaps, { age, sex, diagnoses }, db, patientId);
   }
 
   async upsertGaps(patientId: string, gaps: CareGap[], db: any): Promise<void> {
@@ -239,6 +239,7 @@ export class CareGapEngineService {
     gaps: CareGap[],
     context: { age: number; sex: string; diagnoses: any[] },
     db?: any,
+    patientId?: string,
   ): Promise<CareGap[]> {
     if (!this.llm || gaps.length === 0) {
       return gaps.map(g => ({ ...g, aiSource: 'rule' }));
@@ -270,7 +271,9 @@ export class CareGapEngineService {
     try {
       const result = await this.llm.generate(
         prompt,
-        { context: 'care_gap', maxTokens: 400, temperature: 0.2 },
+        // R7 / S-010: patient-PHI prompt — gated on ai-processing consent
+        // (denial abstains to rule-based actions below, never blocks care).
+        { context: 'care_gap', maxTokens: 400, temperature: 0.2, patientId },
         db,
       );
 

@@ -6,7 +6,9 @@ export type AbstentionReason =
   | 'no_data'
   | 'out_of_scope'
   | 'timeout'
-  | 'not_configured';
+  | 'not_configured'
+  // R7 / S-010: LLM abstained because ai-processing consent was denied.
+  | 'consent-blocked';
 
 @Injectable()
 export class AbstentionLogService {
