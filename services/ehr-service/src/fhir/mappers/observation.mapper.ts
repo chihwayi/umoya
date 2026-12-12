@@ -11,22 +11,18 @@ export class ObservationMapper {
   static vitalsToFhir(vitals: Vitals, tenantId?: string): fhir.Observation[] {
     const observations: fhir.Observation[] = [];
 
-    // Blood Pressure (composite observation)
+    // R7 / I-006: Blood Pressure as the standard FHIR BP panel pattern —
+    // ONE Observation with LOINC 85354-9 ("Blood pressure panel with all
+    // children optional") carrying systolic (8480-6) and diastolic
+    // (8462-4) components. The old shape emitted two disconnected
+    // standalone Observations, which the FHIR validator flags (5
+    // bp-profile errors) and which WHO-IG-style consumers do not expect.
     if (vitals.bloodPressure) {
       const [systolic, diastolic] = vitals.bloodPressure.split('/').map(v => parseInt(v.trim(), 10));
-      
+
+      const bpComponents: fhir.Observation['component'] = [];
       if (!isNaN(systolic)) {
-        observations.push({
-          resourceType: 'Observation',
-          id: `${vitals.id}-systolic`,
-          status: 'final',
-          category: [{
-            coding: [{
-              system: 'http://terminology.hl7.org/CodeSystem/observation-category',
-              code: 'vital-signs',
-              display: 'Vital Signs',
-            }],
-          }],
+        bpComponents.push({
           code: {
             coding: [{
               system: 'http://loinc.org',
@@ -35,26 +31,39 @@ export class ObservationMapper {
             }],
             text: 'Systolic blood pressure',
           },
-          subject: {
-            reference: `Patient/${vitals.patientId}`,
-          },
-          effectiveDateTime: vitals.recordedAt.toISOString(),
           valueQuantity: {
             value: systolic,
             unit: 'mmHg',
             system: 'http://unitsofmeasure.org',
             code: 'mm[Hg]',
           },
-          performer: vitals.recordedBy ? [{
-            reference: `Practitioner/${vitals.recordedBy}`,
-          }] : undefined,
+        });
+      }
+      if (!isNaN(diastolic)) {
+        bpComponents.push({
+          code: {
+            coding: [{
+              system: 'http://loinc.org',
+              code: '8462-4',
+              display: 'Diastolic blood pressure',
+            }],
+            text: 'Diastolic blood pressure',
+          },
+          valueQuantity: {
+            value: diastolic,
+            unit: 'mmHg',
+            system: 'http://unitsofmeasure.org',
+            code: 'mm[Hg]',
+          },
         });
       }
 
-      if (!isNaN(diastolic)) {
+      // Fail closed on unparseable BP: emit nothing rather than a
+      // component-less panel (validates, but carries no clinical content).
+      if (bpComponents.length > 0) {
         observations.push({
           resourceType: 'Observation',
-          id: `${vitals.id}-diastolic`,
+          id: `${vitals.id}-bp-panel`,
           status: 'final',
           category: [{
             coding: [{
@@ -66,21 +75,16 @@ export class ObservationMapper {
           code: {
             coding: [{
               system: 'http://loinc.org',
-              code: '8462-4',
-              display: 'Diastolic blood pressure',
+              code: '85354-9',
+              display: 'Blood pressure panel with all children optional',
             }],
-            text: 'Diastolic blood pressure',
+            text: 'Blood pressure panel',
           },
           subject: {
             reference: `Patient/${vitals.patientId}`,
           },
           effectiveDateTime: vitals.recordedAt.toISOString(),
-          valueQuantity: {
-            value: diastolic,
-            unit: 'mmHg',
-            system: 'http://unitsofmeasure.org',
-            code: 'mm[Hg]',
-          },
+          component: bpComponents,
           performer: vitals.recordedBy ? [{
             reference: `Practitioner/${vitals.recordedBy}`,
           }] : undefined,

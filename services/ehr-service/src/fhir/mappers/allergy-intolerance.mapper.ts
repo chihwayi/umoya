@@ -10,10 +10,14 @@ export class AllergyIntoleranceMapper {
    * Convert Allergy entity to FHIR AllergyIntolerance resource
    */
   static toFhir(allergy: Allergy, tenantId?: string): fhir.AllergyIntolerance {
-    // Map severity to criticality
+    // R7 / I-003: criticality is FHIR's coarse 3-level harm estimate
+    // (low|high|unable-to-assess) — it CANNOT carry our 3-level severity
+    // losslessly. The exact severity always travels in reaction.severity
+    // (mild|moderate|severe, written below); criticality maps to the safe
+    // side (moderate harm potential -> 'high', never understated as low).
     const criticalityMap: Record<string, 'low' | 'high' | 'unable-to-assess'> = {
       mild: 'low',
-      moderate: 'low',
+      moderate: 'high',
       severe: 'high',
     };
 
@@ -42,6 +46,14 @@ export class AllergyIntoleranceMapper {
     const fhirAllergy: fhir.AllergyIntolerance = {
       resourceType: 'AllergyIntolerance',
       id: allergy.id,
+      // R7 / I-003: the exact entity severity travels here so the round
+      // trip is lossless even when no reaction is recorded (in which case
+      // reaction.severity — the preferred standard slot — is absent and
+      // the coarse criticality alone could not restore it).
+      extension: allergy.severity ? [{
+        url: 'http://umoya.health/fhir/StructureDefinition/original-severity',
+        valueString: String(allergy.severity).toLowerCase(),
+      }] : undefined,
       clinicalStatus: {
         coding: [
           {
@@ -167,8 +179,19 @@ export class AllergyIntoleranceMapper {
     const reactionSnomedCode = reactionSnomedCoding?.code;
     const reactionSnomedTerm = reactionSnomedCoding?.display;
 
-    // Extract severity
-    const severity = fhirAllergy.criticality || fhirAllergy.reaction?.[0]?.severity;
+    // R7 / I-003: prefer the EXACT original-severity extension written
+    // by toFhir, then the standard reaction.severity — the old code read
+    // the coarse criticality FIRST, so our own 'moderate' export
+    // (criticality 'low' under the old map) came back as 'mild',
+    // silently downgrading a documented level. Criticality-only foreign
+    // resources map to the safe side (high -> severe: assume worst when
+    // precision is unavailable).
+    const originalSeverityExt = (fhirAllergy as any)?.extension?.find(
+      (e: any) => e?.url === 'http://umoya.health/fhir/StructureDefinition/original-severity',
+    );
+    const severity = originalSeverityExt?.valueString
+      || fhirAllergy.reaction?.[0]?.severity
+      || fhirAllergy.criticality;
     const severityMap: Record<string, 'mild' | 'moderate' | 'severe'> = {
       mild: 'mild',
       moderate: 'moderate',
