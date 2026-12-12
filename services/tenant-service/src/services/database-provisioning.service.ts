@@ -2851,6 +2851,17 @@ export class DatabaseProvisioningService {
         statements: () => this.getR5RenalUnitsStatements(),
       },
       {
+        id: 'r7_fhir_inbound_idempotency',
+        label: 'R7 FHIR inbound — idempotency ledger with real unique constraint',
+        version: '2026.12.12',
+        description:
+          'R7 / I-004: fhir_inbound_keys ledger with UNIQUE ' +
+          '(source_system, resource_type, source_key) so the inbound ' +
+          'ON CONFLICT DO NOTHING genuinely fires; resubmissions dedup ' +
+          'instead of duplicating vitals/problems/prescriptions',
+        statements: () => this.getR7FhirInboundIdempotencyStatements(),
+      },
+      {
         id: 'tenant_entity_alignment',
         label: 'Tenant Entity Alignment',
         version: TENANT_ENTITY_ALIGNMENT_BUNDLE_VERSION,
@@ -23171,6 +23182,21 @@ RECOMMENDATIONS:
    * column already holds the value; serumCreatinine-only rows are left
    * unitless (NULL) rather than guessed.
    */
+  private getR7FhirInboundIdempotencyStatements(): string[] {
+    return [
+      `CREATE TABLE IF NOT EXISTS fhir_inbound_keys (
+        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        source_system TEXT NOT NULL,
+        resource_type TEXT NOT NULL,
+        source_key TEXT NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        UNIQUE (source_system, resource_type, source_key)
+      )`,
+      `CREATE INDEX IF NOT EXISTS idx_fhir_inbound_keys_lookup
+       ON fhir_inbound_keys (source_system, resource_type, source_key)`,
+    ];
+  }
+
   private getR5RenalUnitsStatements(): string[] {
     return [
       `ALTER TABLE IF EXISTS ckd_assessments ADD COLUMN IF NOT EXISTS creatinine_unit TEXT`,
