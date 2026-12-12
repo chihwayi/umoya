@@ -92,4 +92,36 @@ describe('R7 I-005 HL7v2 framing + PID + ACK', () => {
     await svc.processAdtMessage(adtA01().split('\r').join('\r\n'), tenantDb as any);
     expect(saved[0].firstName).toBe('JOHN');
   });
+
+  // R7 / I-013 (lab leg): a matched ORU flows order -> results with NO
+  // human typing — the result lands on the order, ACK returned. Only
+  // UNMATCHED orders still need the manual linkResultToPatient step.
+  it('auto-links a matched ORU to its order with no rekeying', async () => {
+    const svc = new Hl7Service();
+    const store: Record<string, any> = {
+      'ORD-1': { id: 'lab-1', orderNumber: 'ORD-1', patientId: 'p-1', results: null, status: 'ordered' },
+    };
+    const tenantDb: any = {
+      getRepository: (entity: any) => ({
+        findOne: async (q: any) => store[q?.where?.orderNumber] ?? null,
+        create: (x: any) => x,
+        save: async (x: any) => {
+          store[x.orderNumber] = x;
+          return x;
+        },
+      }),
+    };
+    const oru = [
+      'MSH|^~\\&|LIS|LAB|UMOYA|CLINIC|20260102120000||ORU^R01^ORU_R01|MSG00009|P|2.5',
+      'PID|1||PAT123^^^UMOYA^MR||DOE^JOHN||19800101|M',
+      'OBR|1|ORD-1||CBC^Complete Blood Count',
+      'OBX|1|NM|HB^Haemoglobin||13.2|g/dL|12-16|N|||F',
+    ].join('\r');
+    const res = await svc.processOruMessage(oru, tenantDb);
+    expect(res.status).toBe('processed');
+    expect(res.resultsCount).toBe(1);
+    expect(store['ORD-1'].results[0].testCode).toBe('HB');
+    expect(store['ORD-1'].results[0].value).toBe('13.2');
+    expect((res as any).ack).toContain('MSA|AA|MSG00009');
+  });
 });
