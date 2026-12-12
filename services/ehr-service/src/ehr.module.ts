@@ -232,6 +232,7 @@ import { DentalService } from './services/dental.service';
 import { AncService } from './services/anc.service';
 import { WebAuthnService } from './services/webauthn.service';
 import { ConsentRecordsService } from './services/consent-records.service';
+import { ConsentEnforcementService } from './services/consent-enforcement.service';
 import { TeleconsultBridgeService } from './services/teleconsult-bridge.service';
 import { WebAuthnController } from './controllers/webauthn.controller';
 import { ConsentRecordsController } from './controllers/consent-records.controller';
@@ -447,6 +448,7 @@ import { CounsellorSessionsService } from './services/counsellor-sessions.servic
 import { EmpowermentService } from './services/empowerment.service';
 import { SupportGroupsService } from './services/support-groups.service';
 import { TrainingService } from './services/training.service';
+import { HivCascadeService } from './services/hiv-cascade.service';
 import { CascadeMetricsService } from './services/cascade-metrics.service';
 import { RetentionService } from './services/retention.service';
 import { CohortBuilderService } from './services/cohort-builder.service';
@@ -1055,6 +1057,7 @@ if (!jwtSecret || jwtSecret.trim().length === 0) {
     EmpowermentService,
     SupportGroupsService,
     TrainingService,
+    HivCascadeService,
     CascadeMetricsService,
     RetentionService,
     CohortBuilderService,
@@ -1245,6 +1248,7 @@ if (!jwtSecret || jwtSecret.trim().length === 0) {
     CrossFacilityStockService,
     WebAuthnService,
     ConsentRecordsService,
+    ConsentEnforcementService,
     TeleconsultBridgeService,
     DentalService,
     AncService,
