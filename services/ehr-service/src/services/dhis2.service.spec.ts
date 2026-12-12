@@ -142,6 +142,12 @@ describe('Dhis2Service', () => {
         if (sql.includes('SELECT dhis2_tei_id')) {
           return Promise.resolve([{ dhis2_tei_id: 'TEI_789' }]);
         }
+        // R7 / I-018: single-patient tracker pushes require data-sharing
+        // consent. This test owns the TEI-mapping behaviour, not the gate
+        // (r7-dhis2 pins the denial path), so the mock grants consent.
+        if (sql.includes('patient_consent_records')) {
+          return Promise.resolve([{ cnt: 1 }]);
+        }
         return Promise.resolve([]);
       }),
     } as unknown as DataSource;
