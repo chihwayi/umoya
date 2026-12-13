@@ -144,6 +144,105 @@ export interface PromptAuditLogEntry {
 export class HipaaAuditService {
   private readonly logger = new Logger(HipaaAuditService.name);
   private readonly ensuredSchema = new WeakSet<DataSource>();
+  // R8 / S-007: rolling window of audit-write failure timestamps for the
+  // failure-rate alert. In-memory per instance (same property as the
+  // express limiters); the dead-letter TABLE is the durable record.
+  private readonly failureTimestamps: number[] = [];
+  private lastRateAlertAt = 0;
+
+  /** Circular-safe JSON for hostile metadata — never throws. */
+  private safeJson(value: any): string | null {
+    if (value === undefined || value === null) return null;
+    try {
+      return JSON.stringify(value);
+    } catch {
+      try {
+        return JSON.stringify(value, (_k, v) => (typeof v === 'object' && v !== null ? '[object]' : v));
+      } catch {
+        return '"[unserializable]"';
+      }
+    }
+  }
+
+  /**
+   * R8 / S-007: durable dead-letter write for failed audit events. Every
+   * identifier lands as RAW TEXT (no UUID casts, no FKs) so hostile or
+   * malformed input is preserved instead of causing a second failure.
+   * Never throws — the last resort is a logger.error, never a lost event
+   * with no trace. Dead-letter rows are audit-trail family (same
+   * append-only retention ruling as hipaa_audit_logs — see
+   * remediation/DECISIONS_NEEDED.md R7 erasure design, store #2).
+   */
+  async writeDeadLetter(
+    tenantDb: DataSource,
+    fields: {
+      userId?: string | null;
+      userName?: string | null;
+      userRole?: string | null;
+      action?: string;
+      resourceType?: string | null;
+      resourceId?: string | null;
+      patientId?: string | null;
+      ipAddress?: string | null;
+      userAgent?: string | null;
+      sessionId?: string | null;
+      outcome?: string | null;
+      reason: string;
+      errorDetail?: string | null;
+      snapshot?: any;
+    },
+  ): Promise<void> {
+    try {
+      await tenantDb.query(
+        `INSERT INTO audit_dead_letter (
+          user_id_raw, user_name_raw, user_role_raw, action, resource_type,
+          resource_id_raw, patient_id_raw, ip_address_raw, user_agent_raw,
+          session_id_raw, outcome, reason, error_detail, snapshot
+        ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14::jsonb)`,
+        [
+          fields.userId ?? null,
+          fields.userName ?? null,
+          fields.userRole ?? null,
+          fields.action ?? 'unknown',
+          fields.resourceType ?? null,
+          fields.resourceId ?? null,
+          fields.patientId ?? null,
+          fields.ipAddress ?? null,
+          (fields.userAgent ?? null) ? String(fields.userAgent).slice(0, 2000) : null,
+          fields.sessionId ?? null,
+          fields.outcome ?? null,
+          fields.reason,
+          fields.errorDetail ?? null,
+          this.safeJson(fields.snapshot ?? null),
+        ],
+      );
+    } catch (deadError: any) {
+      // Last resort: the database itself is unreachable. Loud, never silent.
+      this.logger.error(
+        `AUDIT DEAD-LETTER WRITE FAILED (audit event + dead letter both lost): ${deadError?.message}`,
+      );
+    }
+  }
+
+  /**
+   * R8 / S-007: alert on audit-write failure RATE (not just single
+   * failures). ≥5 failures in 10 minutes → error-level alert, at most one
+   * alert per 10 minutes so a sustained outage pages once, not per event.
+   */
+  private recordFailureAlert(reason: string): void {
+    const now = Date.now();
+    this.failureTimestamps.push(now);
+    while (this.failureTimestamps.length && now - this.failureTimestamps[0] > 10 * 60 * 1000) {
+      this.failureTimestamps.shift();
+    }
+    if (this.failureTimestamps.length >= 5 && now - this.lastRateAlertAt > 10 * 60 * 1000) {
+      this.lastRateAlertAt = now;
+      this.logger.error(
+        `AUDIT_WRITE_FAILURE_RATE: ${this.failureTimestamps.length} audit writes failed in the last 10 minutes (latest: ${reason}). ` +
+        `Check audit_dead_letter — forensic visibility is degraded until this clears.`,
+      );
+    }
+  }
 
   private async ensureAdvancedAuditSchema(tenantDb: DataSource): Promise<void> {
     if (this.ensuredSchema.has(tenantDb)) {
@@ -261,7 +360,18 @@ export class HipaaAuditService {
         // For patient portal users, we track via patient_id instead of user_id
         // So we can still log if there's a patient_id
         if (!entry.patientId) {
-          return; // Skip if no patient_id either
+          // R8 / S-007: was a bare `return` — indistinguishable from
+          // "nothing happened". Dead-letter the attempt instead.
+          await this.writeDeadLetter(tenantDb, {
+            userId: entry.userId, userName: entry.userName, userRole: entry.userRole,
+            action: entry.action, resourceType: entry.resourceType, resourceId: entry.resourceId,
+            patientId: entry.patientId, ipAddress: entry.ipAddress, userAgent: entry.userAgent,
+            sessionId: entry.sessionId, outcome: entry.outcome,
+            reason: 'anonymous-principal-without-patient',
+            snapshot: { metadata: entry.metadata },
+          });
+          this.recordFailureAlert('anonymous-principal-without-patient');
+          return;
         }
         // Continue to log with NULL user_id for patient portal access
       }
@@ -275,7 +385,17 @@ export class HipaaAuditService {
         // Patient portal/non-user principal access still needs PHI audit coverage.
         normalizedUserId = null;
       } else {
-        this.logger.debug(`Skipping audit log for non-UUID user without patient context: ${entry.userId}`);
+        // R8 / S-007: was debug-log + silent return. Dead-letter it — a
+        // non-UUID caller touching PHI paths is exactly what forensics needs.
+        await this.writeDeadLetter(tenantDb, {
+          userId: entry.userId, userName: entry.userName, userRole: entry.userRole,
+          action: entry.action, resourceType: entry.resourceType, resourceId: entry.resourceId,
+          patientId: entry.patientId, ipAddress: entry.ipAddress, userAgent: entry.userAgent,
+          sessionId: entry.sessionId, outcome: entry.outcome,
+          reason: 'non-uuid-principal-without-patient',
+          snapshot: { metadata: entry.metadata },
+        });
+        this.recordFailureAlert('non-uuid-principal-without-patient');
         return;
       }
 
@@ -314,10 +434,12 @@ export class HipaaAuditService {
           entry.sessionId || null,
           entry.outcome,
           entry.reason || null,
-          entry.dataAccessed ? JSON.stringify(entry.dataAccessed) : null,
-          entry.oldValues ? JSON.stringify(entry.oldValues) : null,
-          entry.newValues ? JSON.stringify(entry.newValues) : null,
-          entry.metadata ? JSON.stringify(entry.metadata) : null,
+          // R8 / S-007: circular-safe — hostile metadata must not break the
+          // insert (a throw here used to lose the event to a mere error log).
+          this.safeJson(entry.dataAccessed),
+          this.safeJson(entry.oldValues),
+          this.safeJson(entry.newValues),
+          this.safeJson(entry.metadata),
           entry.riskLevel || 'low',
           entry.timestamp || new Date(),
           eventType,
@@ -325,15 +447,26 @@ export class HipaaAuditService {
           dataClassification,
           requestId,
           ipAddressHash,
-          changesDelta ? JSON.stringify(changesDelta) : null,
+          this.safeJson(changesDelta),
         ],
       );
 
       await this.upsertAuditIntegrityForDate(tenantDb, entry.timestamp || new Date(), normalizedUserId);
     } catch (error: any) {
-      // Never fail the main operation due to audit logging failure
-      // But log the error for investigation
-      this.logger.error(`Failed to log audit event: ${error.message}`, error.stack);
+      // Never fail the main operation due to audit logging failure — but
+      // the failure itself is now DURABLE (dead letter with raw identifiers)
+      // plus a failure-rate alert, never just an error log.
+      await this.writeDeadLetter(tenantDb, {
+        userId: entry.userId, userName: entry.userName, userRole: entry.userRole,
+        action: entry.action, resourceType: entry.resourceType, resourceId: entry.resourceId,
+        patientId: entry.patientId, ipAddress: entry.ipAddress, userAgent: entry.userAgent,
+        sessionId: entry.sessionId, outcome: entry.outcome,
+        reason: 'audit-insert-failure',
+        errorDetail: String(error?.message || error).slice(0, 2000),
+        snapshot: { metadata: entry.metadata, dataAccessed: entry.dataAccessed },
+      });
+      this.recordFailureAlert(error?.message || 'audit-insert-failure');
+      this.logger.error(`Failed to log audit event (dead-lettered): ${error?.message}`, error?.stack);
     }
   }
 

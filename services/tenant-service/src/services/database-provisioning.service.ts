@@ -2872,6 +2872,17 @@ export class DatabaseProvisioningService {
         statements: () => this.getR7MpiTrigramStatements(),
       },
       {
+        id: 'r8_audit_dead_letter',
+        label: 'R8 audit dead letter — durable table for failed audit writes',
+        version: '2026.12.13',
+        description:
+          'R8 / S-007: audit_dead_letter with all-raw TEXT identifiers ' +
+          '(no UUID casts, no FKs) so failed/hostile audit events land ' +
+          'durably instead of vanishing. Audit-trail family: same ' +
+          'append-only retention ruling as hipaa_audit_logs.',
+        statements: () => this.getR8AuditDeadLetterStatements(),
+      },
+      {
         id: 'tenant_entity_alignment',
         label: 'Tenant Entity Alignment',
         version: TENANT_ENTITY_ALIGNMENT_BUNDLE_VERSION,
@@ -23192,6 +23203,31 @@ RECOMMENDATIONS:
    * column already holds the value; serumCreatinine-only rows are left
    * unitless (NULL) rather than guessed.
    */
+  private getR8AuditDeadLetterStatements(): string[] {
+    return [
+      `CREATE TABLE IF NOT EXISTS audit_dead_letter (
+        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        user_id_raw TEXT,
+        user_name_raw TEXT,
+        user_role_raw TEXT,
+        action TEXT NOT NULL,
+        resource_type TEXT,
+        resource_id_raw TEXT,
+        patient_id_raw TEXT,
+        ip_address_raw TEXT,
+        user_agent_raw TEXT,
+        session_id_raw TEXT,
+        outcome TEXT,
+        reason TEXT NOT NULL,
+        error_detail TEXT,
+        snapshot JSONB
+      )`,
+      `CREATE INDEX IF NOT EXISTS idx_audit_dead_letter_created ON audit_dead_letter (created_at DESC)`,
+      `CREATE INDEX IF NOT EXISTS idx_audit_dead_letter_reason ON audit_dead_letter (reason)`,
+    ];
+  }
+
   private getR7MpiTrigramStatements(): string[] {
     return [
       `CREATE EXTENSION IF NOT EXISTS pg_trgm`,
