@@ -8,6 +8,7 @@ import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { EhrModule } from './ehr.module';
+import { rateLimitKey } from './security/rate-limit-key';
 import { HipaaAuditInterceptor } from './interceptors/hipaa-audit.interceptor';
 import { AllExceptionsFilter } from './filters/http-exception.filter';
 import { config as envConfig } from '@umoya/config';
@@ -124,8 +125,12 @@ async function bootstrap() {
   });
 
   // Brute-force protection: tight limit on auth endpoints, looser general
-  // limit on everything else under /api. Keyed on IP; a reverse proxy in
-  // front of this service is expected to forward the real client IP.
+  // limit on everything else under /api. R8 / REL-001 + REL-002: ONE
+  // keying strategy (rateLimitKey) — authenticated callers key on
+  // user+tenant; anonymous callers on the validated client IP (known-proxy
+  // XFF only, else the socket peer), so a rotated X-Forwarded-For cannot
+  // mint fresh buckets. Login additionally carries a per-account throttle
+  // inside AuthService.login (IP-independent).
   //
   // message is shaped as { message } — both the web and mobile login screens
   // parse errors as err.response.data.message, and express-rate-limit's
@@ -141,6 +146,7 @@ async function bootstrap() {
       standardHeaders: true,
       legacyHeaders: false,
       message: { message: 'Too many login attempts. Please wait a few minutes and try again.' },
+      keyGenerator: (req) => rateLimitKey(req),
     }),
   );
   app.use(
@@ -151,6 +157,7 @@ async function bootstrap() {
       standardHeaders: true,
       legacyHeaders: false,
       message: { message: 'Too many requests. Please slow down and try again shortly.' },
+      keyGenerator: (req) => rateLimitKey(req),
     }),
   );
 

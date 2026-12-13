@@ -1,4 +1,4 @@
-import { Injectable, UnauthorizedException, ForbiddenException, BadRequestException } from '@nestjs/common';
+import { Injectable, UnauthorizedException, ForbiddenException, BadRequestException, ServiceUnavailableException, Optional } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { DataSource } from 'typeorm';
 import * as bcrypt from 'bcrypt';
@@ -6,6 +6,7 @@ import { authenticator } from 'otplib';
 import { randomUUID } from 'crypto';
 import { User } from '../entities/user.entity';
 import { LoginDto } from '../dto/auth.dto';
+import { LoginThrottleService } from '../security/rate-limit-key';
 
 interface TenantSecurityPolicy {
   mfaRequired?: boolean;
@@ -14,7 +15,31 @@ interface TenantSecurityPolicy {
 
 @Injectable()
 export class AuthService {
-  constructor(private jwtService: JwtService) {}
+  constructor(
+    private jwtService: JwtService,
+    // R8 / REL-002: per-account throttle. @Optional + stateless fallback
+    // so no configuration runs without it.
+    @Optional() private readonly loginThrottle?: LoginThrottleService,
+  ) {}
+
+  private throttle(): LoginThrottleService {
+    return this.loginThrottle ?? new LoginThrottleService();
+  }
+
+  /**
+   * R8 / FX-021 MFA: fail closed when the tenant security policy cannot
+   * be loaded. The old default (`tenantPolicy = {}`) made
+   * `mfaVerified = !undefined = true` — a missing policy silently
+   * skipped MFA for every user of that tenant.
+   */
+  private requirePolicy(tenantPolicy?: TenantSecurityPolicy): TenantSecurityPolicy {
+    if (!tenantPolicy || typeof tenantPolicy.mfaRequired !== 'boolean') {
+      throw new ServiceUnavailableException(
+        'Tenant security policy unavailable — login denied until the policy loads',
+      );
+    }
+    return tenantPolicy;
+  }
 
   // passwordHash/twoFactorSecret are select:false on the User entity (they
   // must never leak into the dozens of unrelated API responses User gets
@@ -33,8 +58,14 @@ export class AuthService {
     tenantId: string,
     ipAddress: string,
     userAgent: string,
-    tenantPolicy: TenantSecurityPolicy = {},
+    tenantPolicy?: TenantSecurityPolicy,
   ) {
+    // R8 / REL-002: per-account throttle FIRST — independent of IP, so a
+    // rotated X-Forwarded-For cannot bypass it. Locked accounts get 429.
+    this.throttle().checkAllowed(tenantId, loginDto.email);
+    // R8 / FX-021 MFA: a missing policy used to default mfaVerified=true
+    // (fail open). Deny the login until the policy loads.
+    const policy = this.requirePolicy(tenantPolicy);
     const userRepository = tenantDb.getRepository(User);
 
     const user = await this.userWithSecrets(tenantDb)
@@ -42,19 +73,24 @@ export class AuthService {
       .getOne();
 
     if (!user) {
+      this.throttle().recordFailure(tenantId, loginDto.email);
       throw new UnauthorizedException('Invalid credentials');
     }
 
     if (!user.isActive) {
+      this.throttle().recordFailure(tenantId, loginDto.email);
       throw new ForbiddenException('Account is not active');
     }
 
     // Check password
     const isPasswordValid = await bcrypt.compare(loginDto.password, user.passwordHash);
-    
+
     if (!isPasswordValid) {
+      this.throttle().recordFailure(tenantId, loginDto.email);
       throw new UnauthorizedException('Invalid credentials');
     }
+
+    this.throttle().recordSuccess(tenantId, loginDto.email);
 
     // If 2FA enabled, return temp token for TOTP step
     if (user.twoFactorEnabled) {
@@ -77,7 +113,7 @@ export class AuthService {
     if (user.mustChangePassword) {
       return {
         token: this.jwtService.sign(
-          { sub: user.id, email: user.email, role: user.role, tenantId, temporary: true, mfaVerified: !tenantPolicy.mfaRequired },
+          { sub: user.id, email: user.email, role: user.role, tenantId, temporary: true, mfaVerified: !policy.mfaRequired },
           { expiresIn: '15m' }
         ),
         mustChangePassword: true,
@@ -92,15 +128,15 @@ export class AuthService {
       };
     }
 
-    const mfaVerified = !tenantPolicy.mfaRequired;
-    const token = await this.issueStaffJwt(user, tenantDb, tenantId, mfaVerified, tenantPolicy, ipAddress, userAgent);
+    const mfaVerified = !policy.mfaRequired;
+    const token = await this.issueStaffJwt(user, tenantDb, tenantId, mfaVerified, policy, ipAddress, userAgent);
 
     return {
       token,
-      mfaRequired: Boolean(tenantPolicy.mfaRequired),
+      mfaRequired: Boolean(policy.mfaRequired),
       mfaVerified,
-      mfaSetupRequired: Boolean(tenantPolicy.mfaRequired && !user.twoFactorEnabled),
-      sessionTimeoutMinutes: Number(tenantPolicy.sessionTimeoutMinutes || 60),
+      mfaSetupRequired: Boolean(policy.mfaRequired && !user.twoFactorEnabled),
+      sessionTimeoutMinutes: Number(policy.sessionTimeoutMinutes || 60),
       mustChangePassword: false,
       user: {
         id: user.id,

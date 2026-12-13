@@ -342,6 +342,7 @@ import { MonthlyReportBundleService } from './services/monthly-report-bundle.ser
 
 // Services
 import { AuthService } from './services/auth.service';
+import { LoginThrottleService } from './security/rate-limit-key';
 import { PatientService } from './services/patient.service';
 import { PatientHistoryService } from './services/patient-history.service';
 import { AppointmentService } from './services/appointment.service';
@@ -1002,6 +1003,7 @@ if (!jwtSecret || jwtSecret.trim().length === 0) {
     McazComplianceService,
     EdiSerializerService,
     AuthService,
+    LoginThrottleService,
     PatientService,
     PatientHistoryService,
     AppointmentService,
