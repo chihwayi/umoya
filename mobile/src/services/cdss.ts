@@ -9,6 +9,9 @@
  */
 
 import { api } from './api';
+import { SecureLocalStorage } from './secureLocalStorage';
+import { INTERACTION_KB_VERSION } from './compactInteractionKb';
+import { evaluateOfflineInteractions } from './offlineInteractionCheck';
 
 // ─── Result types ─────────────────────────────────────────────────────────────
 
@@ -18,12 +21,46 @@ export interface DrugInteraction {
   severity: 'major' | 'moderate' | 'minor';
   description: string;
   recommendation: string;
+  /** True when the source pair is a curated contraindication (R4 KB severities
+   * collapse to the mobile union; this flag preserves the distinction). */
+  contraindicated?: boolean;
 }
 
 export interface InteractionResult {
   interactions: DrugInteraction[];
   confidence: number;
   abstained: boolean;
+  // ── R8 / O-004 + O-007 offline-honesty flags ──────────────────────────
+  /** True when evaluated on-device from the compact KB (no network). */
+  offline?: boolean;
+  /** Bundle version the evaluation used (offline) or null when abstained. */
+  kbVersion?: string;
+  /** Some pairs fall outside KB coverage — checked with gaps, never clear. */
+  notChecked?: boolean;
+  notCheckedPairs?: string[];
+  /** Some names resolved to no ingredient concept — needs review, never clear. */
+  reviewRequired?: boolean;
+  /** The on-device bundle is older than the server KB — update the app. */
+  staleKb?: boolean;
+}
+
+/**
+ * R8 / O-004 — the ONE mapping from a check result to what the UI may say.
+ * Abstained (offline / service error) and verified-clear (checked, nothing
+ * found) are DISTINCT states: the old screen conflated both into a single
+ * "could not be retrieved" message, so a real clear could never be shown
+ * and an unchecked state could never be told apart from a clear one.
+ */
+export type InteractionCheckState = 'could-not-check' | 'clear' | 'hits' | 'partial';
+
+export function describeInteractionCheck(r: InteractionResult): {
+  state: InteractionCheckState;
+} {
+  if (r.abstained) return { state: 'could-not-check' };
+  if (r.interactions.length > 0) return { state: 'hits' };
+  // Checked and empty — but only a clear when nothing is unverified.
+  if (r.notChecked || r.reviewRequired) return { state: 'partial' };
+  return { state: 'clear' };
 }
 
 export interface HerbDrugInteraction {
@@ -199,19 +236,107 @@ const ABSTAINED_SAFETY: SafetyEvalResult = {
   sepsis_screen_positive: false, syndrome_alerts: [],
 };
 
+// ─── R8 / O-007 on-device KB handshake ──────────────────────────────────────
+
+const SERVER_KB_KEY = 'interaction_kb_server';
+const HANDSHAKE_TTL_MS = 24 * 60 * 60 * 1000;
+
+function isNetworkError(err: unknown): boolean {
+  const e = err as { response?: unknown; code?: string; message?: string };
+  return (
+    !e?.response &&
+    (e?.code === 'ERR_NETWORK' || e?.code === 'ECONNABORTED' || e?.message === 'Network Error')
+  );
+}
+
+interface ServerKbRecord {
+  version: string;
+  at: number;
+}
+
+async function loadServerKbRecord(): Promise<ServerKbRecord | null> {
+  try {
+    const raw = await SecureLocalStorage.getItem(SERVER_KB_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as ServerKbRecord;
+    if (typeof parsed.version !== 'string' || typeof parsed.at !== 'number') return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Remember the server's KB version so an offline fallback can tell a
+ * current bundle from a stale one. Refreshed at most once a day; failures
+ * are swallowed (a missed handshake must never break an online check).
+ */
+async function refreshKbHandshake(): Promise<void> {
+  try {
+    const stored = await loadServerKbRecord();
+    if (stored && Date.now() - stored.at < HANDSHAKE_TTL_MS) return;
+    const res = await api.get<{ version: string }>('/cdss/kb-version');
+    const version = res.data?.version;
+    if (typeof version === 'string' && version) {
+      await SecureLocalStorage.setItem(SERVER_KB_KEY, JSON.stringify({ version, at: Date.now() }));
+    }
+  } catch {
+    // Handshake is advisory — the online result stands on its own.
+  }
+}
+
+/**
+ * Offline fallback: evaluate the compact on-device KB. A bundle older than
+ * the last-seen server KB abstains with staleKb (fail closed on drift);
+ * uncovered/unresolvable pairs ride along as flags so the UI can say
+ * "checked with gaps" instead of an all-clear.
+ */
+async function checkInteractionsOffline(drugs: string[]): Promise<InteractionResult> {
+  const stored = await loadServerKbRecord();
+  if (stored && stored.version !== INTERACTION_KB_VERSION) {
+    return { ...ABSTAINED_INTERACTION, kbVersion: INTERACTION_KB_VERSION, staleKb: true };
+  }
+  const verdict = evaluateOfflineInteractions(drugs);
+  return {
+    interactions: verdict.hits.map((h) => ({
+      drug1: h.matchedPair[0],
+      drug2: h.matchedPair[1],
+      severity: 'major' as const,
+      description: `${h.a} + ${h.b} (${h.classes.join(', ')})`,
+      recommendation: h.management,
+      contraindicated: h.severity === 'contraindicated' ? true : undefined,
+    })),
+    // Deterministic table lookup, not a model confidence — the offline label
+    // in the UI carries the honesty load, not this number.
+    confidence: 1,
+    abstained: false,
+    offline: true,
+    kbVersion: verdict.kbVersion,
+    notChecked: verdict.notChecked || undefined,
+    notCheckedPairs: verdict.uncheckedPairs.map(([a, b]) => `${a} + ${b}`),
+    reviewRequired: verdict.reviewRequired || undefined,
+  };
+}
+
 // ─── CdssService ──────────────────────────────────────────────────────────────
 
 export const CdssService = {
   /**
    * Drug-drug interaction check.
-   * POST /cdss/drug-interactions
+   * POST /cdss/drug-interactions; on network failure evaluates the compact
+   * on-device KB (R8 / O-007) and labels the result offline. Non-network
+   * failures (the server explicitly failed) abstain — a server error is not
+   * an offline evaluation.
    */
   async checkInteractions(drugs: string[]): Promise<InteractionResult> {
     try {
       const res = await api.post<InteractionResult>('/cdss/drug-interactions', { drugs });
-      return res.data ?? ABSTAINED_INTERACTION;
-    } catch {
-      return ABSTAINED_INTERACTION;
+      const data = res.data ?? ABSTAINED_INTERACTION;
+      if (!data.abstained) await refreshKbHandshake();
+      return data;
+    } catch (err) {
+      if (!isNetworkError(err)) return ABSTAINED_INTERACTION;
+      return checkInteractionsOffline(drugs);
     }
   },
 

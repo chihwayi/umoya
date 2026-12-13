@@ -2,6 +2,7 @@ import { Controller, Post, Get, Body, Param, UseGuards, Request, Logger, UseInte
 import { Throttle } from '@nestjs/throttler';
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth, ApiSecurity, ApiConsumes, ApiBody } from '@nestjs/swagger';
 import { CdssService } from '../services/cdss.service';
+import { CURATED_KB_VERSION } from '../services/prescribing-safety';
 import { JwtAuthGuard } from '../guards/jwt-auth.guard';
 import { RequestWithTenant } from '../middleware/tenant.middleware';
 import { RolesGuard } from '../guards/roles.guard';
@@ -42,6 +43,17 @@ export class CdssController {
       req.tenantDb,
       req.tenantId
     );
+  }
+
+  @Get('kb-version')
+  @ApiOperation({ summary: 'Curated interaction KB version for the on-device handshake' })
+  @ApiResponse({ status: 200, description: 'Current curated KB version' })
+  getKbVersion() {
+    // R8 / O-007: the mobile compact-KB bundle stamps INTERACTION_KB_VERSION;
+    // the app compares it against this value (refreshed while online) and
+    // abstains from offline evaluation when its bundle is older — fail
+    // closed on KB drift rather than evaluating stale data.
+    return { version: CURATED_KB_VERSION };
   }
 
   @Post('diagnosis-assist')
