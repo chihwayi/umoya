@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { DataSource, DeepPartial } from 'typeorm';
 import { MedicalRecord } from '../entities/medical-record.entity';
+import { sanitizeFreeText } from '../security/sanitize';
 
 @Injectable()
 export class MedicalRecordService {
@@ -11,8 +12,12 @@ export class MedicalRecordService {
     const recordCount = await recordRepository.count();
     const recordNumber = `MR${String(recordCount + 1).padStart(8, '0')}`;
     
+    // R8 / S-006: sanitize the clinical free-text description at the write
+    // boundary — records render back to other clinicians. Structured
+    // fields (codes, dates, ids) pass through untouched.
     const record = recordRepository.create({
       ...createDto,
+      description: createDto?.description ? sanitizeFreeText(createDto.description) : createDto?.description,
       recordNumber,
       providerId,
       recordDate: new Date()

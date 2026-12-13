@@ -97,11 +97,25 @@ async function bootstrap() {
   // rate limiters below collapse ALL clients into one shared bucket — a
   // handful of login attempts from anyone exhausts the quota for everyone.
   app.getHttpAdapter().getInstance().set('trust proxy', 1);
+  // R8 / S-006: CSP is enforced here (was `false` — no header at all).
+  // Swagger UI needs inline scripts/styles, so 'unsafe-inline' is allowed
+  // for those two directives only; everything else is locked down
+  // (notably object-src 'none' against plugin XSS, frame-ancestors 'none'
+  // against clickjacking). Residual: removing 'unsafe-inline' requires
+  // serving Swagger behind a separate hashed-asset build — recorded, not
+  // silently assumed safe.
   app.use(helmet({
-    // Swagger UI (served from this same app) needs inline scripts/styles;
-    // a strict default-src would break it, so CSP is left to a reverse-proxy
-    // / CDN layer in production rather than half-configured here.
-    contentSecurityPolicy: false,
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'", "'unsafe-inline'"],
+        styleSrc: ["'self'", "'unsafe-inline'"],
+        imgSrc: ["'self'", 'data:'],
+        objectSrc: ["'none'"],
+        frameAncestors: ["'none'"],
+        baseUri: ["'self'"],
+      },
+    },
     crossOriginEmbedderPolicy: false,
   }));
   app.use(compression());
@@ -115,6 +129,13 @@ async function bootstrap() {
   if (corsOrigins.length === 0 && !isDevLikeEnv()) {
     throw new Error('CORS_ORIGINS must be set to an explicit allow-list in non-development environments.');
   }
+  // R8 / S-009 + F-002: log the EFFECTIVE resolved origins at boot so a
+  // misconfiguration (empty list, stray wildcard, wrong interpolation) is
+  // visible in the startup log instead of failing silently at runtime.
+  // eslint-disable-next-line no-console
+  console.log(
+    `[CORS] effective origins (${corsOrigins.length}): ${corsOrigins.length > 0 ? corsOrigins.join(', ') : '(open — dev only)'}`,
+  );
 
   app.enableCors({
     origin: corsOrigins.length > 0 ? corsOrigins : true,
