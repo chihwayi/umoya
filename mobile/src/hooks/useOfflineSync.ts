@@ -11,8 +11,12 @@ interface OfflineSyncState {
   /** R1/FX-003: items the server will never accept — shown to the clinician. */
   terminalCount: number;
   terminalItems: Array<{ id: string; label: string; terminalError?: string }>;
+  /** R8/O-006: writes refused past the backlog cap — the review queue. */
+  overflowCount: number;
+  overflowItems: Array<{ id: string; label: string; endpoint: string; bodySummary: string; attemptedAt: number }>;
   isSyncing: boolean;
   refreshCount: () => Promise<void>;
+  clearOverflowReview: () => Promise<void>;
   drainQueue: () => Promise<void>;
   setSyncing: (v: boolean) => void;
   setPending: (n: number) => void;
@@ -22,18 +26,35 @@ const useOfflineSyncStore = create<OfflineSyncState>((set, get) => ({
   pendingCount: 0,
   terminalCount: 0,
   terminalItems: [],
+  overflowCount: 0,
+  overflowItems: [],
   isSyncing: false,
   setSyncing: (v) => set({ isSyncing: v }),
   setPending: (n) => set({ pendingCount: n }),
   refreshCount: async () => {
-    const all = await OfflineQueue.loadAll();
+    const [all, overflow] = await Promise.all([
+      OfflineQueue.loadAll(),
+      OfflineQueue.loadOverflow(),
+    ]);
     set({
       pendingCount: all.filter((i) => !i.terminal).length,
       terminalCount: all.filter((i) => i.terminal).length,
       terminalItems: all
         .filter((i) => i.terminal)
         .map((i) => ({ id: i.id, label: i.label, terminalError: i.terminalError })),
+      overflowCount: overflow.length,
+      overflowItems: overflow.map((o) => ({
+        id: o.id,
+        label: o.label,
+        endpoint: o.endpoint,
+        bodySummary: o.bodySummary,
+        attemptedAt: o.attemptedAt,
+      })),
     });
+  },
+  clearOverflowReview: async () => {
+    await OfflineQueue.clearOverflow();
+    await get().refreshCount();
   },
   drainQueue: async () => {
     // real logic lives in hook so it can access auth state safely
@@ -139,6 +160,13 @@ export function useOfflineSync() {
     }
   }, [isOnline, jwt, refreshCount]);
 
-  return { pendingCount, isSyncing, refreshCount };
+  return {
+    pendingCount,
+    isSyncing,
+    refreshCount,
+    overflowCount: useOfflineSyncStore((s) => s.overflowCount),
+    overflowItems: useOfflineSyncStore((s) => s.overflowItems),
+    clearOverflowReview: useOfflineSyncStore((s) => s.clearOverflowReview),
+  };
 }
 

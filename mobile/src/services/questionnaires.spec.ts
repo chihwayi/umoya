@@ -8,7 +8,8 @@ jest.mock("./api", () => ({
 }));
 
 jest.mock("./offlineQueue", () => ({
-  OfflineQueue: { enqueue: jest.fn() },
+  // R8 / O-006: enqueue now reports its verdict — the default mock accepts.
+  OfflineQueue: { enqueue: jest.fn().mockResolvedValue({ accepted: true }) },
 }));
 
 describe("QuestionnairesService", () => {
@@ -31,5 +32,15 @@ describe("QuestionnairesService", () => {
     const res = await QuestionnairesService.submit("q1", { responses: [] });
     expect(res.queued).toBe(true);
     expect(OfflineQueue.enqueue).toHaveBeenCalled();
+  });
+
+  it("R8/O-006: submit reports overflowed (not queued) when the cap refuses", async () => {
+    const { api } = require("./api");
+    const { OfflineQueue } = require("./offlineQueue");
+    api.post.mockRejectedValueOnce({ code: "ERR_NETWORK" });
+    OfflineQueue.enqueue.mockResolvedValueOnce({ accepted: false, overflowId: "o-1" });
+    const res = await QuestionnairesService.submit("q1", { responses: [] });
+    expect(res.overflowed).toBe(true);
+    expect(res.queued).toBe(false);
   });
 });

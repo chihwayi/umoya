@@ -74,19 +74,24 @@ export const VitalsService = {
 
   record: async (
     dto: RecordVitalsDto,
-  ): Promise<{ success: boolean; vitals: ApiVital | null; cdssInsights: any; queued?: boolean }> => {
+  ): Promise<{ success: boolean; vitals: ApiVital | null; cdssInsights: any; queued?: boolean; overflowed?: boolean }> => {
     try {
       const res = await api.post<{ success: boolean; vitals: ApiVital; cdssInsights: any }>('/vitals', dto);
       return res.data;
     } catch (err) {
       if (isNetworkError(err)) {
         const firstName = (dto as any).patientFirstName ?? '';
-        await OfflineQueue.enqueue({
+        const result = await OfflineQueue.enqueue({
           endpoint: '/vitals',
           method: 'POST',
           body: dto,
           label: `Vitals${firstName ? ' – ' + firstName : ''} (patient ${dto.patientId.slice(0, 8)})`,
         });
+        // R8 / O-006: past the cap nothing was stored — say so, and point
+        // at the review badge instead of claiming "saved offline".
+        if (!result.accepted) {
+          return { success: false, vitals: null, cdssInsights: null, queued: false, overflowed: true };
+        }
         return { success: true, vitals: null, cdssInsights: null, queued: true };
       }
       throw err;
