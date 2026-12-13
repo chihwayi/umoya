@@ -1,6 +1,7 @@
 import { Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import { TenantService } from './tenant.service';
+import { HivCascadeService } from './hiv-cascade.service';
 
 export type CascadeStep = {
   label: string;
@@ -36,61 +37,53 @@ export class CascadeAnalyticsService {
   async getHivCascade(tenantId: string, period: { start: string; end: string }) {
     const db = await this.getDb(tenantId);
 
-    // Diagnosed PLHIV in system
-    const [{ diagnosed }] = await db.query(
-      `SELECT COUNT(DISTINCT hp.id)::int AS diagnosed
-         FROM hiv_care_enrollments hp
-        WHERE hp.art_start_date IS NOT NULL OR hp.enrollment_date IS NOT NULL`,
-    ).catch(() => [{ diagnosed: 0 }]);
+    // R7 / B-007 + I-012: delegate to the canonical cascade — the same
+    // computation the DHIS2 push consumes. This replaces three local
+    // inventions: a diagnosed count with NO exclusions at all, an on-ART
+    // count excluding only deceased/discontinued (transfers and LTFU were
+    // still counted), and a suppressed count from lab_results with no
+    // enrollment/ART gating whatsoever.
+    const canonical = new HivCascadeService();
+    const cascade = await canonical.computeCascade(db, { asOf: period.end }).catch(() => null);
+    const diagnosed = cascade?.diagnosedCount ?? 0;
+    const on_art = cascade?.onArtCount ?? 0;
+    const suppressed = cascade?.suppressedCount ?? 0;
 
-    // On ART (TX_CURR proxy)
-    const [{ on_art }] = await db.query(
-      `SELECT COUNT(DISTINCT e.patient_id)::int AS on_art
-         FROM hiv_care_enrollments e
-        WHERE e.art_start_date IS NOT NULL
-          AND e.art_start_date <= $1::date
-          AND (e.transfer_out_date IS NULL OR e.transfer_out_date > $1::date)
-          AND COALESCE(e.enrollment_status, 'active') NOT IN ('deceased', 'discontinued')`,
-      [period.end],
-    ).catch(() => [{ on_art: 0 }]);
+    // Estimated PLHIV is an EXTERNAL Spectrum/naomi model output, not an
+    // EHR computation. The old code fabricated it as diagnosed * 1.45
+    // ("rough 69% diagnosis rate proxy") — invented clinical content, now
+    // removed. First-95 is reported only when a real estimate is supplied.
+    const population: number | null = null;
+    const populationNote =
+      'Estimated PLHIV requires a Spectrum/naomi model estimate; not computed from EHR data. First-95 unavailable until supplied.';
 
-    // VL suppressed (<1000 copies/mL in last 12 months)
-    const [{ suppressed }] = await db.query(
-      `SELECT COUNT(DISTINCT lr.patient_id)::int AS suppressed
-         FROM lab_results lr
-        WHERE lr.test_type ILIKE '%viral%load%'
-          AND lr.result_value::numeric < 1000
-          AND lr.result_date >= $1::date - INTERVAL '12 months'
-          AND lr.result_date <= $1::date`,
-      [period.end],
-    ).catch(() => [{ suppressed: 0 }]);
-
-    // Estimated PLHIV (use diagnosed as proxy if no external estimate)
-    const population = Math.round(diagnosed * 1.45); // rough 69% diagnosis rate proxy
-
-    const firstNinety = pct(diagnosed, population);
+    const firstNinety: number | null = null;
     const secondNinety = pct(on_art, diagnosed);
     const thirdNinety = pct(suppressed, on_art);
 
+    // R7: the 'Estimated PLHIV' funnel step is OMITTED until a real
+    // Spectrum/naomi estimate is supplied — the old step rendered a
+    // fabricated diagnosed*1.45 number as if measured.
     const funnelSteps: CascadeStep[] = [
-      { label: 'Estimated PLHIV', value: population, denominator: population, percentage: 100, delta: 0, colour: 'teal' },
-      { label: 'Diagnosed', value: diagnosed, denominator: population, percentage: firstNinety, delta: 0, colour: stepColour(firstNinety) },
+      { label: 'Diagnosed', value: diagnosed, denominator: diagnosed, percentage: 100, delta: 0, colour: 'teal' },
       { label: 'On ART', value: on_art, denominator: diagnosed, percentage: secondNinety, delta: 0, colour: stepColour(secondNinety) },
       { label: 'Virally Suppressed', value: suppressed, denominator: on_art, percentage: thirdNinety, delta: 0, colour: stepColour(thirdNinety) },
     ];
 
     return {
       population,
+      populationNote,
       diagnosedPlhiv: diagnosed,
       onArt: on_art,
       virallySuppressed: suppressed,
       firstNinety,
       secondNinety,
       thirdNinety,
-      overallCoverage: pct(suppressed, population),
+      overallCoverage: null as number | null,
+      overallCoverageNote: 'Requires estimated PLHIV (Spectrum/naomi); not computed from EHR data.',
       funnelSteps,
       gaps: {
-        notDiagnosed: population - diagnosed,
+        notDiagnosed: null as number | null,
         diagnosedNotOnArt: diagnosed - on_art,
         onArtNotSuppressed: on_art - suppressed,
       },

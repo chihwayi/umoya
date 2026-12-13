@@ -18,18 +18,29 @@ export class Dhis2Controller {
     private readonly dhis2SchedulerService: Dhis2SchedulerService,
   ) {}
 
+  // R7 / S-010 + I-018: thread the caller into the push so consent denials
+  // are attributed (same accessorOf pattern as the FHIR controller).
+  private accessorOf(req: any): { userId: string; role: string; facilityId?: string | null } {
+    const u = req?.user ?? {};
+    return {
+      userId: u.sub || u.id || u.userId,
+      role: u.role,
+      facilityId: u.facilityId ?? u.facility_id ?? null,
+    };
+  }
+
   @Post('sync/patients')
   @ApiOperation({ summary: 'Sync patients to DHIS2' })
   @ApiResponse({ status: 200, description: 'Patients synced successfully' })
   async syncPatients(@Request() req: RequestWithTenant) {
-    return this.dhis2Service.syncPatients(req.tenantDb, req.tenantId);
+    return this.dhis2Service.syncPatients(req.tenantDb, req.tenantId, this.accessorOf(req));
   }
 
   @Post('events')
   @ApiOperation({ summary: 'Send event to DHIS2' })
   @ApiResponse({ status: 201, description: 'Event sent successfully' })
   async sendEvent(@Body() eventData: any, @Request() req: RequestWithTenant) {
-    return this.dhis2Service.sendEvent(eventData, req.tenantDb, req.tenantId);
+    return this.dhis2Service.sendEvent(eventData, req.tenantDb, req.tenantId, this.accessorOf(req));
   }
 
   @Post('data-values')

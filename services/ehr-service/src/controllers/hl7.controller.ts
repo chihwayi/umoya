@@ -12,6 +12,16 @@ import { RequestWithTenant } from '../middleware/tenant.middleware';
 export class Hl7Controller {
   constructor(private hl7Service: Hl7Service) {}
 
+  // R7 / I-005: message-level failures return a NACK payload (HTTP 200
+  // with MSA|AE) instead of a bare 500 — the sender gets a correlatable
+  // HL7 response either way. Success results carry `ack` (MSA|AA).
+  private nackOrThrow(error: any): { status: string; nack: string; error: string } {
+    if (error?.nack) {
+      return { status: 'rejected', nack: error.nack, error: error.message };
+    }
+    throw error;
+  }
+
   @Post('adt')
   @ApiOperation({ summary: 'Process HL7 ADT (Admit, Discharge, Transfer) message' })
   @ApiResponse({ status: 200, description: 'HL7 ADT message processed successfully' })
@@ -19,7 +29,11 @@ export class Hl7Controller {
     @Body() body: { message: string },
     @Request() req: RequestWithTenant
   ) {
-    return this.hl7Service.processAdtMessage(body.message, req.tenantDb);
+    try {
+      return await this.hl7Service.processAdtMessage(body.message, req.tenantDb);
+    } catch (error: any) {
+      return this.nackOrThrow(error);
+    }
   }
 
   @Post('orm')
@@ -29,7 +43,11 @@ export class Hl7Controller {
     @Body() body: { message: string },
     @Request() req: RequestWithTenant
   ) {
-    return this.hl7Service.processOrmMessage(body.message, req.tenantDb);
+    try {
+      return await this.hl7Service.processOrmMessage(body.message, req.tenantDb);
+    } catch (error: any) {
+      return this.nackOrThrow(error);
+    }
   }
 
   @Post('oru')
@@ -39,7 +57,11 @@ export class Hl7Controller {
     @Body() body: { message: string },
     @Request() req: RequestWithTenant
   ) {
-    return this.hl7Service.processOruMessage(body.message, req.tenantDb);
+    try {
+      return await this.hl7Service.processOruMessage(body.message, req.tenantDb);
+    } catch (error: any) {
+      return this.nackOrThrow(error);
+    }
   }
 
   @Post('mdm')
@@ -49,7 +71,11 @@ export class Hl7Controller {
     @Body() body: { message: string },
     @Request() req: RequestWithTenant
   ) {
-    return this.hl7Service.processMdmMessage(body.message, req.tenantDb);
+    try {
+      return await this.hl7Service.processMdmMessage(body.message, req.tenantDb);
+    } catch (error: any) {
+      return this.nackOrThrow(error);
+    }
   }
 
   @Get('generate/adt/:patientId')

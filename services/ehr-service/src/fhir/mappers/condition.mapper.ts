@@ -48,15 +48,20 @@ export class ConditionMapper {
       });
     }
     
+    let unknownSystemWarning: string | undefined;
     if (problem.code && problem.codeSystem) {
-      const system = this.mapCodeSystem(problem.codeSystem);
-      if (system) {
-        code.coding.push({
-          system,
-          code: problem.code,
-          display: problem.description,
-        });
+      // R7 / I-001: never silently drop — unknown systems are preserved
+      // under a marked fallback URI and flagged on the resource.
+      const system = this.mapCodeSystem(problem.codeSystem)
+        ?? this.fallbackSystemUri(problem.codeSystem);
+      if (system.startsWith('http://umoya.health/fhir/unknown-code-system')) {
+        unknownSystemWarning = `Unknown code system '${problem.codeSystem}' preserved under fallback URI ${system}`;
       }
+      code.coding.push({
+        system,
+        code: problem.code,
+        display: problem.description,
+      });
     }
     
     // Build subject (patient)
@@ -99,6 +104,10 @@ export class ConditionMapper {
       abatementDateTime,
       severity,
       recordedDate: problem.createdAt.toISOString(),
+      extension: unknownSystemWarning ? [{
+        url: 'http://umoya.health/fhir/StructureDefinition/unknown-code-system-warning',
+        valueString: unknownSystemWarning,
+      }] : undefined,
       note: problem.notes ? [{
         text: problem.notes,
       }] : undefined,
@@ -153,22 +162,55 @@ export class ConditionMapper {
   }
   
   /**
+   * R7 / I-001: normalize a code-system string before lookup. Legacy,
+   * migrated and hand-typed rows arrive verbatim ('ICD-10', 'icd 10',
+   * 'SNOMED-CT', ...); the old exact-match lookup silently dropped the
+   * coding entirely. Normalization strips hyphens/spaces/periods/
+   * underscores and uppercases, so 'ICD-10' -> 'ICD10'. Systems that are
+   * still unknown after normalization are NOT dropped — they are
+   * preserved under a clearly-marked Umoya fallback URI and surfaced
+   * via console warning + resource extension (fail loud, never silent).
+   */
+  static normalizeCodeSystemKey(codeSystem: string): string {
+    return codeSystem.replace(/[-_.\s]/g, '').toUpperCase();
+  }
+
+  /**
    * Map code system string to FHIR system URI
    */
   private static mapCodeSystem(codeSystem: string): string | undefined {
     const systemMap: Record<string, string> = {
+      'SNOMEDCT': 'http://snomed.info/sct',
       'SNOMED_CT': 'http://snomed.info/sct',
       'ICD10': 'http://hl7.org/fhir/sid/icd-10',
       'ICD10CM': 'http://hl7.org/fhir/sid/icd-10-cm',
       'ICD9': 'http://hl7.org/fhir/sid/icd-9-cm',
+      'ICD9CM': 'http://hl7.org/fhir/sid/icd-9-cm',
       'LOINC': 'http://loinc.org',
       'RXNORM': 'http://www.nlm.nih.gov/research/umls/rxnorm',
     };
-    return systemMap[codeSystem.toUpperCase()] || undefined;
+    const key = this.normalizeCodeSystemKey(codeSystem);
+    return systemMap[key] || systemMap[codeSystem.toUpperCase()] || undefined;
+  }
+
+  /**
+   * R7 / I-001: preserve a genuinely-unknown code system under an
+   * explicitly-marked fallback URI instead of dropping it. Emits a
+   * loud warning (console + resource extension added by the caller).
+   */
+  static fallbackSystemUri(codeSystem: string): string {
+    const key = this.normalizeCodeSystemKey(codeSystem);
+    // eslint-disable-next-line no-console
+    console.warn(`[I-001] Unknown code system '${codeSystem}' — preserving under fallback URI, review terminology mapping.`);
+    return `http://umoya.health/fhir/unknown-code-system|${key}`;
   }
   
   /**
-   * Map FHIR system URI to code system string
+   * R7 / I-001: map FHIR system URI back to a code-system string. The
+   * old default ('SNOMED_CT' for anything unrecognized) mislabeled
+   * codings (audit: ICD code under a SNOMED_CT-as-system string ->
+   * sct:B24). Unknown URIs — including our own unknown-system fallback
+   * URIs — now round-trip as 'UNKNOWN' instead of a wrong system.
    */
   private static mapSystemToCodeSystem(system: string): string {
     if (system.includes('snomed')) return 'SNOMED_CT';
@@ -177,7 +219,7 @@ export class ConditionMapper {
     if (system.includes('icd-9')) return 'ICD9';
     if (system.includes('loinc')) return 'LOINC';
     if (system.includes('rxnorm')) return 'RXNORM';
-    return 'SNOMED_CT';
+    return 'UNKNOWN';
   }
   
   /**

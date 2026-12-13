@@ -201,6 +201,7 @@ export class MigrationController {
     let current = '';
     let row: string[] = [];
     let inQuotes = false;
+    let lineNumber = 1;
 
     for (let i = 0; i < content.length; i += 1) {
       const char = content[i];
@@ -216,6 +217,7 @@ export class MigrationController {
         current = '';
       } else if ((char === '\n' || char === '\r') && !inQuotes) {
         if (char === '\r' && next === '\n') i += 1;
+        lineNumber += 1;
         row.push(current);
         rows.push(row);
         row = [];
@@ -223,6 +225,15 @@ export class MigrationController {
       } else {
         current += char;
       }
+    }
+
+    // R7 / I-014: an unterminated quote used to swallow the rest of the
+    // file into one field — rows vanished silently. Fail the upload
+    // loudly with the line number instead.
+    if (inQuotes) {
+      throw new BadRequestException(
+        `CSV has an unbalanced quote starting on/before line ${lineNumber}: refusing to import rather than silently dropping rows`,
+      );
     }
 
     if (current.length > 0 || row.length > 0) {
@@ -307,6 +318,28 @@ export class MigrationController {
     };
   }
 
+  /**
+   * R7 / I-014: calendar validation. `Date.parse('2024-02-30')` does NOT
+   * return NaN — JS rolls it over to March — so impossible dates used to
+   * import as the wrong day silently. ISO-like inputs must round-trip
+   * their exact components; anything unparseable is an error.
+   */
+  private isValidCalendarDate(value: string): boolean {
+    const trimmed = value.trim();
+    const iso = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ].*)?$/);
+    if (iso) {
+      const [, y, m, d] = iso;
+      const dt = new Date(`${y}-${m}-${d}T00:00:00Z`);
+      return (
+        !Number.isNaN(dt.getTime()) &&
+        dt.getUTCFullYear() === Number(y) &&
+        dt.getUTCMonth() + 1 === Number(m) &&
+        dt.getUTCDate() === Number(d)
+      );
+    }
+    return !Number.isNaN(Date.parse(trimmed));
+  }
+
   private validateRequiredFields(record: PatientMigrationRow, issues: MigrationIssue[]): void {
     const requiredFields: Array<keyof PatientMigrationRow> = ['firstName', 'lastName', 'dateOfBirth', 'gender'];
     requiredFields.forEach((field) => {
@@ -320,12 +353,12 @@ export class MigrationController {
       }
     });
 
-    if (record.dateOfBirth && Number.isNaN(Date.parse(record.dateOfBirth))) {
+    if (record.dateOfBirth && !this.isValidCalendarDate(record.dateOfBirth)) {
       issues.push({
         rowNumber: record.rowNumber,
         severity: 'error',
         field: 'dateOfBirth',
-        message: 'dateOfBirth must be a valid date',
+        message: 'dateOfBirth must be a real calendar date (e.g. 2024-02-30 is impossible)',
       });
     }
 
@@ -340,67 +373,117 @@ export class MigrationController {
     }
   }
 
+  /**
+   * R7 / I-014: import in per-batch transactions (500 rows) with
+   * row-level reporting. The old code inserted row-by-row with no
+   * BEGIN/COMMIT: a mid-job failure left a silently partial import — some
+   * rows in, no record of which. Now: an unexpected insert failure rolls
+   * back ONLY its batch (already-written rows in that batch are unwound,
+   * never half-committed), every affected row is reported as failed with
+   * the reason, and subsequent batches still import. inserted+skipped+
+   * failed always equals the input row count — nothing vanishes.
+   */
+  private static readonly MIGRATION_BATCH_SIZE = 500;
+
   private async insertValidRows(tenantDb: DataSource, records: PatientMigrationRow[]): Promise<MigrationImportResult> {
     const issues: MigrationIssue[] = [];
     let insertedRows = 0;
     let skippedRows = 0;
     let failedRows = 0;
 
-    for (const record of records) {
-      const rowIssues: MigrationIssue[] = [];
-      this.validateRequiredFields(record, rowIssues);
-      if (rowIssues.some((issue) => issue.severity === 'error')) {
-        failedRows += 1;
-        issues.push(...rowIssues);
-        continue;
+    const runner = tenantDb.createQueryRunner();
+    await runner.connect();
+    try {
+      for (let start = 0; start < records.length; start += MigrationController.MIGRATION_BATCH_SIZE) {
+        const batch = records.slice(start, start + MigrationController.MIGRATION_BATCH_SIZE);
+        await runner.startTransaction();
+        let batchInserted = 0;
+        const batchInsertedRows: PatientMigrationRow[] = [];
+        try {
+          for (const record of batch) {
+            const rowIssues: MigrationIssue[] = [];
+            this.validateRequiredFields(record, rowIssues);
+            if (rowIssues.some((issue) => issue.severity === 'error')) {
+              failedRows += 1;
+              issues.push(...rowIssues);
+              continue;
+            }
+
+            const patientNumber = this.clean(record.patientNumber) || this.generatePatientNumber(record);
+            const nationalId = this.clean(record.nationalId);
+            const existing = await runner.query(
+              `SELECT id FROM patients
+               WHERE patient_number = $1
+                  OR ($2::text IS NOT NULL AND id_number = $2)
+               LIMIT 1`,
+              [patientNumber, nationalId || null],
+            );
+
+            if (Array.isArray(existing) && existing.length > 0) {
+              skippedRows += 1;
+              issues.push({
+                rowNumber: record.rowNumber,
+                severity: 'warning',
+                message: 'Matching patient already exists; row skipped',
+              });
+              continue;
+            }
+
+            await runner.query(
+              `INSERT INTO patients (
+                patient_number, first_name, last_name, date_of_birth, gender, id_number,
+                phone, email, address, city, emergency_contact_name, emergency_contact_phone,
+                medical_aid_name, medical_aid_number, allergies, chronic_conditions
+              ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)`,
+              [
+                patientNumber,
+                this.clean(record.firstName),
+                this.clean(record.lastName),
+                this.toDateOnly(record.dateOfBirth),
+                this.normalizeGender(record.gender),
+                nationalId || null,
+                this.clean(record.phone) || null,
+                this.clean(record.email) || null,
+                this.clean(record.address) || null,
+                this.clean(record.city) || null,
+                this.clean(record.emergencyContactName) || null,
+                this.clean(record.emergencyContactPhone) || null,
+                this.clean(record.medicalAidProvider) || null,
+                this.clean(record.medicalAidNumber) || null,
+                this.clean(record.allergies) || null,
+                this.clean(record.medicalHistory) || null,
+              ],
+            );
+            batchInserted += 1;
+            batchInsertedRows.push(record);
+          }
+          await runner.commitTransaction();
+          insertedRows += batchInserted;
+        } catch (batchError: any) {
+          await runner.rollbackTransaction();
+          // The batch's writes were unwound: convert its would-be inserts
+          // to loud failures (they are NOT in the database).
+          const rollbackMsg =
+            `Batch rolled back after insert failure: ${batchError?.message || 'unknown error'}; row NOT imported`;
+          for (const record of batchInsertedRows) {
+            failedRows += 1;
+            issues.push({ rowNumber: record.rowNumber, severity: 'error', message: rollbackMsg });
+          }
+          // Rows in this batch never attempted (at/after the failure):
+          // mark failed loudly rather than dropping them quietly.
+          // (Rows already counted — validation failures, skips — carry
+          // issues entries and are left untouched.)
+          for (const record of batch) {
+            const alreadyCounted = issues.some((i) => i.rowNumber === record.rowNumber);
+            if (!alreadyCounted && !batchInsertedRows.includes(record)) {
+              failedRows += 1;
+              issues.push({ rowNumber: record.rowNumber, severity: 'error', message: rollbackMsg });
+            }
+          }
+        }
       }
-
-      const patientNumber = this.clean(record.patientNumber) || this.generatePatientNumber(record);
-      const nationalId = this.clean(record.nationalId);
-      const existing = await tenantDb.query(
-        `SELECT id FROM patients
-         WHERE patient_number = $1
-            OR ($2::text IS NOT NULL AND id_number = $2)
-         LIMIT 1`,
-        [patientNumber, nationalId || null],
-      );
-
-      if (Array.isArray(existing) && existing.length > 0) {
-        skippedRows += 1;
-        issues.push({
-          rowNumber: record.rowNumber,
-          severity: 'warning',
-          message: 'Matching patient already exists; row skipped',
-        });
-        continue;
-      }
-
-      await tenantDb.query(
-        `INSERT INTO patients (
-          patient_number, first_name, last_name, date_of_birth, gender, id_number,
-          phone, email, address, city, emergency_contact_name, emergency_contact_phone,
-          medical_aid_name, medical_aid_number, allergies, chronic_conditions
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)`,
-        [
-          patientNumber,
-          this.clean(record.firstName),
-          this.clean(record.lastName),
-          this.toDateOnly(record.dateOfBirth),
-          this.normalizeGender(record.gender),
-          nationalId || null,
-          this.clean(record.phone) || null,
-          this.clean(record.email) || null,
-          this.clean(record.address) || null,
-          this.clean(record.city) || null,
-          this.clean(record.emergencyContactName) || null,
-          this.clean(record.emergencyContactPhone) || null,
-          this.clean(record.medicalAidProvider) || null,
-          this.clean(record.medicalAidNumber) || null,
-          this.clean(record.allergies) || null,
-          this.clean(record.medicalHistory) || null,
-        ],
-      );
-      insertedRows += 1;
+    } finally {
+      await runner.release();
     }
 
     return {

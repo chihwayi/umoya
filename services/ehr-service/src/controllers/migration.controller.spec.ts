@@ -44,13 +44,24 @@ describe('MigrationController', () => {
 
   it('skips existing patients instead of importing duplicates', async () => {
     const queries: string[] = [];
+    const baseQuery = jest.fn().mockImplementation((sql: string) => {
+      queries.push(sql);
+      if (sql.includes('SELECT id FROM patients')) {
+        return Promise.resolve([{ id: 'existing-patient' }]);
+      }
+      return Promise.resolve([]);
+    });
+    // R7: import runs inside a queryRunner transaction; the mock runner
+    // delegates to the same fake query (assertions below are unchanged).
     const tenantDb = {
-      query: jest.fn().mockImplementation((sql: string) => {
-        queries.push(sql);
-        if (sql.includes('SELECT id FROM patients')) {
-          return Promise.resolve([{ id: 'existing-patient' }]);
-        }
-        return Promise.resolve([]);
+      query: baseQuery,
+      createQueryRunner: () => ({
+        connect: jest.fn(async () => undefined),
+        startTransaction: jest.fn(async () => undefined),
+        commitTransaction: jest.fn(async () => undefined),
+        rollbackTransaction: jest.fn(async () => undefined),
+        release: jest.fn(async () => undefined),
+        query: baseQuery,
       }),
     };
     const job = await controller.uploadPatients({

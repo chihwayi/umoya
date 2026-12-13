@@ -39,9 +39,19 @@ export class MedicationRequestMapper {
       });
     }
     
+    // R7 / I-002: combination-drug dosages (e.g. "300/300/50mg") must
+    // survive verbatim. The old parseDosage() kept only the first number
+    // ("300"), silently changing the dose. We now emit one doseAndRate
+    // entry per '/'-separated component AND preserve the exact original
+    // string in an extension so fromFhir restores it losslessly.
+    const doseComponents = this.parseDosageComponents(prescription.dosage);
     // Build dosage instructions
     const dosageInstruction: fhir.Dosage = {
       text: this.buildDosageText(prescription),
+      extension: [{
+        url: 'http://umoya.health/fhir/StructureDefinition/original-dosage',
+        valueString: prescription.dosage,
+      }],
       timing: {
         repeat: {
           frequency: this.parseFrequency(prescription.frequency),
@@ -57,13 +67,13 @@ export class MedicationRequestMapper {
         }],
         text: prescription.route,
       } : undefined,
-      doseAndRate: [{
+      doseAndRate: doseComponents.map(c => ({
         doseQuantity: {
-          value: this.parseDosage(prescription.dosage),
-          unit: prescription.strength || 'unit',
+          value: c.value,
+          unit: c.unit || prescription.strength || 'unit',
           system: 'http://unitsofmeasure.org',
         },
-      }],
+      })),
     };
     
     // Add additional instructions if present
@@ -160,7 +170,19 @@ export class MedicationRequestMapper {
     const snomedCode = medication.coding?.find(c => c.system?.includes('snomed'))?.code;
     
     const dosageInstruction = fhirMedicationRequest.dosageInstruction?.[0];
-    const dosage = dosageInstruction?.doseAndRate?.[0]?.doseQuantity?.value?.toString() || '';
+    // R7 / I-002: restore the exact original dosage string first (written
+    // by toFhir); fall back to rejoining per-component quantities so a
+    // combination dose never collapses to its first number. Patient
+    // instructions live ONLY in additionalInstruction — generated dosage
+    // text must never masquerade as the patient's instructions.
+    const originalDosageExt = (dosageInstruction as any)?.extension?.find(
+      (e: any) => e?.url === 'http://umoya.health/fhir/StructureDefinition/original-dosage',
+    );
+    const rateValues = (dosageInstruction?.doseAndRate || [])
+      .map((r: any) => r?.doseQuantity?.value)
+      .filter((v: any) => v !== undefined && v !== null);
+    const dosage = originalDosageExt?.valueString
+      ?? (rateValues.length > 1 ? rateValues.join('/') : rateValues.length === 1 ? String(rateValues[0]) : '');
     const route = dosageInstruction?.route?.text || dosageInstruction?.route?.coding?.[0]?.display || '';
     const frequency = this.extractFrequency(dosageInstruction);
     
@@ -190,7 +212,7 @@ export class MedicationRequestMapper {
       refills,
       startDate,
       duration,
-      instructions: dosageInstruction?.text || dosageInstruction?.additionalInstruction?.[0]?.text,
+      instructions: dosageInstruction?.additionalInstruction?.[0]?.text,
       indication: fhirMedicationRequest.reasonCode?.[0]?.text,
       status: this.mapStatusFromFhir(fhirMedicationRequest.status),
       pharmacyNotes: fhirMedicationRequest.note?.[0]?.text,
@@ -279,7 +301,24 @@ export class MedicationRequestMapper {
   }
   
   /**
-   * Parse dosage value
+   * R7 / I-002: parse EACH '/'-separated component of a dosage string so
+   * combination drugs keep every component ("300/300/50mg" -> three
+   * entries, not value 300). Single-component strings behave as before.
+   */
+  static parseDosageComponents(dosage: string): Array<{ value: number; unit?: string }> {
+    if (!dosage) return [{ value: 1 }];
+    const parts = String(dosage).split('/');
+    const out: Array<{ value: number; unit?: string }> = [];
+    for (const part of parts) {
+      const m = part.match(/(\d+(?:\.\d+)?)\s*([a-zA-Zµμ]*)/);
+      if (m) out.push({ value: parseFloat(m[1]), unit: m[2] || undefined });
+    }
+    return out.length ? out : [{ value: 1 }];
+  }
+
+  /**
+   * Parse dosage value (single-component legacy helper — kept for
+   * callers that only need the first component; NOT used for export).
    */
   private static parseDosage(dosage: string): number {
     const match = dosage.match(/(\d+(?:\.\d+)?)/);

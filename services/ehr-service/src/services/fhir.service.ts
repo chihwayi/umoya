@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException, BadRequestException, ForbiddenException, Optional } from '@nestjs/common';
 import { TenantService } from './tenant.service';
 import { PatientAccessService, Accessor } from './patient-access.service';
+import { ConsentEnforcementService } from './consent-enforcement.service';
 import { DataSource } from 'typeorm';
 import { firstReturningRow } from '../utils/returning-row';
 import { Patient } from '../entities/patient.entity';
@@ -49,6 +50,7 @@ export class FhirService {
     private readonly fhirValidator?: FhirValidatorService,
     @Optional() private readonly tenantService?: TenantService,
     @Optional() private readonly patientAccess?: PatientAccessService,
+    @Optional() private readonly consentEnforcement?: ConsentEnforcementService,
   ) {}
 
   private requireAccess(): PatientAccessService {
@@ -56,6 +58,15 @@ export class FhirService {
       throw new ForbiddenException('Authorization layer unavailable — denying access');
     }
     return this.patientAccess;
+  }
+
+  // R7 / S-010: export-scope consent gate — same fail-closed pattern as
+  // requireAccess (missing enforcement service denies, never passes).
+  private requireConsent(): ConsentEnforcementService {
+    if (!this.consentEnforcement) {
+      throw new ForbiddenException('Consent enforcement unavailable — denying export');
+    }
+    return this.consentEnforcement;
   }
 
   // R2 gap-close: resource → owning-patient resolution. ONE static map, ONE
@@ -571,6 +582,9 @@ export class FhirService {
   async getPatientEverything(patientId: string, tenantDb: DataSource, tenantId: string, accessor: Accessor) {
     // R2 / FX-011: $everything aggregates the whole chart — check first.
     await this.requireAccess().assertCanAccess(tenantDb, accessor, patientId, 'chart-read');
+    // R7 / S-010: whole-chart export leaves normal storage — export-scope
+    // consent is required IN ADDITION to the relationship check above.
+    await this.requireConsent().requireConsent(tenantDb, accessor, patientId, 'export', 'fhir-everything');
     const patientRepository = tenantDb.getRepository(Patient);
     const patient = await patientRepository.findOne({ where: { id: patientId, isActive: true } });
     

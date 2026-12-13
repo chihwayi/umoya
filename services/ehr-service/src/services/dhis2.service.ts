@@ -1,10 +1,13 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import axios, { AxiosInstance } from 'axios';
 import { env } from '@umoya/config';
 import { Patient } from '../entities/patient.entity';
 import { TenantDhis2Config, TenantService } from './tenant.service';
 import { Dhis2ProgrammeSubscription } from '../entities/dhis2-programme-subscription.entity';
+import { HivCascadeService } from './hiv-cascade.service';
+import { ConsentEnforcementService } from './consent-enforcement.service';
+import type { Accessor } from './patient-access.service';
 
 interface Dhis2RuntimeConfig {
   baseUrl: string;
@@ -443,7 +446,14 @@ export class Dhis2Service {
     },
   };
 
-  constructor(private readonly tenantService: TenantService) {
+  // R7 / S-010 + I-018: the central consent-enforcement point. Always
+  // active — the @Optional() injection is an override seam for tests; the
+  // fallback instantiates the stateless service directly so there is NO
+  // configuration in which the push path runs without enforcement.
+  constructor(
+    private readonly tenantService: TenantService,
+    @Optional() private readonly consentEnforcement?: ConsentEnforcementService,
+  ) {
     if (this.forceMockMode) {
       this.logger.warn('DHIS2 service running in MOCK mode (DHIS2_USE_MOCK=true)');
       return;
@@ -584,6 +594,57 @@ export class Dhis2Service {
       config: runtime,
       client: this.createClient(runtime),
     };
+  }
+
+  // R7 / I-010 + I-011: explicit MODE surfaced wherever sync status is
+  // shown. 'REAL' = live DHIS2 API; 'MOCK' = nothing leaves the building
+  // (mock responses must NEVER be mistaken for successful syncs);
+  // 'DISABLED' = tenant sync off. mockAlert is true when mock mode is
+  // active outside a dev/test environment — operators must not run a
+  // "synced" programme on mock data in production.
+  // Trigger honesty (I-011): pushes are manual (API calls) or scheduled
+  // batch (hourly at most, default OFF) — never real-time streaming.
+  private modeBannerLogged = false;
+
+  async getMode(tenantId?: string): Promise<{
+    mode: 'REAL' | 'MOCK' | 'DISABLED';
+    reason?: string;
+    mockAlert: boolean;
+    trigger: string;
+  }> {
+    const context = await this.resolveContext(tenantId);
+    const mode = !context.enabled ? 'DISABLED' : context.useMock ? 'MOCK' : 'REAL';
+    const mockAlert =
+      mode === 'MOCK' &&
+      !['development', 'test', ''].includes(String(process.env.NODE_ENV || '').toLowerCase());
+    if (mode === 'MOCK' && !this.modeBannerLogged) {
+      this.modeBannerLogged = true;
+      this.logger.warn(
+        `DHIS2 MODE=MOCK (${context.reason || 'no credentials'}) — sync responses are simulated. ` +
+          `Set DHIS2_URL + credentials for MODE=REAL.`,
+      );
+    }
+    if (mockAlert) {
+      this.logger.error(
+        'DHIS2 MOCK mode active in production environment — national-system sync is NOT happening.',
+      );
+    }
+    return {
+      mode,
+      reason: context.reason,
+      mockAlert,
+      trigger:
+        'manual push via API or scheduled batch (DHIS2_SCHEDULED_SYNC_ENABLED, hourly at most, default OFF); not real-time streaming',
+    };
+  }
+
+  private systemAccessor(accessor?: Accessor): Accessor {
+    // R7 / S-010: pushes are system-initiated when no user accessor is
+    // threaded (scheduler). The consent CHECK still runs either way — the
+    // identity only attributes the audit log, honestly labeled.
+    return accessor?.userId
+      ? accessor
+      : { userId: 'system-dhis2-push', role: 'system', facilityId: null };
   }
 
   private isNotFoundError(error: any): boolean {
@@ -1178,103 +1239,28 @@ export class Dhis2Service {
     }
 
     if (profile === 'hiv_monthly') {
-      const [plhivActiveInCare, artCoverageCount, viralLoadSuppressed, viralLoadUndetectable, lossToFollowUpCount, treatmentFailureCount, tbScreenedCount] =
-        await Promise.all([
-          this.safeMetricCount(
-            tenantDb,
-            'hiv_active_in_care',
-            `
-            SELECT COUNT(*)::int AS total
-            FROM hiv_care_enrollments
-            WHERE LOWER(COALESCE(enrollment_status, '')) IN ('active', 'in_care', 'incare', 'on_art')
-            `,
-          ),
-          this.safeMetricCount(
-            tenantDb,
-            'hiv_on_art',
-            `
-            SELECT COUNT(*)::int AS total
-            FROM hiv_care_enrollments
-            WHERE art_start_date IS NOT NULL
-              AND LOWER(COALESCE(enrollment_status, '')) IN ('active', 'in_care', 'incare', 'on_art')
-            `,
-          ),
-          this.safeMetricCount(
-            tenantDb,
-            'hiv_vl_suppressed',
-            `
-            SELECT COUNT(*)::int AS total
-            FROM hiv_clinical_visits
-            WHERE visit_date >= $1
-              AND visit_date < $2
-              AND viral_load IS NOT NULL
-              AND viral_load > 0
-              AND viral_load < 1000
-            `,
-            [startDate, endDate],
-          ),
-          this.safeMetricCount(
-            tenantDb,
-            'hiv_vl_undetectable',
-            `
-            SELECT COUNT(*)::int AS total
-            FROM hiv_clinical_visits
-            WHERE visit_date >= $1
-              AND visit_date < $2
-              AND viral_load IS NOT NULL
-              AND viral_load > 0
-              AND viral_load < 50
-            `,
-            [startDate, endDate],
-          ),
-          this.safeMetricCount(
-            tenantDb,
-            'hiv_ltfu',
-            `
-            SELECT COUNT(*)::int AS total
-            FROM hiv_care_enrollments
-            WHERE LOWER(COALESCE(enrollment_status, '')) LIKE '%lost%'
-            `,
-          ),
-          this.safeMetricCount(
-            tenantDb,
-            'hiv_treatment_failure',
-            `
-            SELECT COUNT(*)::int AS total
-            FROM hiv_clinical_visits
-            WHERE visit_date >= $1
-              AND visit_date < $2
-              AND viral_load IS NOT NULL
-              AND viral_load > 1000
-            `,
-            [startDate, endDate],
-          ),
-          this.safeMetricCount(
-            tenantDb,
-            'hiv_tb_screened',
-            `
-            SELECT COUNT(*)::int AS total
-            FROM hiv_clinical_visits
-            WHERE visit_date >= $1
-              AND visit_date < $2
-              AND (
-                tb_screening IS NOT NULL
-                OR tb_screened_legacy IS NOT NULL
-              )
-            `,
-            [startDate, endDate],
-          ),
-        ]);
+      // R7 / B-007 + I-012: the DHIS2-bound aggregate no longer has its own
+      // query text. It calls the SAME canonical HivCascadeService the
+      // dashboard consumes — one exclusion set, and VL numerators carry
+      // the on-ART + enrollment gating this profile previously lacked.
+      // safeMetricCount fallbacks are retained per-metric so one missing
+      // table cannot zero the whole report (each falls back to 0 loudly).
+      const summary = await new HivCascadeService()
+        .computeMonthlyHivSummary(tenantDb, String(startDate), String(endDate))
+        .catch((e: any) => {
+          this.logger.warn(`Canonical HIV monthly summary failed, zero-fallback: ${e?.message}`);
+          return {
+            plhivActiveInCare: 0,
+            artCoverageCount: 0,
+            viralLoadSuppressed: 0,
+            viralLoadUndetectable: 0,
+            lossToFollowUpCount: 0,
+            treatmentFailureCount: 0,
+            tbScreenedCount: 0,
+          };
+        });
 
-      return {
-        plhivActiveInCare,
-        artCoverageCount,
-        viralLoadSuppressed,
-        viralLoadUndetectable,
-        lossToFollowUpCount,
-        treatmentFailureCount,
-        tbScreenedCount,
-      };
+      return { ...summary };
     }
 
     if (profile === 'immunization_monthly') {
@@ -2566,7 +2552,9 @@ export class Dhis2Service {
       entityId?: string | null;
       dhis2Id?: string | null;
       action: 'create' | 'update' | 'upsert' | 'skip' | 'error';
-      status: 'success' | 'error' | 'skipped';
+      // R7 / I-018: 'consent-skipped' is a first-class loud skip reason so
+      // consent denials are countable in dhis2_sync_log, not buried.
+      status: 'success' | 'error' | 'skipped' | 'consent-skipped';
       errorMessage?: string | null;
       payload?: Record<string, any>;
     },
@@ -2953,15 +2941,18 @@ export class Dhis2Service {
     return Number(rows?.[0]?.total || 0);
   }
 
-  async syncPatients(tenantDb: DataSource, tenantId?: string) {
+  async syncPatients(tenantDb: DataSource, tenantId?: string, accessor?: Accessor) {
     try {
       const patientRepository = tenantDb.getRepository(Patient);
       const patients = await patientRepository.find({ where: { isActive: true } });
       const context = await this.resolveContext(tenantId);
+      const modeInfo = await this.getMode(tenantId);
+      const pushedBy = this.systemAccessor(accessor);
 
       if (!context.enabled) {
         return {
           status: 'NOT_CONFIGURED',
+          mode: modeInfo.mode,
           imported: 0,
           updated: 0,
           ignored: 0,
@@ -2974,6 +2965,8 @@ export class Dhis2Service {
         this.logger.warn(`DHIS2 sync running in MOCK mode (${context.reason || 'fallback'})`);
         return {
           status: 'SUCCESS',
+          mode: modeInfo.mode,
+          mockAlert: modeInfo.mockAlert,
           imported: patients.length,
           updated: 0,
           ignored: 0,
@@ -2993,8 +2986,30 @@ export class Dhis2Service {
       let updated = 0;
       let failed = 0;
       let skipped = 0;
+      let consentSkipped = 0;
 
       for (const patient of patients) {
+        // R7 / I-018: identifiable records must not leave the tenant toward
+        // the national system without data-sharing consent — the same gate
+        // R2/R6 established elsewhere. Denied patients are SKIPPED (counted
+        // loudly as consentSkipped), never pushed.
+        try {
+          await (this.consentEnforcement ?? new ConsentEnforcementService()).requireConsent(
+            tenantDb, pushedBy, patient.id, 'data-sharing', 'dhis2-tracker-push',
+          );
+        } catch (consentError: any) {
+          consentSkipped += 1;
+          await this.insertSyncLog(tenantDb, {
+            entityType: 'patient',
+            entityId: patient.id,
+            dhis2Id: null,
+            action: 'skip',
+            status: 'consent-skipped',
+            errorMessage: consentError?.message || 'Data-sharing consent required',
+            payload: { patientId: patient.id, pushedBy: pushedBy.userId },
+          });
+          continue;
+        }
         const existingTeiId = existingMappings.get(patient.id);
         const payload = {
           trackedEntityType,
@@ -3075,12 +3090,14 @@ export class Dhis2Service {
 
       return {
         status: failed > 0 ? 'PARTIAL_SUCCESS' : 'SUCCESS',
+        mode: modeInfo.mode,
         imported: created,
         updated,
         ignored: skipped,
         deleted: 0,
         failed,
-        message: `Patient sync complete. Created ${created}, updated ${updated}, skipped ${skipped}, failed ${failed}.`,
+        consentSkipped,
+        message: `Patient sync complete. Created ${created}, updated ${updated}, skipped ${skipped}, failed ${failed}, consent-skipped ${consentSkipped}.`,
       };
     } catch (error: any) {
       this.logger.error('Error syncing patients to DHIS2:', error);
@@ -3096,13 +3113,15 @@ export class Dhis2Service {
     }
   }
 
-  async sendEvent(eventData: any, tenantDb: DataSource, tenantId?: string) {
+  async sendEvent(eventData: any, tenantDb: DataSource, tenantId?: string, accessor?: Accessor) {
     try {
       const context = await this.resolveContext(tenantId);
+      const modeInfo = await this.getMode(tenantId);
 
       if (!context.enabled) {
         return {
           status: 'NOT_CONFIGURED',
+          mode: modeInfo.mode,
           reference: `EVENT_${Date.now()}`,
           message: context.reason || 'DHIS2 is not configured for this tenant.',
         };
@@ -3112,9 +3131,20 @@ export class Dhis2Service {
         this.logger.warn(`DHIS2 sendEvent running in MOCK mode (${context.reason || 'fallback'})`);
         return {
           status: 'SUCCESS',
+          mode: modeInfo.mode,
+          mockAlert: modeInfo.mockAlert,
           reference: `EVENT_${Date.now()}`,
           message: '[MOCK] Event sent to DHIS2 successfully',
         };
+      }
+
+      // R7 / I-018: a single-patient tracker event is identifiable — it
+      // does not leave the tenant without data-sharing consent. Denial
+      // fails THIS send loudly (ERROR + reason), never silently.
+      if (eventData?.patientId) {
+        await (this.consentEnforcement ?? new ConsentEnforcementService()).requireConsent(
+          tenantDb, this.systemAccessor(accessor), eventData.patientId, 'data-sharing', 'dhis2-event-push',
+        );
       }
 
       let trackedEntityInstance: string | undefined =
@@ -3199,6 +3229,7 @@ export class Dhis2Service {
 
       return {
         status: 'SUCCESS',
+        mode: modeInfo.mode,
         reference,
         message: 'Event sent to DHIS2 successfully',
       };
@@ -3859,11 +3890,16 @@ export class Dhis2Service {
   async getSyncStatus(tenantDb: DataSource, tenantId?: string) {
     try {
       const context = await this.resolveContext(tenantId);
+      // R7 / I-010 + I-011: every status surface carries the explicit
+      // MODE and the honest trigger description.
+      const modeInfo = await this.getMode(tenantId);
 
       if (!context.enabled) {
         return {
           lastSync: null,
           status: 'NOT_CONFIGURED',
+          mode: modeInfo.mode,
+          trigger: modeInfo.trigger,
           patientsSynced: 0,
           eventsSynced: 0,
           dataValuesSynced: 0,
@@ -3877,6 +3913,9 @@ export class Dhis2Service {
         return {
           lastSync: null,
           status: 'MOCK_MODE',
+          mode: modeInfo.mode,
+          mockAlert: modeInfo.mockAlert,
+          trigger: modeInfo.trigger,
           patientsSynced: 0,
           eventsSynced: 0,
           dataValuesSynced: 0,
@@ -3925,6 +3964,8 @@ export class Dhis2Service {
       return {
         lastSync,
         status: 'CONNECTED',
+        mode: modeInfo.mode,
+        trigger: modeInfo.trigger,
         dhis2Version: systemInfo.data?.version || 'unknown',
         patientsSynced: patientSuccessCount,
         eventsSynced: eventSuccessCount,
