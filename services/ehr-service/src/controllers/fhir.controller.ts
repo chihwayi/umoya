@@ -427,6 +427,7 @@ export class FhirController {
     @Param('id') id: string,
     @Body() fhirMedicationRequest: any,
     @Headers('x-tenant-id') tenantId: string,
+    @Headers('if-match') ifMatch: string | undefined,
     @Req() req: any
   ) {
     if (!tenantId) {
@@ -437,7 +438,14 @@ export class FhirController {
       throw new Error(`Invalid tenant: ${tenantId}`);
     }
     await this.fhirService.assertResourceAccess(req.tenantDb, this.accessorOf(req), 'MedicationRequest', id, 'chart-write');
-    return this.fhirService.updateMedicationRequest(id, fhirMedicationRequest, tenantDb, tenantId);
+    // R8 / O-001: FHIR-native optimistic concurrency. If-Match carries
+    // the base version the writer read (W/"n", "n", or bare n). Absent
+    // or unparsable values reach the service as null, which fails
+    // closed with 409 instead of last-write-wins.
+    const ifMatchDigits =
+      typeof ifMatch === 'string' ? ifMatch.trim().match(/^(?:W\/)?"?(\d+)"?$/) : null;
+    const expectedVersion = ifMatchDigits ? Number(ifMatchDigits[1]) : null;
+    return this.fhirService.updateMedicationRequest(id, fhirMedicationRequest, tenantDb, tenantId, expectedVersion);
   }
 
   @Delete('MedicationRequest/:id')

@@ -2,6 +2,7 @@ import { Injectable, NotFoundException, BadRequestException, ForbiddenException,
 import { TenantService } from './tenant.service';
 import { PatientAccessService, Accessor } from './patient-access.service';
 import { ConsentEnforcementService } from './consent-enforcement.service';
+import { ClinicalConcurrencyService } from './clinical-concurrency.service';
 import { DataSource } from 'typeorm';
 import { firstReturningRow } from '../utils/returning-row';
 import { Patient } from '../entities/patient.entity';
@@ -51,7 +52,13 @@ export class FhirService {
     @Optional() private readonly tenantService?: TenantService,
     @Optional() private readonly patientAccess?: PatientAccessService,
     @Optional() private readonly consentEnforcement?: ConsentEnforcementService,
+    // R8 / O-001: versioned medication writes (same mechanism as lists).
+    @Optional() private readonly concurrency?: ClinicalConcurrencyService,
   ) {}
+
+  private versions(): ClinicalConcurrencyService {
+    return this.concurrency ?? new ClinicalConcurrencyService();
+  }
 
   private requireAccess(): PatientAccessService {
     if (!this.patientAccess) {
@@ -1504,7 +1511,13 @@ export class FhirService {
     return MedicationRequestMapper.toFhir(savedPrescription, tenantId);
   }
 
-  async updateMedicationRequest(id: string, fhirMedicationRequest: any, tenantDb: DataSource, tenantId: string) {
+  async updateMedicationRequest(
+    id: string,
+    fhirMedicationRequest: any,
+    tenantDb: DataSource,
+    tenantId: string,
+    expectedVersion?: number | null,
+  ) {
     // Validate
     if (fhirMedicationRequest.resourceType !== 'MedicationRequest') {
       throw new BadRequestException('Resource must be of type MedicationRequest');
@@ -1518,27 +1531,38 @@ export class FhirService {
       throw new NotFoundException(`MedicationRequest with ID ${id} not found`);
     }
 
-    // Update - only update fields that exist in database schema
+    // Map the incoming payload against the row the writer based on.
     const updates = MedicationRequestMapper.fromFhir(fhirMedicationRequest, tenantId);
-    const updateData: any = {
-      medicationName: updates.medicationName || existing.medicationName,
-      medicationNameSnomedCode: updates.medicationNameSnomedCode,
-      medicationNameSnomedTerm: updates.medicationNameSnomedTerm,
-      medicationNameSnomedModuleId: updates.medicationNameSnomedModuleId,
-      medicationNameSnomedDefinitionStatus: updates.medicationNameSnomedDefinitionStatus,
-      dosage: updates.dosage || existing.dosage,
-      frequency: updates.frequency || existing.frequency,
-      duration: updates.duration,
-      quantity: updates.quantity !== undefined ? updates.quantity : existing.quantity,
-      instructions: updates.instructions,
-      status: updates.status || existing.status,
-    };
-    if (updates.startDate) {
-      updateData.prescribedDate = new Date(updates.startDate);
-    }
-    
-    await prescriptionRepository.update(id, updateData);
-    // Use query builder to avoid updated_at column issue
+
+    // R8 / O-001: stale bases get 409 before any field is overwritten.
+    // The FHIR-native carrier is the If-Match header (mapped by the
+    // controller to expectedVersion); meta.versionId is echoed back on
+    // every response so clients can round-trip it.
+    const baseVersion = expectedVersion ?? this.ifMatchVersion(fhirMedicationRequest);
+    await this.versions().checkAndBumpPrescription(tenantDb, id, baseVersion, (current) => {
+      // Update - only update fields that exist in database schema
+      const patch: any = {
+        medicationName: updates.medicationName || current.medicationName,
+        medicationNameSnomedCode: updates.medicationNameSnomedCode,
+        medicationNameSnomedTerm: updates.medicationNameSnomedTerm,
+        medicationNameSnomedModuleId: updates.medicationNameSnomedModuleId,
+        medicationNameSnomedDefinitionStatus: updates.medicationNameSnomedDefinitionStatus,
+        dosage: updates.dosage || current.dosage,
+        frequency: updates.frequency || current.frequency,
+        duration: updates.duration,
+        quantity: updates.quantity !== undefined ? updates.quantity : current.quantity,
+        instructions: updates.instructions,
+        status: updates.status || current.status,
+      };
+      if (updates.startDate) {
+        patch.prescribedDate = new Date(updates.startDate);
+      }
+      return patch;
+    });
+
+    // Re-read as an entity for FHIR mapping (query builder avoids the
+    // updated_at column issue the raw RETURNING row would also carry
+    // as strings rather than Dates).
     const saved = await prescriptionRepository
       .createQueryBuilder('prescription')
       .where('prescription.id = :id', { id })
@@ -1549,6 +1573,18 @@ export class FhirService {
     }
 
     return MedicationRequestMapper.toFhir(saved, tenantId);
+  }
+
+  /**
+   * R8 / O-001: extract the base version the writer based their edit on
+   * from a FHIR payload (`meta.versionId` round-tripped from a read).
+   * Returns null when the payload carries none, so the guard fails
+   * closed with 409 rather than silently overwriting.
+   */
+  private ifMatchVersion(fhirResource: any): number | null {
+    const raw = fhirResource?.meta?.versionId;
+    const parsed = typeof raw === 'string' && raw.trim() !== '' ? Number(raw) : NaN;
+    return Number.isInteger(parsed) && parsed >= 0 ? parsed : null;
   }
 
   async deleteMedicationRequest(id: string, tenantDb: DataSource, tenantId: string) {

@@ -2883,6 +2883,18 @@ export class DatabaseProvisioningService {
         statements: () => this.getR8AuditDeadLetterStatements(),
       },
       {
+        id: 'r8_clinical_concurrency',
+        label: 'R8 clinical concurrency — list versions + prescription version',
+        version: '2026.12.13',
+        description:
+          'R8 / O-001: clinical_list_versions (patient_id, list_type) ' +
+          'UNIQUE pair backing the single optimistic-concurrency mechanism ' +
+          'for allergy/problem whole-list replaces, plus the prescriptions ' +
+          'row-version column for medication content check-and-bump. ' +
+          'Fail-closed 409s depend on both existing.',
+        statements: () => this.getR8ClinicalConcurrencyStatements(),
+      },
+      {
         id: 'tenant_entity_alignment',
         label: 'Tenant Entity Alignment',
         version: TENANT_ENTITY_ALIGNMENT_BUNDLE_VERSION,
@@ -23203,6 +23215,19 @@ RECOMMENDATIONS:
    * column already holds the value; serumCreatinine-only rows are left
    * unitless (NULL) rather than guessed.
    */
+  private getR8ClinicalConcurrencyStatements(): string[] {
+    return [
+      `CREATE TABLE IF NOT EXISTS clinical_list_versions (
+        patient_id UUID NOT NULL,
+        list_type TEXT NOT NULL,
+        version INTEGER NOT NULL DEFAULT 1,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        PRIMARY KEY (patient_id, list_type)
+      )`,
+      `ALTER TABLE prescriptions ADD COLUMN IF NOT EXISTS version INTEGER NOT NULL DEFAULT 1`,
+    ];
+  }
+
   private getR8AuditDeadLetterStatements(): string[] {
     return [
       `CREATE TABLE IF NOT EXISTS audit_dead_letter (

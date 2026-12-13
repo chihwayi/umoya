@@ -132,7 +132,11 @@ export class MedicationRequestMapper {
       resourceType: 'MedicationRequest',
       id: prescription.id,
       meta: {
-        versionId: '1',
+        // R8 / O-001: echo the row version so writers can round-trip it
+        // (If-Match / meta.versionId) on update. Rows predating the
+        // version column report '0', which the guard treats as a real
+        // base (not "no version") — missing version means 409, not LWW.
+        versionId: String(prescription.version ?? 0),
         lastUpdated: prescription.createdAt.toISOString(),
       },
       status,

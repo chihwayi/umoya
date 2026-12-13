@@ -1,8 +1,10 @@
-import { BadRequestException, Injectable, Logger } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, Logger, Optional } from '@nestjs/common';
 import { DataSource, Repository } from 'typeorm';
 import { Problem } from '../entities/problem.entity';
 import { TenantService } from './tenant.service';
 import { TerminologyService } from './terminology.service';
+import { ClinicalConcurrencyService } from './clinical-concurrency.service';
+import { sanitizeFreeText } from '../security/sanitize';
 
 @Injectable()
 export class ProblemService {
@@ -11,7 +13,13 @@ export class ProblemService {
   constructor(
     private tenantService: TenantService,
     private terminologyService: TerminologyService,
+    // R8 / O-001: versioned writes (same mechanism as allergies).
+    @Optional() private readonly concurrency?: ClinicalConcurrencyService,
   ) {}
+
+  private versions(): ClinicalConcurrencyService {
+    return this.concurrency ?? new ClinicalConcurrencyService();
+  }
 
   private async repo(tenantId: string): Promise<Repository<Problem>> {
     const db = await this.tenantService.getTenantDatabase(tenantId);
@@ -28,15 +36,23 @@ export class ProblemService {
     }
   }
 
-  async replaceForPatient(patientId: string, items: Partial<Problem>[], tenantId: string) {
+  async replaceForPatient(
+    patientId: string,
+    items: Partial<Problem>[],
+    tenantId: string,
+    expectedVersion?: number | null,
+  ): Promise<{ items: Problem[]; version: number }> {
     try {
       const db = await this.tenantService.getTenantDatabase(tenantId);
       const repo = db.getRepository(Problem);
 
+      // R8 / O-001: claim the write FIRST (same mechanism as allergies).
+      const version = await this.versions().checkAndBumpList(db, patientId, 'problems', expectedVersion);
+
       await repo.delete({ patientId });
 
       if (!items || items.length === 0) {
-        return [];
+        return { items: [], version };
       }
 
       const toSave: Problem[] = [];
@@ -80,23 +96,27 @@ export class ProblemService {
             snomedTerm: (raw as any).term ?? concept?.term ?? concept?.preferredTerm ?? description,
             snomedModuleId: concept?.moduleId ?? null,
             snomedDefinitionStatus: concept?.definitionStatus ?? null,
-            description: description.toString(),
+            // R8 / S-006 (same mechanism): free-text description/notes
+            // render in other clinicians' views.
+            description: sanitizeFreeText(description.toString()),
             status: ((raw as any).status as any) || 'active',
             onsetDate: raw.onsetDate ? new Date(raw.onsetDate as any) : null,
             resolvedDate: raw.resolvedDate ? new Date(raw.resolvedDate as any) : null,
-            notes: (raw as any).notes ?? null,
+            notes: (raw as any).notes ? sanitizeFreeText((raw as any).notes) : null,
           }),
         );
       }
 
       if (toSave.length === 0) {
-        return [];
+        return { items: [], version };
       }
 
-      return repo.save(toSave);
+      const saved = await repo.save(toSave);
+      return { items: saved, version };
     } catch (e) {
       this.logger.error(`Failed to replace problem list for patient ${patientId}: ${e instanceof Error ? e.message : e}`);
-      if (e instanceof BadRequestException) {
+      // R8 / O-001: version conflicts surface as 409, not the generic 400.
+      if (e instanceof ConflictException || e instanceof BadRequestException) {
         throw e;
       }
       throw new BadRequestException('Unable to save problem list');
