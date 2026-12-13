@@ -99,6 +99,13 @@ jobs:
       if: matrix.service == 'ehr-service'
       run: npm run audit:tenant-provisioning
 
+    # R8 / S-013: dependency-audit drift gate — fails only on NEW
+    # critical/high advisories vs remediation/dependency-baseline.json,
+    # so the advisory backlog cannot silently grow. Baseline entries warn.
+    - name: Dependency audit drift gate (release gate)
+      if: matrix.service == 'ehr-service'
+      run: bash scripts/dep-audit-gate.sh
+
     - name: Enforce Frontend CDSS Proxy Boundary
       if: matrix.service == 'ehr-frontend'
       working-directory: ${{ matrix.path }}
