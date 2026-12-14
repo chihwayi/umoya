@@ -57,7 +57,27 @@ export class QueueService {
     return row ?? null;
   }
 
+  /**
+   * R9 / P-009 — shared-display board: queue_number, status, and wait times
+   * ONLY. No names, no patient_ids: any authenticated bearer can read this
+   * (waiting-room board), so it must not identify other patients.
+   */
   async getTodayQueue(db: DataSource): Promise<any[]> {
+    return db.query(
+      `SELECT cq.queue_number, cq.status, cq.estimated_wait_minutes,
+              cq.called_at, cq.seen_at
+       FROM clinic_queue cq
+       WHERE cq.queue_date = CURRENT_DATE
+       ORDER BY cq.queue_number ASC`,
+    );
+  }
+
+  /**
+   * R9 / P-009 — staff-only variant (names included) for the nurse-room
+   * broadcast. The gateway only emits this into the NURSE_ROLES-gated room,
+   * never into patient rooms or the public board.
+   */
+  async getTodayQueueForStaff(db: DataSource): Promise<any[]> {
     return db.query(
       `SELECT cq.*, p.first_name || ' ' || p.last_name AS patient_name
        FROM clinic_queue cq
