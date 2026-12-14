@@ -137,13 +137,12 @@ const STANDARDS = [
   { label: 'HL7 v2/v3', color: '#0AA98A' },
   { label: 'HIPAA', color: '#3B9EFF' },
   { label: 'LOINC', color: '#E8614D' },
-  { label: 'OpenEHR', color: '#0AA98A' },
   { label: 'CDA R2', color: '#3B9EFF' },
   { label: 'DICOM', color: '#E8614D' },
 ];
 
 const stats = [
-  { value: '125+', label: 'Clinical modules', sub: 'From maternity and CathLab to ICU, NICU, occupational medicine, reporting analytics and beyond' },
+  { value: '119+', label: 'Clinical modules', sub: 'From maternity and CathLab to ICU, NICU, occupational medicine, reporting analytics and beyond' },
   { value: '40+', label: 'AI capabilities', sub: 'Risk, forecasting, substitution, adherence, voice, FFD, exposure, RTW' },
   { value: '8 langs', label: 'Mobile languages', sub: 'Auto-detected from device locale' },
   { value: 'DHIS2', label: 'Program reporting', sub: 'HIV, maternal, vaccine, ICU, neonatal cohorts' },
@@ -865,7 +864,7 @@ export default function LandingPage() {
                 </h1>
 
                 <p className="mt-7 max-w-2xl text-[1.05rem] leading-[1.9] text-[#7A9CBC]">
-                  Umoya is the clinical operating system built for Africa and the world. AI-first, offline-capable, and deeply human — 125+ clinical modules, 40+ AI capabilities, FHIR R4, DHIS2, SNOMED CT, and a multilingual mobile app in 8 languages. Designed for clinicians in Harare, Johannesburg, Nairobi, Lusaka, Maputo — and everywhere care cannot wait for a signal.
+                  Umoya is the clinical operating system built for Africa and the world. AI-first, offline-capable, and deeply human — 119+ clinical modules, 25+ AI capabilities, FHIR R4, DHIS2, SNOMED CT, and a multilingual mobile app in 8 languages. Designed for clinicians in Harare, Johannesburg, Nairobi, Lusaka, Maputo — and everywhere care cannot wait for a signal.
                 </p>
 
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -887,7 +886,7 @@ export default function LandingPage() {
 
                 {/* Compliance badges */}
                 <div className="mt-8 flex flex-wrap gap-2">
-                  {['SADC-first', 'FHIR R4', 'SNOMED CT', 'ICD-10', 'RxNorm', 'DHIS2 18-profile', 'LOINC', 'HIPAA-aware', 'HL7', 'X12 EDI', '125+ modules', '40+ AI capabilities', '8 languages', 'SaaS billing', 'CRVS', 'MCAZ', 'AHFoZ tariffs', 'Inventory AI', 'WHO Partograph', 'CathLab AI', 'ICU + NICU', 'EPI / NBS', 'Occ. Medicine', 'Tracker sync', 'Benchmark pull-back'].map((tag) => (
+                  {['SADC-first', 'FHIR R4', 'SNOMED CT', 'ICD-10', 'RxNorm', 'DHIS2 18-profile', 'LOINC', 'HIPAA-aware', 'HL7', 'X12 EDI', '119+ modules', '25+ AI capabilities', '8 languages', 'SaaS billing', 'CRVS', 'MCAZ', 'AHFoZ tariffs', 'Inventory AI', 'WHO Partograph', 'CathLab AI', 'ICU + NICU', 'EPI / NBS', 'Occ. Medicine', 'Tracker sync', 'Benchmark pull-back'].map((tag) => (
                     <span
                       key={tag}
                       className="rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#8FA8CC]"
@@ -902,7 +901,7 @@ export default function LandingPage() {
                   {[
                     { icon: Brain, color: '#0AA98A', title: 'AI-First CDSS', sub: 'Real-time, protocol-linked, bedside' },
                     { icon: ShieldCheck, color: '#3B9EFF', title: 'HIPAA & FHIR', sub: 'Audit logs, structured, exportable' },
-                    { icon: Globe, color: '#E8614D', title: 'SADC + Africa', sub: '16 SADC countries, 40+ languages' },
+                    { icon: Globe, color: '#E8614D', title: 'SADC + Africa', sub: 'SADC-first, 8 languages' },
                   ].map((item) => {
                     const Icon = item.icon;
                     return (
@@ -1381,7 +1380,7 @@ export default function LandingPage() {
                 style={{ fontFamily: '"Fraunces", serif' }}
                 className="text-4xl font-black text-white md:text-5xl"
               >
-                65+ modules.{' '}
+                119+ modules.{' '}
                 <span className="gradient-text-teal">Zero gaps in care.</span>
               </h2>
               <p className="mx-auto mt-3 max-w-xl text-sm text-[#7A9CC0]">
@@ -1648,7 +1647,7 @@ export default function LandingPage() {
                   </div>
                 </div>
                 <p className="mt-4 text-xs leading-6 text-[#5A7A9A]">
-                  The clinical operating system built for Africa and the world. 125+ clinical modules · 40+ AI capabilities. Breath intelligence, offline-first, FHIR R4 · DHIS2 · SNOMED CT · 8 languages. Serving clinicians, hospitals, NGOs, and ministries of health across Southern, Eastern, and Western Africa.
+                  The clinical operating system built for Africa and the world. 119+ clinical modules · 25+ AI capabilities. Breath intelligence, offline-first, FHIR R4 · DHIS2 · SNOMED CT · 8 languages. Serving clinicians, hospitals, NGOs, and ministries of health across Southern, Eastern, and Western Africa.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-1.5">
                   {['FHIR R4', 'SNOMED CT', 'ICD-10', 'DHIS2', 'LOINC', 'SADC'].map((s) => (
@@ -1717,10 +1716,10 @@ export default function LandingPage() {
           <div className="border-t border-white/[0.05] px-5 py-4 lg:px-8">
             <div className="mx-auto flex max-w-7xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-[11px] text-[#3A5A7A]">
-                © {currentYear} Umoya Health. Breath · Intelligence · Continuity of Care. 125+ modules · 40+ AI capabilities · 8 languages · FHIR R4 · DHIS2.
+                © {currentYear} Umoya Health. Breath · Intelligence · Continuity of Care. 119+ modules · 25+ AI capabilities · 8 languages · FHIR R4 · DHIS2.
               </p>
               <p className="text-[11px] text-[#2A4060]">
-                FHIR R4 · SNOMED CT · ICD-10 · DHIS2 · LOINC · RxNorm · HIPAA-aware · HL7 · PACTR · 40+ languages
+                FHIR R4 · SNOMED CT · ICD-10 · DHIS2 · LOINC · RxNorm · HIPAA-aware · HL7 · PACTR · 8 languages
               </p>
             </div>
           </div>

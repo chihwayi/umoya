@@ -61,3 +61,38 @@ be claimed, what must not, and where it is enforced. Status as of R11
   UNVERIFIED — needs a real pairing test (Sprint D), not a copy change.
 - PDMP: local MME heuristic only, no counterparty integration (B-018
   OPEN) — must not be claimed as "PDMP monitoring".
+
+## Post-R11 landing-page consistency pass (2026-12-14, direct fix, no PR)
+
+Full read-through of `ehr-frontend/src/pages/LandingPage.tsx` found internal
+contradictions this sprint didn't cover (different numbers for the same fact
+in different sections) — fixed directly, text-only, no backend risk:
+
+- Module count: hero/stats/footer said "125+", the modules section header
+  said "65+", the actual `modules` array has 119 entries. Unified to "119+"
+  everywhere.
+- AI capability count: "40+" in most places vs "25+" in the modules
+  section. "40+" had no basis found (≈23 files with "ai" in the service
+  filename, undercounting non-"ai"-named AI services like adherence-engine
+  and mortality-risk, so the true count is plausibly higher, but nothing in
+  R0–R11 established a verified figure). Unified to "25+", the more
+  conservative of the two pre-existing numbers.
+- Language count: "8 languages" is correct (matches the 8 locale files
+  shipped) and used correctly in most places, but the hero's "SADC +
+  Africa" proof point said "16 SADC countries, 40+ languages" — neither
+  number has any code or deployment record behind it, and it contradicted
+  the page's own correct "8 languages" claims. Changed to "SADC-first, 8
+  languages".
+- OpenEHR: listed in the standards marquee with zero `openEHR`/`archetype`
+  hits anywhere in the repo. Removed. (CDA R2 stays — `ccda.controller.ts`/
+  `ccda.service.ts` really implement CCD/discharge-summary/referral-
+  summary/progress-note export.)
+
+Not fixed, left as a judgment call for the product owner: the "Umoya AI
+Live Feed" panel and its three stat bars (Sepsis Risk Score, CDSS Alert
+Precision, ANC Cohort Coverage) are presented with a pulsing "Active"
+indicator as if live telemetry, but are a hardcoded array and fixed
+percentages. Also not re-verified in this pass: MCAZ compliance, AHFoZ
+tariff claims, X12 837P/835, CIMAS eligibility, CRVS transport, PACTR
+trial matching — plausible given the build history, but no sprint in this
+remediation track has specifically audited them.
