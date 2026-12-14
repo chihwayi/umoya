@@ -492,8 +492,16 @@ export class WhoSmartGuidelinesService {
   }
   
   /**
-   * Check if a PlanDefinition action is applicable to patient
-   * Uses FHIRPath evaluator if available, falls back to simple matching
+   * Check if a PlanDefinition action is applicable to patient.
+   *
+   * R10 / B-006: FAIL CLOSED. Only a successfully evaluated text/fhirpath
+   * expression can grant applicability. Every other expression language
+   * (notably the text/cql-identifier used by all 11 deployed DT
+   * conditions — no CQL engine exists) denies: an unevaluated condition
+   * must never silently grant DAK guidance. The old substring heuristics
+   * ("expression mentions age>65...") guessed applicability from text and
+   * are removed for the same reason. Unconditional actions (no condition)
+   * stay applicable per FHIR semantics.
    */
   private isActionApplicable(
     action: PlanDefinitionAction,
@@ -514,7 +522,15 @@ export class WhoSmartGuidelinesService {
     // Check applicability conditions
     for (const condition of action.condition) {
       if (condition.kind === 'applicability') {
-        if (condition.expression?.expression) {
+        // An applicability condition with no expression to evaluate
+        // cannot verify anything — deny rather than grant.
+        if (!condition.expression?.expression) {
+          this.logger.warn(
+            `DAK condition without expression on action ${action.id ?? '(unidentified)'}: denying (fail closed).`
+          );
+          return false;
+        }
+        {
           // Try FHIRPath evaluation if available
           if (fhirpath && condition.expression.language === 'text/fhirpath') {
             try {
@@ -571,46 +587,23 @@ export class WhoSmartGuidelinesService {
               return true;
             } catch (error) {
               this.logger.warn(
-                `FHIRPath evaluation failed: ${error.message}. Using fallback.`
+                `FHIRPath evaluation failed for action ${action.id ?? '(unidentified)'}: ${error.message}. Denying (fail closed).`
               );
-              // Fall through to simple matching
-            }
-          }
-          
-          // Simple pattern matching fallback
-          // Check for common patterns in expressions
-          const expression = condition.expression.expression.toLowerCase();
-          
-          // Age-based conditions
-          if (patientData?.age !== undefined) {
-            if (expression.includes('age') || expression.includes('birthdate')) {
-              // Simple age checks
-              if (expression.includes('>') && expression.includes('65')) {
-                if (patientData.age <= 65) return false;
-              }
-              if (expression.includes('<') && expression.includes('18')) {
-                if (patientData.age >= 18) return false;
-              }
-            }
-          }
-          
-          // Gender-based conditions
-          if (patientData?.gender && expression.includes('gender')) {
-            const genderLower = patientData.gender.toLowerCase();
-            if (expression.includes('female') && !['female', 'f'].includes(genderLower)) {
-              return false;
-            }
-            if (expression.includes('male') && !['male', 'm'].includes(genderLower)) {
               return false;
             }
           }
-          
-          // Default: if expression exists, assume applicable (conservative approach)
-          return true;
+
+          // R10 / B-006: the expression language is not evaluable here
+          // (CQL identifiers, unknown languages, or FHIRPath unavailable).
+          // Deny — never grant guidance that was never evaluated.
+          this.logger.warn(
+            `Unevaluable DAK condition (language=${condition.expression?.language ?? 'missing'}) on action ${action.id ?? '(unidentified)'}: denying (fail closed, no CQL engine).`
+          );
+          return false;
         }
       }
     }
-    
+
     return true;
   }
   
