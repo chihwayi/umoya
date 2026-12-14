@@ -45,16 +45,6 @@ interface LabResult {
   aiNote?: string;
 }
 
-interface WearableService {
-  id: string;
-  name: string;
-  icon: string;
-  connected: boolean;
-  lastSync?: string;
-  metrics: string[];
-  accentColor: string;
-}
-
 interface MedDocument {
   id: string;
   title: string;
@@ -76,15 +66,6 @@ interface Allergy {
   reaction: string;
   severity: "mild" | "moderate" | "severe" | "life-threatening";
 }
-
-const WEARABLES: WearableService[] = [
-  { id: "apple",   name: "Apple Health",   icon: "heart",   connected: true,  lastSync: "2 min ago", metrics: ["Steps","Heart Rate","Sleep","ECG","Blood Oxygen"],         accentColor: "#FF3B30" },
-  { id: "fitbit",  name: "Fitbit",         icon: "pulse",   connected: true,  lastSync: "1 hr ago",  metrics: ["Steps","Calories","Sleep Score","HRV"],                   accentColor: "#00B0B9" },
-  { id: "google",  name: "Google Fit",     icon: "heart",   connected: false, metrics: ["Steps","Heart Rate","Weight","Workouts"],                                          accentColor: "#4285F4" },
-  { id: "samsung", name: "Samsung Health", icon: "pulse",   connected: false, metrics: ["Steps","Blood Pressure","Blood Oxygen","Stress"],                                  accentColor: "#1428A0" },
-  { id: "garmin",  name: "Garmin Connect", icon: "heart",   connected: false, metrics: ["VO₂Max","HRV","Training Load","Sleep"],                                            accentColor: "#007DC5" },
-  { id: "withings",name: "Withings",       icon: "pulse",   connected: false, metrics: ["BP","Weight","Sleep","ECG","SpO₂"],                                               accentColor: "#00A59B" },
-];
 
 function mapApiConditions(raw: ApiCondition[]): Condition[] {
   if (!raw?.length) return [];
@@ -693,24 +674,23 @@ const LabsTab: React.FC<{
 
 const ServicesTab: React.FC = () => {
   const navigation = useNavigation<any>();
-  const [services, setServices] = useState(WEARABLES);
 
-  const toggle = (id: string) => {
-    setServices(prev => prev.map(s => s.id === id ? { ...s, connected: !s.connected, lastSync: !s.connected ? "Just now" : undefined } : s));
-  };
-
+  // R-006 (withdrawn sync claim): no device sync is implemented — the
+  // native phone bridge was never built and no vendor integration exists —
+  // so there is no connectable device list. Explicit coming-soon state that
+  // names the missing bridge, never a fake connected list.
   return (
     <ScrollView contentContainerStyle={styles.tabContent} showsVerticalScrollIndicator={false}>
       <LinearGradient colors={[C.purple + "25", C.blue + "18"]} style={styles.servicesHeader}>
         <AiPulse size={36} active />
         <View style={{ flex: 1 }}>
-          <Text style={styles.servicesHeaderTitle}>Connected Health Devices</Text>
+          <Text style={styles.servicesHeaderTitle}>Health Devices — coming soon</Text>
           <Text style={styles.servicesHeaderSub}>
-            {services.filter(s => s.connected).length} of {services.length} connected
+            Automatic sync is not available yet
           </Text>
         </View>
       </LinearGradient>
-      
+
       {/* Questionnaire Card */}
       <Card style={styles.serviceCard}>
         <View style={styles.serviceCardRow}>
@@ -731,39 +711,20 @@ const ServicesTab: React.FC = () => {
         </View>
       </Card>
 
-      {services.map(svc => (
-        <Card key={svc.id} style={styles.serviceCard}>
-          <View style={styles.serviceCardRow}>
-            <View style={[styles.serviceIconBox, { backgroundColor: svc.accentColor + "22" }]}>
-              <Icon name={svc.icon as any} size={20} color={svc.accentColor} />
-            </View>
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text style={styles.serviceName}>{svc.name}</Text>
-              {svc.connected && svc.lastSync
-                ? <Text style={styles.serviceSync}>Last sync: {svc.lastSync}</Text>
-                : <Text style={styles.serviceSync}>Not connected</Text>
-              }
-            </View>
-            <TouchableOpacity
-              style={[styles.connectBtn, { backgroundColor: svc.connected ? C.red + "22" : svc.accentColor + "22", borderColor: svc.connected ? C.red + "55" : svc.accentColor + "55" }]}
-              onPress={() => toggle(svc.id)}
-            >
-              <Text style={[styles.connectBtnText, { color: svc.connected ? C.red : svc.accentColor }]}>
-                {svc.connected ? "Disconnect" : "Connect"}
-              </Text>
-            </TouchableOpacity>
+      {/* R-006 coming-soon: no connectable devices until the native
+          phone bridge is built. Readings your care team records still
+          appear in your timeline. */}
+      <Card style={styles.serviceCard}>
+        <View style={styles.serviceCardRow}>
+          <View style={[styles.serviceIconBox, { backgroundColor: C.blue + "22" }]}>
+            <Icon name="heart" size={20} color={C.blue} />
           </View>
-          {svc.connected && (
-            <View style={styles.metricsRow}>
-              {svc.metrics.map(m => (
-                <View key={m} style={styles.metricChip}>
-                  <Text style={styles.metricChipText}>{m}</Text>
-                </View>
-              ))}
-            </View>
-          )}
-        </Card>
-      ))}
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={styles.serviceName}>Automatic device sync — coming soon</Text>
+            <Text style={styles.serviceSync}>Apple Health and Google Fit sync is not available yet: the native phone bridge has not been built into this app. Your care team can still record device readings for you.</Text>
+          </View>
+        </View>
+      </Card>
     </ScrollView>
   );
 };
@@ -1298,9 +1259,7 @@ const styles = StyleSheet.create({
   serviceSync:          { fontFamily: FONT.ui, fontSize: 11, color: C.textMuted },
   connectBtn:           { borderRadius: RADIUS.pill, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 6 },
   connectBtnText:       { fontFamily: FONT.uiBd, fontSize: 12 },
-  metricsRow:           { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  metricChip:           { backgroundColor: C.surface2, borderRadius: RADIUS.pill, paddingHorizontal: 8, paddingVertical: 3 },
-  metricChipText:       { fontFamily: FONT.ui, fontSize: 10, color: C.textMuted },
+  // (R-006: device metric chips removed with the fake connected list)
 
   docCard:      { gap: 10 },
   docCardRow:   { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
