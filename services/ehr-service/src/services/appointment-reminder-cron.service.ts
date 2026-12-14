@@ -2,6 +2,7 @@ import { Injectable, Logger, Optional, Inject } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { TenantService } from './tenant.service';
 import { NotificationCenterService } from './notification-center.service';
+import { NightlyJobWatchdogService } from './job-heartbeat.service';
 
 /**
  * S221 — 24-hour appointment reminders.
@@ -19,7 +20,12 @@ export class AppointmentReminderCronService {
   constructor(
     @Optional() @Inject(TenantService) private readonly tenantService?: TenantService,
     @Optional() @Inject(NotificationCenterService) private readonly notificationCenterService?: NotificationCenterService,
+    @Optional() @Inject(NightlyJobWatchdogService) private readonly watchdogSvc?: NightlyJobWatchdogService,
   ) {}
+
+  private watchdog(): NightlyJobWatchdogService {
+    return this.watchdogSvc ?? new NightlyJobWatchdogService();
+  }
 
   @Cron(process.env.APPOINTMENT_REMINDER_CRON || '0 * * * *')
   async runHourlyReminderSweep(): Promise<void> {
@@ -39,6 +45,12 @@ export class AppointmentReminderCronService {
         try {
           const tenantDb = await this.tenantService.getTenantDatabase(tenant.subdomain);
           if (!tenantDb) continue;
+
+          // R9 / REL-004: dead-man self-check (hourly job, 2h window).
+          await this.watchdog().checkOverdue(
+            tenantDb,
+            [{ name: 'appointment-reminders', intervalHours: 2 }],
+          );
 
           const upcoming: Array<{
             id: string;
@@ -96,6 +108,8 @@ export class AppointmentReminderCronService {
             if (result.dispatched > 0) sent += 1;
             else skipped += 1;
           }
+          // R9 / REL-004: this tenant's hourly sweep completed.
+          await this.watchdog().recordHeartbeat(tenantDb, 'appointment-reminders');
         } catch (tenantError: any) {
           errors += 1;
           this.logger.warn(`Reminder sweep failed for tenant ${tenant.subdomain}: ${tenantError?.message}`);

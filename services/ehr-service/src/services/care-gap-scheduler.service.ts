@@ -3,6 +3,7 @@ import { Cron } from '@nestjs/schedule';
 import { TenantService } from './tenant.service';
 import { NurseTaskService } from './nurse-task.service';
 import { CdssService } from './cdss.service';
+import { NightlyJobWatchdogService } from './job-heartbeat.service';
 
 /**
  * Nightly proactive care gap engine.
@@ -21,7 +22,11 @@ export class CareGapSchedulerService {
     @Optional() @Inject(TenantService) private readonly tenantService: TenantService,
     @Optional() @Inject(NurseTaskService) private readonly nurseTaskService: NurseTaskService,
     @Optional() @Inject(CdssService) private readonly cdssService?: CdssService,
-  ) {
+    @Optional() @Inject(NightlyJobWatchdogService) private readonly watchdogSvc?: NightlyJobWatchdogService,
+  ) {}
+
+  private watchdog(): NightlyJobWatchdogService {
+    return this.watchdogSvc ?? new NightlyJobWatchdogService();
   }
 
   /**
@@ -51,6 +56,14 @@ export class CareGapSchedulerService {
         try {
           const tenantDb = await this.tenantService.getTenantDatabase(tenant.subdomain);
           if (!tenantDb) continue;
+
+          // R9 / REL-004: dead-man self-check — a stale/missing heartbeat
+          // means the previous window never completed; error-logged, not
+          // silent. Heartbeat is stamped after this tenant's sweep succeeds.
+          await this.watchdog().checkOverdue(
+            tenantDb,
+            [{ name: 'care-gap-detection', intervalHours: 26 }],
+          );
 
           // Find patients with appointments in the next 7 days
           const upcoming: Array<{
@@ -179,6 +192,11 @@ export class CareGapSchedulerService {
               );
             }
           }
+
+          // R9 / REL-004: this tenant's sweep completed — stamp the
+          // heartbeat. A future run whose check finds no fresh stamp
+          // error-logs the silent miss.
+          await this.watchdog().recordHeartbeat(tenantDb, 'care-gap-detection');
         } catch (tenantErr: any) {
           this.logger.error(
             `Care gap scheduler error for tenant ${tenant.subdomain}: ${String(tenantErr?.message || tenantErr)}`,
