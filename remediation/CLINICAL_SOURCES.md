@@ -137,5 +137,6 @@ behaviour instead of a guess.
   embedded; the module claims nothing beyond its list ('not-listed').
 - Wearable reference ranges used by flagReading: standard adult reference
   intervals — INTERIM pending named clinician confirmation
-  (NEEDS_CLINICAL_REVIEW.md; per-range `source` fields land with the
-  P-008 change).
+  (NEEDS_CLINICAL_REVIEW.md); every range carries a `source` field
+  stating its operational-default basis so the provisional status is
+  visible in code, not just in this register.
