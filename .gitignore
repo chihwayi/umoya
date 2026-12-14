@@ -76,6 +76,9 @@ docs/umoya-ad.html
 .cache
 .parcel-cache
 
+# Hugging Face model cache (local inference models, not repo content)
+services/cdss-service/hub/
+
 # next.js build output
 .next
 
