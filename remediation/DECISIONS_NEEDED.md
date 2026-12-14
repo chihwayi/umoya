@@ -224,6 +224,28 @@ accident. Until decided, the default is: no wearable sync exists.
 Residual risk if undecided: users and collateral assume sync works; the
 screen's fallback message blames the device.
 
+## R9 — Sprint status: 2 of 12 findings not started — NOT A DECISION, A GAP
+
+PR #27 (`remediation/r9-clinical-safety`) covers B-016/F-003, E2E-002,
+UX-004, P-008, R-006 (decision record above), P-004, P-009, REL-003,
+REL-004, B-017/S-011 — all independently re-verified (code read, specs
+re-run or read, exact-set regression diff against R8's baseline: zero new
+failures, tsc clean, no secrets in the diff).
+
+Two findings assigned to R9 by `docs/UMOYA_REMEDIATION_PROMPT.md`'s
+`FX-024` scope were **not started anywhere on the branch**:
+
+- **E2E-007** — prompt-injection hardening (treat free text as untrusted
+  data in prompts, delimiters, output schema validation, no tool/action
+  execution from model output).
+- **P-006** — Ndebele/Zulu/Shona clinical-vocabulary translation review
+  (native-speaker review + CI lexicon check for dosing fields).
+
+Per standing practice (same rule R-006 followed): a known gap gets
+recorded, not silently merged as if the sprint were complete. PR #27 should
+not be read as closing E2E-007 or P-006. Follow-up brief needed to either
+fold these into R9 before merge or explicitly push them into R10.
+
 ## R6 — Date-shift salt reserved (RES-002) — RECORDED
 
 There is deliberately NO date shifting: Safe Harbor year-truncation needs
