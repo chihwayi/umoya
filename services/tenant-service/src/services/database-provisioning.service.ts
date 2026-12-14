@@ -2895,6 +2895,17 @@ export class DatabaseProvisioningService {
         statements: () => this.getR8ClinicalConcurrencyStatements(),
       },
       {
+        id: 'r9_discharge_countersign',
+        label: 'R9 discharge countersignature — second-clinician record',
+        version: '2026.12.14',
+        description:
+          'R9 / B-016+F-003: discharge_countersignatures (one row per ' +
+          'encounter) backing the author≠signer-or-countersign rule on the ' +
+          'discharge finalisation path. Finalise fails closed (409) without ' +
+          'a distinct signer or a countersignature by a different clinician.',
+        statements: () => this.getR9DischargeCountersignStatements(),
+      },
+      {
         id: 'tenant_entity_alignment',
         label: 'Tenant Entity Alignment',
         version: TENANT_ENTITY_ALIGNMENT_BUNDLE_VERSION,
@@ -23215,6 +23226,19 @@ RECOMMENDATIONS:
    * column already holds the value; serumCreatinine-only rows are left
    * unitless (NULL) rather than guessed.
    */
+  private getR9DischargeCountersignStatements(): string[] {
+    return [
+      `CREATE TABLE IF NOT EXISTS discharge_countersignatures (
+        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        encounter_id UUID NOT NULL UNIQUE,
+        countersigned_by UUID NOT NULL,
+        countersign_reason TEXT NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )`,
+      `CREATE INDEX IF NOT EXISTS idx_discharge_countersign_encounter ON discharge_countersignatures (encounter_id)`,
+    ];
+  }
+
   private getR8ClinicalConcurrencyStatements(): string[] {
     return [
       `CREATE TABLE IF NOT EXISTS clinical_list_versions (
