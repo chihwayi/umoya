@@ -214,12 +214,21 @@ NOT close R-006 and must not be read as doing so.
    strip wearable-sync wording from collateral/R11 claims, and keep only
    the server-side reading store + flagging that P-008 hardened.
 
-### Decision needed
+### Decision: Option 2 — withdraw the wearable-sync claim (2026-12-14)
 
-Pick option 1 (with a resourced plan) or option 2 before R10. R11's claims
-rewrite must either keep the wearable claim (only if option 1 ships) or
-remove it — flagging this here so R11 does not inherit the claim by
-accident. Until decided, the default is: no wearable sync exists.
+Owner decision: withdraw, not build. The native HealthKit/Google Fit
+bridge is out of scope for this remediation track (permission UX,
+battery/data-use disclosure, and store-listing work belong to a dedicated
+product sprint, not a line item here).
+
+R11 must, as part of its claims/collateral rewrite:
+- Remove or gate `WearableScreen.tsx`'s sync UI behind an explicit
+  "coming soon" state that names the missing bridge (never the current
+  "not available on this device" misattribution).
+- Strip wearable-sync wording from all collateral/marketing claims.
+- Keep the server-side `wearable_readings` store + P-008's flagging logic
+  — that part is real and unaffected by this decision (manual entry and
+  any future bridge both still use it).
 
 Residual risk if undecided: users and collateral assume sync works; the
 screen's fallback message blames the device.
