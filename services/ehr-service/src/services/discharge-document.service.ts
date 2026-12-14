@@ -1,4 +1,4 @@
-import { Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { ConflictException, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import PDFDocument = require('pdfkit');
 import { MinioService } from './minio.service';
@@ -37,6 +37,11 @@ export class DischargeDocumentService {
       [encounterId, signedByUserId],
     );
     if (!encounter) throw new NotFoundException(`Encounter ${encounterId} not found`);
+
+    // R9 / B-016+F-003: a discharge summary needs a signer distinct from its
+    // author, or an explicit countersignature by a different clinician.
+    // Self-signed discharges with no countersignature fail closed (409).
+    await this.assertCountersignatureRule(tenantDb, encounterId, encounter, signedByUserId);
 
     const language = encounter.preferred_language || 'en';
     let docsCreated = 0;
@@ -106,6 +111,70 @@ export class DischargeDocumentService {
 
     this.logger.log(`Discharge finalized for encounter ${encounterId}: ${docsCreated} documents sent`);
     return { documentsCreated: docsCreated };
+  }
+
+  /**
+   * R9 / B-016+F-003: record an explicit countersignature by a clinician
+   * other than the encounter's author. The countersigner acts themselves
+   * (separate endpoint, their own identity) — a signer cannot countersign
+   * their own authorship into validity.
+   */
+  async countersign(
+    tenantDb: DataSource,
+    encounterId: string,
+    countersignedByUserId: string,
+    reason: string,
+  ): Promise<{ id: string }> {
+    const [encounter] = await tenantDb.query(
+      `SELECT e.* FROM medical_records e WHERE e.id = $1`,
+      [encounterId],
+    );
+    if (!encounter) throw new NotFoundException(`Encounter ${encounterId} not found`);
+    const authorId = encounter.created_by ?? encounter.doctor_id ?? null;
+    if (authorId && countersignedByUserId === authorId) {
+      throw new ConflictException(
+        'Discharge countersignature refused: the countersigner is the encounter author — a second clinician must countersign.',
+      );
+    }
+    const cleanReason = typeof reason === 'string' ? reason.trim() : '';
+    if (cleanReason.length < 10) {
+      throw new ConflictException(
+        'Discharge countersignature refused: a review reason (≥ 10 characters) is required.',
+      );
+    }
+    const [row] = await tenantDb.query(
+      `INSERT INTO discharge_countersignatures (encounter_id, countersigned_by, countersign_reason)
+       VALUES ($1, $2, $3)
+       ON CONFLICT (encounter_id) DO UPDATE
+         SET countersigned_by = EXCLUDED.countersigned_by,
+             countersign_reason = EXCLUDED.countersign_reason,
+             created_at = now()
+       RETURNING id`,
+      [encounterId, countersignedByUserId, cleanReason],
+    );
+    return { id: row?.id ?? '' };
+  }
+
+  private async assertCountersignatureRule(
+    tenantDb: DataSource,
+    encounterId: string,
+    encounter: any,
+    signedByUserId: string,
+  ): Promise<void> {
+    const authorId = encounter.created_by ?? encounter.doctor_id ?? null;
+    if (authorId && signedByUserId !== authorId) return;
+    // Self-signed (or unknown author — fail closed the same way): only a
+    // countersignature by a DIFFERENT clinician unlocks finalisation.
+    const [countersign] = await tenantDb.query(
+      `SELECT countersigned_by FROM discharge_countersignatures WHERE encounter_id = $1`,
+      [encounterId],
+    );
+    if (countersign && countersign.countersigned_by !== signedByUserId) return;
+    throw new ConflictException(
+      authorId
+        ? 'Discharge finalisation refused: the signer is the encounter author — a distinct signer or an explicit countersignature by a different clinician is required.'
+        : 'Discharge finalisation refused: the encounter author is unknown — an explicit countersignature by a clinician is required.',
+    );
   }
 
   async listForPatient(tenantDb: DataSource, patientId: string): Promise<any[]> {

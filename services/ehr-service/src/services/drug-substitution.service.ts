@@ -1,4 +1,10 @@
 import { Injectable, Optional } from '@nestjs/common';
+import { wrapUntrusted, allergyPromptText, LlmSchemaViolationError } from './llm-prompt-boundary';
+
+/** Drug label for prompts (catalog names are system data, not free text). */
+function drugLabel(drug: string, dose?: string): string {
+  return dose ? `${drug} ${dose}` : drug;
+}
 import { AbstentionLogService } from './abstention-log.service';
 import { ClinicalLlmService } from './clinical-llm.service';
 import { ClinicalNlpService } from './clinical-nlp.service';
@@ -35,11 +41,18 @@ export class DrugSubstitutionService {
       requestedBy: number;
       subdomain: string;
       diagnoses?: string[];
-      allergies?: string[];
+      // R9 / E2E-007: tri-state. Absent (null/undefined) = allergy status
+      // UNKNOWN — must stay unknown through the LLM prompt, never collapse
+      // to "none". An explicit [] asserts none-recorded.
+      allergies?: string[] | null;
     },
   ): Promise<SubstitutionResult> {
     const { originalDrug, originalDose, patientId, requestedBy, diagnoses } = params;
-    let allergies = params.allergies ? [...params.allergies] : [];
+    // Unknown stays unknown: only an explicitly-passed array counts as
+    // assessed. NLP extractions below can only ADD knowns, never confirm
+    // the absence of unknown ones.
+    const allergies: string[] = params.allergies ? [...params.allergies] : [];
+    let allergyUnknown = !params.allergies;
 
     // Enrich allergies from clinical notes via NLP
     if (this.nlp && db && patientId) {
@@ -55,7 +68,10 @@ export class DrugSubstitutionService {
           { context: 'drug_sub_nlp', patientId },
           db,
         );
-        for (const a of extracted.allergies) {
+        // Strict gate in extractEntities guarantees an array (never null).
+        // Findings add knowns but never clear the unknown flag.
+        for (const a of extracted.allergies ?? []) {
+          if (typeof a?.substance !== 'string' || !a.substance.trim()) continue;
           if (!allergies.includes(a.substance)) allergies.push(a.substance);
         }
       }
@@ -79,6 +95,7 @@ export class DrugSubstitutionService {
         diagnoses,
         allergies,
         db,
+        allergyUnknown,
       ).then(({ enriched, backend }) => {
         if (backend) {
           aiSource = `llm:${backend}`;
@@ -206,20 +223,20 @@ export class DrugSubstitutionService {
     diagnoses?: string[],
     allergies?: string[],
     db?: any,
+    allergyUnknown?: boolean,
   ): Promise<{ enriched: SubstituteSuggestion[]; backend: string | null }> {
     if (!this.llm) return { enriched: suggestions, backend: null };
 
-    const dxText = diagnoses?.join(', ') || 'not provided';
-    const allergyText = allergies?.join(', ') || 'none documented';
-    const drugLabel = originalDose ? `${originalDrug} ${originalDose}` : originalDrug;
-
-    const substList = suggestions.map(s => s.drug).join(', ');
-
+    // R9 / E2E-007: patient data is untrusted — delimited, never raw.
+    // Allergy status is tri-state: unknown renders UNKNOWN (never "none").
+    const allergy = allergyUnknown || !allergies
+      ? allergyPromptText(allergies?.length ? allergies : null)
+      : allergyPromptText(allergies);
     const prompt =
       `You are a clinical pharmacist assistant. Provide an enhanced 1-sentence rationale ` +
-      `for substituting ${drugLabel} with: ${substList}.\n` +
-      `Patient diagnoses: ${dxText}\n` +
-      `Known allergies: ${allergyText}\n` +
+      `for substituting ${drugLabel(originalDrug, originalDose)} with: ${suggestions.map(s => s.drug).join(', ')}.\n` +
+      `${wrapUntrusted(diagnoses?.join(', ') || 'not provided', 'diagnoses')}\n` +
+      `Known allergies: ${allergy.text}\n` +
       `Return a JSON array of strings, one enhanced rationale per substitute in the same order. ` +
       `JSON only, no other text. Example: ["Enhanced rationale for substitute 1"]`;
 
@@ -233,28 +250,33 @@ export class DrugSubstitutionService {
       return { enriched: suggestions, backend: null };
     }
 
-    const raw = result.text.trim();
-    const start = raw.indexOf('[');
-    const end = raw.lastIndexOf(']');
-    if (start === -1 || end === -1) {
-      return { enriched: suggestions, backend: null };
-    }
-
-    let rationales: string[];
+    // R9 / E2E-007: strict output gate — a JSON array of exactly one
+    // non-empty string per suggestion. Anything else (wrong length,
+    // non-strings, malformed JSON) discards the enrichment entirely and
+    // keeps the rule rationales; the model never injects typed values.
+    let rationales: unknown;
     try {
+      const raw = result.text.trim();
+      const start = raw.indexOf('[');
+      const end = raw.lastIndexOf(']');
+      if (start === -1 || end === -1) throw new LlmSchemaViolationError('no JSON array');
       rationales = JSON.parse(raw.slice(start, end + 1));
     } catch {
       return { enriched: suggestions, backend: null };
     }
 
-    if (!Array.isArray(rationales) || rationales.length !== suggestions.length) {
+    if (
+      !Array.isArray(rationales) ||
+      rationales.length !== suggestions.length ||
+      !rationales.every((r) => typeof r === 'string' && r.trim().length > 0)
+    ) {
       return { enriched: suggestions, backend: null };
     }
 
     return {
       enriched: suggestions.map((s, i) => ({
         ...s,
-        rationale: rationales[i] ?? s.rationale,
+        rationale: (rationales as string[])[i],
         sourceType: 'llm' as const,
       })),
       backend: result.backend,

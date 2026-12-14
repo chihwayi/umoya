@@ -2895,6 +2895,48 @@ export class DatabaseProvisioningService {
         statements: () => this.getR8ClinicalConcurrencyStatements(),
       },
       {
+        id: 'r9_job_heartbeats',
+        label: 'R9 nightly-job dead-man switch table',
+        version: '2026.12.14',
+        description:
+          'R9 / REL-004: job_heartbeats (one row per job, per tenant DB) ' +
+          'backing the dead-man self-check — jobs stamp success, the next ' +
+          'run error-logs a stale/missing stamp instead of staying silent.',
+        statements: () => this.getR9JobHeartbeatStatements(),
+      },
+      {
+        id: 'r9_patient_reported',
+        label: 'R9 patient-reported intake columns on medical_records',
+        version: '2026.12.14',
+        description:
+          'R9 / P-004: patient_reported_allergies/medications JSONB on ' +
+          'medical_records, always enveloped {source:patient-reported, ' +
+          'verified:false} — separate columns so patient-entered items can ' +
+          'never silently merge with clinician-verified data.',
+        statements: () => this.getR9PatientReportedStatements(),
+      },
+      {
+        id: 'r9_transfusion_override',
+        label: 'R9 transfusion emergency-override capture columns',
+        version: '2026.12.14',
+        description:
+          'R9 / E2E-002: who/why/at columns for the emergency override that ' +
+          'unlocks a blood-product order without recorded consent (audited, ' +
+          'not silent).',
+        statements: () => this.getR9TransfusionOverrideStatements(),
+      },
+      {
+        id: 'r9_discharge_countersign',
+        label: 'R9 discharge countersignature — second-clinician record',
+        version: '2026.12.14',
+        description:
+          'R9 / B-016+F-003: discharge_countersignatures (one row per ' +
+          'encounter) backing the author≠signer-or-countersign rule on the ' +
+          'discharge finalisation path. Finalise fails closed (409) without ' +
+          'a distinct signer or a countersignature by a different clinician.',
+        statements: () => this.getR9DischargeCountersignStatements(),
+      },
+      {
         id: 'tenant_entity_alignment',
         label: 'Tenant Entity Alignment',
         version: TENANT_ENTITY_ALIGNMENT_BUNDLE_VERSION,
@@ -23215,6 +23257,45 @@ RECOMMENDATIONS:
    * column already holds the value; serumCreatinine-only rows are left
    * unitless (NULL) rather than guessed.
    */
+  private getR9JobHeartbeatStatements(): string[] {
+    return [
+      `CREATE TABLE IF NOT EXISTS job_heartbeats (
+        job_name TEXT PRIMARY KEY,
+        last_success_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        last_duration_ms INTEGER,
+        expected_interval_hours INTEGER NOT NULL DEFAULT 26
+      )`,
+    ];
+  }
+
+  private getR9PatientReportedStatements(): string[] {
+    return [
+      `ALTER TABLE medical_records ADD COLUMN IF NOT EXISTS patient_reported_allergies JSONB`,
+      `ALTER TABLE medical_records ADD COLUMN IF NOT EXISTS patient_reported_medications JSONB`,
+    ];
+  }
+
+  private getR9TransfusionOverrideStatements(): string[] {
+    return [
+      `ALTER TABLE blood_transfusions ADD COLUMN IF NOT EXISTS emergency_override_by UUID`,
+      `ALTER TABLE blood_transfusions ADD COLUMN IF NOT EXISTS emergency_override_reason TEXT`,
+      `ALTER TABLE blood_transfusions ADD COLUMN IF NOT EXISTS emergency_override_at TIMESTAMPTZ`,
+    ];
+  }
+
+  private getR9DischargeCountersignStatements(): string[] {
+    return [
+      `CREATE TABLE IF NOT EXISTS discharge_countersignatures (
+        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        encounter_id UUID NOT NULL UNIQUE,
+        countersigned_by UUID NOT NULL,
+        countersign_reason TEXT NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )`,
+      `CREATE INDEX IF NOT EXISTS idx_discharge_countersign_encounter ON discharge_countersignatures (encounter_id)`,
+    ];
+  }
+
   private getR8ClinicalConcurrencyStatements(): string[] {
     return [
       `CREATE TABLE IF NOT EXISTS clinical_list_versions (

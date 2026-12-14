@@ -218,6 +218,30 @@ export function scrubFreeText(text: string, known: KnownEntities = {}): ScrubRes
 
   // titled names the record may not list
   cut(/\b(?:Mr|Mrs|Ms|Miss|Dr|Prof)\.?\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?/g, 'NAME');
+  // R9 / B-017: bare person names via report cues ("X said/reported ...").
+  // Clinical shorthand rarely capitalizes a non-name before these verbs.
+  // Bare role/family words are stoplisted (they are not identifiers and
+  // redacting them would only degrade readability); on any other ambiguity
+  // the rule redacts (fail closed toward privacy).
+  {
+    const cues = 'said|says|reported|reports|complained|complains|stated|states|mentioned|denied|denies|told|asked';
+    const notNames = new Set([
+      'nurse', 'doctor', 'clinician', 'pharmacist', 'patient', 'mother', 'father',
+      'sister', 'brother', 'wife', 'husband', 'son', 'daughter', 'baby', 'child',
+      'midwife', 'aide', 'officer', 'clerk',
+    ]);
+    const cueRe = new RegExp(`\\b([A-Z][a-z]{2,})(?:\\s+([A-Z][a-z]{2,}))?\\s+(${cues})\\b`, 'g');
+    out = out.replace(cueRe, (...args: any[]) => {
+      const full: string = args[0] ?? '';
+      const first: string = args[1] ?? '';
+      const second: string | undefined = args[2];
+      const cue: string = args[3] ?? '';
+      if (!first) return full;
+      if (!second && notNames.has(first.toLowerCase())) return full;
+      redactions++;
+      return `[REDACTED:NAME] ${cue}`;
+    });
+  }
   // emails, URLs, IPs
   cut(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, 'EMAIL');
   cut(/https?:\/\/[^\s,;)"']+|www\.[^\s,;)"']+/gi, 'URL');

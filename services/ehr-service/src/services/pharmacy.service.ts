@@ -1063,6 +1063,37 @@ export class PharmacyService {
         }
       }
 
+      // R9 / UX-004 — LASA tripwire at the last human checkpoint. When a
+      // substitution is selected, the dispensed product must not be a known
+      // look-alike/sound-alike confusion of the ordered drug. Same-ingredient
+      // generic substitution normalizes to one key and passes; only listed
+      // confused pairs block. No substitution selected means ordered ==
+      // dispensed by construction, so there is nothing to trip on.
+      {
+        const { checkLasaMismatch } = await import('./lasa');
+        const subNames: string[] = [];
+        if (Array.isArray((dto as any)?.selectedSubstitutionRecommendationIds)) {
+          for (const recId of (dto as any).selectedSubstitutionRecommendationIds) {
+            const [rec] = await queryRunner.query(
+              `SELECT generic_alternative FROM pharmacy_substitution_recommendations WHERE id = $1`,
+              [recId],
+            ).catch(() => [null]);
+            if (rec?.generic_alternative) subNames.push(String(rec.generic_alternative));
+          }
+        }
+        for (const sub of subNames) {
+          const verdict = checkLasaMismatch(prescription.medication_name, sub);
+          if (verdict.mismatch) {
+            throw new BadRequestException({
+              code: 'LASA_MISMATCH',
+              message: verdict.message,
+              ordered: verdict.orderedTallMan,
+              dispensed: verdict.dispensedTallMan,
+            });
+          }
+        }
+      }
+
       const openSubstitutionRecommendations = await queryRunner.query(
         `SELECT id, source_medication_name, generic_alternative, recommendation_status
          FROM pharmacy_substitution_recommendations
@@ -1341,7 +1372,15 @@ export class PharmacyService {
 
       await queryRunner.commitTransaction();
       const result = await this.getDispensing(tenantDb, dispensing.id);
-      return { ...result, billId };
+      // R9 / UX-004: tall-man rendering rides the dispense payload so any UI
+      // (label print, verification screen) can render the ordered drug
+      // distinctively without its own LASA table.
+      const { toTallMan } = await import('./lasa');
+      return {
+        ...result,
+        billId,
+        tallManMedicationName: toTallMan(prescription.medication_name),
+      };
     } catch (error) {
       await queryRunner.rollbackTransaction();
       throw error;

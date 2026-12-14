@@ -8,7 +8,10 @@ export type AbstentionReason =
   | 'timeout'
   | 'not_configured'
   // R7 / S-010: LLM abstained because ai-processing consent was denied.
-  | 'consent-blocked';
+  | 'consent-blocked'
+  // R9 / S-011: LLM abstained because the backend transfers prompts to a
+  // third-party provider with no evidenced DPA.
+  | 'dpa-blocked';
 
 @Injectable()
 export class AbstentionLogService {

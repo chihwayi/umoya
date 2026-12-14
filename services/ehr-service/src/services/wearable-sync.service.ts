@@ -1,6 +1,6 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { DataSource } from 'typeorm';
-import { flagReading, ReadingType } from '../constants/wearable-ranges';
+import { flagReading, isKnownReadingType, ReadingType } from '../constants/wearable-ranges';
 
 export interface WearableReadingDto {
   deviceId?: string;
@@ -49,11 +49,28 @@ export class WearableSyncService {
     db: DataSource,
     patientId: string,
     readings: WearableReadingDto[],
-  ): Promise<{ inserted: number; flagged: number }> {
+  ): Promise<{ inserted: number; flagged: number; rejected: string[] }> {
+    // R9 / P-008: validate the whole batch BEFORE storing anything — an
+    // unknown reading type is a schema violation (400, nothing stored), not
+    // a row that silently teaches the trend logic a new type.
+    for (const r of readings) {
+      if (!isKnownReadingType(r?.readingType)) {
+        throw new BadRequestException(
+          `Unknown wearable reading_type "${String(r?.readingType)}" — accepted types: bp_systolic, bp_diastolic, glucose, heart_rate, spo2, weight.`,
+        );
+      }
+    }
     let inserted = 0;
     let flaggedCount = 0;
+    const rejected: string[] = [];
 
     for (const r of readings) {
+      // Non-numeric values are explicitly rejected per reading (listed in
+      // the response, never silently dropped) while valid readings store.
+      if (typeof r.value !== 'number' || !Number.isFinite(r.value)) {
+        rejected.push(`Invalid ${r.readingType}: non-numeric value`);
+        continue;
+      }
       const { flagged, reason } = flagReading(r.readingType, r.value);
       if (flagged) flaggedCount++;
 
@@ -88,8 +105,8 @@ export class WearableSyncService {
 
     await this.checkAndFireTrendAlerts(db, patientId, readings);
 
-    this.logger.log(`Wearable ingest: patient=${patientId} inserted=${inserted} flagged=${flaggedCount}`);
-    return { inserted, flagged: flaggedCount };
+    this.logger.log(`Wearable ingest: patient=${patientId} inserted=${inserted} flagged=${flaggedCount} rejected=${rejected.length}`);
+    return { inserted, flagged: flaggedCount, rejected };
   }
 
   private async checkAndFireTrendAlerts(

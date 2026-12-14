@@ -388,7 +388,7 @@ function requireInput(input: PrescribingSafetyInput): void {
   }
 }
 
-function checkOverride(
+export function checkOverride(
   kind: string,
   detail: string,
   accessor: PrescribingAccessor,

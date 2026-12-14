@@ -1,5 +1,6 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { createHash } from 'crypto';
+import { wrapUntrusted } from './llm-prompt-boundary';
 import { CircuitBreaker } from '../utils/circuit-breaker';
 import { LruCache } from '../utils/lru-cache';
 import { CdssService } from './cdss.service';
@@ -199,7 +200,7 @@ export class PostVisitGroundedLlmService {
                 patient: input.patientLabel || null,
                 clinician: input.clinicianLabel || null,
                 recipient: input.recipientLabel || null,
-                referral_reason: input.referralReason || null,
+                referral_reason: input.referralReason ? wrapUntrusted(input.referralReason, 'referral-reason') : null,
                 soap_note: input.soapNote || {},
                 visit_summary: input.visitSummary || {},
                 recommendations: Array.isArray(input.recommendationItems) ? input.recommendationItems.slice(0, 12) : [],
@@ -268,7 +269,9 @@ export class PostVisitGroundedLlmService {
                 required_sections: ['Subjective', 'Objective', 'Assessment', 'Plan', 'Follow-up'],
               },
               context: {
-                transcript_text: (input.transcriptText || '').slice(0, 12000),
+                transcript_text: input.transcriptText
+                  ? wrapUntrusted(input.transcriptText.slice(0, 12000), 'transcript')
+                  : null,
                 soap_note: input.soapNote || {},
                 visit_summary: input.visitSummary || {},
                 recommendations: Array.isArray(input.recommendationItems) ? input.recommendationItems.slice(0, 15) : [],
@@ -441,7 +444,7 @@ export class PostVisitGroundedLlmService {
                 },
                 session_id: input.sessionId,
                 language: input.language || 'en',
-                question,
+                question: wrapUntrusted(question, 'patient-question'),
                 approved_summary: input.summary,
                 approved_checklist: input.checklist,
                 companion_memory_facts: Array.isArray(input.memoryFacts) ? input.memoryFacts.slice(0, 8) : [],
@@ -457,7 +460,7 @@ export class PostVisitGroundedLlmService {
               if (input.sectionType && input.sectionContent) {
                 payload.section_scope = {
                   section_type: input.sectionType,
-                  section_content: input.sectionContent,
+                  section_content: wrapUntrusted(input.sectionContent, 'section-content'),
                   instruction: `Focus your answer on the "${input.sectionType}" section of the visit summary. The content of this section is provided in "section_content". Answer the question specifically in the context of this section. If the question is not related to this section, say so and provide context from the full summary instead.`,
                 };
               }
@@ -549,7 +552,7 @@ export class PostVisitGroundedLlmService {
             content: JSON.stringify({
               task: 'post_visit_escalation_classification_v2',
               session_id: input?.sessionId || null,
-              message,
+              message: wrapUntrusted(message, 'patient-message'),
               stage1_prefilter: {
                 trigger_terms: Array.isArray(input.triggerTerms) ? input.triggerTerms.slice(0, 12) : [],
                 candidate_severity: input.candidateSeverity || 'low',
@@ -708,8 +711,16 @@ export class PostVisitGroundedLlmService {
       );
       const latencyMs = Date.now() - startedAt;
       const parsed = response?.json;
-      const content = JSON.stringify(parsed || {});
-      if (!parsed || content.trim().length === 0) {
+      // R9 / E2E-007: strict top-level gate — downstream readers assume a
+      // JSON OBJECT (json?.severity, json?.letter_text). Arrays, strings,
+      // and empty payloads are schema violations: fail closed, never
+      // best-effort parse.
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        this.circuitBreaker.recordFailure();
+        return null;
+      }
+      const content = JSON.stringify(parsed);
+      if (content.trim().length === 0) {
         this.circuitBreaker.recordFailure();
         return null;
       }

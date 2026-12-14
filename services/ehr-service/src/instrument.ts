@@ -10,6 +10,20 @@ if (process.env.SENTRY_DSN) {
   const { nodeProfilingIntegration } = require("@sentry/profiling-node");
   Sentry.init({
     dsn: process.env.SENTRY_DSN,
+    // R9 / S-011: scrub PHI (names, phones) from every error payload before
+    // it leaves the tenant. A scrub failure drops the event (null), never
+    // sends it raw.
+    beforeSend(event) {
+      try {
+        // Lazy require avoids loading the scrubber (and its deps) when
+        // Sentry itself is disabled.
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
+        const { scrubSentryEvent } = require('./services/sentry-scrub');
+        return scrubSentryEvent(event);
+      } catch {
+        return null;
+      }
+    },
     integrations: [
       nodeProfilingIntegration(),
     ],

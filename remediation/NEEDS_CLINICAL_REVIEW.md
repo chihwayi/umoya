@@ -106,3 +106,61 @@ gate opens. The implementer does not self-certify.
   cannot be mistaken for a submitted ICSR batch. If real E2B is ever
   pursued, it needs schema validation + credentials (DECISIONS_NEEDED.md).
 - Status: PENDING — no reviewer yet. Do not open the pilot gate.
+
+## R9 — LASA pair list scope + wearable ranges (UX-004, P-008)
+
+- What: `services/lasa.ts` embeds 21 tall-man pairs attested in the FDA
+  Name Differentiation Project / ISMP confused-names list (sources in
+  CLINICAL_SOURCES.md). Pairs outside the list return 'not-listed' (an
+  explicit non-claim). Wearable `flagReading` ranges are standard adult
+  intervals, uncited.
+- Needed: named pharmacist confirms (a) the 21 pairs suffice for the
+  pilot formulary (or names the missing ones — do NOT guess additions),
+  (b) the wearable ranges are clinically appropriate, (c) the
+  'not-listed' non-claim wording is acceptable for pilot.
+- Status: PENDING — no reviewer yet. Do not open the pilot gate.
+
+## R9 — nd/zu/sn clinical vocabulary review (P-006)
+
+- What: static clinical strings in `mobile/src/i18n/locales/{nd,zu,sn}.json`,
+  `ehr-frontend/src/i18n/locales/{nd,zu,sn}.json`, and the PHQ-9/GAD-7
+  `services/cdss-service/data/screening_tools/*_{nd,zu,sn}.json` instruments.
+  Automated audit (2026-12-14, non-speaker — structural only, NOT a clinical
+  sign-off) found structural completeness plus the suspect renderings below.
+  Dosing frequency/unit strings ("once daily", "at night", "mg", schedules)
+  do NOT live in the locale system at all — they render from prescription
+  data or LLM-generated text — so no locale gate can cover them; the
+  FIX_PLAN-cited live-round-trip failure ("night" → "once daily") belongs
+  to that uncovered path.
+- Structural state (gated in
+  `services/ehr-service/src/services/r9-translation-lexicon.spec.ts`):
+  deep key parity holds except 4 non-clinical mobile nav keys
+  (`nav.queueStatus`, `nav.payBill`, `nav.dischargeDocuments`,
+  `nav.referrals`) missing in every non-en locale — exact-matched in the
+  spec as a reviewed allowance, any change fails the build. No empty
+  values. The only clinical value identical to English is the unit symbol
+  `SpO₂ (%)`. All 12 screening instruments parse with intact 0–3 response
+  scales and non-empty items.
+- Suspect renderings (flagged by dictionary/structure, NOT verified —
+  do not "fix" by guessing; a native speaker confirms or replaces each):
+  | # | Location | Value | Concern |
+  |---|----------|-------|---------|
+  | 1 | mobile nd/zu `clinical.temp` | "Imvula (°C)" | imvula = rain; temperature/fever confusion suspected. ehr-frontend uses "Ubushisa" — the two surfaces disagree. |
+  | 2 | mobile zu `clinical.prescription` | "Umthetho" | umthetho = law/rule; medication label suspected. nd "Imithi" / sn "Mishonga" look plausible. |
+  | 3 | mobile zu `clinical.diagnosis` | "Ukwesabiswa" | reads as "being frightened"; nd "Ukugula" / sn "Chirwere" look plausible. |
+  | 4 | mobile nd/zu `drug_sub.dose` | "Isango (…)" | isango = gate/door; dose-label suspected. sn "Dosi" (borrowing) looks plausible. |
+  | 5 | mobile sn `education.clinician_pick` | "Sarudzo yeGurukota" | gurukota = government minister; clinician label suspected. |
+  | 6 | ehr-frontend nd/zu `clinical.allergies` | "Ukungakwazi" | ukungakwazi = inability/ignorance; allergy-label suspected. sn "Kusada" also suspect. |
+  | 7 | ehr-frontend sn `clinical.bp` | "Mafuta Eropa" | mafuta = fat/oil ("blood fat" for blood pressure); mobile sn "Mhaka yeRopa" differs — surfaces disagree. |
+  | 8 | ehr-frontend sn `clinical.history` | "Nhoroondo yeChechi" | chechi = church; "history of presenting illness" → "church history" suspected machine translation. |
+  | 9 | ehr-frontend sn `clinical.examination` | "Kuonekwa" | vague ("to be seen"); nd/zu "Ukuhlolwa" looks plausible. |
+  | 10 | mobile zu `meds.refillCancelled` | "sikhansellwe" vs nd "sikhanselelwe" | orthographic inconsistency between the two Nguni locales — one spelling is wrong. |
+  | 11 | mobile zu `adherence.missed` | "Kwasilaphala" vs nd "Kwaphoswa" | different roots for the same key — confirm the clinically intended sense ("missed a dose"). |
+  | 12 | mobile sn `adherence.at_risk` | "Ari Munhamo" | munhamo = poverty/suffering; risk-state wording suspected. |
+- Needed: named nd/zu/sn speaker(s) with clinical background confirm or
+  replace every row above, reconcile the mobile↔frontend disagreements
+  (temp, bp), and rule on the uncovered dosing-frequency path: either move
+  frequency/unit strings into the gated locale system or record an
+  explicit product decision that they stay data/LLM-driven with a
+  named-owner verification step.
+- CLINICAL_REVIEWER: PENDING — no reviewer yet. Do not open the pilot gate.

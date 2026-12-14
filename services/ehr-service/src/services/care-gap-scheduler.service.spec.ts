@@ -8,11 +8,17 @@ describe('CareGapSchedulerService', () => {
   it('routes nightly care gap detection through governed CdssService', async () => {
     const tenantDb = {
       query: jest.fn()
+        // R9 / REL-004 dead-man self-check: fresh heartbeat, no alert.
+        .mockResolvedValueOnce([
+          { job_name: 'care-gap-detection', last_success_at: new Date().toISOString() },
+        ])
         .mockResolvedValueOnce([
           { patient_id: 'patient-1', patient_age: 52, patient_gender: 'female' },
         ])
         .mockResolvedValueOnce([{ code: 'I10' }])
         .mockResolvedValueOnce([])
+        .mockResolvedValueOnce(undefined)
+        // R9 / REL-004 success heartbeat INSERT.
         .mockResolvedValueOnce(undefined),
     } as any;
     const tenantService = {

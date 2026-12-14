@@ -54,6 +54,17 @@ export class BloodTransfusion {
   @JoinColumn({ name: 'consent_obtained_by' })
   consentObtainedBy: User;
 
+  // R9 / E2E-002: emergency-override capture — who overrode the consent
+  // gate and why, stamped on the row at order time (audited, not silent).
+  @Column({ name: 'emergency_override_by', type: 'uuid', nullable: true })
+  emergencyOverrideBy?: string;
+
+  @Column({ name: 'emergency_override_reason', type: 'text', nullable: true })
+  emergencyOverrideReason?: string;
+
+  @Column({ name: 'emergency_override_at', type: 'timestamptz', nullable: true })
+  emergencyOverrideAt?: Date;
+
   @Column({ name: 'start_time', type: 'timestamptz', nullable: true })
   startTime: Date;
 

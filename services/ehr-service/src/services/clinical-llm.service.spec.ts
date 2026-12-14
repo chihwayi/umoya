@@ -53,6 +53,11 @@ describe('ClinicalLlmService', () => {
       { context: 'clinical_summary' },
       db,
     );
+    // R9: generate() awaits name-resolution + scrub before arming the
+    // backend timeout, so the timer does not exist on the first sync tick.
+    // Drain those microtasks first (fixed short chain — extra turns are
+    // no-ops), then advance the clock to fire the timeout.
+    for (let i = 0; i < 10; i++) await Promise.resolve();
     jest.advanceTimersByTime(16_000);
     const result = await generatePromise;
 

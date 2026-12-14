@@ -358,6 +358,13 @@ import { RadiologyReportDraft } from '../entities/radiology-report-draft.entity'
 import { RadiologyDiscrepancyReview } from '../entities/radiology-discrepancy-review.entity';
 import { IncidentalFindingFollowup } from '../entities/incidental-finding-followup.entity';
 import { getMasterDbConfig } from '../utils/runtime-env';
+import {
+  DB_CONNECT_TIMEOUT_MS,
+  DB_QUERY_TIMEOUT_MS,
+  READINESS_TIMEOUT_MS,
+  pgPoolTimeouts,
+  withDbTimeout,
+} from './db-timeouts';
 import { RegistrationAiSession } from '../entities/registration-ai-session.entity';
 import { InsuranceOcrResult } from '../entities/insurance-ocr-result.entity';
 import { DicomSeries } from '../entities/dicom-series.entity';
@@ -471,7 +478,9 @@ export class TenantService {
   private tenantConnections = new Map<string, DataSource>();
 
   constructor() {
-    // Initialize master database connection
+    // Initialize master database connection. Pool-level timeouts bound
+    // blackholed connects and runaway statements (R9 / REL-003); the
+    // constructor race below fails fast instead of hanging the process.
     const cfg = getMasterDbConfig();
     this.masterDb = new DataSource({
       type: 'postgres',
@@ -480,8 +489,10 @@ export class TenantService {
       username: cfg.username,
       password: cfg.password,
       database: cfg.database,
+      extra: pgPoolTimeouts(),
     });
-    this.masterDb.initialize().catch(console.error);
+    withDbTimeout(this.masterDb.initialize(), DB_CONNECT_TIMEOUT_MS, 'master-connect')
+      .catch((e) => console.error(e?.message ?? e));
   }
 
   async getTenantDatabase(tenantIdentifier: string): Promise<DataSource | null> {
@@ -496,7 +507,14 @@ export class TenantService {
         tenantQuery = `SELECT id, "databaseName" FROM tenants WHERE subdomain = $1 AND status = 'active'`;
       }
       
-      const result = await this.masterDb.query(tenantQuery, [tenantIdentifier]);
+      // R9 / REL-003: the registry lookup is bounded — a hung master DB
+      // resolves to null fast (fail-fast path below) instead of hanging
+      // every request behind it.
+      const result = await withDbTimeout(
+        this.masterDb.query(tenantQuery, [tenantIdentifier]),
+        DB_QUERY_TIMEOUT_MS,
+        'tenant-registry-lookup',
+      );
       
       if (!result || result.length === 0) {
         this.logger.warn(`Tenant not found in active registry: ${tenantIdentifier}`);
@@ -570,7 +588,9 @@ export class TenantService {
    */
   async pingMasterDb(): Promise<boolean> {
     try {
-      await this.masterDb.query('SELECT 1');
+      // R9 / REL-003: bounded — a hung master DB reports unready (503)
+      // instead of hanging the probe itself.
+      await withDbTimeout(this.masterDb.query('SELECT 1'), READINESS_TIMEOUT_MS, 'readiness-ping');
       return true;
     } catch {
       return false;
@@ -1172,9 +1192,20 @@ export class TenantService {
         OpenMrsMigrationLog,
       ],
       logging: false,
+      // R9 / REL-003: same pool bounds as the master DataSource — a hung
+      // tenant host fails at connect/query time instead of hanging callers.
+      extra: pgPoolTimeouts(),
     });
 
-    await dataSource.initialize();
+    // R9 / REL-003: bound the connect itself; on timeout destroy the
+    // half-open pool (no leaked sockets) and let getTenantDatabase's catch
+    // resolve null fast.
+    try {
+      await withDbTimeout(dataSource.initialize(), DB_CONNECT_TIMEOUT_MS, 'tenant-connect');
+    } catch (e) {
+      await dataSource.destroy().catch(() => undefined);
+      throw e;
+    }
     patchQueryToFlattenReturning(dataSource);
     return dataSource;
   }

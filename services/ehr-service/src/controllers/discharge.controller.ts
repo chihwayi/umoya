@@ -1,4 +1,4 @@
-import { Controller, Post, Get, Param, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Post, Get, Param, Req, UseGuards } from '@nestjs/common';
 import { DischargeDocumentService } from '../services/discharge-document.service';
 import { JwtAuthGuard } from '../guards/jwt-auth.guard';
 import { PatientJwtAuthGuard } from '../guards/patient-jwt-auth.guard';
@@ -18,6 +18,24 @@ export class DischargeController {
       encounterId,
       req.user.id,
       req.tenantSubdomain ?? 'app',
+    );
+  }
+
+  @Post('countersign')
+  @Roles('doctor')
+  async countersign(
+    @Req() req: any,
+    @Param('encounterId') encounterId: string,
+    @Body() body: { reason: string },
+  ) {
+    // R9 / B-016+F-003: explicit second-clinician step. The countersigner
+    // acts under their own identity — this is what unlocks a self-signed
+    // finalise, and self-countersigning is refused in the service.
+    return this.discharge.countersign(
+      req.tenantDb,
+      encounterId,
+      req.user.id,
+      body?.reason,
     );
   }
 }

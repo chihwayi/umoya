@@ -5,6 +5,33 @@ import { readFileSync } from 'fs';
 import { homedir } from 'os';
 import { join } from 'path';
 import { AbstentionLogService } from './abstention-log.service';
+import { scrubFreeText } from './deidentify';
+
+/**
+ * R9 / B-017: model-ID pins. Defaults are locked literals (a spec asserts
+ * them) so a silent default change fails the build instead of drifting
+ * patients onto a new model version. Any pin change is an explicit,
+ * reviewed decision — see the r9-llm-hardening pin test.
+ */
+export const PINNED_DEFAULT_BACKEND = 'ollama';
+export const PINNED_DEFAULT_OLLAMA_MODEL = 'llama3.2:3b';
+export const PINNED_DEFAULT_ANTHROPIC_MODEL = 'claude-3-5-sonnet-20241022';
+export const PINNED_DEFAULT_AZURE_DEPLOYMENT = 'gpt-4o';
+export const PINNED_DEFAULT_BEDROCK_MODEL = 'anthropic.claude-3-5-sonnet-20241022-v2:0';
+
+/**
+ * R9 / S-011: external-transfer switch. Non-local backends send prompts to
+ * third-party providers — that requires an evidenced data-processing
+ * arrangement, not just consent. Until LLM_EXTERNAL_DPA_CONFIRMED=true is
+ * set (out-of-band, by whoever owns the provider DPA), external backends
+ * refuse and the call abstains visibly. Local Ollama is exempt: prompts
+ * never leave the host.
+ */
+const EXTERNAL_BACKENDS: ReadonlySet<string> = new Set(['azure_openai', 'aws_bedrock', 'anthropic']);
+
+export function externalTransferApproved(): boolean {
+  return process.env.LLM_EXTERNAL_DPA_CONFIRMED === 'true';
+}
 
 export interface LlmGenerateOptions {
   context: string;
@@ -33,10 +60,50 @@ export class ClinicalLlmService {
   private readonly timeoutMs = 15_000;
 
   constructor(
-    @Optional() private readonly abstentionLog: AbstentionLogService,
+    @Optional() private readonly abstentionLog?: AbstentionLogService,
     @Optional() private readonly consentEnforcement?: ConsentEnforcementService,
   ) {
-    this.backend = (process.env.CLINICAL_LLM_BACKEND ?? 'ollama') as Backend;
+    // R9 / B-017: resolved once at boot and reported everywhere (audit,
+    // result.model) so the exact model is always visible, never drifted.
+    // Dispatch uses this.model (never re-reads env) so the pin cannot drift
+    // between construction and the actual call.
+    this.backend = (process.env.CLINICAL_LLM_BACKEND ?? PINNED_DEFAULT_BACKEND) as Backend;
+    this.model =
+      this.backend === 'anthropic'
+        ? (process.env.ANTHROPIC_MODEL ?? PINNED_DEFAULT_ANTHROPIC_MODEL)
+        : this.backend === 'azure_openai'
+          ? (process.env.AZURE_OPENAI_DEPLOYMENT ?? PINNED_DEFAULT_AZURE_DEPLOYMENT)
+          : this.backend === 'aws_bedrock'
+            ? (process.env.BEDROCK_MODEL_ID ?? PINNED_DEFAULT_BEDROCK_MODEL)
+            : (process.env.OLLAMA_MODEL ?? PINNED_DEFAULT_OLLAMA_MODEL);
+  }
+
+  private readonly model: string;
+
+  getModel(): string {
+    return this.model;
+  }
+
+  /**
+   * R9 / B-017: resolve the patient's recorded names so prompts can be
+   * scrubbed against them before leaving. Best-effort: any failure yields
+   * no names (the bare-name rules still apply), never a throw.
+   */
+  private async resolveKnownNames(db: any, patientId?: string): Promise<string[]> {
+    if (!db || !patientId) return [];
+    try {
+      const res = await db.query(
+        `SELECT first_name, last_name FROM patients WHERE id = $1 LIMIT 1`,
+        [patientId],
+      );
+      // pg returns { rows } while unit mocks resolve a bare array — accept both.
+      const row = Array.isArray(res) ? res[0] : res?.rows?.[0];
+      return [row?.first_name, row?.last_name].filter(
+        (n: unknown): n is string => typeof n === 'string' && n.trim().length > 1,
+      );
+    } catch {
+      return [];
+    }
   }
 
   async generate(
@@ -75,9 +142,50 @@ export class ClinicalLlmService {
       }
     }
 
+    // R9 / B-017: strip person names from every prompt before it leaves.
+    // Known record names when resolvable, plus the scrubber's bare-name
+    // rules always. The LLM documents clinical facts; it never needs
+    // identities. The prompt hash below covers the SCRUBBED prompt (what
+    // actually leaves), not the raw input.
+    let scrubbedPrompt: string;
+    try {
+      const knownNames = await this.resolveKnownNames(db, opts?.patientId);
+      scrubbedPrompt = scrubFreeText(prompt, knownNames.length > 0 ? { names: knownNames } : {}).text;
+    } catch (scrubError: any) {
+      const latencyMs = Date.now() - start;
+      this.logger.warn(`ClinicalLlmService scrub-failed, abstaining: ${scrubError?.message}`);
+      if (db) {
+        await this.auditLog(
+          db, opts.context, this.backend, 'scrub-failed',
+          promptHash, null, latencyMs, false, 'prompt scrub failed — raw prompt never sent',
+        );
+      }
+      return null;
+    }
+    const scrubbedHash = createHash('sha256').update(scrubbedPrompt).digest('hex').slice(0, 16);
+
+    // R9 / S-011: external transfer requires an evidenced DPA, not just
+    // consent. Without LLM_EXTERNAL_DPA_CONFIRMED=true the call abstains
+    // visibly (audited) — local Ollama is exempt, its prompts never leave.
+    if (EXTERNAL_BACKENDS.has(this.backend) && !externalTransferApproved()) {
+      const latencyMs = Date.now() - start;
+      this.logger.warn(`ClinicalLlmService dpa-blocked: backend=${this.backend} model=${this.model}`);
+      if (db) {
+        await this.auditLog(
+          db, opts.context, this.backend, 'dpa-blocked',
+          scrubbedHash, null, latencyMs, false,
+          'LLM_EXTERNAL_DPA_CONFIRMED is not set — external transfer refused',
+        );
+      }
+      await this.abstentionLog?.log(db, `clinical_llm:${opts.context}`, 'dpa-blocked', {
+        errorDetail: 'external transfer without DPA confirmation',
+      });
+      return null;
+    }
+
     try {
       const result = await this.withTimeout(
-        this.dispatchToBackend(prompt, opts),
+        this.dispatchToBackend(scrubbedPrompt, opts),
         this.timeoutMs,
       );
       const latencyMs = Date.now() - start;
@@ -86,7 +194,7 @@ export class ClinicalLlmService {
       if (db) {
         await this.auditLog(
           db, opts.context, result.backend, result.model,
-          promptHash, result.text.length, latencyMs, true, null,
+          scrubbedHash, result.text.length, latencyMs, true, null,
         );
       }
 
@@ -151,7 +259,7 @@ export class ClinicalLlmService {
     opts: LlmGenerateOptions,
   ): Promise<LlmGenerateResult> {
     const base = process.env.OLLAMA_BASE_URL ?? 'http://localhost:11434';
-    const model = process.env.OLLAMA_MODEL ?? 'llama3.2:3b';
+    const model = this.model;
     const res = await fetch(`${base}/api/generate`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -176,7 +284,7 @@ export class ClinicalLlmService {
   ): Promise<LlmGenerateResult> {
     const endpoint = process.env.AZURE_OPENAI_ENDPOINT!;
     const apiKey = process.env.AZURE_OPENAI_API_KEY!;
-    const deployment = process.env.AZURE_OPENAI_DEPLOYMENT ?? 'gpt-4o';
+    const deployment = this.model;
     const apiVersion = process.env.AZURE_OPENAI_API_VERSION ?? '2024-02-01';
     const url =
       `${endpoint}/openai/deployments/${deployment}/chat/completions?api-version=${apiVersion}`;
@@ -213,9 +321,7 @@ export class ClinicalLlmService {
     opts: LlmGenerateOptions,
   ): Promise<LlmGenerateResult> {
     const region = process.env.AWS_REGION ?? 'us-east-1';
-    const modelId =
-      process.env.BEDROCK_MODEL_ID ??
-      'anthropic.claude-3-5-sonnet-20241022-v2:0';
+    const modelId = this.model;
     const bedrockBase = (process.env.BEDROCK_ENDPOINT_URL ?? `https://bedrock-runtime.${region}.amazonaws.com`).replace(/\/$/, '');
     const url = `${bedrockBase}/model/${encodeURIComponent(modelId)}/invoke`;
     const body = JSON.stringify({
@@ -247,7 +353,7 @@ export class ClinicalLlmService {
     opts: LlmGenerateOptions,
   ): Promise<LlmGenerateResult> {
     const apiKey = process.env.ANTHROPIC_API_KEY!;
-    const model = process.env.ANTHROPIC_MODEL ?? 'claude-3-5-sonnet-20241022';
+    const model = this.model;
     const baseUrl = (process.env.ANTHROPIC_BASE_URL ?? 'https://api.anthropic.com').replace(/\/$/, '');
     const res = await fetch(`${baseUrl}/v1/messages`, {
       method: 'POST',

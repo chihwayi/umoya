@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { ConflictException, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import * as crypto from 'crypto';
 import { SmsService } from './sms.service';
@@ -89,6 +89,29 @@ export class PreVisitIntakeService {
   ): Promise<{ ok: boolean }> {
     const hash = crypto.createHash('sha256').update(rawToken).digest('hex');
 
+    // R9 / P-004: single-submission guard. The token link is the credential
+    // by design (no login), so a completed form must reject any resubmission
+    // — otherwise a second POST silently flips consent (e.g. true→false).
+    // Unknown/expired tokens fail closed here too (the old UPDATE returned
+    // {ok:true} even when it matched no row).
+    const [form] = await tenantDb.query(
+      `SELECT id, completed_at FROM pre_visit_intake_forms
+       WHERE form_token_hash = $1 AND form_token_expires > now()`,
+      [hash],
+    );
+    if (!form) {
+      throw new NotFoundException('Intake form not found or link expired.');
+    }
+    if (form.completed_at) {
+      throw new ConflictException({
+        code: 'INTAKE_ALREADY_SUBMITTED',
+        message:
+          'This intake form was already submitted and cannot be resubmitted. ' +
+          'Contact the clinic to amend consent or clinical details.',
+        completedAt: form.completed_at,
+      });
+    }
+
     await tenantDb.query(
       `UPDATE pre_visit_intake_forms SET
          address = $1, emergency_contact = $2,
@@ -97,14 +120,14 @@ export class PreVisitIntakeService {
          insurance_provider = $7, insurance_number = $8, insurance_card_url = $9,
          treatment_consent = $10, data_sharing_consent = $11, sms_consent = $12,
          consent_signed_at = now(), completed_at = now(), updated_at = now()
-       WHERE form_token_hash = $13 AND form_token_expires > now()`,
+       WHERE id = $13`,
       [
         payload.address ?? null, JSON.stringify(payload.emergencyContact ?? {}),
         payload.chiefComplaint, JSON.stringify(payload.currentSymptoms),
         JSON.stringify(payload.currentMedications), JSON.stringify(payload.knownAllergies),
         payload.insuranceProvider ?? null, payload.insuranceNumber ?? null, payload.insuranceCardUrl ?? null,
         payload.treatmentConsent, payload.dataSharingConsent, payload.smsConsent,
-        hash,
+        form.id,
       ],
     );
     return { ok: true };
@@ -133,9 +156,41 @@ export class PreVisitIntakeService {
     );
     if (!form) return;
 
+    // R9 / P-004: propagate into the CANONICAL encounter store
+    // (medical_records — the `encounters` table has no provisioning DDL and
+    // the old UPDATE targeted it). Patient-entered items are enveloped as
+    // {source:'patient-reported', verified:false}: visible to the clinician
+    // in the encounter, but never merged with clinician-verified data as if
+    // equally trustworthy.
+    const envelope = (raw: unknown) => {
+      let items: unknown[] = [];
+      try {
+        const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+        if (Array.isArray(parsed)) items = parsed;
+      } catch {
+        items = [];
+      }
+      return JSON.stringify({
+        source: 'patient-reported',
+        verified: false,
+        syncedAt: new Date().toISOString(),
+        items,
+      });
+    };
+
     await tenantDb.query(
-      `UPDATE encounters SET chief_complaint = $1, updated_at = now() WHERE id = $2`,
-      [form.chief_complaint, encounterId],
+      `UPDATE medical_records
+       SET chief_complaint = $1,
+           patient_reported_allergies = $2::jsonb,
+           patient_reported_medications = $3::jsonb,
+           updated_at = now()
+       WHERE id = $4`,
+      [
+        form.chief_complaint,
+        envelope(form.known_allergies),
+        envelope(form.current_medications),
+        encounterId,
+      ],
     );
 
     if (form.address) {

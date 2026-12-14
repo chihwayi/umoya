@@ -181,6 +181,71 @@ collateral rewrite must remove or scope them:
   jobs; imported rows persist. Either persist jobs or document the
   re-upload path.
 
+## R9 — Wearable native bridge: build or withdraw the sync claim (R-006) — PRODUCT DECISION, NOT BUILT
+
+Per the remediation prompt this is a product tradeoff, not a logic bug,
+so no code is claimed here. R9's P-008 (flag_reason + critical allowlist +
+ingest enforcement) fixes the server-side flagging logic only — it does
+NOT close R-006 and must not be read as doing so.
+
+### What the audit proved (verified 2026-12-14, unchanged by P-008)
+
+- `mobile/src/screens/WearableScreen.tsx` calls
+  `NativeModules.HealthKitModule` (iOS) / `NativeModules.GoogleFitModule`
+  (Android) for permissions + `fetchRecent`.
+- No `*HealthKit*`, `*GoogleFit*`, or `*Wearable*` native file exists under
+  `mobile/ios` or `mobile/android` (searched filenames and file contents,
+  excluding build dirs) — neither module is implemented on either platform.
+- On a real device both lookups resolve to `undefined`; the screen shows
+  "HealthKit/Google Fit is not available on this device" — a message that
+  misattributes a missing build-time bridge as a device limitation.
+- Server-side `wearable_readings` ingestion + flagging works regardless
+  (manual entry / future bridge), which is all P-008 hardens.
+
+### Options (owner: product + clinical governance)
+
+1. **Build the bridge** (significant scope, out of R9's budget): native
+   HealthKit (iOS) + Google Fit/Health Connect (Android) modules exposing
+   `requestPermissions` + `fetchRecent`, permission UX, background-sync
+   policy, battery/data-use disclosure, and store-listing declarations.
+   Then correct the fallback message.
+2. **Withdraw the wearable-sync claim**: remove the sync UI (or gate it
+   behind an explicit "coming soon" state that names the missing bridge),
+   strip wearable-sync wording from collateral/R11 claims, and keep only
+   the server-side reading store + flagging that P-008 hardened.
+
+### Decision needed
+
+Pick option 1 (with a resourced plan) or option 2 before R10. R11's claims
+rewrite must either keep the wearable claim (only if option 1 ships) or
+remove it — flagging this here so R11 does not inherit the claim by
+accident. Until decided, the default is: no wearable sync exists.
+
+Residual risk if undecided: users and collateral assume sync works; the
+screen's fallback message blames the device.
+
+## R9 — Sprint status: 2 of 12 findings not started — NOT A DECISION, A GAP
+
+PR #27 (`remediation/r9-clinical-safety`) covers B-016/F-003, E2E-002,
+UX-004, P-008, R-006 (decision record above), P-004, P-009, REL-003,
+REL-004, B-017/S-011 — all independently re-verified (code read, specs
+re-run or read, exact-set regression diff against R8's baseline: zero new
+failures, tsc clean, no secrets in the diff).
+
+Two findings assigned to R9 by `docs/UMOYA_REMEDIATION_PROMPT.md`'s
+`FX-024` scope were **not started anywhere on the branch**:
+
+- **E2E-007** — prompt-injection hardening (treat free text as untrusted
+  data in prompts, delimiters, output schema validation, no tool/action
+  execution from model output).
+- **P-006** — Ndebele/Zulu/Shona clinical-vocabulary translation review
+  (native-speaker review + CI lexicon check for dosing fields).
+
+Per standing practice (same rule R-006 followed): a known gap gets
+recorded, not silently merged as if the sprint were complete. PR #27 should
+not be read as closing E2E-007 or P-006. Follow-up brief needed to either
+fold these into R9 before merge or explicitly push them into R10.
+
 ## R6 — Date-shift salt reserved (RES-002) — RECORDED
 
 There is deliberately NO date shifting: Safe Harbor year-truncation needs
