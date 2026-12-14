@@ -2895,6 +2895,17 @@ export class DatabaseProvisioningService {
         statements: () => this.getR8ClinicalConcurrencyStatements(),
       },
       {
+        id: 'r9_patient_reported',
+        label: 'R9 patient-reported intake columns on medical_records',
+        version: '2026.12.14',
+        description:
+          'R9 / P-004: patient_reported_allergies/medications JSONB on ' +
+          'medical_records, always enveloped {source:patient-reported, ' +
+          'verified:false} — separate columns so patient-entered items can ' +
+          'never silently merge with clinician-verified data.',
+        statements: () => this.getR9PatientReportedStatements(),
+      },
+      {
         id: 'r9_transfusion_override',
         label: 'R9 transfusion emergency-override capture columns',
         version: '2026.12.14',
@@ -23236,6 +23247,13 @@ RECOMMENDATIONS:
    * column already holds the value; serumCreatinine-only rows are left
    * unitless (NULL) rather than guessed.
    */
+  private getR9PatientReportedStatements(): string[] {
+    return [
+      `ALTER TABLE medical_records ADD COLUMN IF NOT EXISTS patient_reported_allergies JSONB`,
+      `ALTER TABLE medical_records ADD COLUMN IF NOT EXISTS patient_reported_medications JSONB`,
+    ];
+  }
+
   private getR9TransfusionOverrideStatements(): string[] {
     return [
       `ALTER TABLE blood_transfusions ADD COLUMN IF NOT EXISTS emergency_override_by UUID`,

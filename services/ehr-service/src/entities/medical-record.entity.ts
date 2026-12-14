@@ -88,6 +88,26 @@ export class MedicalRecord {
     icd10Code?: string;
   }>;
 
+  // R9 / P-004: patient-entered intake items, stored EXPLICITLY marked as
+  // unverified ({source:'patient-reported', verified:false}). Separate
+  // columns from clinician-verified allergies/medications so no consumer
+  // can silently merge them as equally trustworthy.
+  @Column({ name: 'patient_reported_allergies', type: 'jsonb', nullable: true })
+  patientReportedAllergies?: {
+    source: 'patient-reported';
+    verified: false;
+    syncedAt?: string;
+    items: unknown[];
+  } | null;
+
+  @Column({ name: 'patient_reported_medications', type: 'jsonb', nullable: true })
+  patientReportedMedications?: {
+    source: 'patient-reported';
+    verified: false;
+    syncedAt?: string;
+    items: unknown[];
+  } | null;
+
   @Column({ type: 'jsonb', nullable: true })
   procedures: Array<{
     code: string;
