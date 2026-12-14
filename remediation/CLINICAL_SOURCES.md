@@ -123,3 +123,19 @@ behaviour instead of a guess.
   (programme convention shared with the prior dashboard); explicit
   per-call parameter for aggregate-month use. Window choice is a
   reporting convention, not a clinical threshold.
+
+## R9 — LASA tall-man pairs (UX-004)
+
+- Tall-man renderings (hydrALAZINE/hydrOXYzine, predniSONE/prednisoLONE,
+  DOBUTamine/DOPamine, glipiZIDE/glyBURIDE, vinBLAStine/vinCRIStine,
+  TOLAZamide/TOLBUTamide, sulfADIAZINE/sulfiSOXAZOLE, niCARdipine/
+  NIFEdipine, methylPREDNISolone/methylTESTOSTERone, risperiDONE/
+  rOPINIRole, HYDROmorphone): FDA Name Differentiation Project,
+  fda.gov/drugs/medication-errors-related-cder-regulated-drug-products/
+  fda-name-differentiation-project, cross-checked against the ISMP List
+  of Confused Drug Names with Tall Man Letters. Only attested pairs are
+  embedded; the module claims nothing beyond its list ('not-listed').
+- Wearable reference ranges used by flagReading: standard adult reference
+  intervals — INTERIM pending named clinician confirmation
+  (NEEDS_CLINICAL_REVIEW.md; per-range `source` fields land with the
+  P-008 change).

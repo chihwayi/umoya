@@ -106,3 +106,16 @@ gate opens. The implementer does not self-certify.
   cannot be mistaken for a submitted ICSR batch. If real E2B is ever
   pursued, it needs schema validation + credentials (DECISIONS_NEEDED.md).
 - Status: PENDING — no reviewer yet. Do not open the pilot gate.
+
+## R9 — LASA pair list scope + wearable ranges (UX-004, P-008)
+
+- What: `services/lasa.ts` embeds 21 tall-man pairs attested in the FDA
+  Name Differentiation Project / ISMP confused-names list (sources in
+  CLINICAL_SOURCES.md). Pairs outside the list return 'not-listed' (an
+  explicit non-claim). Wearable `flagReading` ranges are standard adult
+  intervals, uncited.
+- Needed: named pharmacist confirms (a) the 21 pairs suffice for the
+  pilot formulary (or names the missing ones — do NOT guess additions),
+  (b) the wearable ranges are clinically appropriate, (c) the
+  'not-listed' non-claim wording is acceptable for pilot.
+- Status: PENDING — no reviewer yet. Do not open the pilot gate.
