@@ -105,6 +105,43 @@ if (!_env.success) {
 
 const parsedEnv = _env.success ? _env.data : (process.env as any);
 
+/**
+ * R8 / S-009 + F-002: resolve the CORS_ORIGINS allow-list. Supports
+ * `${VAR}` / `$VAR` interpolation against the process environment (the
+ * audited config used an uninterpolated `${API_URL}` template that could
+ * never match a real Origin). Rules, fail-closed throughout:
+ * - entries are trimmed, comma-separated, empties dropped;
+ * - an entry referencing an UNSET variable is DROPPED (never kept as a
+ *   literal `${...}` string, never widened to allow-all);
+ * - a literal `*` entry is dropped unless explicitly permitted (it is not,
+ *   anywhere in this codebase) — wildcard origins are never silent.
+ */
+export function resolveCorsOrigins(
+  raw: unknown,
+  lookup: (name: string) => string | undefined = (name) => process.env[name],
+): string[] {
+  const out: string[] = [];
+  for (const part of String(raw || '').split(',')) {
+    let item = part.trim();
+    if (!item) continue;
+    let unresolved = false;
+    item = item.replace(/\$\{([A-Za-z_][A-Za-z0-9_]*)\}|\$([A-Za-z_][A-Za-z0-9_]*)/g, (_m, braced, bare) => {
+      const name = braced ?? bare;
+      const value = lookup(name);
+      if (value === undefined || value === null || String(value).trim() === '') {
+        unresolved = true;
+        return '';
+      }
+      return String(value).trim();
+    });
+    item = item.trim();
+    if (unresolved || !item) continue;
+    if (item === '*') continue;
+    out.push(item);
+  }
+  return [...new Set(out)];
+}
+
 const hasExplicitEnvValue = (key: string): boolean => {
   const raw = (process.env as Record<string, string | undefined>)[key];
   return typeof raw === 'string' && raw.trim().length > 0;
@@ -281,10 +318,7 @@ export const config = {
   },
 
   security: {
-    corsOrigins: String(env.CORS_ORIGINS || '')
-      .split(',')
-      .map((item) => item.trim())
-      .filter((item) => item.length > 0),
+    corsOrigins: resolveCorsOrigins(env.CORS_ORIGINS, (name) => process.env[name]),
   },
 
   ai: {

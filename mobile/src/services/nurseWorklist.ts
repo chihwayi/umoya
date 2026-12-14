@@ -48,18 +48,22 @@ export const NurseWorklistService = {
   crossModuleFeed: () =>
     api.get<any>('/nurse-worklist/cross-module-feed').then(r => r.data),
 
-  completeTask: async (id: string): Promise<{ success: boolean; queued?: boolean }> => {
+  completeTask: async (id: string): Promise<{ success: boolean; queued?: boolean; overflowed?: boolean }> => {
     try {
       const res = await api.patch<{ success: boolean }>(`/nurse-worklist/tasks/${id}/complete`, {});
       return res.data;
     } catch (err) {
       if (isNetworkError(err)) {
-        await OfflineQueue.enqueue({
+        const result = await OfflineQueue.enqueue({
           endpoint: `/nurse-worklist/tasks/${id}/complete`,
           method: 'PATCH',
           body: {},
           label: `Task complete (${id.slice(0, 8)})`,
         });
+        // R8 / O-006: past the cap the completion was NOT recorded.
+        if (!result.accepted) {
+          return { success: false, queued: false, overflowed: true };
+        }
         return { success: true, queued: true };
       }
       throw err;

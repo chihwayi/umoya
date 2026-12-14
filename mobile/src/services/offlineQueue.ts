@@ -1,12 +1,46 @@
 import { SecureLocalStorage } from './secureLocalStorage';
 
 const QUEUE_KEY = 'offline_write_queue';
+const OVERFLOW_KEY = 'offline_write_overflow';
+const OVERFLOW_EVICTED_KEY = 'offline_write_overflow_evicted';
+
+/**
+ * R8 / O-006 — backlog caps. The queue was unbounded ("items are never
+ * dropped"), so a full backing store failed opaquely. Defaults: 500 queued
+ * writes (a full ward shift of vitals/tasks/questionnaires with headroom)
+ * and a 100-record overflow review log. Both tunable via setCaps (per-device
+ * policy); invalid values throw rather than silently installing a zero cap.
+ */
+let maxQueueItems = 500;
+let maxOverflowRecords = 100;
 
 /** Backoff: 30s, 1m, 2m, 4m … capped at 30m. Items are never dropped. */
 const BASE_BACKOFF_MS = 30 * 1000;
 const MAX_BACKOFF_MS = 30 * 60 * 1000;
 
 export type HttpMethod = 'POST' | 'PATCH';
+
+export interface EnqueueResult {
+  accepted: boolean;
+  /** Present when the write was refused past the cap — its review record id. */
+  overflowId?: string;
+}
+
+/**
+ * R8 / O-006 — a write refused past the backlog cap. The full body cannot be
+ * kept (that IS the cap), but endpoint + label + a body summary stay in a
+ * bounded, clinician-visible review queue so the write can be re-entered —
+ * never silently dropped. Summaries may carry PHI; the store is encrypted
+ * (SecureLocalStorage) like the queue itself.
+ */
+export interface OverflowRecord {
+  id: string;
+  endpoint: string;
+  method: HttpMethod;
+  label: string;
+  bodySummary: string;
+  attemptedAt: number;
+}
 
 export interface QueuedWrite {
   id: string;
@@ -83,6 +117,34 @@ async function writeQueue(queue: QueuedWrite[]): Promise<void> {
   await SecureLocalStorage.setItem(QUEUE_KEY, JSON.stringify(queue));
 }
 
+function summarizeBody(body: unknown): string {
+  try {
+    const json = JSON.stringify(body ?? null);
+    return json.length > 500 ? json.slice(0, 500) + '…' : json;
+  } catch {
+    return '[unserializable body]';
+  }
+}
+
+async function readOverflow(): Promise<OverflowRecord[]> {
+  try {
+    const raw = await SecureLocalStorage.getItem(OVERFLOW_KEY);
+    return raw ? (JSON.parse(raw) as OverflowRecord[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+async function readEvictedCount(): Promise<number> {
+  try {
+    const raw = await SecureLocalStorage.getItem(OVERFLOW_EVICTED_KEY);
+    const n = raw ? Number(JSON.parse(raw)) : 0;
+    return Number.isInteger(n) && n >= 0 ? n : 0;
+  } catch {
+    return 0;
+  }
+}
+
 export const OfflineQueue = {
   subscribe(listener: QueueListener): () => void {
     listeners.add(listener);
@@ -123,9 +185,54 @@ export const OfflineQueue = {
     return (await readQueue()).filter((item) => item.terminal).length;
   },
 
-  async enqueue(item: Omit<QueuedWrite, 'id' | 'queuedAt' | 'clientOpId' | 'attempts' | 'nextAttemptAt'>): Promise<void> {
-    await withQueueLock(async () => {
+  /**
+   * R8 / O-006: tune the backlog caps (per-device policy). Both must be
+   * integers >= 1 — anything else throws rather than installing a cap that
+   * silently refuses everything (0) or is unbounded again (Infinity).
+   */
+  setCaps(caps: { maxItems?: number; overflowCap?: number }): void {
+    const { maxItems, overflowCap } = caps;
+    if (maxItems !== undefined) {
+      if (!Number.isInteger(maxItems) || maxItems < 1) {
+        throw new Error('OfflineQueue.setCaps: maxItems must be an integer >= 1');
+      }
+      maxQueueItems = maxItems;
+    }
+    if (overflowCap !== undefined) {
+      if (!Number.isInteger(overflowCap) || overflowCap < 1) {
+        throw new Error('OfflineQueue.setCaps: overflowCap must be an integer >= 1');
+      }
+      maxOverflowRecords = overflowCap;
+    }
+  },
+
+  async enqueue(
+    item: Omit<QueuedWrite, 'id' | 'queuedAt' | 'clientOpId' | 'attempts' | 'nextAttemptAt'>,
+  ): Promise<EnqueueResult> {
+    const result = await withQueueLock(async (): Promise<EnqueueResult> => {
       const queue = await readQueue();
+      // R8 / O-006: past the cap the write is REFUSED — but its metadata
+      // lands in the bounded overflow review queue, never vanishes.
+      if (queue.length >= maxQueueItems) {
+        const record: OverflowRecord = {
+          id: randomId(),
+          endpoint: item.endpoint,
+          method: item.method,
+          label: item.label,
+          bodySummary: summarizeBody(item.body),
+          attemptedAt: Date.now(),
+        };
+        const overflow = await readOverflow();
+        overflow.push(record);
+        let evicted = await readEvictedCount();
+        while (overflow.length > maxOverflowRecords) {
+          overflow.shift();
+          evicted += 1;
+        }
+        await SecureLocalStorage.setItem(OVERFLOW_KEY, JSON.stringify(overflow));
+        await SecureLocalStorage.setItem(OVERFLOW_EVICTED_KEY, JSON.stringify(evicted));
+        return { accepted: false, overflowId: record.id };
+      }
       queue.push({
         ...item,
         id: randomId(),
@@ -135,6 +242,30 @@ export const OfflineQueue = {
         nextAttemptAt: 0,
       });
       await writeQueue(queue);
+      return { accepted: true };
+    });
+    notify();
+    return result;
+  },
+
+  /** R8 / O-006: overflow review queue — writes refused past the cap. */
+  async loadOverflow(): Promise<OverflowRecord[]> {
+    return readOverflow();
+  },
+
+  async countOverflow(): Promise<number> {
+    return (await readOverflow()).length;
+  },
+
+  /** R8 / O-006: review records lost when even the review queue filled. */
+  async countEvictedOverflow(): Promise<number> {
+    return readEvictedCount();
+  },
+
+  async clearOverflow(): Promise<void> {
+    await withQueueLock(async () => {
+      await SecureLocalStorage.removeItem(OVERFLOW_KEY);
+      await SecureLocalStorage.removeItem(OVERFLOW_EVICTED_KEY);
     });
     notify();
   },

@@ -1,6 +1,7 @@
 import { Injectable, Logger, NotFoundException, BadRequestException, Optional } from '@nestjs/common';
 import { DataSource, Repository } from 'typeorm';
 import { TenantService } from './tenant.service';
+import { sanitizeFreeText } from '../security/sanitize';
 import { InboxTriageService } from './inbox-triage.service';
 import { PatientMessage, SenderType, RecipientType, MessageType, Priority } from '../entities/patient-message.entity';
 
@@ -33,6 +34,12 @@ export class PatientMessagingService {
   ): Promise<PatientMessage> {
     const messageRepository = await this.getMessageRepository(tenantId);
 
+    // R8 / S-006: sanitize at the write boundary — message bodies and
+    // subjects render in other users' inboxes. Structured fields
+    // (ids, types) are untouched.
+    const cleanMessage = sanitizeFreeText(message);
+    const cleanSubject = subject ? sanitizeFreeText(subject) : subject;
+
     const newMessage = messageRepository.create({
       tenantId,
       patientId,
@@ -40,8 +47,8 @@ export class PatientMessagingService {
       senderId: patientId,
       recipientType,
       recipientId,
-      subject,
-      message,
+      subject: cleanSubject,
+      message: cleanMessage,
       messageType,
       priority,
       read: false,
@@ -60,8 +67,8 @@ export class PatientMessagingService {
             patientId,
             sourceType: 'patient_message',
             sourceId: saved.id,
-            title: subject || 'Patient message',
-            content: message,
+            title: cleanSubject || 'Patient message',
+            content: cleanMessage,
             tenantId,
           },
           messageRepository.manager.connection,
@@ -86,6 +93,7 @@ export class PatientMessagingService {
       throw new NotFoundException(`Message ${originalMessageId} not found`);
     }
 
+    // R8 / S-006: staff replies render in the patient app — same boundary.
     const reply = messageRepository.create({
       tenantId,
       patientId: original.patientId,
@@ -93,7 +101,7 @@ export class PatientMessagingService {
       senderId: staffId,
       recipientType: 'patient',
       recipientId: original.patientId,
-      message: content,
+      message: sanitizeFreeText(content),
       messageType: 'general',
       priority: 'normal',
       read: false,

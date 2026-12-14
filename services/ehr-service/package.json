@@ -14,8 +14,8 @@
     "test:ci": "jest --coverage --ci --coverageReporters=text-summary"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.940.0",
-    "@aws-sdk/s3-request-presigner": "^3.940.0",
+    "@aws-sdk/client-s3": "^3.1189.0",
+    "@aws-sdk/s3-request-presigner": "^3.1189.0",
     "@nestjs/common": "^10.0.0",
     "@nestjs/config": "^3.0.0",
     "@nestjs/core": "^10.0.0",
@@ -36,7 +36,7 @@
     "@types/qrcode": "^1.5.6",
     "@umoya/config": "^1.0.0",
     "adm-zip": "^0.5.16",
-    "africastalking": "^0.7.9",
+    "africastalking": "^0.8.4",
     "axios": "^1.6.0",
     "bcrypt": "^5.1.0",
     "class-transformer": "^0.5.1",

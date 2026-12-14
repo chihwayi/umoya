@@ -26,6 +26,7 @@ import {
 } from '../ui';
 import {
   CdssService,
+  describeInteractionCheck,
   InteractionResult,
   DosingResult,
   RiskScoreResult,
@@ -144,24 +145,58 @@ const CDSS_TOOLS: {
 // ─── CDSS result mappers ──────────────────────────────────────────────────────
 
 function mapInteractionResult(q: string, r: InteractionResult): CdssResult {
-  if (r.abstained || !r.interactions.length) {
+  // R8 / O-004: abstained (could not check) and verified-clear (checked,
+  // nothing found) render DIFFERENTLY — never one shared message, and never
+  // an implicit all-clear for an unchecked state.
+  const described = describeInteractionCheck(r);
+  if (described.state === 'could-not-check') {
     return {
       id: 'rx', tool: 'interactions', severity: 'INFO',
-      title: 'AI unavailable',
-      body: 'Drug interaction data could not be retrieved at this time. Please consult your formulary or pharmacist.',
+      title: 'Could not check',
+      body: r.staleKb
+        ? 'On-device interaction data is outdated — update the app and reconnect before relying on interaction checks. Do NOT assume no interactions. Please consult your formulary or pharmacist.'
+        : 'Drug interactions could not be checked at this time (offline or service unavailable). Do NOT assume no interactions. Please consult your formulary or pharmacist.',
       evidence: `Confidence: N/A`,
+    };
+  }
+  if (described.state === 'clear') {
+    return {
+      id: 'rx', tool: 'interactions', severity: 'INFO',
+      title: `No interactions found — ${q}`,
+      body: r.offline
+        ? `Checked on-device against interaction KB ${r.kbVersion ?? 'unknown'}: no curated interactions found for this combination. Pairs outside the on-device knowledge base require connectivity for a full check — consult your formulary or pharmacist if unsure.`
+        : 'Checked — no interactions found for this combination.',
+      evidence: r.offline
+        ? `Offline KB ${r.kbVersion ?? 'unknown'}`
+        : `Confidence: ${(r.confidence * 100).toFixed(0)}% · CDSS-verified`,
+    };
+  }
+  if (described.state === 'partial') {
+    const gaps = [
+      ...(r.notCheckedPairs ?? []),
+      ...(r.reviewRequired ? ['unresolved drug name(s)'] : []),
+    ];
+    return {
+      id: 'rx', tool: 'interactions', severity: 'INFO',
+      title: 'Checked with gaps — could not verify all pairs',
+      body: `No curated interactions found, but coverage is incomplete — could not verify: ${gaps.join('; ')}. Do NOT treat this as an all-clear. Please consult your formulary or pharmacist.`,
+      evidence: r.offline ? `Offline KB ${r.kbVersion ?? 'unknown'}` : `Confidence: N/A`,
     };
   }
   const major = r.interactions.filter(i => i.severity === 'major');
   const sev: CdssResultSeverity = major.length ? 'HIGH' : r.interactions.some(i => i.severity === 'moderate') ? 'MED' : 'LOW';
   const lines = r.interactions.map(i =>
-    `${i.drug1} + ${i.drug2} (${i.severity.toUpperCase()})\n${i.description}\nRecommendation: ${i.recommendation}`
+    `${i.drug1} + ${i.drug2} (${i.severity.toUpperCase()})${i.contraindicated ? ' — CONTRAINDICATED' : ''}\n${i.description}\nRecommendation: ${i.recommendation}`
   ).join('\n\n');
+  const caveat = r.notChecked
+    ? `\n\nNote: pairs outside the ${r.offline ? `on-device KB ${r.kbVersion ?? 'unknown'}` : 'knowledge base'} could not be verified (${(r.notCheckedPairs ?? []).join('; ') || 'uncovered pairs'}) — this is not a full all-clear.`
+    : '';
+  const source = r.offline ? `Offline KB ${r.kbVersion ?? 'unknown'}` : `Confidence: ${(r.confidence * 100).toFixed(0)}% · CDSS-verified`;
   return {
     id: 'rx', tool: 'interactions', severity: sev,
     title: `Drug Interactions — ${q}`,
-    body: lines,
-    evidence: `Confidence: ${(r.confidence * 100).toFixed(0)}% · CDSS-verified`,
+    body: lines + caveat,
+    evidence: source,
   };
 }
 

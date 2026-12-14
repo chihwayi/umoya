@@ -103,6 +103,11 @@ export class Prescription {
   @UpdateDateColumn({ name: 'updated_at' })
   updatedAt: Date;
 
+  // R8 / O-001: optimistic-concurrency token for medication content
+  // updates (check-and-bump in ClinicalConcurrencyService). Starts at 1.
+  @Column({ name: 'version', type: 'int', default: 1 })
+  version: number;
+
   // Virtual/optional fields that don't exist in database but may be used in code
   // These are handled via type assertions when needed
   form?: MedicationForm;

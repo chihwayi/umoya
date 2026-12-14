@@ -323,8 +323,18 @@ export const NurseVitalsScreen: React.FC = () => {
           'Vitals saved locally and will sync automatically when network returns.',
           [{ text: 'OK' }],
         );
+        setSaved(true);
+      } else if (result.overflowed) {
+        // R8 / O-006: nothing was stored — do NOT mark saved. The write is
+        // in the overflow review queue (shift-screen badge) for re-entry.
+        Alert.alert(
+          'Storage full — not saved',
+          'The offline backlog is full, so these vitals were NOT saved. Reconnect and re-enter them, or review the backlog badge on the shift screen.',
+          [{ text: 'OK' }],
+        );
+      } else {
+        setSaved(true);
       }
-      setSaved(true);
     } catch {
       setSaved(true); // show saved even on network error — offline tolerance
     } finally {

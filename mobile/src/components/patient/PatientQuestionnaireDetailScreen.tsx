@@ -48,6 +48,13 @@ export function PatientQuestionnaireDetailScreen({ navigation, route }: Props) {
       if (res.queued) {
         Alert.alert("Saved Offline", "Your answers will be submitted when you reconnect.");
         navigation.goBack();
+      } else if (res.overflowed) {
+        // R8 / O-006: nothing was stored — stay on-screen so the answers
+        // are not lost; the attempt is in the overflow review queue.
+        Alert.alert(
+          "Storage full — not saved",
+          "The offline backlog is full, so your answers were NOT saved. Reconnect and submit again — your answers are still on this screen.",
+        );
       } else if (res.result) {
         setResult(res.result);
       }

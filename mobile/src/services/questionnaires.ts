@@ -89,7 +89,7 @@ export const QuestionnairesService = {
   submit: async (
     questionnaireId: string,
     body: SubmitResponseBody,
-  ): Promise<{ result: SubmitResponse | null; queued?: boolean }> => {
+  ): Promise<{ result: SubmitResponse | null; queued?: boolean; overflowed?: boolean }> => {
     try {
       const res = await api.post<SubmitResponse>(
         `/patient-portal/questionnaires/${questionnaireId}/submit`,
@@ -98,12 +98,17 @@ export const QuestionnairesService = {
       return { result: res.data };
     } catch (err) {
       if (isNetworkError(err)) {
-        await OfflineQueue.enqueue({
+        const result = await OfflineQueue.enqueue({
           endpoint: `/patient-portal/questionnaires/${questionnaireId}/submit`,
           method: "POST",
           body,
           label: `Questionnaire submit (${questionnaireId.slice(0, 8)})`,
         });
+        // R8 / O-006: past the cap nothing was stored — the screen keeps the
+        // answers on-screen for retry instead of navigating away.
+        if (!result.accepted) {
+          return { result: null, queued: false, overflowed: true };
+        }
         return { result: null, queued: true };
       }
       throw err;

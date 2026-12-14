@@ -895,7 +895,24 @@ export const NurseShiftScreen: React.FC = () => {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation<any>();
   const { t } = useTranslation();
-  const { pendingCount: pendingSyncCount, isSyncing } = useOfflineSync();
+  const { pendingCount: pendingSyncCount, isSyncing, overflowCount, overflowItems, clearOverflowReview } = useOfflineSync();
+
+  // R8 / O-006: visible overflow indication — tap to review what the backlog
+  // cap refused (label + endpoint + body summary for manual re-entry).
+  const showOverflowReview = useCallback(() => {
+    const lines = overflowItems.slice(0, 5).map(
+      (o) => `• ${o.label} (${o.endpoint})\n  ${o.bodySummary}`,
+    );
+    if (overflowCount > 5) lines.push(`…and ${overflowCount - 5} more`);
+    Alert.alert(
+      'Sync storage full — review needed',
+      `The offline backlog is full. These ${overflowCount} write(s) were NOT saved — reconnect and re-enter them, then clear this list:\n\n${lines.join('\n\n')}`,
+      [
+        { text: 'Review later', style: 'cancel' },
+        { text: 'Clear reviewed', style: 'destructive', onPress: () => { void clearOverflowReview(); } },
+      ],
+    );
+  }, [overflowCount, overflowItems, clearOverflowReview]);
   const [activeTab,  setActiveTab]  = useState<ShiftTab>('worklist');
   const [tasks,      setTasks]      = useState<ShiftTask[]>([]);
   const [triage,     setTriage]     = useState<TriagePatient[]>([]);
@@ -959,7 +976,14 @@ export const NurseShiftScreen: React.FC = () => {
     });
 
     if (markedDone) {
-      NurseWorklistService.completeTask(id).catch(() => {
+      NurseWorklistService.completeTask(id).then((r) => {
+        // R8 / O-006: past the backlog cap the completion was NOT recorded —
+        // revert the checkmark and say so (the attempt is in the review queue).
+        if (r && r.overflowed) {
+          setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, done: false } : t)));
+          Alert.alert('Sync storage full — not saved', 'The offline backlog is full, so this completion was NOT saved. Reconnect and retry, or review the backlog badge above.');
+        }
+      }).catch(() => {
         // Revert the optimistic checkmark — the backend never recorded this
         // as complete, so leaving it checked would lie to the nurse about
         // the task's real state.
@@ -1034,6 +1058,15 @@ export const NurseShiftScreen: React.FC = () => {
                   {isSyncing ? 'Syncing…' : `${pendingSyncCount} pending sync`}
                 </Text>
               </View>
+            )}
+            {overflowCount > 0 && (
+              <TouchableOpacity activeOpacity={0.8} onPress={showOverflowReview}>
+                <View style={[mainStyles.syncBadge, mainStyles.overflowBadge]}>
+                  <Text style={mainStyles.syncBadgeText}>
+                    {`${overflowCount} need review`}
+                  </Text>
+                </View>
+              </TouchableOpacity>
             )}
             <TouchableOpacity
               activeOpacity={0.8}
@@ -1190,6 +1223,12 @@ const mainStyles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 3,
     marginLeft: 8,
+  },
+  // R8 / O-006: overflow badge — red, tappable, opens the review list.
+  overflowBadge: {
+    backgroundColor: '#7F1D1D',
+    borderWidth: 1,
+    borderColor: '#F87171',
   },
   syncBadgeText: {
     fontFamily: FONT.uiSb,
