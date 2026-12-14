@@ -352,17 +352,27 @@ export class StoreroomIntelligenceService {
       const aiRatings: Array<{ catalog_id: string; confidence: string; ai_reasoning: string }> = JSON.parse(jsonMatch[0]);
       const ratingMap = new Map(aiRatings.map(r => [r.catalog_id, r]));
 
+      // R9 / E2E-007: model ratings enrich rule equivalents but can never
+      // widen them. Unknown catalog ids are unreachable (we map over the
+      // rule list); confidence must be a closed enum value; reasoning must
+      // be a non-empty string — otherwise the rule default stands and the
+      // key is omitted, never undefined-typed.
       return ruleEquivs.map(e => {
         const ai = ratingMap.get(e.catalog_id);
-        return {
+        const confidence = ai && ['high', 'medium', 'low'].includes(ai.confidence)
+          ? ai.confidence as SubstitutionSuggestion['confidence']
+          : ('medium' as SubstitutionSuggestion['confidence']);
+        const base = {
           catalog_id: e.catalog_id,
           name: e.name,
           equivalence_type: e.equivalence_type as SubstitutionSuggestion['equivalence_type'],
           quantity_available: e.quantity_available,
           unit_cost: e.unit_cost,
-          confidence: (ai?.confidence ?? 'medium') as SubstitutionSuggestion['confidence'],
-          ai_reasoning: ai?.ai_reasoning,
+          confidence,
         };
+        return typeof ai?.ai_reasoning === 'string' && ai.ai_reasoning.trim()
+          ? { ...base, ai_reasoning: ai.ai_reasoning }
+          : base;
       });
     } catch {
       return ruleEquivs.map(e => ({
