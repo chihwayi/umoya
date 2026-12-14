@@ -1,14 +1,23 @@
-import { Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { ConflictException, Injectable, Logger, NotFoundException, Optional } from '@nestjs/common';
 import { DataSource, In } from 'typeorm';
 import { BloodDonor } from '../entities/blood-donor.entity';
 import { BloodInventory } from '../entities/blood-inventory.entity';
 import { BloodTransfusion } from '../entities/blood-transfusion.entity';
+import { checkOverride } from './prescribing-safety';
+import { HipaaAuditService } from './hipaa-audit.service';
+
+export interface TransfusionOrderOptions {
+  role?: string;
+  emergencyOverride?: { reason: string };
+}
 
 @Injectable()
 export class BloodBankService {
   private readonly logger = new Logger(BloodBankService.name);
 
-  constructor() {}
+  constructor(
+    @Optional() private readonly hipaaAuditService?: HipaaAuditService,
+  ) {}
 
   // ==================== DONORS ====================
 
@@ -99,17 +108,102 @@ export class BloodBankService {
     transfusionData: any,
     userId: string,
     tenantDb: DataSource,
+    opts?: TransfusionOrderOptions,
   ): Promise<BloodTransfusion> {
     const repository = tenantDb.getRepository(BloodTransfusion);
+
+    // R9 / E2E-002: consent gate before a blood-product order proceeds —
+    // recorded consent (obtained + obtained-by) or a role-checked, reasoned,
+    // audited emergency override (R4's mechanism, reused — not a fourth one).
+    const consentClaimed = transfusionData?.consentObtained === true;
+    const obtainedBy = transfusionData?.consentObtainedById ?? null;
+    let overrideStamp: { by: string; reason: string; at: Date } | null = null;
+    if (consentClaimed) {
+      // Claimed consent without an obtained-by identity is ambiguous —
+      // fail closed rather than proceeding on an unattributed flag.
+      if (!obtainedBy) {
+        throw new ConflictException(
+          'Transfusion order refused: consent is claimed but no consent-obtained-by identity was recorded.',
+        );
+      }
+    } else {
+      // R3/R4 pattern: the shared gate throws a plain KIND-prefixed Error;
+      // this calling service maps it to HTTP. No new override mechanism.
+      let overridden = false;
+      try {
+        overridden = checkOverride(
+          'TRANSFUSION_EMERGENCY_OVERRIDE',
+          `Emergency transfusion order for patient ${transfusionData?.patientId ?? transfusionData?.patient_id ?? 'unknown'} without recorded consent.`,
+          { userId, role: opts?.role ?? '' },
+          opts?.emergencyOverride
+            ? {
+                reason: opts.emergencyOverride.reason,
+                audit: (entry) => this.auditTransfusionOverride(tenantDb, userId, entry),
+              }
+            : undefined,
+          {
+            path: 'transfusion-order',
+            patientId: String(transfusionData?.patientId ?? transfusionData?.patient_id ?? ''),
+          },
+        );
+      } catch (e: any) {
+        if (/TRANSFUSION_EMERGENCY_OVERRIDE/.test(e?.message ?? '')) {
+          throw new ConflictException({
+            code: 'TRANSFUSION_CONSENT_REQUIRED',
+            message: e.message,
+            requiresOverride: true,
+          });
+        }
+        throw e;
+      }
+      if (!overridden) {
+        // checkOverride returns true or throws; unreachable, kept for clarity.
+        throw new ConflictException('Transfusion order refused: consent or emergency override required.');
+      }
+      overrideStamp = {
+        by: userId,
+        reason: String(opts?.emergencyOverride?.reason ?? '').trim(),
+        at: new Date(),
+      };
+    }
 
     const transfusion = repository.create({
       ...transfusionData,
       orderedById: userId,
       orderDate: new Date(),
       transfusionStatus: 'ordered',
+      ...(overrideStamp
+        ? {
+            emergencyOverrideBy: overrideStamp.by,
+            emergencyOverrideReason: overrideStamp.reason,
+            emergencyOverrideAt: overrideStamp.at,
+          }
+        : {}),
     });
 
     return await repository.save(transfusion) as unknown as BloodTransfusion;
+  }
+
+  private auditTransfusionOverride(tenantDb: DataSource, userId: string, entry: Record<string, any>): void {
+    this.logger.log(`Transfusion emergency override: ${JSON.stringify(entry)}`);
+    if (this.hipaaAuditService) {
+      this.hipaaAuditService
+        .logPhiAccess(
+          tenantDb,
+          userId,
+          '',
+          '',
+          'transfusion_emergency_override' as any,
+          'blood_transfusion',
+          null,
+          String(entry?.patientId ?? ''),
+          undefined,
+          undefined,
+          undefined,
+          { fields: ['consent_obtained', 'emergency_override'] },
+        )
+        .catch((e: any) => this.logger.warn(`Transfusion override audit log failed: ${e?.message}`));
+    }
   }
 
   async startTransfusion(
@@ -123,6 +217,16 @@ export class BloodBankService {
     const transfusion = await repository.findOne({ where: { id } });
     if (!transfusion) {
       throw new NotFoundException('Transfusion not found');
+    }
+
+    // R9 / E2E-002: administration also fails closed — a pre-gate legacy
+    // order with neither consent nor a captured override cannot start.
+    const hasConsent = transfusion.consentObtained === true && Boolean(transfusion.consentObtainedById);
+    const hasOverride = Boolean(transfusion.emergencyOverrideBy) && Boolean(transfusion.emergencyOverrideReason);
+    if (!hasConsent && !hasOverride) {
+      throw new ConflictException(
+        'Transfusion start refused: no recorded consent and no emergency override on this order — record consent or a reasoned override before administering blood.',
+      );
     }
 
     transfusion.startTime = new Date();

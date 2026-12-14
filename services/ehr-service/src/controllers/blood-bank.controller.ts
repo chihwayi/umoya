@@ -104,7 +104,19 @@ export class BloodBankController {
     @Req() req: RequestWithTenant,
   ) {
     const tenantDb = await this.tenantService.getTenantDatabase(req.tenantId);
-    return this.bloodBankService.orderTransfusion(transfusionData, req.user?.userId ?? (req.user as any)?.id, tenantDb);
+    // R9 / E2E-002: the service enforces consent-or-emergency-override; the
+    // controller supplies the orderer's identity/role and the caller's
+    // override material (never synthesized here).
+    const { emergencyOverride, ...orderData } = transfusionData ?? {};
+    return this.bloodBankService.orderTransfusion(
+      orderData,
+      req.user?.userId ?? (req.user as any)?.id,
+      tenantDb,
+      {
+        role: req.user?.role ?? (req.user as any)?.role ?? '',
+        emergencyOverride: emergencyOverride ? { reason: emergencyOverride.reason } : undefined,
+      },
+    );
   }
 
   @Post('transfusions/:id/start')

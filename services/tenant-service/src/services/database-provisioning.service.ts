@@ -2895,6 +2895,16 @@ export class DatabaseProvisioningService {
         statements: () => this.getR8ClinicalConcurrencyStatements(),
       },
       {
+        id: 'r9_transfusion_override',
+        label: 'R9 transfusion emergency-override capture columns',
+        version: '2026.12.14',
+        description:
+          'R9 / E2E-002: who/why/at columns for the emergency override that ' +
+          'unlocks a blood-product order without recorded consent (audited, ' +
+          'not silent).',
+        statements: () => this.getR9TransfusionOverrideStatements(),
+      },
+      {
         id: 'r9_discharge_countersign',
         label: 'R9 discharge countersignature — second-clinician record',
         version: '2026.12.14',
@@ -23226,6 +23236,14 @@ RECOMMENDATIONS:
    * column already holds the value; serumCreatinine-only rows are left
    * unitless (NULL) rather than guessed.
    */
+  private getR9TransfusionOverrideStatements(): string[] {
+    return [
+      `ALTER TABLE blood_transfusions ADD COLUMN IF NOT EXISTS emergency_override_by UUID`,
+      `ALTER TABLE blood_transfusions ADD COLUMN IF NOT EXISTS emergency_override_reason TEXT`,
+      `ALTER TABLE blood_transfusions ADD COLUMN IF NOT EXISTS emergency_override_at TIMESTAMPTZ`,
+    ];
+  }
+
   private getR9DischargeCountersignStatements(): string[] {
     return [
       `CREATE TABLE IF NOT EXISTS discharge_countersignatures (
