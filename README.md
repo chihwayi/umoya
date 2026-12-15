@@ -383,9 +383,9 @@ Umoya implements the deepest DHIS2 integration of any open-source EHR. Every cli
 
 ---
 
-## Reporting Excellence (S230–S245)
+## Reporting Excellence
 
-A 16-sprint reporting and analytics layer raising programme reporting maturity from data collection to decision intelligence.
+A reporting and analytics layer raising programme reporting maturity from data collection to decision intelligence.
 
 ### Programme Outcome Analytics
 - **Outcome Linkage Engine** — every encounter outcome (cured, died, defaulted, transferred) linked to a follow-up schedule; LTFU auto-detected at ≥ 90 days; readmission auto-classified from admissions data; care continuum KPIs computed per period
@@ -452,11 +452,19 @@ A cross-practice, specialty-organized peer-discussion platform for doctors — p
 
 ---
 
-## Adversarial Audit & Remediation (in progress)
+## Adversarial Audit & Remediation (closed)
 
-An independent, adversarial claims-vs-reality audit was run against every brochure claim and WHO SMART Guidelines DAK conformance claim this product makes — treating "everything passes" as a failure outcome unless backed by executed evidence, not a code read. Full methodology, the 51-claim ledger, 106 findings (13 at S0), and the executive summary are in [`./audit/`](./audit/EXECUTIVE_SUMMARY.md). Headline result: **0 of 51 claims verified as stated** (21 broken, 17 partial, the rest misleading/absent/stub); real-patient pilot is a hard **NO-GO** until the S0 set — including a BCMA five-rights check that never actually checked anything, a patient-record authorization gap, and a research de-identification chain that was practically reversible — is fixed and independently re-verified.
+An independent, adversarial claims-vs-reality audit was run against every brochure claim and WHO SMART Guidelines DAK conformance claim this product makes — treating "everything passes" as a failure outcome unless backed by executed evidence, not a code read. It found **0 of 51 claims verified as stated** (21 broken, 17 partial, the rest misleading/absent/stub) and 106 findings, 13 at S0 — a hard **NO-GO** for real-patient pilot at the time, including a BCMA five-rights check that never actually checked anything, a patient-record authorization gap, and a research de-identification chain that was practically reversible. One-page summary: [`audit/EXECUTIVE_SUMMARY.md`](./audit/EXECUTIVE_SUMMARY.md); raw findings data: [`audit/FINDINGS.jsonl`](./audit/FINDINGS.jsonl).
 
-Remediation is being executed as a sequence of test-first fix sprints (red test → fix → green test → regression suite, per finding) rather than a single pass, ending in a full re-audit using the same methodology so the before/after numbers are directly comparable. Plan: [`docs/REMEDIATION-SPRINT-BRIEFS.md`](./docs/REMEDIATION-SPRINT-BRIEFS.md).
+Remediation ran as 13 test-first fix cycles (red test → fix → green test → regression suite, per finding), closing with an independent re-audit using the same methodology for a genuine before/after. **Result: 45 of 49 S0/S1 findings closed and verified; 4 deliberately carried open with documented reasons** (CDPA erasure pipeline, deletion-residue cleanup, PDMP counterparty integration, a dormant mock-EHR module never gated). Full before/after, mutation-testing results, and positive-control re-runs: [`remediation/R12_FINAL_REPORT.md`](./remediation/R12_FINAL_REPORT.md). Standing records kept current beyond the track's close:
+
+| Document | Contents |
+|---|---|
+| [remediation/SAFETY_CASE_HAZARD_LOG.md](./remediation/SAFETY_CASE_HAZARD_LOG.md) | Every S0/S1 hazard, its closing fix, and residual risk — input for a qualified SaMD/regulatory reviewer, not a determination |
+| [remediation/NEEDS_CLINICAL_REVIEW.md](./remediation/NEEDS_CLINICAL_REVIEW.md) | Items pending a named clinician/pharmacist sign-off (never self-certified) |
+| [remediation/DECISIONS_NEEDED.md](./remediation/DECISIONS_NEEDED.md) | Open product/licensing/clinical decisions that need an owner, not a code fix |
+| [remediation/CLAIMS.md](./remediation/CLAIMS.md) | Source of truth for what marketing/collateral may and may not claim |
+| [remediation/CLINICAL_SOURCES.md](./remediation/CLINICAL_SOURCES.md) | Citations backing clinical calculators and reference ranges |
 
 ---
 
@@ -551,14 +559,9 @@ cd mobile && npm run test:e2e
 |---|---|
 | [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Architecture rules, DB provisioning patterns, CDSS clinical safety governor, and agent constraints |
 | [docs/PROVISIONING_GUIDE.md](./docs/PROVISIONING_GUIDE.md) | Tenant/system DB provisioning workflow |
-| [docs/CDSS_GUIDELINE_SEARCH_TUNING.md](./docs/CDSS_GUIDELINE_SEARCH_TUNING.md) | Guideline-search RAG tuning + GPU-time tweaks |
 | [docs/UMOYA_BRAND.md](./docs/UMOYA_BRAND.md) | Brand and design guidelines |
 | [docs/UMOYA.pdf](./docs/UMOYA.pdf) | Marketing/sales one-pager |
-| [docs/UMOYA_EHR_Master_Assurance_Programme.md](./docs/UMOYA_EHR_Master_Assurance_Programme.md) | Governing audit/testing/gap-analysis framework for ongoing quality assurance |
 | [docs/DRILLDOWN-TESTING-CHECKLIST.md](./docs/DRILLDOWN-TESTING-CHECKLIST.md) | Living end-to-end module × platform × role test log (append-only — never delete completed rows) |
-| [docs/UMOYA_AUDIT_PROMPT.md](./docs/UMOYA_AUDIT_PROMPT.md) | Master adversarial claims-vs-reality audit spec — reused as-is for the Phase 5 re-audit |
-| [docs/UMOYA_REMEDIATION_PROMPT.md](./docs/UMOYA_REMEDIATION_PROMPT.md) | Master remediation rules of engagement and fix-group (FX-###) definitions |
-| [docs/REMEDIATION-SPRINT-BRIEFS.md](./docs/REMEDIATION-SPRINT-BRIEFS.md) | Delegable remediation sprint plan (R0–R12) executing the fixes via Muse Spark |
 | [DEMO_CREDENTIALS.md](./DEMO_CREDENTIALS.md) | Demo accounts provisioned per tenant |
 | [SMART_TEST_TENANT.md](./SMART_TEST_TENANT.md) | Live client testing access for the two active test tenants |
 | [.env.example](./.env.example) | All required environment variables |

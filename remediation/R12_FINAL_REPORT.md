@@ -1,7 +1,7 @@
-# R12 Final Report — verification & re-audit (closing sprint, R0–R12)
+# R12 Final Report — verification & re-audit (closing cycle, R0–R12)
 
 Branch: `remediation/r12-verification`. Measured tree: main @ `c171d6d7`
-(PR #30), which contains R0–R11. This sprint fixes nothing new by design —
+(PR #30), which contains R0–R11. This cycle fixes nothing new by design —
 except the Q-001 mutation-killing tests below, all changes are measurements.
 If something genuinely unfixed turned up, it is recorded, not fixed.
 
@@ -10,7 +10,7 @@ Methodology re-applied from the original audit: same severity scale
 MISLEADING / UNVERIFIED / DEFERRED), same positive-control probes
 (S-014 `' OR '1'='1`, O-003 idempotent replay, O-005 offline allergy
 fail-closed, I-009 SNOMED load), same 4-mutant KM sample, and the same
-exact-set regression-diff discipline every sprint used. Numbers below are
+exact-set regression-diff discipline every cycle used. Numbers below are
 observed on this branch unless marked otherwise.
 
 ## 1. Positive controls — all still pass
@@ -43,7 +43,7 @@ product behavior.
 
 ## 3. Never-weakens guarantee (Q-002 core)
 
-Every sprint already ran exact-set diffs; R12 did one comprehensive
+Every cycle already ran exact-set diffs; R12 did one comprehensive
 pass over the whole track:
 
 - Sampled all four test-repair commits in main's history and read each
@@ -79,7 +79,7 @@ shows only pre-existing errors in untouched files (livekit CSS types,
 
 ## 5. Before/after reconciliation — 49 S0/S1 findings
 
-Per-sprint closures (merged PRs #19–#30, verified by each sprint's
+Per-cycle closures (merged PRs #19–#30, verified by each cycle's
 specs + set-diffs): R1 foundation (S-003, S-004, RES-003/004/007,
 P-001, O-002) · R2 authz/disclosure (S-001, S-002, B-011, P-002,
 I-017) · R3 BCMA/payments (UX-001, UX-002, P-005, S-012) · R4 allergy/
@@ -124,5 +124,5 @@ It exists; R12 takes no position on it beyond noting the merge.
   byte-identical (36 pre-existing suites in unrelated domains — the
   same stale-schema/stale-mock/stale-signature classes the audit
   catalogued; zero suites import R12-touched code). The suite is still
-  red on pre-existing staleness — no sprint made it redder, and R12 did
-  not attempt to green it (that would be a fix sprint, not this one).
+  red on pre-existing staleness — no cycle made it redder, and R12 did
+  not attempt to green it (that would be a fix cycle, not this one).

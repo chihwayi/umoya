@@ -1,6 +1,6 @@
 # Tenant Provisioning Guide
 
-> **Read this before writing or merging any sprint bundle.**
+> **Read this before writing or merging any provisioning bundle.**
 > Violations here are the direct cause of provisioning failures in production.
 
 ---
@@ -130,7 +130,7 @@ CREATE OR REPLACE TRIGGER update_foo_updated_at BEFORE UPDATE ON foo ...
 
 ### 9. Column names in seed queries must match the actual table schema
 
-When a sprint alters a table to rename or add columns, all subsequent bundles that SELECT from that table must use the new names. Cross-check against the most recent `CREATE TABLE IF NOT EXISTS` for that table.
+When a bundle alters a table to rename or add columns, all subsequent bundles that SELECT from that table must use the new names. Cross-check against the most recent `CREATE TABLE IF NOT EXISTS` for that table.
 
 Common example: `vaccine_inventory` uses `lot_number` and `expiration_date`, not `batch_number` and `expiry_date`.
 
@@ -139,7 +139,7 @@ Common example: `vaccine_inventory` uses `lot_number` and `expiration_date`, not
 ## Adding a new bundle
 
 1. Open `DatabaseProvisioningService.getProvisioningBundles()` in `services/tenant-service/src/services/database-provisioning.service.ts`.
-2. Add your bundle object at the **end** of the array (or after the last sprint it depends on).
+2. Add your bundle object at the **end** of the array (or after the last bundle it depends on).
 3. Give it a unique `id` and a `version` using the date format `YYYY.MM.DD.N` (e.g., `'2026.06.01.0'`).
 4. Apply the rules above to every SQL statement.
 5. Run the smoke test locally before pushing:

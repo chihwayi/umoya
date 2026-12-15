@@ -1,9 +1,9 @@
-# Executive Summary — Umoya Adversarial Audit (Sprints A–F)
+# Executive Summary — Umoya Adversarial Audit
 
-106 findings (101 domain + 5 Sprint F self-audit corrections). All verdicts
-evidence-backed; 15 items remain UNVERIFIED with stated blockers (see
-[COVERAGE_AND_LIMITS.md](./COVERAGE_AND_LIMITS.md)). Full mapping:
-[TRACEABILITY_MATRIX.csv](./TRACEABILITY_MATRIX.csv).
+106 findings (101 domain + 5 self-audit corrections). All verdicts
+evidence-backed; 15 items remained UNVERIFIED with stated blockers at the
+time of the original audit. Full remediation reconciliation:
+[remediation/R12_FINAL_REPORT.md](../remediation/R12_FINAL_REPORT.md).
 
 ## Claim Honesty Score (51 ledger claims)
 
@@ -76,9 +76,8 @@ re-audit of the S0 set.
 
 ## Self-audit note
 
-Five live re-tests this sprint corrected two findings' mechanisms (F-001
-Express `$`-anchor; F-004 `patientId` column), narrowed one (F-003 discharge
-gate exists; countersignature missing), downgraded one (F-002 CORS S3→S4),
-and strengthened one (F-005 no Rx-path allergy gate). Ten likely-wrong
-spot-checks, method, and residual UNVERIFIED items:
-[COVERAGE_AND_LIMITS.md §3](./COVERAGE_AND_LIMITS.md#3-self-audit-10-places-the-audit-was-most-likely-wrong-sprint-f).
+Five live re-tests during the original audit's self-review corrected two
+findings' mechanisms (F-001 Express `$`-anchor; F-004 `patientId` column),
+narrowed one (F-003 discharge gate exists; countersignature missing),
+downgraded one (F-002 CORS S3→S4), and strengthened one (F-005 no
+Rx-path allergy gate).

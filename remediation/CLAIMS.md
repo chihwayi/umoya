@@ -58,14 +58,14 @@ be claimed, what must not, and where it is enforced. Status as of R11
 - Mortality-badge wording (remediated under R5/FX-017 in-code; landing
   copy not re-audited here).
 - Bluetooth/BLE device registry (`DiabetesDeviceIntegration`): C-060
-  UNVERIFIED — needs a real pairing test (Sprint D), not a copy change.
+  UNVERIFIED — needs a real pairing test, not a copy change.
 - PDMP: local MME heuristic only, no counterparty integration (B-018
   OPEN) — must not be claimed as "PDMP monitoring".
 
 ## Post-R11 landing-page consistency pass (2026-12-14, direct fix, no PR)
 
 Full read-through of `ehr-frontend/src/pages/LandingPage.tsx` found internal
-contradictions this sprint didn't cover (different numbers for the same fact
+contradictions the prior pass didn't cover (different numbers for the same fact
 in different sections) — fixed directly, text-only, no backend risk:
 
 - Module count: hero/stats/footer said "125+", the modules section header
@@ -94,5 +94,5 @@ Precision, ANC Cohort Coverage) are presented with a pulsing "Active"
 indicator as if live telemetry, but are a hardcoded array and fixed
 percentages. Also not re-verified in this pass: MCAZ compliance, AHFoZ
 tariff claims, X12 837P/835, CIMAS eligibility, CRVS transport, PACTR
-trial matching — plausible given the build history, but no sprint in this
+trial matching — plausible given the build history, but no pass in this
 remediation track has specifically audited them.
