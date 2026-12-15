@@ -14,6 +14,7 @@
     "setup": "./scripts/setup.sh",
     "migrate": "./scripts/migrate.sh",
     "deploy": "./scripts/deploy.sh",
+    "deploy:vps": "./scripts/deploy-vps.sh",
     "backup": "./scripts/backup.sh",
     "smoke:core": "./scripts/smoke-core.sh",
     "smoke:tele-post": "node scripts/smoke-telemedicine-postvisit.mjs",
