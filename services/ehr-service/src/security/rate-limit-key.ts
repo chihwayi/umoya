@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
 
 // R8 / REL-001 + REL-002 — ONE rate-limiter keying strategy.
 //
@@ -99,7 +99,12 @@ const LOGIN_LOCKOUT_MS = 15 * 60 * 1000;
 export class LoginThrottleService {
   private failures = new Map<string, { count: number; lockedUntil: number }>();
 
-  constructor(private readonly now: () => number = Date.now) {}
+  // @Optional(): a bare `() => number` constructor param has no matching
+  // DI provider — Nest's injector resolves its emitted type to `Function`
+  // and throws "can't resolve dependencies" on boot instead of falling
+  // through to the default. @Optional() makes Nest pass `undefined` when
+  // nothing is bound, which is exactly when the default value applies.
+  constructor(@Optional() private readonly now: () => number = Date.now) {}
 
   /** Throws 429-shaped error when the account is locked; otherwise void. */
   checkAllowed(tenantId: string, email: string): void {
