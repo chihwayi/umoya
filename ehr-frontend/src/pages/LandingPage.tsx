@@ -59,7 +59,7 @@ const interestOptions = [
   'CRVS civil registration & birth/death reporting',
   'Multi-language mobile (8 African languages)',
   'Proactive risk scoring & nurse alerts',
-  'AI mortality risk prediction',
+  'AI risk & deterioration screening',
   'AI-generated clinical documents',
   'Drug substitution AI engine',
   'AI follow-up scheduling & care continuity',
@@ -89,7 +89,7 @@ const interestOptions = [
   'Haematology, Urology, Physiotherapy, Endocrinology modules',
   'AHFoZ tariff-coded itemised claims',
   'X12 837P/835 EDI claims',
-  'Real medical-aid eligibility (CIMAS / insurer)',
+  'Medical-aid eligibility ledger (CIMAS / insurer integration pending)',
   'MCAZ pharmacy compliance',
   'Automated notification center',
   'Tiered SaaS subscription plans',
@@ -125,6 +125,10 @@ const interestOptions = [
   'Mobile clinical reports for M&E officers (offline + WhatsApp share)',
   'Universal report export engine (branded PDF, XLSX, CSV, monthly bundle)',
   'Outcome linkage & post-encounter follow-up scheduling',
+  'Pharmacogenomics (PGx) prescribing alerts',
+  'Federated learning across facilities',
+  'DICOM imaging + AI review',
+  'SORMAS-compatible outbreak surveillance',
 ];
 
 const STANDARDS = [
@@ -137,13 +141,13 @@ const STANDARDS = [
   { label: 'HL7 v2/v3', color: '#0AA98A' },
   { label: 'HIPAA', color: '#3B9EFF' },
   { label: 'LOINC', color: '#E8614D' },
-  { label: 'CDA R2', color: '#3B9EFF' },
+  { label: 'C-CDA', color: '#3B9EFF' },
   { label: 'DICOM', color: '#E8614D' },
 ];
 
 const stats = [
   { value: '119+', label: 'Clinical modules', sub: 'From maternity and CathLab to ICU, NICU, occupational medicine, reporting analytics and beyond' },
-  { value: '40+', label: 'AI capabilities', sub: 'Risk, forecasting, substitution, adherence, voice, FFD, exposure, RTW' },
+  { value: '25+', label: 'AI capabilities', sub: 'Risk, forecasting, substitution, adherence, voice, FFD, exposure, RTW' },
   { value: '8 langs', label: 'Mobile languages', sub: 'Auto-detected from device locale' },
   { value: 'DHIS2', label: 'Program reporting', sub: 'HIV, maternal, vaccine, ICU, neonatal cohorts' },
 ];
@@ -159,11 +163,11 @@ const audiences = [
       'PostVisit AI summaries with patient-safe publishing',
       'Specialty-specific workflows: HIV, oncology, maternity, cardiology, orthopaedics, ENT, rheumatology, gastroenterology, and 6 more',
       'Real-time doctor-nurse coordination and alert loops',
-      'Composite mortality risk badge and proactive daily risk score on every patient card',
+      'Unvalidated composite risk signal (not for triage) plus proactive daily risk score, shown when data is sufficient',
       'One-click AI documents — referral letters, discharge summaries, pre-auth, sick notes',
       'AI follow-up scheduler — optimal timing and modality after every encounter',
       'Full ward round from mobile — SOAP notes and bedside orders without leaving the patient',
-      'PRO surveys feed the AI risk engine in real time — high-risk patients trigger outreach tasks automatically',
+      'PRO surveys feed the AI risk engine — high-risk patients (score ≥ 70) flag an outreach task for the care team',
       'Device readings your care team records surface in the patient chart; automatic wearable sync is coming soon',
       'Family and household risk graph — linked members flagged when infectious or heritable condition is diagnosed',
       'Offline-first mobile — ward rounds work without Wi-Fi; vitals queue and sync automatically',
@@ -176,7 +180,7 @@ const audiences = [
     color: '#3B9EFF',
     headline: 'One platform. Every revenue line. Zero gaps.',
     points: [
-      'AHFoZ tariff-coded itemised claims, X12 837P/835 EDI, remittance import, aged claims, and real-time insurer eligibility',
+      'AHFoZ tariff-coded itemised claims, X12 837P/835 EDI, remittance import, aged claims, and an eligibility-check ledger (carrier integration pending)',
       'Patients pay outstanding invoices with EcoCash, OneMoney, or ZiG directly from the app — no cashier queue',
       'QR self-check-in and digital pre-visit intake eliminate front-desk bottlenecks',
       'Theatre utilization dashboard — Gantt board, on-time start rate, cancellation tracking',
@@ -189,7 +193,7 @@ const audiences = [
       'Cross-facility stock balancing — AI spots surplus and shortage across all sites and recommends transfers',
       'Lab, radiology, pharmacy, and nursing all connected',
       'Central storeroom with FEFO dispensing, expiry tracking, and AI demand forecasting across all locations',
-      'Patient satisfaction surveys (CSAT/NPS) fire automatically after each visit — management dashboard with trend charts',
+      'Patient satisfaction surveys (CSAT/NPS) with send/submit workflow and a management dashboard with trend charts',
       'Patient portal and mobile app for post-visit engagement and retention',
     ],
   },
@@ -219,7 +223,7 @@ const audiences = [
       'DHIS2 integration for population-level program data',
       'LOINC-coded lab results and RxNorm medication events',
       'De-identified Research Data Portal — HIPAA Safe Harbor exports with time-shifting, rare-disease suppression and token-gated collaborator access',
-      'AI Model Governance Registry — calibration plots, fairness metrics (demographic parity, equalized odds) and drift monitoring per model',
+      'AI Model Governance Registry — calibration plots, demographic parity metrics, and drift monitoring per model',
     ],
   },
   {
@@ -228,11 +232,11 @@ const audiences = [
     color: '#3B9EFF',
     headline: 'DHIS2-native reporting. Program visibility at scale.',
     points: [
-      '18 DHIS2 aggregate profiles — TB, malaria, HIV, NCD, maternal, neonatal, lab, ICU, HAI, surgical, nutrition, mental health, pharmacy, cervical cancer & outpatient morbidity',
+      '23 DHIS2 aggregate profiles — TB, malaria, HIV, NCD, maternal, neonatal, lab, ICU, HAI, surgical, nutrition, mental health, pharmacy, cervical cancer, outpatient morbidity & more',
       'Bi-directional DHIS2 sync — push clinical data out AND pull district/national benchmarks back into the doctor dashboard',
       'Tracker TEI sync with real-time clinical event push (encounters, labs, vitals as DHIS2 program stage events)',
       'DATIM MER submission for PEPFAR-funded facilities — TX_CURR, TX_PVLS, HTS_TST, HTS_SELF, TB_PREV, PMTCT, VMMC and more',
-      'HIV/PMTCT cascade analytics with 90-90-90 funnel, quarterly equity disparity alerts and mobile M&E reports for district officers',
+      'HIV/PMTCT cascade analytics with 95-95-95 funnel, quarterly equity disparity alerts and mobile M&E reports for district officers',
       'MDSR (Maternal Death Surveillance & Response) — digital case reviews, preventability classification, action-item tracking',
       'DHIS2 Data Quality Alerts — automated outlier detection with 20%/50% deviation thresholds; in-app DQA score and one-tap alert resolution',
       'Universal Report Export Engine — branded PDF, XLSX workbook and CSV export; monthly 7-report ZIP bundles for district health offices',
@@ -249,7 +253,7 @@ const audiences = [
     headline: 'Open standards. Clean APIs. Real interoperability.',
     points: [
       'FHIR R4 REST API with full resource coverage',
-      'HL7 v2/v3 and CDA R2 for legacy system bridges',
+      'HL7 v2/v3 and C-CDA for legacy system bridges',
       'CRVS transport — birth and death events posted to national civil registries via HTTP or webhook',
       'Referral transport — facility-to-facility referrals via webhook with nodemailer email fallback',
       'Webhook-based event streaming for external systems',
@@ -309,8 +313,8 @@ const aiFeatures = [
   },
   {
     icon: HeartPulse,
-    title: 'Mortality Risk Prediction',
-    description: 'Composite 30-day mortality risk badge on every patient card — age, comorbidities, NEWS2, ICU status, and critical labs into a single defensible score with factor breakdown. Critical alerts deduplicated to once per 6 hours.',
+    title: 'Risk & Deterioration Screening',
+    description: 'A composite workload signal from age, comorbidities, NEWS2, ICU status, and critical labs, with factor breakdown — explicitly labelled an unvalidated screening composite, not a mortality prediction, and shown only when a patient record has sufficient data.',
     color: '#E8614D',
   },
   {
@@ -334,7 +338,7 @@ const aiFeatures = [
   {
     icon: Database,
     title: 'Inventory Demand Forecasting',
-    description: 'AI consumption trend analysis with seasonality detection produces 30-day forward stock forecasts per item and location. Reorder suggestions fire automatically — stockouts are predicted and prevented before they affect patient care.',
+    description: 'AI consumption trend analysis with seasonality detection produces 30-day forward stock forecasts per item and location. Reorder suggestions fire automatically — stockouts are predicted and flagged before they affect patient care.',
     color: '#3B9EFF',
   },
   {
@@ -352,7 +356,7 @@ const aiFeatures = [
   {
     icon: TrendingUp,
     title: 'PRO → AI Risk Loop',
-    description: 'Every patient-reported outcome survey triggers an immediate AI risk recalculation. High-risk patients (score ≥ 70) automatically generate a care outreach task for their assigned clinician — turning passive survey data into proactive intervention.',
+    description: 'Patient-reported outcome surveys feed into AI risk recalculation. High-risk patients (score ≥ 70) flag a care outreach task for their assigned clinician — turning passive survey data into proactive intervention.',
     color: '#E8614D',
   },
   {
@@ -364,7 +368,7 @@ const aiFeatures = [
   {
     icon: ShieldCheck,
     title: 'Digital Procedural Consent',
-    description: 'Paper consent forms are eliminated. Patients read procedure-specific risk and benefit information on their device or a clinic tablet, sign with finger or stylus, and a legally valid PDF is generated, stored in MinIO, and attached to the encounter — all before the procedure begins.',
+    description: 'Replace paper consent forms. Patients read procedure-specific risk and benefit information on their device or a clinic tablet, sign with finger or stylus, and a signed PDF is generated, stored in MinIO, and attached to the encounter — all before the procedure begins.',
     color: '#0AA98A',
   },
   {
@@ -372,6 +376,30 @@ const aiFeatures = [
     title: 'Real-Time Queue Transparency',
     description: 'Patients see their live queue position, number of patients ahead, and estimated wait time — updated in real time via WebSocket from the moment they check in. A push alert fires the instant the nurse calls their name.',
     color: '#E8614D',
+  },
+  {
+    icon: FlaskConical,
+    title: 'Pharmacogenomics (PGx) Prescribing',
+    description: 'Gene-drug interaction checking against a patient\'s PGx profile at prescribing time — alerts on known risk variants before the order is placed, not after.',
+    color: '#0AA98A',
+  },
+  {
+    icon: Network,
+    title: 'Federated Learning',
+    description: 'Model training rounds coordinated across facilities without patient data ever leaving the originating tenant database — each site submits model updates, not records.',
+    color: '#3B9EFF',
+  },
+  {
+    icon: Database,
+    title: 'DICOM Imaging + AI Review',
+    description: 'DICOM study/series storage with WADO retrieval and an AI-assisted review pass per imaging order — structured findings alongside the original study, not a separate silo.',
+    color: '#E8614D',
+  },
+  {
+    icon: AlertCircle,
+    title: 'Outbreak Surveillance (SORMAS-compatible)',
+    description: 'Outbreak case reporting and IHR Annex 2 notification with SORMAS sync logging — the cross-border epidemic reporting layer behind the ministry-of-health claim.',
+    color: '#0AA98A',
   },
 ];
 
@@ -402,7 +430,7 @@ const standardsGrid = [
     org: 'University of Oslo',
     icon: Globe,
     color: '#0AA98A',
-    description: '18 aggregate profiles (TB, malaria, HIV, NCD, maternal, neonatal, lab, ICU, HAI, surgical, nutrition, mental health, pharmacy, cervical cancer & more). Full bi-directional sync — push clinical data to DHIS2 and pull facility vs district vs national benchmarks back into the doctor dashboard with trend indicators. Tracker TEI sync with real-time event push for encounters, lab results, and vital signs. Pre-submission validation rules engine catches logical errors (e.g. ANC4 > ANC1) before data reaches DHIS2.',
+    description: '23 aggregate profiles (TB, malaria, HIV, NCD, maternal, neonatal, lab, ICU, HAI, surgical, nutrition, mental health, pharmacy, cervical cancer & more). Full bi-directional sync — scheduled hourly push of clinical data to DHIS2, with per-event tracker push for encounters, lab results, and vital signs, and pull of facility vs district vs national benchmarks back into the doctor dashboard with trend indicators. Pre-submission validation rules engine catches logical errors (e.g. ANC4 > ANC1) before data reaches DHIS2.',
   },
   {
     standard: 'LOINC',
@@ -426,11 +454,11 @@ const standardsGrid = [
     description: 'HIPAA-aware audit logging, access controls, and data handling practices. Every user action is logged, every access is role-gated, every record is attributable.',
   },
   {
-    standard: 'HL7 v2 / CDA R2',
+    standard: 'HL7 v2 / C-CDA',
     org: 'HL7 International',
     icon: Workflow,
     color: '#3B9EFF',
-    description: 'HL7 v2 ADT, ORU, and ORM messaging for lab and radiology system integration. CDA R2 for clinical document exchange with legacy hospital systems.',
+    description: 'HL7 v2 ADT, ORU, and ORM messaging for lab and radiology system integration. C-CDA for clinical document exchange with legacy hospital systems.',
   },
 ];
 
@@ -467,7 +495,7 @@ const modules = [
   { label: 'CRVS Civil Registration', icon: FileText, color: '#E8614D' },
   { label: 'Multilingual Mobile (8 langs)', icon: Globe, color: '#0AA98A' },
   { label: 'Proactive Risk Engine', icon: TrendingUp, color: '#E8614D' },
-  { label: 'Mortality Risk Score', icon: HeartPulse, color: '#E8614D' },
+  { label: 'Risk & Deterioration Screening', icon: HeartPulse, color: '#E8614D' },
   { label: 'AI Clinical Summary', icon: Sparkles, color: '#0AA98A' },
   { label: 'Care Gap Engine', icon: CheckCircle2, color: '#3B9EFF' },
   { label: 'AI Clinical Documents', icon: FileText, color: '#0AA98A' },
@@ -571,7 +599,7 @@ const liveActivityItems = [
   { type: 'crvs', text: 'CRVS: Birth notification sent to Zimbabwe Civil Registry for patient ID NR-2026-00441', color: '#0AA98A' },
   { type: 'i18n', text: 'Mobile i18n: Device locale "sw-TZ" detected → app language switched to Swahili', color: '#3B9EFF' },
   { type: 'risk', text: 'Risk engine: Patient #4471 scored 87/100 (CRITICAL) — proactive alert dispatched to on-call nurse', color: '#E8614D' },
-  { type: 'mortality', text: 'Mortality AI: 30-day risk 78% (HIGH) on post-op patient — ICU, age 71, NEWS2 score 8 — care team notified', color: '#E8614D' },
+  { type: 'mortality', text: 'Risk screening: composite score 78 (HIGH, unvalidated signal) on post-op patient — ICU, age 71, NEWS2 score 8 — care team notified', color: '#E8614D' },
   { type: 'gap', text: 'Care gap engine: Diabetic patient overdue HbA1c by 94 days — lab order recommended', color: '#3B9EFF' },
   { type: 'doc', text: 'AI Documents: Nephrology referral letter drafted in 1.2s — awaiting clinician sign-off', color: '#0AA98A' },
   { type: 'drug', text: 'Drug substitution: Amoxicillin out of stock → Ampicillin 500mg suggested (CDSS confidence 80%)', color: '#0AA98A' },
@@ -886,7 +914,7 @@ export default function LandingPage() {
 
                 {/* Compliance badges */}
                 <div className="mt-8 flex flex-wrap gap-2">
-                  {['SADC-first', 'FHIR R4', 'SNOMED CT', 'ICD-10', 'RxNorm', 'DHIS2 18-profile', 'LOINC', 'HIPAA-aware', 'HL7', 'X12 EDI', '119+ modules', '25+ AI capabilities', '8 languages', 'SaaS billing', 'CRVS', 'MCAZ', 'AHFoZ tariffs', 'Inventory AI', 'WHO Partograph', 'CathLab AI', 'ICU + NICU', 'EPI / NBS', 'Occ. Medicine', 'Tracker sync', 'Benchmark pull-back'].map((tag) => (
+                  {['SADC-first', 'FHIR R4', 'SNOMED CT', 'ICD-10', 'RxNorm', 'DHIS2 23-profile', 'LOINC', 'HIPAA-aware', 'HL7', 'X12 EDI', '119+ modules', '25+ AI capabilities', '8 languages', 'SaaS billing', 'CRVS', 'MCAZ', 'AHFoZ tariffs', 'Inventory AI', 'WHO Partograph', 'CathLab AI', 'ICU + NICU', 'EPI / NBS', 'Occ. Medicine', 'Tracker sync', 'Benchmark pull-back'].map((tag) => (
                     <span
                       key={tag}
                       className="rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#8FA8CC]"
@@ -956,13 +984,16 @@ export default function LandingPage() {
                       <span className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
                       <span className="h-3 w-3 rounded-full bg-[#28C840]" />
                     </div>
-                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4A6A90]">Umoya AI Live Feed</span>
+                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#4A6A90]">Umoya Activity — Sample Stream</span>
                   </div>
-                  <span className="flex items-center gap-1.5 text-xs font-bold text-[#0AA98A]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#0AA98A] animate-pulse" />
-                    Active
+                  <span className="flex items-center gap-1.5 text-xs font-bold text-[#E8A23B]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#E8A23B]" />
+                    Sample data
                   </span>
                 </div>
+                <p className="px-5 pt-3 text-[11px] leading-4 text-[#5A78A0]">
+                  Representative events, not a live feed — every item maps to a real module; this illustrates the shape of the work, not a live telemetry stream.
+                </p>
 
                 <div className="p-5 space-y-2 h-[500px] overflow-y-auto [&::-webkit-scrollbar]:w-[3px] [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/10">
                   {liveActivityItems.map((item, i) => (
@@ -997,9 +1028,9 @@ export default function LandingPage() {
 
                 <div className="border-t border-white/[0.06] px-5 py-3 space-y-2">
                   {[
-                    { label: 'Sepsis Risk Score', val: '78%', color: '#E8614D', w: '78%' },
-                    { label: 'ANC Cohort Coverage', val: '94%', color: '#0AA98A', w: '94%' },
-                    { label: 'CDSS Alert Precision', val: '91%', color: '#3B9EFF', w: '91%' },
+                    { label: 'Sample: high-risk sepsis screens reviewed', val: '78%', color: '#E8614D', w: '78%' },
+                    { label: 'Sample: ANC cohort coverage', val: '94%', color: '#0AA98A', w: '94%' },
+                    { label: 'DHIS2 aggregate profiles (scheduled + event push)', val: '23', color: '#3B9EFF', w: '92%' },
                   ].map((bar) => (
                     <div key={bar.label}>
                       <div className="mb-1 flex justify-between text-[11px]">
@@ -1267,13 +1298,13 @@ export default function LandingPage() {
                   <span style={{ color: '#E8614D' }}>Both directions.</span>
                 </h2>
                 <p className="mx-auto mt-4 max-w-2xl text-[#7A9CC0]">
-                  18 aggregate profiles sourced from live EHR data — push to DHIS2, pull benchmarks back. Patient-level tracker events for encounters, labs, and vitals. No manual data entry. No export files.
+                  23 aggregate profiles sourced from live EHR data — scheduled push to DHIS2, pull benchmarks back. Patient-level tracker events for encounters, labs, and vitals pushed per event. No manual data entry. No export files.
                 </p>
               </div>
 
               {/* Aggregate profiles grid */}
               <div className="mb-10">
-                <div className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-[#5A78A0]">18 Aggregate Profiles — Period-Filtered from Live Clinical Data</div>
+                <div className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-[#5A78A0]">23 Aggregate Profiles — Period-Filtered from Live Clinical Data</div>
                 <div className="grid gap-2 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
                   {[
                     { label: 'Service Delivery', sub: 'OPD · Admissions · ED' },
@@ -1294,6 +1325,11 @@ export default function LandingPage() {
                     { label: 'Cervical Cancer', sub: 'VIA+ · Cryotherapy · LEEP' },
                     { label: 'Neonatal', sub: 'LBW · Apgar · SCBU · Deaths' },
                     { label: 'PMTCT', sub: 'HIV+ booking · Infant testing' },
+                    { label: 'NTD Regional', sub: 'Neglected tropical disease notifications' },
+                    { label: 'Outcome Linkage', sub: 'Encounter → outcome follow-up tracking' },
+                    { label: 'Care Gap Closure', sub: 'Overdue screenings & follow-ups closed' },
+                    { label: 'Equity Analytics', sub: 'Disparity flags by age · sex · district' },
+                    { label: 'AI Model Performance', sub: 'Drift, fairness & calibration metrics' },
                   ].map((p) => (
                     <div key={p.label} className="rounded-xl border border-[#1A2E4A] bg-[#0A1525] px-3 py-2.5">
                       <p className="text-xs font-bold text-white">{p.label}</p>
@@ -1310,7 +1346,7 @@ export default function LandingPage() {
                     color: '#E8614D',
                     title: 'Push — Zero Manual Entry',
                     points: [
-                      'All 18 profiles queried from live EHR tables — no export, no CSV, no copy-paste',
+                      'All 23 profiles queried from live EHR tables — no export, no CSV, no copy-paste',
                       'Metrics period-filtered (YYYYMM) so each monthly report reflects that month only',
                       'Data element IDs resolved dynamically from DHIS2 metadata by code',
                       'Auto period fallback when DHIS2 rejects a future period',
@@ -1336,6 +1372,7 @@ export default function LandingPage() {
                       'TB cure rate, HIV VL suppression, malaria positivity, ANC4, BP control, ICU mortality, HAI cases, lab TAT, cervical screening, neonatal deaths',
                       'Facility vs district average vs national average — trend icon (▲ above / ▼ below / ≈ at par) on every KPI. Org unit hierarchy resolved automatically from DHIS2.',
                       'Graceful degradation to null when DHIS2 unavailable; mock mode for development',
+                      'Programme indicator subscriptions with threshold checks → EHR alerts',
                     ],
                   },
                 ].map((pillar) => (
@@ -1360,7 +1397,6 @@ export default function LandingPage() {
                 <div className="flex flex-wrap gap-2">
                   {[
                     'LLM-generated report narrative before DHIS2 submission',
-                    'Programme indicator subscription → EHR alerts',
                     'DATIM MER v3 indicators',
                   ].map((item) => (
                     <span key={item} className="rounded-lg border border-[#1E3A5F] bg-[#070C17] px-2.5 py-1 text-[10px] text-[#4A6A90]">
