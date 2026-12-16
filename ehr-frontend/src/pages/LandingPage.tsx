@@ -954,7 +954,7 @@ export default function LandingPage() {
 
                 {/* Mobile app download */}
                 <a
-                  href="https://dl-173-212-195-88.sslip.io/umoya-clinical.apk"
+                  href="https://dl.umoyahealth.co.zw/umoya-clinical.apk"
                   download="umoya-clinical.apk"
                   className="card-hover glow-teal mt-4 flex items-center gap-4 rounded-2xl border border-[#0AA98A]/30 bg-gradient-to-r from-[#0AA98A]/[0.08] to-[#3B9EFF]/[0.05] p-4 transition hover:border-[#0AA98A]/60"
                 >
