@@ -60,7 +60,7 @@ services:
     container_name: umoya-minio
     restart: unless-stopped
     # Caddy (host-level reverse proxy, /etc/caddy/Caddyfile) proxies
-    # minio-*.sslip.io to localhost:9000 — this file never published that
+    # minio.umoyahealth.co.zw (and minio-*.sslip.io) to localhost:9000 — this file never published that
     # port, so Caddy 502'd until this was added. localhost-only, matching
     # the base file's scoping (Caddy terminates TLS and is the only
     # intended public entry point).
@@ -95,7 +95,7 @@ services:
     image: umoya/tenant-service:${IMAGE_TAG:-latest}
     container_name: umoya-tenant-service
     restart: unless-stopped
-    # Caddy proxies tenant-*.sslip.io to localhost:3001 — see the minio
+    # Caddy proxies tenant.umoyahealth.co.zw (and tenant-*.sslip.io) to localhost:3001 — see the minio
     # block above for why this is here.
     ports:
       - "127.0.0.1:3001:3001"
@@ -177,7 +177,7 @@ services:
     image: umoya/cdss-service:${IMAGE_TAG:-latest}
     container_name: umoya-cdss-service
     restart: unless-stopped
-    # Caddy proxies cdss-*.sslip.io to localhost:8000 — see the minio
+    # Caddy proxies cdss.umoyahealth.co.zw (and cdss-*.sslip.io) to localhost:8000 — see the minio
     # block above for why this is here.
     ports:
       - "127.0.0.1:8000:8000"
@@ -393,7 +393,7 @@ services:
     image: umoya/ehr-service:${IMAGE_TAG:-latest}
     container_name: umoya-ehr-service
     restart: unless-stopped
-    # Caddy proxies ehr-*.sslip.io to localhost:3013 — see the minio block
+    # Caddy proxies ehr.umoyahealth.co.zw (and ehr-*.sslip.io) to localhost:3013 — see the minio block
     # in this file for why this is here.
     ports:
       - "127.0.0.1:3013:3013"
@@ -531,7 +531,7 @@ services:
     # ~3 weeks before it was diagnosed.
     command: ["nginx", "-g", "daemon off;"]
     # localhost-only, matching the base file's scoping — Caddy (same host)
-    # is the intended public entry point (admin-*.sslip.io -> localhost:3011),
+    # is the intended public entry point (admin.umoyahealth.co.zw and admin-*.sslip.io -> localhost:3011),
     # not this port directly.
     ports:
       - "127.0.0.1:${PORT_WEB_APP:-3011}:80"
@@ -562,7 +562,7 @@ services:
     container_name: umoya-ehr-frontend
     restart: unless-stopped
     # localhost-only, matching the base file's scoping — Caddy (same host)
-    # is the intended public entry point (app-*.sslip.io -> localhost:3000).
+    # is the intended public entry point (umoyahealth.co.zw, app.umoyahealth.co.zw, and app-*.sslip.io -> localhost:3000).
     ports:
       - "127.0.0.1:${PORT_EHR_FRONTEND:-3000}:80"
     environment:
@@ -591,7 +591,7 @@ services:
     container_name: umoya-patient-portal
     restart: unless-stopped
     # localhost-only, matching the base file's scoping — Caddy (same host)
-    # is the intended public entry point (patient-*.sslip.io -> localhost:3015).
+    # is the intended public entry point (patient.umoyahealth.co.zw and patient-*.sslip.io -> localhost:3015).
     ports:
       - "127.0.0.1:${PORT_PATIENT_PORTAL:-3015}:80"
     environment:
@@ -637,7 +637,7 @@ services:
     container_name: umoya-grafana
     restart: unless-stopped
     # localhost-only, not 0.0.0.0 — Caddy is the only intended public entry
-    # point (proxies grafana-*.sslip.io to localhost:3012), matching the
+    # point (proxies grafana.umoyahealth.co.zw and grafana-*.sslip.io to localhost:3012), matching the
     # base file's scoping. This was previously bound on all interfaces,
     # exposing the Grafana login directly to the internet on :3012.
     ports:
