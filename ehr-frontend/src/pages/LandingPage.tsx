@@ -286,16 +286,16 @@ export default function LandingPage() {
           <div className="landing-hero-art">
             <p className="landing-sample-label">Illustration with sample alerts</p>
             <div className="glass float landing-alert-card landing-alert-card-1">
-              <h3>Major interaction</h3>
-              <p>Umhlonyane + Warfarin</p>
+              <p className="landing-alert-label landing-alert-label-1">Major interaction</p>
+              <p className="landing-alert-strong">Umhlonyane + Warfarin</p>
               <p>Flagged during the ward round</p>
             </div>
             <div className="glass float landing-alert-card landing-alert-card-2">
-              <p><strong>Sepsis risk raised</strong></p>
+              <p className="landing-alert-label landing-alert-label-2">Sepsis risk raised</p>
               <p>Review SIRS criteria now</p>
             </div>
             <div className="glass float landing-alert-card landing-alert-card-3">
-              <p><strong>Discharge summary drafted</strong></p>
+              <p className="landing-alert-label landing-alert-label-3">Discharge summary drafted</p>
               <p>Waiting for clinician sign-off</p>
             </div>
           </div>
