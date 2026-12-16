@@ -183,6 +183,10 @@ export const tenantApi = {
     const response = await tenantAxios.get('/tenants/active');
     return { data: response.data };
   },
+  searchTenants: async (q: string) => {
+    const response = await tenantAxios.get('/tenants/search', { params: { q } });
+    return { data: response.data as Array<{ id: string; slug: string; name: string; baseUrl: string; logoUrl?: string }> };
+  },
   getTenantQrUrl: (tenantId: string): string => {
     return `${TENANT_API_URL}/tenants/${tenantId}/qr`;
   },
