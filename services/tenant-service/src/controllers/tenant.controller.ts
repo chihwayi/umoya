@@ -150,7 +150,7 @@ export class TenantController {
   }
 
   @Get("search")
-  @ApiOperation({ summary: "Search active tenants by name or subdomain (public — mobile discovery). A blank q returns the top active tenants (browse mode)." })
+  @ApiOperation({ summary: "Search active tenants by name or subdomain (public — mobile discovery). Queries under 3 characters return an empty list; there is no browse-all mode." })
   @ApiResponse({ status: 200, description: "Matching tenants" })
   async searchTenants(
     @Query("q") q?: string,

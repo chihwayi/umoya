@@ -19,9 +19,15 @@ server {
         try_files $uri $uri/ /index.html;
     }
 
+    # proxy_pass with a variable upstream (needed for the resolver trick above)
+    # does not do the normal location-prefix stripping nginx applies to a
+    # literal proxy_pass — it forwards the original URI unchanged. The
+    # `rewrite ... break` strips the prefix into $uri ourselves, and
+    # proxy_pass explicitly appends $uri so the backend sees the right path.
     location /tenant-service/ {
+        rewrite ^/tenant-service/(.*)$ /$1 break;
         set $upstream_tenant ${SERVICE_TENANT_URL};
-        proxy_pass $upstream_tenant/;
+        proxy_pass $upstream_tenant$uri$is_args$args;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -29,8 +35,9 @@ server {
     }
 
     location /ehr-service/ {
+        rewrite ^/ehr-service/(.*)$ /$1 break;
         set $upstream_ehr ${SERVICE_EHR_URL};
-        proxy_pass $upstream_ehr/;
+        proxy_pass $upstream_ehr$uri$is_args$args;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -38,8 +45,9 @@ server {
     }
 
     location /cdss-service/ {
+        rewrite ^/cdss-service/(.*)$ /$1 break;
         set $upstream_cdss ${SERVICE_CDSS_URL};
-        proxy_pass $upstream_cdss/;
+        proxy_pass $upstream_cdss$uri$is_args$args;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;

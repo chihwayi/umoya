@@ -341,18 +341,21 @@ export class TenantService implements OnModuleInit {
 
   async searchTenants(q: string): Promise<Array<{ id: string; slug: string; name: string; baseUrl: string; logoUrl?: string }>> {
     const trimmed = q.trim();
-    let query = this.tenantRepository
-      .createQueryBuilder('t')
-      .where('t.status = :status', { status: TenantStatus.ACTIVE });
 
-    // Blank/short query: browse mode — top active tenants instead of no results.
-    // Powers the mobile app's default "suggested clinics" list before typing.
-    if (trimmed.length >= 2) {
-      const term = `%${trimmed.toLowerCase()}%`;
-      query = query.andWhere('(LOWER(t."clinicName") LIKE :term OR LOWER(t.subdomain) LIKE :term)', { term });
+    // A public, unauthenticated, browsable tenant list exposes which
+    // organisations use Umoya (competitive information). Queries under 3
+    // characters return nothing rather than falling back to a "top tenants"
+    // browse list — enforced here, not just client-side, since this is a
+    // public endpoint anyone can curl directly.
+    if (trimmed.length < 3) {
+      return [];
     }
 
-    const tenants = await query
+    const term = `%${trimmed.toLowerCase()}%`;
+    const tenants = await this.tenantRepository
+      .createQueryBuilder('t')
+      .where('t.status = :status', { status: TenantStatus.ACTIVE })
+      .andWhere('(LOWER(t."clinicName") LIKE :term OR LOWER(t.subdomain) LIKE :term)', { term })
       .orderBy('t."clinicName"', 'ASC')
       .limit(20)
       .getMany();

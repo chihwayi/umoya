@@ -45,15 +45,12 @@ describe('LandingPage', () => {
     fireEvent.change(screen.getByPlaceholderText('Nairobi Regional Health Centre'), { target: { value: 'Borrowdale Specialist Centre' } });
     fireEvent.change(screen.getByPlaceholderText('doctor@clinic.umoya.health'), { target: { value: 'doctor@clinic.co.zw' } });
     fireEvent.change(screen.getByPlaceholderText('+27 / +254 / +260 ...'), { target: { value: '+263771234567' } });
-    fireEvent.change(screen.getByPlaceholderText('Consultant physician'), { target: { value: 'Consultant physician' } });
-    fireEvent.change(screen.getByPlaceholderText('Internal medicine, maternity, radiology'), { target: { value: 'HIV Medicine' } });
-    fireEvent.change(screen.getByPlaceholderText('Current EHR or clinical workflow pain point'), { target: { value: 'Legacy paper workflow' } });
     fireEvent.change(
       screen.getByPlaceholderText(/Tell us what you want to test/i),
       { target: { value: 'We want to test HIV workflows, DHIS2 reporting, and PostVisit AI for follow-up.' } },
     );
 
-    fireEvent.click(screen.getAllByRole('button', { name: /Request test access/i })[0]);
+    fireEvent.click(screen.getByRole('button', { name: /Request test access/i }));
 
     await waitFor(() => {
       expect(mockedTenantApi.submitDemoAccessRequest).toHaveBeenCalledTimes(1);
