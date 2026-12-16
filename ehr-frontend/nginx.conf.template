@@ -21,12 +21,15 @@ server {
 
     # proxy_pass with a variable upstream (needed for the resolver trick above)
     # does not do the normal location-prefix stripping nginx applies to a
-    # literal proxy_pass — it forwards the original URI unchanged. The
-    # `rewrite ... break` strips the prefix into $uri ourselves, and
-    # proxy_pass explicitly appends $uri so the backend sees the right path.
+    # literal proxy_pass — it forwards the original URI unchanged. `rewrite
+    # ... break` strips the prefix into $uri ourselves, and proxy_pass
+    # explicitly appends $uri so the backend sees the right path. `set` must
+    # come BEFORE `rewrite ... break` — break stops all further rewrite-phase
+    # directives in the location, including any `set` written after it,
+    # leaving the variable empty ("uninitialized variable" / 500).
     location /tenant-service/ {
-        rewrite ^/tenant-service/(.*)$ /$1 break;
         set $upstream_tenant ${SERVICE_TENANT_URL};
+        rewrite ^/tenant-service/(.*)$ /$1 break;
         proxy_pass $upstream_tenant$uri$is_args$args;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
@@ -35,8 +38,8 @@ server {
     }
 
     location /ehr-service/ {
-        rewrite ^/ehr-service/(.*)$ /$1 break;
         set $upstream_ehr ${SERVICE_EHR_URL};
+        rewrite ^/ehr-service/(.*)$ /$1 break;
         proxy_pass $upstream_ehr$uri$is_args$args;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
@@ -45,8 +48,8 @@ server {
     }
 
     location /cdss-service/ {
-        rewrite ^/cdss-service/(.*)$ /$1 break;
         set $upstream_cdss ${SERVICE_CDSS_URL};
+        rewrite ^/cdss-service/(.*)$ /$1 break;
         proxy_pass $upstream_cdss$uri$is_args$args;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
