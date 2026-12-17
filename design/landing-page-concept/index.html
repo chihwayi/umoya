@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<!-- Umoya landing-page CONCEPT (proposal, not wired into the site).
+     Alternative to ehr-frontend/src/pages/LandingPage.tsx: light clinical
+     theme, outcome-led hierarchy, searchable module explorer instead of a
+     119-item dump, honesty-badged AI claims, sample telemetry labelled as
+     sample. See NOTES.md for the full design critique and rationale. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Umoya — Clinical Operating System for Africa (Concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAFAF7; --ink:#10231F; --muted:#5B6B66;
+  --teal:#0A7C6B; --teal-dark:#075E52; --teal-tint:#E3F2EE;
+  --coral:#E05B44; --amber:#B97A0C; --amber-tint:#FBF1DC;
+  --line:#E2E8E4; --card:#FFFFFF; --nav:#FAFAF7F2;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;line-height:1.12;letter-spacing:-.01em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:var(--nav);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;gap:18px;padding:12px 22px;max-width:1120px;margin:0 auto}
+.brand{font-family:Fraunces,serif;font-weight:650;font-size:1.3rem;color:var(--teal-dark);text-decoration:none}
+.nav-links{display:flex;gap:16px;margin-left:auto;font-size:.9rem}
+.nav-links a{color:var(--muted);text-decoration:none}
+.nav-links a:hover{color:var(--ink)}
+.btn{display:inline-block;padding:11px 22px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;border:1px solid transparent}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal-dark)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:#fff}
+.btn-sm{padding:8px 16px;font-size:.85rem}
+/* hero */
+.hero{padding:72px 0 40px}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-dark);background:var(--teal-tint);padding:6px 14px;border-radius:999px;margin-bottom:20px}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4rem);font-weight:650;max-width:16ch}
+.hero h1 em{font-style:italic;color:var(--teal-dark)}
+.lede{font-size:1.15rem;color:var(--muted);max-width:60ch;margin:20px 0 28px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.trust span{font-size:.82rem;font-weight:600;color:var(--teal-dark);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px}
+/* sections */
+section.block{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin-bottom:12px}
+h2.stitle{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:650;max-width:24ch;margin-bottom:12px}
+.sub{color:var(--muted);max-width:68ch;margin-bottom:28px}
+/* telemetry */
+.tele{background:#0E1B18;color:#D9E8E3;border-radius:var(--radius);padding:26px;position:relative}
+.tele .sample-tag{position:absolute;top:16px;right:16px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0E1B18;background:#F2C94C;border-radius:6px;padding:4px 10px}
+.tele h3{color:#fff;margin-bottom:4px}
+.tele p{font-size:.88rem;color:#9DB8B0;margin-bottom:18px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:#162825;border:1px solid #23403A;border-radius:10px;padding:14px}
+.kpi .v{font-size:1.5rem;font-weight:700;color:#fff}
+.kpi .l{font-size:.8rem;color:#9DB8B0}
+.bar{height:6px;background:#23403A;border-radius:4px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:4px}
+.feed{font-size:.85rem;display:grid;gap:8px}
+.feed div{background:#162825;border-left:3px solid var(--teal);border-radius:0 8px 8px 0;padding:9px 12px}
+/* honesty badges */
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.ai-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.ai-card h3{font-size:1.2rem;margin:10px 0 8px}
+.ai-card p{font-size:.92rem;color:var(--muted)}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 9px}
+.t-valid{background:var(--teal-tint);color:var(--teal-dark)}
+.t-signal{background:var(--amber-tint);color:var(--amber)}
+.t-soon{background:#F1F1ED;color:var(--muted)}
+/* explorer */
+.explorer{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.controls input{flex:1;min-width:200px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:.95rem;font-family:inherit}
+.controls select{padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:.9rem;font-family:inherit;background:#fff}
+.mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;max-height:340px;overflow:auto}
+.mod{font-size:.85rem;font-weight:500;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+.mod small{display:block;font-weight:400;color:var(--muted);font-size:.74rem}
+.count-note{font-size:.85rem;color:var(--muted);margin-top:12px}
+/* standards + audiences */
+.std{display:flex;gap:10px;flex-wrap:wrap}
+.std span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-weight:600;font-size:.9rem}
+.aud-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.aud-tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:.87rem;font-weight:600;cursor:pointer;font-family:inherit}
+.aud-tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.aud-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.aud-panel ul{margin:12px 0 0 20px;color:var(--muted);font-size:.95rem}
+.aud-panel li{margin-bottom:6px}
+/* footer cta */
+.final{background:var(--teal-dark);color:#fff;border-radius:20px;padding:48px 36px;text-align:center;margin:56px 0}
+.final h2{color:#fff;margin-bottom:10px}
+.final p{color:#C4D9D2;margin-bottom:24px}
+footer{padding:28px 0 48px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+@media(max-width:640px){.nav-links{display:none}.hero{padding:44px 0 28px}.final{padding:36px 20px}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+<a class="brand" href="#">Umoya</a>
+<div class="nav-links"><a href="#ai">AI</a><a href="#modules">Modules</a><a href="#standards">Standards</a><a href="#who">Who it's for</a></div>
+<a class="btn btn-primary btn-sm" href="#access">Request access</a>
+</div></nav>
+<div class="wrap">
+<header class="hero">
+<span class="eyebrow">Clinical operating system · Built for Africa</span>
+<h1>Every patient. Every facility. <em>One record.</em></h1>
+<p class="lede">Umoya puts 119 clinical modules, bedside decision support, and DHIS2 program reporting into one offline-capable system — in 8 languages, on the devices your teams already carry.</p>
+<div class="cta-row">
+<a class="btn btn-primary" href="#access">Request guided test access</a>
+<a class="btn btn-ghost" href="#modules">Browse the 119 modules</a>
+</div>
+<div class="trust"><span>23 DHIS2 profiles</span><span>FHIR R4</span><span>SNOMED CT</span><span>8 languages</span><span>Offline-capable</span><span>X12 837P / 835</span></div>
+</header>
+<section class="block"><div class="wrap">
+<p class="kicker">Live operations</p>
+<h2 class="stitle">What a connected facility looks like</h2>
+<p class="sub">Representative stream, not a live feed. Every event type below maps to a real module — the point is the shape of the work, not the numbers.</p>
+<div class="tele"><span class="sample-tag">Sample data</span>
+<h3>Facility activity — sample stream</h3>
+<p>Illustrative events. Wire this panel to <code>/early-warning</code>, <code>/cascade-analytics</code> and <code>/ai-performance</code> before calling it live.</p>
+<div class="kpis">
+<div class="kpi"><div class="v">78%</div><div class="l">Sample: high-risk sepsis screens reviewed</div><div class="bar"><i style="width:78%"></i></div></div>
+<div class="kpi"><div class="v">94%</div><div class="l">Sample: ANC cohort coverage</div><div class="bar"><i style="width:94%"></i></div></div>
+<div class="kpi"><div class="v">23</div><div class="l">DHIS2 aggregate profiles, scheduled + event push</div><div class="bar"><i style="width:88%"></i></div></div>
+</div>
+<div class="feed">
+<div>Sepsis screen: NEWS2 8 flagged at triage → nurse task auto-created</div>
+<div>DHIS2: maternal/newborn aggregate pushed (hourly schedule) · tracker event for delivery</div>
+<div>Pharmacy: substitution suggested with confidence + rationale, clinician selected</div>
+<div>Wearable readings (staff-recorded): 3rd consecutive abnormal BP in 24h → trend alert</div>
+</div></div>
+</div></section>
+<section class="block" id="ai"><div class="wrap">
+<p class="kicker">Decision support</p>
+<h2 class="stitle">AI that says what it is</h2>
+<p class="sub">Three honesty tiers. The middle tier is deliberate: composite workload signals are useful for triage queues without pretending to be validated predictions.</p>
+<div class="badges">
+<div class="ai-card"><span class="tag t-valid">Validated workflow</span><h3>Drug interaction &amp; dosing checks</h3><p>Curated interaction tables and dosing rules fire during the encounter — triage, prescription, vitals, lab and imaging hooks.</p></div>
+<div class="ai-card"><span class="tag t-valid">Validated workflow</span><h3>Drug substitution ranking</h3><p>Ranked therapeutic equivalents with confidence scores and rationale (rule + LLM grounded). Clinician selects; selection is logged.</p></div>
+<div class="ai-card"><span class="tag t-valid">Validated workflow</span><h3>5-sentence clinical summaries</h3><p>Rule-based sentences with LLM option, cached per record. Pattern detection across the care history.</p></div>
+<div class="ai-card"><span class="tag t-signal">Composite signal · not a prediction</span><h3>Risk &amp; deterioration screening</h3><p>Nightly NEWS2/vitals/labs/adherence composites with automatic nurse alerts. Explicitly unvalidated — workload signal only, never triage.</p></div>
+<div class="ai-card"><span class="tag t-signal">Composite signal · not a prediction</span><h3>PRO → risk loop (≥70 flags outreach)</h3><p>Survey results recalculate risk; high scores queue outreach tasks. Thresholds are operational, not diagnostic.</p></div>
+<div class="ai-card"><span class="tag t-soon">Coming soon</span><h3>Automatic wearable sync</h3><p>Apple Health / Google Fit / Bluetooth sync is not built yet. Staff-recorded readings with flagging and 24-hour trend alerts work today.</p></div>
+</div>
+</div></section>
+<section class="block" id="modules"><div class="wrap">
+<p class="kicker">Breadth without the wall</p>
+<h2 class="stitle">119 modules. Search, don't scroll.</h2>
+<p class="sub">The current page renders all 119 as a static grid — it reads as a keyword dump. This explorer shows the same inventory with search and category filters, so a visitor finds <em>their</em> module in seconds.</p>
+<div class="explorer">
+<div class="controls">
+<input id="q" type="search" placeholder="Try: maternity, DHIS2, pharmacy, ICU, consent…" aria-label="Search modules">
+<select id="cat" aria-label="Filter by category">
+<option value="">All categories</option><option>Care delivery</option><option>AI &amp; risk</option><option>Programs &amp; reporting</option><option>Revenue &amp; ops</option><option>Specialties</option>
+</select>
+</div>
+<div class="mod-grid" id="grid"></div>
+<p class="count-note" id="count"></p>
+</div>
+</div></section>
+<section class="block" id="standards"><div class="wrap">
+<p class="kicker">Interoperability</p>
+<h2 class="stitle">Standards, stated precisely</h2>
+<p class="sub">FHIR R4 façade over the relational record · SNOMED CT binding · ICD-10-CM/PCS · LOINC · RxNorm · HL7 v2 ADT/ORU/ORM · C-CDA documents · HIPAA-aware audit logging · 23 DHIS2 profiles with hourly scheduled push and per-event tracker sync.</p>
+<div class="std"><span>FHIR R4</span><span>SNOMED CT</span><span>ICD-10</span><span>LOINC</span><span>RxNorm</span><span>HL7 v2</span><span>C-CDA</span><span>DHIS2 ×23</span><span>X12 837P/835</span></div>
+</div></section>
+<section class="block" id="who"><div class="wrap">
+<p class="kicker">Who it's for</p>
+<h2 class="stitle">One system, six buyers</h2>
+<p class="sub">Pick your lens. Each view shows only the modules and proof points that matter to that buyer — the current page shows all six at full length, which is why it overwhelms.</p>
+<div class="aud-tabs" id="tabs">
+<button class="active" data-a="clin">Clinicians</button><button data-a="ops">Hospitals</button><button data-a="gov">Compliance</button><button data-a="ngo">NGOs &amp; public health</button><button data-a="it">Health IT</button><button data-a="res">Researchers</button>
+</div>
+<div class="aud-panel" id="panel"></div>
+</div></section>
+<section id="access"><div class="wrap">
+<div class="final"><h2 class="stitle">See your facility in Umoya</h2>
+<p>Guided test access with your own clinical scenarios — maternity, HIV/TB, pharmacy, or DHIS2 reporting.</p>
+<a class="btn btn-primary" href="#" style="background:#fff;color:var(--teal-dark)">Request guided test access</a></div>
+</div></section>
+<footer><div class="wrap">Concept proposal · not the live site · Numbers corrected per claims ledger (23 DHIS2 profiles, single AI-count TBD, no 30-day mortality claim). Live site: <code>ehr-frontend/src/pages/LandingPage.tsx</code>.</div></footer>
+</div>
+<script>
+var MODS=[
+["CDSS + AI Guidance","Care delivery"],["PostVisit AI","AI & risk"],["Maternity + Newborn","Care delivery"],
+["Diabetes + Chronic Care","Care delivery"],["Vaccination + Preventive","Programs & reporting"],["Lab + Radiology","Care delivery"],
+["HIV Program Workflow","Programs & reporting"],["Cancer + Oncology","Specialties"],["Emergency Department","Care delivery"],
+["Cardiology","Specialties"],["Ophthalmology","Specialties"],["Claims + Medical Aid","Revenue & ops"],
+["Telemedicine + Video","Care delivery"],["Pharmacy + MAR","Care delivery"],["Blood Bank + Transfusion","Care delivery"],
+["Infection Control","Programs & reporting"],["Population Health","Programs & reporting"],["Patient App + Portal","Care delivery"],
+["Sickle Cell Disease","Specialties"],["Epilepsy + NCD Register","Programs & reporting"],["Traditional Medicine CDSS","AI & risk"],
+["Maternal Mortality Audit","Programs & reporting"],["Ubuntu SDOH Wellbeing","Care delivery"],["NHIF / CBHI Insurance","Revenue & ops"],
+["PACTR Clinical Trials","Programs & reporting"],["Cross-border Continuity","Care delivery"],["NCD Complications","Care delivery"],
+["SaaS Billing Enforcer","Revenue & ops"],["Deployment Mode Gating","Revenue & ops"],["CRVS Civil Registration","Programs & reporting"],
+["Multilingual Mobile (8 langs)","Care delivery"],["Proactive Risk Engine","AI & risk"],["Mortality Risk Signal","AI & risk"],
+["AI Clinical Summary","AI & risk"],["Care Gap Engine","AI & risk"],["AI Clinical Documents","AI & risk"],
+["Drug Substitution AI","AI & risk"],["AI Follow-up Scheduler","AI & risk"],["AI Lab Narratives","AI & risk"],
+["Appointment AI Brief","AI & risk"],["Ambient Voice AI","AI & risk"],["Adherence Engine","AI & risk"],
+["AI Timeline + Patterns","AI & risk"],["CDSS Status Badges","AI & risk"],["Telemedicine AI Bridge","AI & risk"],
+["Central Storeroom","Revenue & ops"],["Inventory Demand AI","Revenue & ops"],["FEFO Expiry Tracking","Revenue & ops"],
+["Procurement Automation","Revenue & ops"],["Stock Reservations","Revenue & ops"],["Expiry Risk Report","Revenue & ops"],
+["QR Patient Check-in","Care delivery"],["Pre-Visit Digital Intake","Care delivery"],["Discharge to Patient App","Care delivery"],
+["Wearable Sync (coming soon)","Care delivery"],["Referral Tracking Portal","Care delivery"],["PRO to AI Risk Loop","AI & risk"],
+["In-App Bill Payment","Revenue & ops"],["Real-Time Queue + Wait","Care delivery"],["Theatre Utilization","Revenue & ops"],
+["Post-Visit CSAT / NPS","Care delivery"],["Mobile Ward Round","Care delivery"],["Household Risk Graph","AI & risk"],
+["Digital E-Consent + PDF","Care delivery"],["Cross-Facility Stock","Revenue & ops"],["Safe Sync Conflicts","Care delivery"],
+["WHO Partograph","Care delivery"],["Radiology Notifications","Care delivery"],["Orthopaedics","Specialties"],
+["ENT Module","Specialties"],["Gastroenterology","Specialties"],["Rheumatology","Specialties"],
+["Haematology","Specialties"],["Urology","Specialties"],["Physiotherapy + Rehab","Specialties"],
+["Endocrinology","Specialties"],["NCD Comorbidity Bridge","Care delivery"],["AHFoZ Tariff Claims","Revenue & ops"],
+["X12 EDI 837P/835","Revenue & ops"],["MCAZ Compliance","Revenue & ops"],["Notification Center","Care delivery"],
+["Tiered Subscriptions","Revenue & ops"],["Offline App Shell","Care delivery"],["Cardiac Catheterisation Lab","Specialties"],
+["CathLab AI Risk Panel","AI & risk"],["ICU / Critical Care","Care delivery"],["ICU AI Quality Dashboard","AI & risk"],
+["NICU — Neonatal ICU","Care delivery"],["NICU Advanced (HIE, Echo)","Care delivery"],["Well-Baby Clinic","Care delivery"],
+["EPI / Immunisation Programme","Programs & reporting"],["Neonatal Screening (NBS)","Care delivery"],["Dialysis / Renal Replacement","Specialties"],
+["Aviation Medicine (CAAZ)","Specialties"],["Hyperbaric Oxygen (HBOT)","Specialties"],["Prosthetics + Orthotics","Specialties"],
+["Perinatal Mental Health (EPDS)","Specialties"],["Post-NICU Developmental Follow-up","Care delivery"],["Patient Transport + Dispatch","Care delivery"],
+["Aesthetics + Regenerative","Specialties"],["Paediatric Cardiology (CHD)","Specialties"],["Occupational Medicine (OEM)","Specialties"],
+["OEM Surveillance + RTW","Specialties"],["HIV Cascade Dashboards","Programs & reporting"],["PMTCT / TB-HIV Cascades","Programs & reporting"],
+["Equity + Disparity Analytics","Programs & reporting"],["Multi-Facility Benchmarking","Programs & reporting"],["MDSR — Maternal Mortality Audit","Programs & reporting"],
+["Population Health + Care Gaps","Programs & reporting"],["DHIS2 Validation + DQA Score","Programs & reporting"],["Extended DATIM MER Indicators","Programs & reporting"],
+["Pharmacy Intelligence Reports","Revenue & ops"],["Lab Quality Assurance (EQA)","Care delivery"],["AI Model Governance Registry","AI & risk"],
+["Research Data Portal (HIPAA)","Programs & reporting"],["Mobile M+E Reports","Programs & reporting"],["Universal Report Export (PDF/XLSX)","Revenue & ops"],
+["Monthly Report Bundle (ZIP)","Revenue & ops"],["Outcome Linkage Engine","AI & risk"],
+["PGx Prescribing (undersold)","Specialties"],["Federated Learning Rounds (undersold)","AI & risk"],["DICOM Imaging + AI Review (undersold)","Specialties"],
+["SORMAS Outbreak Surveillance (undersold)","Programs & reporting"],["USSD/SMS Access (undersold)","Care delivery"],["Whisper Transcription Pipeline (undersold)","AI & risk"]
+];
+var PANELS={
+clin:["<b>AI that works at the bedside.</b>","Encounter-time interaction and dosing checks","5-sentence summaries with history patterns","Nightly risk composites with nurse alerts (screening signals, not predictions)","Specialty workflows: HIV, oncology, maternity, cardiology, orthopaedics, ENT and more"],
+ops:["<b>Every revenue line. Zero gaps.</b>","AHFoZ-coded claims, X12 837P generation, 835 remittance parsing","EcoCash / OneMoney / M-Pesa / Airtel callbacks","Theatre utilization, ward rounds, bed management","SaaS billing enforcement with deployment-mode gating"],
+gov:["<b>Audit trails. Defensible records.</b>","HIPAA-aware logging, role-gated access","CDPA register, breach detection, per-patient consent","Signed e-consent PDFs stored per encounter","De-identified research exports on request"],
+ngo:["<b>Program visibility at scale.</b>","23 DHIS2 profiles, scheduled push + per-event tracker sync","95-95-95 cascades with disaggregation","20%/50% validation gates with DQA scoring","Offline-tolerant M+E reports"],
+it:["<b>Open standards. Clean APIs.</b>","FHIR R4 façade, HL7 v2 messaging, C-CDA documents","CRVS over HTTP/webhook, referral webhooks","Multi-tenant per-database isolation","USSD/SMS channels for low-connectivity sites"],
+res:["<b>Research-ready, governed.</b>","De-identified data portal with collaborator gating","Model registry: drift detection, parity metrics, approvals","Federated learning rounds — data stays on site","PGx prescribing profiles and alerts"]};
+function render(){
+var q=document.getElementById('q').value.toLowerCase(),c=document.getElementById('cat').value;
+var g=document.getElementById('grid'),n=0;g.innerHTML='';
+MODS.forEach(function(m){if((!c||m[1]===c)&&m[0].toLowerCase().indexOf(q)>-1){var d=document.createElement('div');d.className='mod';d.innerHTML=m[0]+'<small>'+m[1]+'</small>';g.appendChild(d);n++;}});
+document.getElementById('count').textContent='Showing '+n+' of '+MODS.length+' modules (119 shipped + 6 undersold candidates surfaced).';}
+function panel(k){var p=document.getElementById('panel');p.innerHTML='<h3>'+PANELS[k][0]+'</h3><ul>'+PANELS[k].slice(1).map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';}
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('cat').addEventListener('change',render);
+document.getElementById('tabs').addEventListener('click',function(e){if(e.target.tagName==='BUTTON'){var b=this.querySelectorAll('button');for(var i=0;i<b.length;i++)b[i].classList.remove('active');e.target.classList.add('active');panel(e.target.getAttribute('data-a'));}});
+render();panel('clin');
+</script>
+</body>
+</html>
