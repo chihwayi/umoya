@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Building2, Search, ArrowRight, AlertCircle, Shield, Sparkles } from 'lucide-react';
+import { Building2, Search, ArrowRight, AlertCircle } from 'lucide-react';
 import { runtimeUrls } from '../config/runtime';
 
 const API_BASE_URL = runtimeUrls.ehrApi;
@@ -61,68 +61,30 @@ const TenantSelectorPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen overflow-hidden bg-[#080E1A] px-4 py-8 text-[#E8F0FF] sm:px-6 lg:px-8">
-      <div className="pointer-events-none fixed inset-0">
-        <div className="absolute inset-x-0 top-[-10rem] mx-auto h-[32rem] w-[32rem] rounded-full bg-[#00C896]/18 blur-3xl" />
-        <div className="absolute right-[-8rem] top-[16rem] h-[24rem] w-[24rem] rounded-full bg-[#2B7FFF]/16 blur-3xl" />
-        <div className="absolute bottom-[-10rem] left-[-6rem] h-[22rem] w-[22rem] rounded-full bg-[#FF7A40]/10 blur-3xl" />
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#F4F2FF] px-4 py-8">
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div className="absolute left-[-120px] top-[-180px] h-[520px] w-[520px] rounded-full bg-[#C4B5FD] opacity-60 blur-3xl" />
+        <div className="absolute bottom-[-200px] right-[-140px] h-[520px] w-[520px] rounded-full bg-[#A7F3D0] opacity-60 blur-3xl" />
       </div>
 
-      <div className="relative z-10 mx-auto grid min-h-[calc(100vh-4rem)] max-w-6xl items-center gap-8 lg:grid-cols-[1.02fr_0.98fr]">
-        <section className="rounded-[36px] border border-white/10 bg-[linear-gradient(180deg,rgba(14,24,41,0.94),rgba(8,14,26,0.98))] p-8 shadow-[0_35px_120px_rgba(0,0,0,0.45)]">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#00C896]/30 bg-[#00C896]/12 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#7DE8CA]">
-            <Sparkles className="h-4 w-4" />
-            Choose your clinic
+      <div className="relative z-10 w-full max-w-md">
+        <section className="ug-modal-glass rounded-[28px] p-8" aria-label="Select your clinic">
+          <div className="flex justify-center">
+            <img src={logoSrc} alt="Umoya" className="h-10 w-auto" />
           </div>
-
-          <div className="mt-6 flex items-center gap-4">
-            <img src={logoSrc} alt="Umoya logo" className="h-14 w-auto" style={{ mixBlendMode: 'screen' }} />
-            <div>
-              <div className="text-xs uppercase tracking-[0.28em] text-[#7A92B8]">Umoya</div>
-              <h1 style={{ fontFamily: '"Fraunces", serif' }} className="mt-1 text-4xl text-white">
-                Patient access should feel as polished as care delivery.
-              </h1>
-            </div>
-          </div>
-
-          <p className="mt-6 max-w-xl text-sm leading-7 text-[#AFC1DF]">
-            Pick the clinic you belong to, then continue into the patient portal for visit summaries, reminders,
-            bills, secure follow-up, and future mobile-linked workflows.
-          </p>
-
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {[
-              { title: 'Private by default', body: 'Tenant-aware routing into the correct clinic environment.', icon: Shield },
-              { title: 'Simple discovery', body: 'Search by clinic name or subdomain in one step.', icon: Search },
-              { title: 'Connected experience', body: 'Portal, reminders, and mobile direction under one brand.', icon: Sparkles },
-            ].map((item) => {
-              const IconComponent = item.icon;
-              return (
-                <div key={item.title} className="rounded-[24px] border border-white/10 bg-white/5 p-4">
-                  <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-[#102139] text-[#7DE8CA]">
-                    <IconComponent className="h-5 w-5" />
-                  </div>
-                  <h2 className="text-sm font-semibold text-white">{item.title}</h2>
-                  <p className="mt-2 text-sm leading-6 text-[#97ADCF]">{item.body}</p>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        <section className="rounded-[36px] border border-[#253A58] bg-[linear-gradient(180deg,rgba(14,24,41,0.98),rgba(8,14,26,0.99))] p-8 shadow-[0_35px_120px_rgba(0,0,0,0.45)] backdrop-blur-xl">
           <div className="text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[22px] border border-white/10 bg-[linear-gradient(135deg,rgba(0,200,150,0.18),rgba(43,127,255,0.18))]">
-              <Building2 className="h-8 w-8 text-[#7DE8CA]" />
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-[22px] bg-[#D1FAE5]">
+              <Building2 className="h-8 w-8 text-[#065F46]" />
             </div>
-            <h2 style={{ fontFamily: '"Fraunces", serif' }} className="mt-5 text-3xl text-white">
+            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.24em] text-[#3730A3]">Patient portal</p>
+            <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#1E1B4B]">
               Select your clinic
-            </h2>
-            <p className="mt-2 text-sm text-[#AFC1DF]">Choose your healthcare provider to continue into the patient portal.</p>
+            </h1>
+            <p className="mt-2 text-sm text-[#3F3F46]">Choose your healthcare provider to continue.</p>
           </div>
 
           {error && (
-            <div className="mt-6 rounded-2xl border border-[#FF4D6A]/30 bg-[#FF4D6A]/10 px-4 py-3 text-sm text-[#FFD2DA]">
+            <div className="mt-6 rounded-2xl border border-[#F9A8D4] bg-[#FCE7F3] px-4 py-3 text-sm text-[#9D174D]">
               <div className="flex items-start gap-3">
                 <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
                 <p>{error}</p>
@@ -133,13 +95,13 @@ const TenantSelectorPage: React.FC = () => {
           <div className="mt-6">
             <div className="relative">
               <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
-                <Search className="h-5 w-5 text-[#5D789B]" />
+                <Search className="h-5 w-5 text-[#6B7280]" />
               </div>
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full rounded-2xl border border-[#253A58] bg-[#091320] py-3.5 pl-12 pr-4 text-sm text-white outline-none transition placeholder:text-[#4A6080] focus:border-[#2B7FFF] focus:ring-2 focus:ring-[#2B7FFF]/20"
+                className="w-full rounded-2xl border border-slate-300 bg-white/80 py-3.5 pl-12 pr-4 text-sm text-[#1E1B4B] outline-none transition placeholder:text-[#9CA3AF] focus:border-[#4338CA] focus:ring-2 focus:ring-[#4338CA]/20"
                 placeholder="Search for your clinic..."
               />
             </div>
@@ -147,14 +109,14 @@ const TenantSelectorPage: React.FC = () => {
 
           {loading ? (
             <div className="py-10 text-center">
-              <div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-[#00C896] border-t-transparent" />
-              <p className="text-[#AFC1DF]">Loading clinics...</p>
+              <div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-[#4338CA] border-t-transparent" />
+              <p className="text-[#3F3F46]">Loading clinics...</p>
             </div>
           ) : filteredTenants.length === 0 ? (
             <div className="py-10 text-center">
-              <AlertCircle className="mx-auto mb-4 h-12 w-12 text-[#7A92B8]" />
-              <p className="text-white">No clinics found</p>
-              <p className="mt-2 text-sm text-[#8EA7CD]">
+              <AlertCircle className="mx-auto mb-4 h-12 w-12 text-[#6B7280]" />
+              <p className="font-semibold text-[#1E1B4B]">No clinics found</p>
+              <p className="mt-2 text-sm text-[#3F3F46]">
                 {searchTerm ? 'Try a different search term.' : 'Please contact your clinic for access.'}
               </p>
             </div>
@@ -164,28 +126,28 @@ const TenantSelectorPage: React.FC = () => {
                 <button
                   key={tenant.id}
                   onClick={() => handleTenantSelect(tenant.subdomain)}
-                  className="group flex w-full items-center justify-between rounded-[22px] border border-white/10 bg-white/5 p-4 text-left transition hover:border-[#00C896]/40 hover:bg-white/8"
+                  className="group flex w-full items-center justify-between rounded-[22px] border border-white bg-white/60 p-4 text-left transition hover:border-[#4338CA]/40 hover:bg-white"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-[#102139] text-[#7DE8CA]">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#D1FAE5] text-[#065F46]">
                       <Building2 className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="font-semibold text-white group-hover:text-[#7DE8CA]">
+                      <p className="font-semibold text-[#1E1B4B]">
                         {tenant.name || tenant.subdomain.replace(/-/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase())}
                       </p>
-                      <p className="text-sm text-[#8EA7CD]">{tenant.subdomain}</p>
+                      <p className="text-sm text-[#3F3F46]">{tenant.subdomain}</p>
                     </div>
                   </div>
-                  <ArrowRight className="h-5 w-5 text-[#7A92B8] transition group-hover:translate-x-1 group-hover:text-[#7DE8CA]" />
+                  <ArrowRight className="h-5 w-5 text-[#6B7280] transition group-hover:translate-x-1 group-hover:text-[#4338CA]" />
                 </button>
               ))}
             </div>
           )}
 
-          <div className="mt-8 border-t border-white/10 pt-6 text-center text-xs text-[#6F87AB]">
+          <div className="mt-8 border-t border-slate-200/70 pt-6 text-center text-xs text-[#3F3F46]">
             Can&apos;t find your clinic?{' '}
-            <a href="mailto:support@umoya.health" className="text-[#7DE8CA] transition hover:text-white">
+            <a href="mailto:support@umoya.health" className="font-semibold text-[#3730A3] transition hover:text-[#1E1B4B]">
               Contact Support
             </a>
           </div>

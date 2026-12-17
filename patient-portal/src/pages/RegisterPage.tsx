@@ -196,21 +196,21 @@ const RegisterPage: React.FC = () => {
   if (success) {
     return (
       <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-green-50 via-white to-emerald-50">
-        <div className="max-w-md w-full bg-white/80 backdrop-blur-sm rounded-2xl shadow-2xl p-10 text-center border border-white/20">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full mb-6 shadow-lg animate-bounce">
+        <div className="ug-modal-glass max-w-md w-full rounded-2xl shadow-2xl p-10 text-center">
+          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-[#065F46] to-[#064E3B] rounded-full mb-6 shadow-lg">
             <CheckCircle className="w-10 h-10 text-white" />
           </div>
-          <h2 className="text-3xl font-bold text-gray-900 mb-3">Registration Successful!</h2>
-          <p className="text-gray-600 mb-2">
+          <h2 className="text-3xl font-extrabold tracking-tight text-[#1E1B4B] mb-3">Registration successful</h2>
+          <p className="text-[#3F3F46] mb-2">
             We've sent a verification email to
           </p>
-          <p className="text-indigo-600 font-semibold mb-6 break-all">{formData.email}</p>
-          <div className="bg-blue-50 border-l-4 border-blue-500 rounded-lg p-4 text-left">
-            <p className="text-sm text-blue-800">
+          <p className="text-[#3730A3] font-semibold mb-6 break-all">{formData.email}</p>
+          <div className="bg-[#E0E7FF]/60 border-l-4 border-[#3730A3] rounded-lg p-4 text-left">
+            <p className="text-sm text-[#1E40AF]">
               <strong>Next Steps:</strong> Please check your email and verify your account before logging in.
             </p>
           </div>
-          <p className="text-sm text-gray-500 mt-6">
+          <p className="text-sm text-[#3F3F46] mt-6">
             Redirecting to login page in a few seconds...
           </p>
         </div>
@@ -221,7 +221,7 @@ const RegisterPage: React.FC = () => {
   return (
     <div className="min-h-screen flex">
       {/* Left Side - Branding & Visual */}
-      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 relative overflow-hidden">
+      <div className="hidden lg:flex lg:w-1/2 bg-[#1E1B4B] relative overflow-hidden">
         <div className="absolute inset-0 bg-black/10"></div>
         <div className="relative z-10 flex flex-col justify-center px-12 text-white">
           <div className="mb-8">
@@ -268,13 +268,13 @@ const RegisterPage: React.FC = () => {
             <img src={logoSrc} alt="Umoya logo" className="h-14 w-auto rounded-xl shadow-lg" />
           </div>
 
-          <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-2xl p-8 sm:p-10 border border-white/20">
+          <div className="ug-modal-glass rounded-2xl shadow-2xl p-8 sm:p-10">
             <div className="text-center mb-8">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl mb-4 shadow-lg">
+              <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-[#312E81] to-[#4338CA] rounded-2xl mb-4 shadow-lg">
                 <UserPlus className="w-8 h-8 text-white" />
               </div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">Create Your Account</h1>
-              <p className="text-gray-600">Register to access your patient portal</p>
+              <h1 className="text-3xl font-extrabold tracking-tight text-[#1E1B4B] mb-2">Create your account</h1>
+              <p className="text-[#3F3F46]">Register to access your patient portal</p>
             </div>
 
             {error && (
@@ -543,7 +543,7 @@ const RegisterPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={loading || assessmentLoading}
-                className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-3.5 rounded-xl font-semibold hover:from-indigo-700 hover:to-purple-700 transition-all transform hover:scale-[1.02] active:scale-[0.98] shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2"
+                className="w-full bg-gradient-to-r from-[#312E81] to-[#4338CA] text-white py-3.5 rounded-full font-semibold hover:from-[#312E81] hover:to-[#1E1B4B] transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {loading ? (
                   <>
