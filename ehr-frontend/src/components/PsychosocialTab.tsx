@@ -120,7 +120,7 @@ const PsychosocialTab: React.FC<PsychosocialTabProps> = ({ patientId, patientAge
             onClick={() => setActiveTab(key)}
             className={`flex items-center gap-1.5 px-4 py-2 rounded-t-lg text-sm font-medium transition-colors ${
               activeTab === key
-                ? 'bg-emerald-600 text-white'
+                ? 'bg-[#065F46] text-white'
                 : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-50'
             }`}
           >
@@ -139,7 +139,7 @@ const PsychosocialTab: React.FC<PsychosocialTabProps> = ({ patientId, patientAge
             <h3 className="font-semibold text-slate-800">HIV Disclosure Timeline</h3>
             <button
               onClick={() => setShowDisclosureModal(true)}
-              className="flex items-center gap-1 px-3 py-1.5 bg-emerald-600 text-white rounded-lg text-sm hover:bg-emerald-700"
+              className="flex items-center gap-1 px-3 py-1.5 bg-[#065F46] text-white rounded-lg text-sm hover:bg-[#064E3B]"
             >
               <Plus className="w-4 h-4" /> Record Assessment
             </button>
@@ -174,7 +174,7 @@ const PsychosocialTab: React.FC<PsychosocialTabProps> = ({ patientId, patientAge
             <h3 className="font-semibold text-slate-800">ALHIV Transition Readiness</h3>
             <button
               onClick={() => setShowTransitionModal(true)}
-              className="flex items-center gap-1 px-3 py-1.5 bg-emerald-600 text-white rounded-lg text-sm hover:bg-emerald-700"
+              className="flex items-center gap-1 px-3 py-1.5 bg-[#065F46] text-white rounded-lg text-sm hover:bg-[#064E3B]"
             >
               <Plus className="w-4 h-4" /> New Assessment
             </button>
@@ -230,7 +230,7 @@ const PsychosocialTab: React.FC<PsychosocialTabProps> = ({ patientId, patientAge
             <h3 className="font-semibold text-slate-800">Counsellor Sessions</h3>
             <button
               onClick={() => setShowSessionModal(true)}
-              className="flex items-center gap-1 px-3 py-1.5 bg-emerald-600 text-white rounded-lg text-sm hover:bg-emerald-700"
+              className="flex items-center gap-1 px-3 py-1.5 bg-[#065F46] text-white rounded-lg text-sm hover:bg-[#064E3B]"
             >
               <Plus className="w-4 h-4" /> New Session
             </button>
@@ -298,7 +298,7 @@ const PsychosocialTab: React.FC<PsychosocialTabProps> = ({ patientId, patientAge
                     loadData();
                   } catch { showError('Error', 'Failed to save disclosure record'); }
                 }}
-                className="flex-1 px-4 py-2 bg-emerald-600 text-white rounded-lg text-sm font-semibold hover:bg-emerald-700"
+                className="flex-1 px-4 py-2 bg-[#065F46] text-white rounded-lg text-sm font-semibold hover:bg-[#064E3B]"
               >Save</button>
             </div>
           </div>
@@ -341,7 +341,7 @@ const PsychosocialTab: React.FC<PsychosocialTabProps> = ({ patientId, patientAge
                     loadData();
                   } catch { showError('Error', 'Failed to save assessment'); }
                 }}
-                className="flex-1 px-4 py-2 bg-emerald-600 text-white rounded-lg text-sm font-semibold hover:bg-emerald-700"
+                className="flex-1 px-4 py-2 bg-[#065F46] text-white rounded-lg text-sm font-semibold hover:bg-[#064E3B]"
               >Save</button>
             </div>
           </div>
@@ -458,7 +458,7 @@ const PsychosocialTab: React.FC<PsychosocialTabProps> = ({ patientId, patientAge
                     loadData();
                   } catch { showError('Error', 'Failed to save session'); }
                 }}
-                className="flex-1 px-4 py-2 bg-emerald-600 text-white rounded-lg text-sm font-semibold hover:bg-emerald-700"
+                className="flex-1 px-4 py-2 bg-[#065F46] text-white rounded-lg text-sm font-semibold hover:bg-[#064E3B]"
               >Save</button>
             </div>
           </div>

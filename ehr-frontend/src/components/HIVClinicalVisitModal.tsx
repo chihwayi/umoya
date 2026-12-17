@@ -1373,7 +1373,7 @@ const HIVClinicalVisitModal: React.FC<HIVClinicalVisitModalProps> = ({
         {visitDecisionContext && (
           <div className="mx-6 mt-4 mb-6 rounded-xl border border-emerald-200 bg-emerald-50/80 p-4">
             <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 p-2 rounded-xl bg-emerald-600 text-white">
+              <div className="flex-shrink-0 p-2 rounded-xl bg-[#065F46] text-white">
                 <Brain className="w-6 h-6" />
               </div>
               <div className="flex-1">
@@ -1449,7 +1449,7 @@ const HIVClinicalVisitModal: React.FC<HIVClinicalVisitModalProps> = ({
                         type="button"
                         disabled={copilotDecisionSaving}
                         onClick={() => handleVisitCopilotDecision('accept')}
-                        className="px-3 py-1.5 rounded-md text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50"
+                        className="px-3 py-1.5 rounded-md text-xs font-semibold bg-[#065F46] text-white hover:bg-[#064E3B] disabled:opacity-50"
                       >
                         Accept
                       </button>
@@ -1457,7 +1457,7 @@ const HIVClinicalVisitModal: React.FC<HIVClinicalVisitModalProps> = ({
                         type="button"
                         disabled={copilotDecisionSaving}
                         onClick={() => handleVisitCopilotDecision('modify')}
-                        className="px-3 py-1.5 rounded-md text-xs font-semibold bg-amber-600 text-white hover:bg-amber-700 disabled:opacity-50"
+                        className="px-3 py-1.5 rounded-md text-xs font-semibold bg-amber-600 text-white hover:bg-[#78350F] disabled:opacity-50"
                       >
                         Modify
                       </button>
@@ -1497,7 +1497,7 @@ const HIVClinicalVisitModal: React.FC<HIVClinicalVisitModalProps> = ({
                         <div key={step} className="flex items-center flex-1">
                           <div className={`flex items-center justify-center w-10 h-10 rounded-full font-semibold ${
                             isActive || isCompleted
-                              ? 'bg-emerald-600 text-white' 
+                              ? 'bg-[#065F46] text-white' 
                               : 'bg-slate-200 text-slate-600'
                           }`}>
                             {step === 6 ? (isFemale ? 6 : 5) : step}
@@ -1556,7 +1556,7 @@ const HIVClinicalVisitModal: React.FC<HIVClinicalVisitModalProps> = ({
                       <div key={step} className="flex items-center flex-1">
                         <div className={`flex items-center justify-center w-10 h-10 rounded-full font-semibold ${
                           isActive || isCompleted
-                            ? 'bg-emerald-600 text-white' 
+                            ? 'bg-[#065F46] text-white' 
                             : 'bg-slate-200 text-slate-600'
                         }`}>
                           {displayStep}
@@ -3532,7 +3532,7 @@ const HIVClinicalVisitModal: React.FC<HIVClinicalVisitModalProps> = ({
                       setActiveStep(prev => prev + 1);
                     }
                   }}
-                  className="px-6 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700"
+                  className="px-6 py-2 bg-[#065F46] text-white rounded-lg hover:bg-[#064E3B]"
                 >
                   Next
                   </button>
@@ -3540,7 +3540,7 @@ const HIVClinicalVisitModal: React.FC<HIVClinicalVisitModalProps> = ({
                 <button
                   onClick={handleSubmit}
                   disabled={loading || visitGuidelineValidation.blockingIssues.length > 0}
-                  className="px-6 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 flex items-center gap-2 disabled:opacity-50"
+                  className="px-6 py-2 bg-[#065F46] text-white rounded-lg hover:bg-[#064E3B] flex items-center gap-2 disabled:opacity-50"
                 >
                   {loading ? (
                     <>

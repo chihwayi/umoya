@@ -104,7 +104,7 @@ const WhatsappEngagementPanel: React.FC<Props> = ({ patientId, tenantSlug, token
           onClick={toggleConsent}
           disabled={updating}
           className={`px-4 py-2 rounded-lg text-white transition-colors disabled:opacity-50 ${
-            consent?.optedIn ? 'bg-slate-500 hover:bg-slate-600' : 'bg-emerald-500 hover:bg-emerald-600'
+            consent?.optedIn ? 'bg-slate-500 hover:bg-slate-600' : 'bg-emerald-500 hover:bg-[#064E3B]'
           }`}
         >
           {updating ? 'Updating...' : consent?.optedIn ? 'Opt Out' : 'Opt In'}

@@ -2442,7 +2442,7 @@ const PostVisitDoctorWorkspace: React.FC = () => {
                         type="button"
                         onClick={handlePublish}
                         disabled={workingActionKey === 'publish' || unresolvedSupersededCitationCount > 0}
-                        className="rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+                        className="rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-[#064E3B] disabled:opacity-60"
                       >
                         <ShieldCheck className="mr-1 inline h-3.5 w-3.5" />
                         {unresolvedSupersededCitationCount > 0
@@ -2482,7 +2482,7 @@ const PostVisitDoctorWorkspace: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={resumeInBrowserRecording}
-                                  className="rounded-md bg-emerald-600 px-2 py-1 text-[11px] font-semibold text-white hover:bg-emerald-700"
+                                  className="rounded-md bg-emerald-600 px-2 py-1 text-[11px] font-semibold text-white hover:bg-[#064E3B]"
                                 >
                                   <Play className="mr-1 inline h-3 w-3" />
                                   Resume
@@ -2491,7 +2491,7 @@ const PostVisitDoctorWorkspace: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={pauseInBrowserRecording}
-                                  className="rounded-md bg-amber-600 px-2 py-1 text-[11px] font-semibold text-white hover:bg-amber-700"
+                                  className="rounded-md bg-amber-600 px-2 py-1 text-[11px] font-semibold text-white hover:bg-[#78350F]"
                                 >
                                   <Pause className="mr-1 inline h-3 w-3" />
                                   Pause
@@ -3571,7 +3571,7 @@ const PostVisitDoctorWorkspace: React.FC = () => {
                                 type="button"
                                 onClick={() => handleReviewBillingSuggestion(item.id, 'approve')}
                                 disabled={isApproved || workingActionKey === `billing:approve:${item.id}`}
-                                className="rounded-md bg-emerald-600 px-2 py-1 text-[11px] font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+                                className="rounded-md bg-emerald-600 px-2 py-1 text-[11px] font-semibold text-white hover:bg-[#064E3B] disabled:opacity-50"
                               >
                                 {workingActionKey === `billing:approve:${item.id}` ? 'Approving…' : 'Approve'}
                               </button>
@@ -3941,7 +3941,7 @@ const PostVisitDoctorWorkspace: React.FC = () => {
                                     type="button"
                                     onClick={() => handleReviewTrialMatch(match.id, 'consider')}
                                     disabled={workingActionKey === `trial:consider:${match.id}`}
-                                    className="rounded-md bg-emerald-600 px-2 py-1 text-[11px] font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+                                    className="rounded-md bg-emerald-600 px-2 py-1 text-[11px] font-semibold text-white hover:bg-[#064E3B] disabled:opacity-50"
                                   >
                                     {workingActionKey === `trial:consider:${match.id}` ? 'Saving…' : 'Consider'}
                                   </button>

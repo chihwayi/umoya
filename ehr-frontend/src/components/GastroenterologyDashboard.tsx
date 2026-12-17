@@ -335,7 +335,7 @@ const GastroenterologyDashboard: React.FC = () => {
               <button
                 onClick={saveEndoscopyRecord}
                 disabled={saving}
-                className="md:col-span-2 px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors disabled:opacity-50 font-semibold flex items-center justify-center gap-2"
+                className="md:col-span-2 px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-[#78350F] transition-colors disabled:opacity-50 font-semibold flex items-center justify-center gap-2"
               >
                 {saving && <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white" />}
                 Save Endoscopy Record
@@ -424,7 +424,7 @@ const GastroenterologyDashboard: React.FC = () => {
               </select>
               <button
                 onClick={calculateRockall}
-                className="w-full px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors font-semibold"
+                className="w-full px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-[#78350F] transition-colors font-semibold"
               >
                 Calculate Rockall Score
               </button>
@@ -483,7 +483,7 @@ const GastroenterologyDashboard: React.FC = () => {
               </select>
               <button
                 onClick={calculateChildPugh}
-                className="w-full px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors font-semibold"
+                className="w-full px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-[#78350F] transition-colors font-semibold"
               >
                 Calculate Child-Pugh Score
               </button>

@@ -168,13 +168,13 @@ const OncologyIntelligencePanel: React.FC<OncologyIntelligencePanelProps> = ({ t
   };
 
   return (
-    <div className="rounded-3xl border border-slate-800 bg-gradient-to-b from-slate-950 to-slate-900/80 text-slate-100 shadow-lg shadow-purple-900/20">
-      <div className="flex items-center justify-between p-4 border-b border-slate-800/70">
+    <div className="rounded-3xl border border-slate-200 bg-gradient-to-b from-slate-950 to-slate-900/80 text-[#1E1B4B] shadow-lg shadow-purple-900/20">
+      <div className="flex items-center justify-between p-4 border-b border-slate-200/70">
         <div className="flex items-center gap-3">
           <Brain size={20} className="text-purple-300" />
           <div>
             <p className="text-lg font-semibold">Clinical Intelligence</p>
-            <p className="text-xs text-slate-400">Live care recommendations, surveillance reminders, and alerts.</p>
+            <p className="text-xs text-[#6B7280]">Live care recommendations, surveillance reminders, and alerts.</p>
           </div>
         </div>
         <div className="flex items-center gap-3">
@@ -183,7 +183,7 @@ const OncologyIntelligencePanel: React.FC<OncologyIntelligencePanelProps> = ({ t
             className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border ${
               showGuidelineSearch 
                 ? 'bg-purple-500/20 text-purple-200 border-purple-500/30' 
-                : 'bg-slate-800/50 text-slate-400 border-slate-700 hover:text-purple-200 hover:border-purple-500/30'
+                : 'bg-[#1E1B4B]/50 text-[#6B7280] border-slate-200 hover:text-purple-200 hover:border-purple-500/30'
             }`}
           >
             <Search size={14} />
@@ -191,7 +191,7 @@ const OncologyIntelligencePanel: React.FC<OncologyIntelligencePanelProps> = ({ t
           </button>
           
           {loading ? (
-            <Loader2 className="h-4 w-4 animate-spin text-slate-400" />
+            <Loader2 className="h-4 w-4 animate-spin text-[#6B7280]" />
           ) : (
             <button
               disabled={!hasCase}
@@ -204,43 +204,43 @@ const OncologyIntelligencePanel: React.FC<OncologyIntelligencePanelProps> = ({ t
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-3 p-4 border-b border-slate-800/70 bg-slate-950/40">
-        <div className="rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-2">
-          <p className="text-xs uppercase tracking-wide text-slate-400">Protocol Pending</p>
-          <p className="text-xl font-bold text-slate-100">{protocolBundle?.pending_count ?? 0}</p>
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-3 p-4 border-b border-slate-200/70 bg-white/80/40">
+        <div className="rounded-xl border border-slate-200 bg-white/70 px-3 py-2">
+          <p className="text-xs uppercase tracking-wide text-[#6B7280]">Protocol Pending</p>
+          <p className="text-xl font-bold text-[#1E1B4B]">{protocolBundle?.pending_count ?? 0}</p>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-2">
-          <p className="text-xs uppercase tracking-wide text-slate-400">Protocol Applied</p>
-          <p className="text-xl font-bold text-slate-100">{protocolBundle?.applied_count ?? 0}</p>
+        <div className="rounded-xl border border-slate-200 bg-white/70 px-3 py-2">
+          <p className="text-xs uppercase tracking-wide text-[#6B7280]">Protocol Applied</p>
+          <p className="text-xl font-bold text-[#1E1B4B]">{protocolBundle?.applied_count ?? 0}</p>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-2">
-          <p className="text-xs uppercase tracking-wide text-slate-400">Doctor Queue ({appliedFilters.days}d)</p>
-          <p className="text-xl font-bold text-slate-100">{doctorOutcomeAnalytics?.doctorQueue?.totalItems ?? 0}</p>
+        <div className="rounded-xl border border-slate-200 bg-white/70 px-3 py-2">
+          <p className="text-xs uppercase tracking-wide text-[#6B7280]">Doctor Queue ({appliedFilters.days}d)</p>
+          <p className="text-xl font-bold text-[#1E1B4B]">{doctorOutcomeAnalytics?.doctorQueue?.totalItems ?? 0}</p>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-2">
-          <p className="text-xs uppercase tracking-wide text-slate-400">Doctor Actions ({appliedFilters.days}d)</p>
-          <p className="text-xl font-bold text-slate-100">
+        <div className="rounded-xl border border-slate-200 bg-white/70 px-3 py-2">
+          <p className="text-xs uppercase tracking-wide text-[#6B7280]">Doctor Actions ({appliedFilters.days}d)</p>
+          <p className="text-xl font-bold text-[#1E1B4B]">
             {doctorOutcomeAnalytics?.recommendationExecution?.executedActionsTotal ?? 0}
           </p>
         </div>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-3 px-4 pb-4 border-b border-slate-800/70 bg-slate-950/20">
+      <div className="grid grid-cols-1 md:grid-cols-5 gap-3 px-4 pb-4 border-b border-slate-200/70 bg-white/80/20">
         <div className="md:col-span-2">
-          <p className="text-xs uppercase tracking-wide text-slate-400 mb-1">Case ID</p>
+          <p className="text-xs uppercase tracking-wide text-[#6B7280] mb-1">Case ID</p>
           <input
             type="text"
             value={drilldownFilters.caseId}
             onChange={(e) => setDrilldownFilters((prev) => ({ ...prev, caseId: e.target.value }))}
             placeholder="oncology case id"
-            className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+            className="w-full rounded-lg border border-slate-200 bg-[#1E1B4B] px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:ring-2 focus:ring-purple-500"
           />
         </div>
         <div>
-          <p className="text-xs uppercase tracking-wide text-slate-400 mb-1">Status</p>
+          <p className="text-xs uppercase tracking-wide text-[#6B7280] mb-1">Status</p>
           <select
             value={drilldownFilters.status}
             onChange={(e) => setDrilldownFilters((prev) => ({ ...prev, status: e.target.value }))}
-            className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+            className="w-full rounded-lg border border-slate-200 bg-[#1E1B4B] px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:ring-2 focus:ring-purple-500"
           >
             <option value="all">All</option>
             <option value="pending">Pending</option>
@@ -249,11 +249,11 @@ const OncologyIntelligencePanel: React.FC<OncologyIntelligencePanelProps> = ({ t
           </select>
         </div>
         <div>
-          <p className="text-xs uppercase tracking-wide text-slate-400 mb-1">Window (days)</p>
+          <p className="text-xs uppercase tracking-wide text-[#6B7280] mb-1">Window (days)</p>
           <select
             value={drilldownFilters.days}
             onChange={(e) => setDrilldownFilters((prev) => ({ ...prev, days: Number(e.target.value) || 30 }))}
-            className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+            className="w-full rounded-lg border border-slate-200 bg-[#1E1B4B] px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:ring-2 focus:ring-purple-500"
           >
             <option value={7}>7</option>
             <option value={14}>14</option>
@@ -273,37 +273,37 @@ const OncologyIntelligencePanel: React.FC<OncologyIntelligencePanelProps> = ({ t
               }
             }}
             disabled={loading || !String(drilldownFilters.caseId || caseId || '').trim()}
-            className="w-full rounded-lg bg-purple-600 px-3 py-2 text-sm font-semibold text-white hover:bg-purple-700 disabled:opacity-60"
+            className="w-full rounded-lg bg-purple-600 px-3 py-2 text-sm font-semibold text-[#1E1B4B] hover:bg-purple-700 disabled:opacity-60"
           >
             Apply Filters
           </button>
         </div>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 px-4 pb-4 border-b border-slate-800/70 bg-slate-950/10">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 px-4 pb-4 border-b border-slate-200/70 bg-white/80/10">
         <div>
-          <p className="text-xs uppercase tracking-wide text-slate-400 mb-1">Date From</p>
+          <p className="text-xs uppercase tracking-wide text-[#6B7280] mb-1">Date From</p>
           <input
             type="date"
             value={drilldownFilters.dateFrom}
             onChange={(e) => setDrilldownFilters((prev) => ({ ...prev, dateFrom: e.target.value }))}
-            className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+            className="w-full rounded-lg border border-slate-200 bg-[#1E1B4B] px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:ring-2 focus:ring-purple-500"
           />
         </div>
         <div>
-          <p className="text-xs uppercase tracking-wide text-slate-400 mb-1">Date To</p>
+          <p className="text-xs uppercase tracking-wide text-[#6B7280] mb-1">Date To</p>
           <input
             type="date"
             value={drilldownFilters.dateTo}
             onChange={(e) => setDrilldownFilters((prev) => ({ ...prev, dateTo: e.target.value }))}
-            className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+            className="w-full rounded-lg border border-slate-200 bg-[#1E1B4B] px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:ring-2 focus:ring-purple-500"
           />
         </div>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 px-4 pb-4 border-b border-slate-800/70 bg-slate-950/20">
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 px-3 py-2">
-          <p className="text-xs uppercase tracking-wide text-slate-400">Oncology Queue Drilldown</p>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 px-4 pb-4 border-b border-slate-200/70 bg-white/80/20">
+        <div className="rounded-xl border border-slate-200 bg-white/70 px-3 py-2">
+          <p className="text-xs uppercase tracking-wide text-[#6B7280]">Oncology Queue Drilldown</p>
           {oncologyQueueDrilldown ? (
-            <p className="text-sm text-slate-200 mt-1">
+            <p className="text-sm text-[#1E1B4B] mt-1">
               {oncologyQueueDrilldown.pendingItems} pending, {oncologyQueueDrilldown.acknowledgedItems} acknowledged,{' '}
               {oncologyQueueDrilldown.completedItems} completed ({oncologyQueueDrilldown.executedActionsTotal} actions)
             </p>
@@ -311,10 +311,10 @@ const OncologyIntelligencePanel: React.FC<OncologyIntelligencePanelProps> = ({ t
             <p className="text-xs text-slate-500 mt-1">No oncology-specific queue drilldown in the current window.</p>
           )}
         </div>
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 px-3 py-2">
-          <p className="text-xs uppercase tracking-wide text-slate-400">Top Oncology Actions (30d)</p>
+        <div className="rounded-xl border border-slate-200 bg-white/70 px-3 py-2">
+          <p className="text-xs uppercase tracking-wide text-[#6B7280]">Top Oncology Actions (30d)</p>
           {oncologyTopActions.length ? (
-            <p className="text-sm text-slate-200 mt-1">
+            <p className="text-sm text-[#1E1B4B] mt-1">
               {oncologyTopActions.slice(0, 3).map((row: any) => `${String(row.actionId).replace(/-/g, ' ')} (${row.count})`).join(' • ')}
             </p>
           ) : (
@@ -324,18 +324,18 @@ const OncologyIntelligencePanel: React.FC<OncologyIntelligencePanelProps> = ({ t
       </div>
       
       {showGuidelineSearch && (
-        <div className="p-4 border-b border-slate-800/70 bg-slate-900/50">
+        <div className="p-4 border-b border-slate-200/70 bg-white/70">
           <GuidelineSearchPanel
             searchFn={(q) => cdssApi.searchGuidelines(`Oncology: ${q}`, token, tenantSlug)}
             contextLabel="Oncology"
-            className="bg-slate-950 border-slate-700"
+            className="bg-white/80 border-slate-200"
           />
         </div>
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4">
-        <div className="rounded-2xl border border-slate-800/70 p-4 bg-slate-900/60 space-y-3">
-          <p className="text-sm text-slate-400 uppercase tracking-wide flex items-center gap-2">
+        <div className="rounded-2xl border border-slate-200/70 p-4 bg-white/70 space-y-3">
+          <p className="text-sm text-[#6B7280] uppercase tracking-wide flex items-center gap-2">
             <AlertTriangle size={14} className="text-amber-300" />
             Response & Toxicity Alerts
           </p>
@@ -352,8 +352,8 @@ const OncologyIntelligencePanel: React.FC<OncologyIntelligencePanelProps> = ({ t
           ))}
         </div>
 
-        <div className="rounded-2xl border border-slate-800/70 p-4 bg-slate-900/60">
-          <p className="text-sm text-slate-400 uppercase tracking-wide flex items-center gap-2">
+        <div className="rounded-2xl border border-slate-200/70 p-4 bg-white/70">
+          <p className="text-sm text-[#6B7280] uppercase tracking-wide flex items-center gap-2">
             <BellRing size={14} className="text-emerald-300" />
             Surveillance Reminders
           </p>
@@ -362,10 +362,10 @@ const OncologyIntelligencePanel: React.FC<OncologyIntelligencePanelProps> = ({ t
               upcomingFollowUps.slice(0, 5).map((item: any, index: number) => (
                 <div
                   key={`${item.dueDate}-${index}`}
-                  className="flex items-center justify-between rounded-xl border border-slate-800 px-3 py-2"
+                  className="flex items-center justify-between rounded-xl border border-slate-200 px-3 py-2"
                 >
                   <div>
-                    <p className="text-slate-200">
+                    <p className="text-[#1E1B4B]">
                       {item.tests?.length ? item.tests.join(', ') : 'Follow-up visit'}
                     </p>
                     <p className="text-xs text-slate-500">
@@ -386,8 +386,8 @@ const OncologyIntelligencePanel: React.FC<OncologyIntelligencePanelProps> = ({ t
           )}
         </div>
 
-        <div className="rounded-2xl border border-slate-800/70 p-4 bg-slate-900/60 space-y-2">
-          <p className="text-sm text-slate-400 uppercase tracking-wide">Protocol Automation Bundle</p>
+        <div className="rounded-2xl border border-slate-200/70 p-4 bg-white/70 space-y-2">
+          <p className="text-sm text-[#6B7280] uppercase tracking-wide">Protocol Automation Bundle</p>
           {protocolBundle?.summary && (
             <p className="text-xs text-slate-500">{protocolBundle.summary}</p>
           )}
@@ -398,12 +398,12 @@ const OncologyIntelligencePanel: React.FC<OncologyIntelligencePanelProps> = ({ t
               return (
                 <div
                   key={`${item.id || item.title}-${index}`}
-                  className="rounded-2xl border border-slate-800 px-3 py-2 text-sm bg-slate-950/50"
+                  className="rounded-2xl border border-slate-200 px-3 py-2 text-sm bg-white/80/50"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="font-semibold text-slate-100">{item.title}</p>
-                      <p className="text-slate-400 text-xs mt-1">{item.rationale || item.description}</p>
+                      <p className="font-semibold text-[#1E1B4B]">{item.title}</p>
+                      <p className="text-[#6B7280] text-xs mt-1">{item.rationale || item.description}</p>
                     </div>
                     <button
                       type="button"
@@ -412,7 +412,7 @@ const OncologyIntelligencePanel: React.FC<OncologyIntelligencePanelProps> = ({ t
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap ${
                         isDone
                           ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                          : 'bg-purple-600 text-white hover:bg-purple-700 disabled:opacity-60'
+                          : 'bg-purple-600 text-[#1E1B4B] hover:bg-purple-700 disabled:opacity-60'
                       }`}
                     >
                       {isDone ? 'Applied' : isExecuting ? 'Applying...' : 'Apply'}
@@ -426,16 +426,16 @@ const OncologyIntelligencePanel: React.FC<OncologyIntelligencePanelProps> = ({ t
           )}
         </div>
 
-        <div className="rounded-2xl border border-slate-800/70 p-4 bg-slate-900/60 space-y-2">
-          <p className="text-sm text-slate-400 uppercase tracking-wide">Treatment Recommendations</p>
+        <div className="rounded-2xl border border-slate-200/70 p-4 bg-white/70 space-y-2">
+          <p className="text-sm text-[#6B7280] uppercase tracking-wide">Treatment Recommendations</p>
           {recommendations.length ? (
             recommendations.map((rec: any, index: number) => (
               <div
                 key={`${rec.title}-${index}`}
-                className="rounded-2xl border border-slate-800 px-3 py-2 text-sm bg-slate-950/50"
+                className="rounded-2xl border border-slate-200 px-3 py-2 text-sm bg-white/80/50"
               >
-                <p className="font-semibold text-slate-100">{rec.title}</p>
-                <p className="text-slate-400 text-xs mt-1">{rec.rationale}</p>
+                <p className="font-semibold text-[#1E1B4B]">{rec.title}</p>
+                <p className="text-[#6B7280] text-xs mt-1">{rec.rationale}</p>
               </div>
             ))
           ) : (

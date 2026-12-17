@@ -169,7 +169,7 @@ const HIVPatientManagement: React.FC<HIVPatientManagementProps> = ({ tenantSlug 
                     setMmdDispenseTarget(patient);
                     setShowMmdDispenseModal(true);
                   }}
-                  className="px-3 py-1 bg-amber-600 text-white rounded-lg text-xs font-semibold hover:bg-amber-700"
+                  className="px-3 py-1 bg-amber-600 text-white rounded-lg text-xs font-semibold hover:bg-[#78350F]"
                 >
                   Record MMD
                 </button>
@@ -245,7 +245,7 @@ const HIVPatientManagement: React.FC<HIVPatientManagementProps> = ({ tenantSlug 
                     // Bulk export
                     showSuccess('Info', `Exporting ${selectedEnrollments.size} patient summaries...`);
                   }}
-                  className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 flex items-center gap-2"
+                  className="px-4 py-2 bg-[#065F46] text-white rounded-lg hover:bg-[#064E3B] flex items-center gap-2"
                 >
                   <Download className="w-4 h-4" />
                   Export
@@ -331,7 +331,7 @@ const HIVPatientManagement: React.FC<HIVPatientManagementProps> = ({ tenantSlug 
                       </span>
                     )}
                     {stabilityStatus.is_active && (
-                      <span className="px-2 py-0.5 bg-emerald-600 text-white text-xs font-bold rounded-full">
+                      <span className="px-2 py-0.5 bg-[#065F46] text-white text-xs font-bold rounded-full">
                         Fast-Track Stable
                       </span>
                     )}
@@ -421,7 +421,7 @@ const HIVPatientManagement: React.FC<HIVPatientManagementProps> = ({ tenantSlug 
                   className={`flex-1 px-4 py-2 rounded-lg flex items-center justify-center gap-2 font-medium ${
                     needsEac
                       ? 'bg-red-600 text-white hover:bg-red-700 shadow-lg'
-                      : 'bg-emerald-600 text-white hover:bg-emerald-700'
+                      : 'bg-[#065F46] text-white hover:bg-[#064E3B]'
                   }`}
                 >
                   <Eye className="w-4 h-4" />
@@ -525,7 +525,7 @@ const HIVPatientManagement: React.FC<HIVPatientManagementProps> = ({ tenantSlug 
                   }
                 }}
                 disabled={mmdDispenseLoading}
-                className="flex-1 px-4 py-2 bg-amber-600 text-white rounded-lg text-sm font-semibold hover:bg-amber-700 disabled:opacity-50"
+                className="flex-1 px-4 py-2 bg-amber-600 text-white rounded-lg text-sm font-semibold hover:bg-[#78350F] disabled:opacity-50"
               >
                 {mmdDispenseLoading ? 'Saving...' : 'Record Dispensing'}
               </button>

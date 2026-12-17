@@ -29,7 +29,7 @@ export default function NicuDashboard() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-64 text-[#7A9CBC]">
+      <div className="flex items-center justify-center h-64 text-[#3F3F46]">
         Loading…
       </div>
     );
@@ -42,7 +42,7 @@ export default function NicuDashboard() {
   const avgKmcHrs     = dash?.kmcToday?.avg_kmc_hrs ?? '—';
 
   return (
-    <div className="min-h-screen bg-[#080E1A] text-[#E2EDF8] p-6">
+    <div className="min-h-screen p-6">
       {/* Header */}
       <div className="mb-6 flex items-center gap-3">
         <div className="p-2 rounded-xl" style={{ background: '#0AA98A22' }}>
@@ -55,7 +55,7 @@ export default function NicuDashboard() {
           >
             Neonatal Intensive Care
           </h1>
-          <p className="text-[#7A9CBC] text-sm">NICU census · phototherapy · KMC</p>
+          <p className="text-[#3F3F46] text-sm">NICU census · phototherapy · KMC</p>
         </div>
       </div>
 
@@ -66,7 +66,7 @@ export default function NicuDashboard() {
           style={{ background: '#F0954A18', border: '1px solid #F0954A44' }}
         >
           <AlertTriangle size={18} color="#F0954A" />
-          <span className="text-[#F0954A] font-semibold text-sm">
+          <span className="text-[#92400E] font-semibold text-sm">
             {needsPhoto} baby{needsPhoto > 1 ? 'ies' : ''} above phototherapy threshold in the last 24 h
           </span>
         </div>
@@ -82,7 +82,7 @@ export default function NicuDashboard() {
 
       {/* Census Grid */}
       {census.length === 0 ? (
-        <div className="text-center text-[#7A9CBC] py-16 text-sm">No active NICU admissions.</div>
+        <div className="text-center text-[#3F3F46] py-16 text-sm">No active NICU admissions.</div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
           {census.map((adm: any) => (
@@ -105,7 +105,7 @@ function StatCard({ label, value, accent }: { label: string; value: string; acce
       className="rounded-xl p-4"
       style={{ background: '#0D1829', border: '1px solid #1C2E45' }}
     >
-      <p className="text-[#7A9CBC] text-xs mb-1">{label}</p>
+      <p className="text-[#3F3F46] text-xs mb-1">{label}</p>
       <span className="text-2xl font-bold" style={{ color: accent, fontFamily: 'Plus Jakarta Sans' }}>
         {value}
       </span>
@@ -135,7 +135,7 @@ function NicuCard({ adm, expanded, onToggle }: { adm: any; expanded: boolean; on
           >
             {label}
           </span>
-          <span className="text-[10px] text-[#7A9CBC] font-mono">
+          <span className="text-[10px] text-[#3F3F46] font-mono">
             {adm.incubator_code ?? 'Open Cot'}
           </span>
         </div>
@@ -146,12 +146,12 @@ function NicuCard({ adm, expanded, onToggle }: { adm: any; expanded: boolean; on
       </div>
 
       {/* Name */}
-      <p className="font-semibold text-[#E2EDF8] text-[15px] mb-2">
+      <p className="font-semibold text-[#1E1B4B] text-[15px] mb-2">
         {adm.first_name} {adm.last_name}
       </p>
 
       {/* Birth stats */}
-      <div className="flex gap-3 text-xs text-[#7A9CBC] mb-3">
+      <div className="flex gap-3 text-xs text-[#3F3F46] mb-3">
         <span>GA {adm.gestational_age_weeks}w</span>
         <span>BW {adm.birth_weight_grams}g</span>
         {adm.current_weight && <span>CW {adm.current_weight}g</span>}
@@ -168,14 +168,14 @@ function NicuCard({ adm, expanded, onToggle }: { adm: any; expanded: boolean; on
           }}
         >
           TSB {adm.total_bilirubin} μmol/L
-          {adm.hours_of_life != null && <span className="text-[#7A9CBC]"> @ {Math.round(adm.hours_of_life)}h</span>}
+          {adm.hours_of_life != null && <span className="text-[#3F3F46]"> @ {Math.round(adm.hours_of_life)}h</span>}
         </div>
       )}
 
       {/* KMC progress */}
       {adm.kmc_hours_today != null && (
         <div>
-          <div className="flex justify-between text-[10px] text-[#7A9CBC] mb-1">
+          <div className="flex justify-between text-[10px] text-[#3F3F46] mb-1">
             <span>KMC today</span>
             <span>{kmcHrs}h / {KMC_TARGET_HOURS}h WHO target</span>
           </div>

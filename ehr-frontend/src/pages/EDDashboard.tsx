@@ -235,7 +235,7 @@ const EDDashboard: React.FC = () => {
                     <AlertCircle className="w-8 h-8" />
                     Emergency Department
                   </h1>
-                  <p className="text-red-100 mt-1">Real-time ED tracking, triage, and patient flow management</p>
+                  <p className="text-[#9D174D] mt-1">Real-time ED tracking, triage, and patient flow management</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
@@ -373,7 +373,7 @@ const EDDashboard: React.FC = () => {
                     <Ambulance className="w-6 h-6" />
                     Register ED Patient
                   </h3>
-                  <p className="text-red-100 mt-1">Emergency Department Arrival</p>
+                  <p className="text-[#9D174D] mt-1">Emergency Department Arrival</p>
                 </div>
                 <button ref={noNativeButtonBackground}
                   onClick={() => setShowRegisterModal(false)}

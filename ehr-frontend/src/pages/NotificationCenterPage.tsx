@@ -104,7 +104,7 @@ const NotificationCenterPage: React.FC = () => {
         disabled={savingKey === trigger.triggerKey}
         className={`px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1 border transition-colors disabled:opacity-50 ${
           enabled
-            ? 'bg-teal-500/20 text-teal-300 border-teal-500/40'
+            ? 'bg-[#D1FAE5] text-[#065F46] border-teal-500/40'
             : 'bg-white/5 text-white/40 border-white/10 line-through'
         }`}
         title={`${enabled ? 'Disable' : 'Enable'} ${channel.toUpperCase()} for this trigger`}
@@ -134,7 +134,7 @@ const NotificationCenterPage: React.FC = () => {
         {/* Automated triggers */}
         <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6 mb-8">
           <div className="flex items-center gap-2 mb-1">
-            <Bell className="w-5 h-5 text-teal-400" />
+            <Bell className="w-5 h-5 text-[#065F46]" />
             <h2 className="text-lg font-bold text-white">Automated Notification Triggers</h2>
           </div>
           <p className="text-white/50 text-sm mb-6">
@@ -164,7 +164,7 @@ const NotificationCenterPage: React.FC = () => {
         {/* Manual reminder */}
         <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6 mb-8">
           <div className="flex items-center gap-2 mb-1">
-            <MessageSquare className="w-5 h-5 text-teal-400" />
+            <MessageSquare className="w-5 h-5 text-[#065F46]" />
             <h2 className="text-lg font-bold text-white">Send Manual Reminder</h2>
           </div>
           <p className="text-white/50 text-sm mb-6">Send a one-off SMS or email reminder to a specific recipient.</p>
@@ -234,7 +234,7 @@ const NotificationCenterPage: React.FC = () => {
         {/* Audit log */}
         <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
           <div className="flex items-center gap-2 mb-4">
-            <History className="w-5 h-5 text-teal-400" />
+            <History className="w-5 h-5 text-[#065F46]" />
             <h2 className="text-lg font-bold text-white">Recent Notifications</h2>
           </div>
           <div className="overflow-x-auto">
@@ -266,7 +266,7 @@ const NotificationCenterPage: React.FC = () => {
                         {entry.status === 'sent' ? (
                           <span className="inline-flex items-center gap-1 text-green-400"><CheckCircle className="w-3.5 h-3.5" /> Sent</span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-red-400" title={entry.error || ''}><XCircle className="w-3.5 h-3.5" /> {entry.status}</span>
+                          <span className="inline-flex items-center gap-1 text-[#9D174D]" title={entry.error || ''}><XCircle className="w-3.5 h-3.5" /> {entry.status}</span>
                         )}
                       </td>
                     </tr>

@@ -148,7 +148,7 @@ const NcidDeduplicationPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => void resolve(flag.id, 'confirmed_different')}
-                    className="flex items-center gap-1 bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-lg hover:bg-emerald-700"
+                    className="flex items-center gap-1 bg-[#065F46] text-white text-xs px-3 py-1.5 rounded-lg hover:bg-[#064E3B]"
                   >
                     <CheckCircle className="w-3 h-3" /> Different
                   </button>

@@ -256,7 +256,7 @@ const ReferralManagementContent: React.FC<ReferralManagementContentProps> = ({
         <h3 className="text-lg font-semibold text-slate-900">Referrals</h3>
         <button
           onClick={() => setShowCreateModal(true)}
-          className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 flex items-center gap-2"
+          className="px-4 py-2 bg-[#065F46] text-white rounded-lg hover:bg-[#064E3B] flex items-center gap-2"
         >
           <Plus className="w-4 h-4" />
           New Referral
@@ -426,7 +426,7 @@ const ReferralManagementContent: React.FC<ReferralManagementContentProps> = ({
               <div className="flex gap-3 pt-4">
                 <button
                   onClick={handleCreateReferral}
-                  className="flex-1 px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 font-semibold"
+                  className="flex-1 px-4 py-2 bg-[#065F46] text-white rounded-lg hover:bg-[#064E3B] font-semibold"
                 >
                   Create Referral
                 </button>

@@ -2250,7 +2250,7 @@ const LabDashboard: React.FC = () => {
                                     onClick={() => handleStartProcessing(order.id)}
                                     disabled={loading || isAwaitingPayment}
                                     title={isAwaitingPayment ? 'Awaiting payment clearance' : undefined}
-                                    className="px-4 py-2 text-sm font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                                    className="px-4 py-2 text-sm font-semibold rounded-lg bg-[#065F46] text-white hover:bg-[#064E3B] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
                                   >
                                     <Play className="w-4 h-4" />
                                     Start Processing
@@ -2679,7 +2679,7 @@ const LabDashboard: React.FC = () => {
                         </button>
                         <button
                           onClick={() => handleMarkReadyForSignoff(workspaceOrder)}
-                          className="px-3 py-2 text-xs font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition-colors flex items-center gap-2"
+                          className="px-3 py-2 text-xs font-semibold rounded-lg bg-[#065F46] text-white hover:bg-[#064E3B] transition-colors flex items-center gap-2"
                           disabled={updatingOrderId === workspaceOrder.id}
                         >
                           <CheckCircle className="w-4 h-4" />

@@ -45,10 +45,10 @@ function ratePct(r: number | null) {
 }
 
 function equityColor(ratio: number | null) {
-  if (ratio === null) return 'text-gray-400';
-  if (ratio >= 0.9) return 'text-teal-400';
+  if (ratio === null) return 'text-[#6B7280]';
+  if (ratio >= 0.9) return 'text-[#065F46]';
   if (ratio >= 0.75) return 'text-yellow-400';
-  return 'text-red-400';
+  return 'text-[#9D174D]';
 }
 
 export default function EquityDashboard() {
@@ -93,36 +93,36 @@ export default function EquityDashboard() {
     : 1;
 
   return (
-    <div className="min-h-screen bg-gray-900 text-gray-100 p-6">
+    <div className="min-h-screen p-6">
       <div className="max-w-7xl mx-auto">
         <div className="flex items-center gap-3 mb-6">
-          <Users size={24} className="text-teal-400" />
-          <h1 className="text-2xl font-bold text-white">Equity Analytics</h1>
+          <Users size={24} className="text-[#065F46]" />
+          <h1 className="text-2xl font-bold text-[#1E1B4B]">Equity Analytics</h1>
         </div>
 
         {/* Controls */}
-        <div className="bg-gray-800 rounded-lg p-4 mb-6 flex flex-wrap items-end gap-4">
+        <div className="ug-card rounded-lg p-4 mb-6 flex flex-wrap items-end gap-4">
           <div>
-            <label className="text-xs text-gray-400 block mb-1">Period (YYYYMM)</label>
+            <label className="text-xs text-[#6B7280] block mb-1">Period (YYYYMM)</label>
             <input
               value={period}
               onChange={e => setPeriod(e.target.value)}
-              className="bg-gray-700 border border-gray-600 rounded px-3 py-1 text-sm w-28"
+              className="bg-slate-200 border border-slate-300 rounded px-3 py-1 text-sm w-28"
               maxLength={6}
             />
           </div>
           <div>
-            <label className="text-xs text-gray-400 block mb-1">KPI</label>
+            <label className="text-xs text-[#6B7280] block mb-1">KPI</label>
             <select
               value={kpi}
               onChange={e => setKpi(e.target.value)}
-              className="bg-gray-700 border border-gray-600 rounded px-3 py-1 text-sm"
+              className="bg-slate-200 border border-slate-300 rounded px-3 py-1 text-sm"
             >
               {KPIS.map(k => <option key={k.value} value={k.value}>{k.label}</option>)}
             </select>
           </div>
           <div>
-            <label className="text-xs text-gray-400 block mb-1">Disaggregate By</label>
+            <label className="text-xs text-[#6B7280] block mb-1">Disaggregate By</label>
             <div className="flex gap-2">
               {DIMS.map(d => (
                 <button
@@ -130,8 +130,8 @@ export default function EquityDashboard() {
                   onClick={() => setDimension(d.value)}
                   className={`px-3 py-1 rounded text-sm transition-colors ${
                     dimension === d.value
-                      ? 'bg-teal-600 text-white'
-                      : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+                      ? 'bg-teal-600 text-[#1E1B4B]'
+                      : 'bg-slate-200 text-[#3F3F46] hover:bg-slate-300'
                   }`}
                 >
                   {d.label}
@@ -142,7 +142,7 @@ export default function EquityDashboard() {
           <button
             onClick={runDisaggregate}
             disabled={loading}
-            className="flex items-center gap-1 bg-teal-600 hover:bg-teal-500 text-white px-4 py-2 rounded text-sm disabled:opacity-50"
+            className="flex items-center gap-1 bg-[#065F46] hover:bg-[#064E3B] text-white px-4 py-2 rounded text-sm disabled:opacity-50"
           >
             <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
             Analyse
@@ -152,9 +152,9 @@ export default function EquityDashboard() {
         {/* Disaggregation result */}
         {result && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-            <div className="lg:col-span-2 bg-gray-800 rounded-lg p-4">
+            <div className="lg:col-span-2 ug-card rounded-lg p-4">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-semibold text-gray-300">
+                <h3 className="text-sm font-semibold text-[#3F3F46]">
                   {KPIS.find(k => k.value === result.kpi)?.label ?? result.kpi} by {result.dimension}
                 </h3>
                 <span className={`text-sm font-bold ${equityColor(result.equity_ratio)}`}>
@@ -162,13 +162,13 @@ export default function EquityDashboard() {
                 </span>
               </div>
               {result.data.length === 0 && (
-                <p className="text-gray-500 text-sm">No data for this period/KPI combination.</p>
+                <p className="text-[#6B7280] text-sm">No data for this period/KPI combination.</p>
               )}
               <div className="space-y-3">
                 {result.data.map(row => (
                   <div key={row.dval} className="flex items-center gap-3">
-                    <div className="w-24 text-xs text-gray-300 truncate">{row.dval ?? '—'}</div>
-                    <div className="flex-1 bg-gray-700 rounded-full h-3">
+                    <div className="w-24 text-xs text-[#3F3F46] truncate">{row.dval ?? '—'}</div>
+                    <div className="flex-1 bg-slate-200 rounded-full h-3">
                       <div
                         className={`h-3 rounded-full ${
                           row.rate != null && row.rate === Math.max(...result.data.map(d => d.rate ?? 0))
@@ -180,8 +180,8 @@ export default function EquityDashboard() {
                         style={{ width: `${((row.rate ?? 0) / maxRate) * 100}%` }}
                       />
                     </div>
-                    <div className="w-16 text-right text-xs text-gray-300">{ratePct(row.rate)}</div>
-                    <div className="w-24 text-right text-xs text-gray-500">{row.numerator}/{row.denominator}</div>
+                    <div className="w-16 text-right text-xs text-[#3F3F46]">{ratePct(row.rate)}</div>
+                    <div className="w-24 text-right text-xs text-[#6B7280]">{row.numerator}/{row.denominator}</div>
                   </div>
                 ))}
               </div>
@@ -192,35 +192,35 @@ export default function EquityDashboard() {
               )}
             </div>
 
-            <div className="bg-gray-800 rounded-lg p-4">
-              <h3 className="text-sm font-semibold text-gray-300 mb-3 flex items-center gap-2">
-                <BarChart2 size={16} className="text-teal-400" /> Equity Interpretation
+            <div className="ug-card rounded-lg p-4">
+              <h3 className="text-sm font-semibold text-[#3F3F46] mb-3 flex items-center gap-2">
+                <BarChart2 size={16} className="text-[#065F46]" /> Equity Interpretation
               </h3>
               <div className="space-y-3 text-sm">
                 <div className="flex items-start gap-2">
-                  <CheckCircle size={14} className="text-teal-400 mt-0.5" />
+                  <CheckCircle size={14} className="text-[#065F46] mt-0.5" />
                   <div>
-                    <div className="text-gray-200 font-medium">Equity Ratio ≥ 0.90</div>
-                    <div className="text-gray-400 text-xs">Equitable — worst group &ge; 90% of best</div>
+                    <div className="text-[#3F3F46] font-medium">Equity Ratio ≥ 0.90</div>
+                    <div className="text-[#6B7280] text-xs">Equitable — worst group &ge; 90% of best</div>
                   </div>
                 </div>
                 <div className="flex items-start gap-2">
                   <AlertTriangle size={14} className="text-yellow-400 mt-0.5" />
                   <div>
-                    <div className="text-gray-200 font-medium">0.75 – 0.89</div>
-                    <div className="text-gray-400 text-xs">Moderate inequity — investigate barriers</div>
+                    <div className="text-[#3F3F46] font-medium">0.75 – 0.89</div>
+                    <div className="text-[#6B7280] text-xs">Moderate inequity — investigate barriers</div>
                   </div>
                 </div>
                 <div className="flex items-start gap-2">
-                  <AlertTriangle size={14} className="text-red-400 mt-0.5" />
+                  <AlertTriangle size={14} className="text-[#9D174D] mt-0.5" />
                   <div>
-                    <div className="text-gray-200 font-medium">&lt; 0.75</div>
-                    <div className="text-gray-400 text-xs">High inequity — targeted intervention needed</div>
+                    <div className="text-[#3F3F46] font-medium">&lt; 0.75</div>
+                    <div className="text-[#6B7280] text-xs">High inequity — targeted intervention needed</div>
                   </div>
                 </div>
               </div>
-              <div className="mt-4 pt-4 border-t border-gray-700">
-                <div className="text-xs text-gray-400 mb-1">Current Score</div>
+              <div className="mt-4 pt-4 border-t border-slate-200">
+                <div className="text-xs text-[#6B7280] mb-1">Current Score</div>
                 <div className={`text-3xl font-bold ${equityColor(result.equity_ratio)}`}>
                   {result.equity_ratio != null ? (result.equity_ratio * 100).toFixed(1) + '%' : '—'}
                 </div>
@@ -231,14 +231,14 @@ export default function EquityDashboard() {
 
         {/* Summary across all cached KPIs */}
         {summary.length > 0 && (
-          <div className="bg-gray-800 rounded-lg p-4">
-            <h3 className="text-sm font-semibold text-gray-300 mb-3 flex items-center gap-2">
-              <Globe size={16} className="text-teal-400" /> Equity Summary — {period}
+          <div className="ug-card rounded-lg p-4">
+            <h3 className="text-sm font-semibold text-[#3F3F46] mb-3 flex items-center gap-2">
+              <Globe size={16} className="text-[#065F46]" /> Equity Summary — {period}
             </h3>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-gray-400 text-xs border-b border-gray-700">
+                  <tr className="text-[#6B7280] text-xs border-b border-slate-200">
                     <th className="text-left py-2 pr-4">KPI</th>
                     <th className="text-left py-2 pr-4">Dimension</th>
                     <th className="text-right py-2 pr-4">Equity Ratio</th>
@@ -247,17 +247,17 @@ export default function EquityDashboard() {
                 </thead>
                 <tbody>
                   {summary.map((row: any) => (
-                    <tr key={`${row.kpi}-${row.dimension}`} className="border-b border-gray-700/50">
-                      <td className="py-2 pr-4 text-gray-200">{KPIS.find(k => k.value === row.kpi)?.label ?? row.kpi}</td>
-                      <td className="py-2 pr-4 text-gray-400">{row.dimension}</td>
+                    <tr key={`${row.kpi}-${row.dimension}`} className="border-b border-slate-200/50">
+                      <td className="py-2 pr-4 text-[#3F3F46]">{KPIS.find(k => k.value === row.kpi)?.label ?? row.kpi}</td>
+                      <td className="py-2 pr-4 text-[#6B7280]">{row.dimension}</td>
                       <td className={`py-2 pr-4 text-right font-bold ${equityColor(row.equity_ratio)}`}>
                         {row.equity_ratio != null ? row.equity_ratio.toFixed(3) : '—'}
                       </td>
                       <td className="py-2">
-                        {row.equity_ratio == null ? <span className="text-gray-500 text-xs">No data</span>
-                          : row.equity_ratio >= 0.9 ? <span className="text-teal-400 text-xs">Equitable</span>
+                        {row.equity_ratio == null ? <span className="text-[#6B7280] text-xs">No data</span>
+                          : row.equity_ratio >= 0.9 ? <span className="text-[#065F46] text-xs">Equitable</span>
                             : row.equity_ratio >= 0.75 ? <span className="text-yellow-400 text-xs">Monitor</span>
-                              : <span className="text-red-400 text-xs font-semibold">Action needed</span>}
+                              : <span className="text-[#9D174D] text-xs font-semibold">Action needed</span>}
                       </td>
                     </tr>
                   ))}

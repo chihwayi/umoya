@@ -217,9 +217,9 @@ const MdsrDashboard: React.FC = () => {
 
       {/* Overdue alert banner */}
       {overdueActions.length > 0 && (
-        <div className="flex items-center gap-3 rounded-2xl border border-red-500/30 bg-red-500/10 p-4">
-          <AlertTriangle className="h-5 w-5 text-red-400 flex-shrink-0" />
-          <span className="text-sm text-red-300">
+        <div className="flex items-center gap-3 rounded-2xl border border-[#F9A8D4] bg-[#FCE7F3] p-4">
+          <AlertTriangle className="h-5 w-5 text-[#9D174D] flex-shrink-0" />
+          <span className="text-sm text-[#9D174D]">
             {overdueActions.length} MDSR action item{overdueActions.length > 1 ? 's' : ''} overdue — immediate attention required
           </span>
         </div>
@@ -240,12 +240,12 @@ const MdsrDashboard: React.FC = () => {
           {/* KPI cards */}
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             {[
-              { label: 'Total Deaths', value: summary.total_maternal_deaths, colour: '#E8614D' },
-              { label: 'MMR /100k LB', value: summary.mmr ?? '—', colour: '#F0954A' },
-              { label: 'Preventable', value: `${summary.preventable} (${pct(summary.preventable, summary.total_maternal_deaths)})`, colour: '#E8614D' },
-              { label: 'Reviews Done', value: `${summary.reviews_completed} / ${summary.total_maternal_deaths}`, colour: summary.reviews_completed >= summary.total_maternal_deaths ? '#0AA98A' : '#F0954A' },
+              { label: 'Total Deaths', value: summary.total_maternal_deaths, colour: '#9D174D' },
+              { label: 'MMR /100k LB', value: summary.mmr ?? '—', colour: '#92400E' },
+              { label: 'Preventable', value: `${summary.preventable} (${pct(summary.preventable, summary.total_maternal_deaths)})`, colour: '#9D174D' },
+              { label: 'Reviews Done', value: `${summary.reviews_completed} / ${summary.total_maternal_deaths}`, colour: summary.reviews_completed >= summary.total_maternal_deaths ? '#065F46' : '#92400E' },
             ].map((c) => (
-              <div key={c.label} className="rounded-2xl border border-slate-200 bg-[#1E1B4B] p-4">
+              <div key={c.label} className="ug-card rounded-2xl p-4">
                 <div className="text-xs text-[#6B7280] mb-1">{c.label}</div>
                 <div className="text-2xl font-bold" style={{ color: c.colour }}>{c.value}</div>
               </div>
@@ -255,7 +255,7 @@ const MdsrDashboard: React.FC = () => {
           {/* Cause + Month charts */}
           <div className="grid gap-6 lg:grid-cols-2">
             {/* By cause */}
-            <div className="rounded-2xl border border-slate-200 bg-[#1E1B4B] p-5">
+            <div className="ug-card rounded-2xl p-5">
               <h3 className="text-sm font-semibold text-[#1E1B4B] mb-4">Deaths by Cause</h3>
               <div className="space-y-2">
                 {Object.entries(summary.by_cause as Record<string, number>)
@@ -264,21 +264,21 @@ const MdsrDashboard: React.FC = () => {
                     <div key={cause} className="flex items-center gap-3">
                       <span className="w-36 text-xs text-[#6B7280] text-right">{CAUSE_LABELS[cause] ?? cause}</span>
                       <div className="border border-slate-300 flex-1 h-5 bg-white/80 rounded overflow-hidden">
-                        <div className="h-full bg-red-500/70 rounded" style={{ width: `${Math.min(((cnt as number) / summary.total_maternal_deaths) * 100, 100)}%` }} />
+                        <div className="h-full bg-[#9D174D]/70 rounded" style={{ width: `${Math.min(((cnt as number) / summary.total_maternal_deaths) * 100, 100)}%` }} />
                       </div>
-                      <span className="text-sm font-semibold text-red-400 w-4">{cnt as number}</span>
+                      <span className="text-sm font-semibold text-[#9D174D] w-4">{cnt as number}</span>
                     </div>
                   ))}
               </div>
             </div>
 
             {/* Three-delay */}
-            <div className="rounded-2xl border border-slate-200 bg-[#1E1B4B] p-5">
+            <div className="ug-card rounded-2xl p-5">
               <h3 className="text-sm font-semibold text-[#1E1B4B] mb-4">Three-Delay Analysis</h3>
               {(['delay1', 'delay2', 'delay3'] as const).map((d, i) => {
                 const count = summary.by_delay[d];
                 const pctVal = summary.total_maternal_deaths > 0 ? (count / summary.total_maternal_deaths) * 100 : 0;
-                const colour = pctVal >= 50 ? '#E8614D' : pctVal >= 30 ? '#F0954A' : '#0AA98A';
+                const colour = pctVal >= 50 ? '#9D174D' : pctVal >= 30 ? '#92400E' : '#065F46';
                 return (
                   <div key={d} className="mb-3">
                     <div className="flex justify-between text-xs mb-1">
@@ -308,12 +308,12 @@ const MdsrDashboard: React.FC = () => {
           {/* Action items summary */}
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             {[
-              { label: 'Open Actions', value: summary.action_items_open, colour: '#F0954A' },
-              { label: 'Overdue Actions', value: summary.action_items_overdue, colour: '#E8614D' },
-              { label: 'Reviews Pending', value: summary.reviews_pending, colour: '#F0954A' },
-              { label: 'Trend vs Prior Year', value: summary.trend_vs_prior_year != null ? `${summary.trend_vs_prior_year > 0 ? '+' : ''}${summary.trend_vs_prior_year}%` : '—', colour: (summary.trend_vs_prior_year ?? 0) > 0 ? '#E8614D' : '#0AA98A' },
+              { label: 'Open Actions', value: summary.action_items_open, colour: '#92400E' },
+              { label: 'Overdue Actions', value: summary.action_items_overdue, colour: '#9D174D' },
+              { label: 'Reviews Pending', value: summary.reviews_pending, colour: '#92400E' },
+              { label: 'Trend vs Prior Year', value: summary.trend_vs_prior_year != null ? `${summary.trend_vs_prior_year > 0 ? '+' : ''}${summary.trend_vs_prior_year}%` : '—', colour: (summary.trend_vs_prior_year ?? 0) > 0 ? '#9D174D' : '#065F46' },
             ].map((c) => (
-              <div key={c.label} className="rounded-2xl border border-slate-200 bg-[#1E1B4B] p-4">
+              <div key={c.label} className="ug-card rounded-2xl p-4">
                 <div className="text-xs text-[#6B7280] mb-1">{c.label}</div>
                 <div className="text-2xl font-bold" style={{ color: c.colour }}>{c.value}</div>
               </div>
@@ -353,24 +353,24 @@ const MdsrDashboard: React.FC = () => {
                     <td className="px-4 py-3 text-[#1E1B4B]">{d.death_cause_primary ? `${d.death_cause_primary} (${CAUSE_LABELS[d.death_cause_primary] ?? ''})` : '—'}</td>
                     <td className="px-4 py-3">
                       {d.preventability_level ? (
-                        <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${d.preventable ? 'bg-red-500/20 text-red-300' : 'bg-slate-700 text-[#3F3F46]'}`}>
+                        <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${d.preventable ? 'bg-[#FCE7F3] text-[#9D174D]' : 'bg-slate-700 text-[#3F3F46]'}`}>
                           {d.preventability_level.replace(/_/g, ' ')}
                         </span>
                       ) : <span className="text-slate-500">—</span>}
                     </td>
                     <td className="px-4 py-3">
                       {d.review_status ? (
-                        <button onClick={() => openReview(d)} className="text-teal-400 hover:underline text-xs">
+                        <button onClick={() => openReview(d)} className="text-[#065F46] hover:underline text-xs">
                           {d.review_status} →
                         </button>
                       ) : (
-                        <button onClick={() => openReview(d)} className="rounded-lg bg-amber-500/20 px-2 py-0.5 text-xs text-amber-300 hover:bg-amber-500/30">
+                        <button onClick={() => openReview(d)} className="rounded-lg bg-[#FEF3C7] px-2 py-0.5 text-xs text-[#92400E] hover:bg-[#FEF3C7]">
                           Start Review
                         </button>
                       )}
                     </td>
                     <td className="px-4 py-3">
-                      {d.notified_to_mohcc ? <CheckCircle className="h-4 w-4 text-teal-400" /> : <X className="h-4 w-4 text-slate-500" />}
+                      {d.notified_to_mohcc ? <CheckCircle className="h-4 w-4 text-[#065F46]" /> : <X className="h-4 w-4 text-slate-500" />}
                     </td>
                   </tr>
                 ))}
@@ -384,15 +384,15 @@ const MdsrDashboard: React.FC = () => {
       {tab === 'actions' && (
         <div className="space-y-4">
           {overdueActions.length > 0 && (
-            <div className="rounded-2xl border border-red-500/30 bg-red-500/5 p-4 space-y-2">
-              <h3 className="text-sm font-semibold text-red-300 flex items-center gap-2">
+            <div className="rounded-2xl border border-[#F9A8D4] bg-[#FCE7F3] p-4 space-y-2">
+              <h3 className="text-sm font-semibold text-[#9D174D] flex items-center gap-2">
                 <AlertTriangle className="h-4 w-4" /> Overdue — Immediate Attention
               </h3>
               {overdueActions.map((a) => (
                 <div key={a.id} className="flex items-center justify-between rounded-xl border border-red-500/20 bg-[#1E1B4B] px-4 py-2">
                   <span className="text-sm text-[#1E1B4B]">{a.action}</span>
-                  <span className="text-xs text-red-400 ml-4">Due: {a.due_date?.slice(0, 10)}</span>
-                  <button onClick={() => markActionComplete(a.id)} className="ml-4 rounded-lg bg-teal-500/20 px-3 py-1 text-xs text-teal-300 hover:bg-teal-500/30">
+                  <span className="text-xs text-[#9D174D] ml-4">Due: {a.due_date?.slice(0, 10)}</span>
+                  <button onClick={() => markActionComplete(a.id)} className="ml-4 rounded-lg bg-[#D1FAE5] px-3 py-1 text-xs text-[#065F46] hover:bg-[#D1FAE5]">
                     Mark Done
                   </button>
                 </div>
@@ -423,15 +423,15 @@ const MdsrDashboard: React.FC = () => {
               <div className="grid gap-4 sm:grid-cols-3">
                 <div className="rounded-xl border border-slate-200 bg-white/80 p-4">
                   <div className="text-xs text-[#6B7280]">Deaths this quarter</div>
-                  <div className="text-2xl font-bold text-red-400">{mohccReport.total_deaths_quarter}</div>
+                  <div className="text-2xl font-bold text-[#9D174D]">{mohccReport.total_deaths_quarter}</div>
                 </div>
                 <div className="rounded-xl border border-slate-200 bg-white/80 p-4">
                   <div className="text-xs text-[#6B7280]">Deaths this year</div>
-                  <div className="text-2xl font-bold text-red-400">{mohccReport.total_deaths_year}</div>
+                  <div className="text-2xl font-bold text-[#9D174D]">{mohccReport.total_deaths_year}</div>
                 </div>
                 <div className="rounded-xl border border-slate-200 bg-white/80 p-4">
                   <div className="text-xs text-[#6B7280]">MMR /100k</div>
-                  <div className="text-2xl font-bold text-amber-400">{mohccReport.mmr}</div>
+                  <div className="text-2xl font-bold text-[#92400E]">{mohccReport.mmr}</div>
                 </div>
               </div>
               <div className="space-y-2">
@@ -440,7 +440,7 @@ const MdsrDashboard: React.FC = () => {
                   {(['delay1', 'delay2', 'delay3'] as const).map((d, i) => (
                     <div key={d} className="rounded-xl border border-slate-200 bg-white/80 p-3">
                       <div className="text-xs text-[#6B7280] mb-1">Delay {i + 1}</div>
-                      <div className="text-xl font-bold text-amber-400">{mohccReport.three_delay_analysis?.[d] ?? 0}</div>
+                      <div className="text-xl font-bold text-[#92400E]">{mohccReport.three_delay_analysis?.[d] ?? 0}</div>
                     </div>
                   ))}
                 </div>
@@ -449,8 +449,8 @@ const MdsrDashboard: React.FC = () => {
                 <h3 className="text-sm font-semibold text-[#3F3F46]">Preventability</h3>
                 <div className="grid grid-cols-3 gap-2 text-center text-sm">
                   {[
-                    { label: 'Preventable', value: mohccReport.preventability?.preventable, colour: 'text-red-400' },
-                    { label: 'Not preventable', value: mohccReport.preventability?.not_preventable, colour: 'text-teal-400' },
+                    { label: 'Preventable', value: mohccReport.preventability?.preventable, colour: 'text-[#9D174D]' },
+                    { label: 'Not preventable', value: mohccReport.preventability?.not_preventable, colour: 'text-[#065F46]' },
                     { label: 'Unknown', value: mohccReport.preventability?.unknown, colour: 'text-[#6B7280]' },
                   ].map((p) => (
                     <div key={p.label} className="rounded-xl border border-slate-200 bg-white/80 p-3">
@@ -533,9 +533,9 @@ const MdsrDashboard: React.FC = () => {
               {reviewActions.map((a) => (
                 <div key={a.id} className="flex items-center justify-between rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-xs">
                   <span className="text-[#1E1B4B]">{a.action}</span>
-                  <span className={`ml-3 rounded-full px-2 py-0.5 font-medium ${a.status === 'completed' ? 'bg-teal-500/20 text-teal-300' : 'bg-amber-500/20 text-amber-300'}`}>{a.status}</span>
+                  <span className={`ml-3 rounded-full px-2 py-0.5 font-medium ${a.status === 'completed' ? 'bg-[#D1FAE5] text-[#065F46]' : 'bg-[#FEF3C7] text-[#92400E]'}`}>{a.status}</span>
                   {a.status !== 'completed' && (
-                    <button onClick={() => markActionComplete(a.id)} className="ml-2 text-teal-400 hover:underline">Done</button>
+                    <button onClick={() => markActionComplete(a.id)} className="ml-2 text-[#065F46] hover:underline">Done</button>
                   )}
                 </div>
               ))}
@@ -550,7 +550,7 @@ const MdsrDashboard: React.FC = () => {
                 </div>
               )}
               {existingReviewId && (
-                <button onClick={addAction} className="rounded-xl border border-slate-200 px-4 py-2 text-sm text-[#3F3F46] hover:border-teal-500 hover:text-teal-300">
+                <button onClick={addAction} className="rounded-xl border border-slate-200 px-4 py-2 text-sm text-[#3F3F46] hover:border-teal-500 hover:text-[#065F46]">
                   <Plus className="h-3.5 w-3.5 inline mr-1" /> Add Action Item
                 </button>
               )}

@@ -462,7 +462,7 @@ const AppointmentWaitlist: React.FC<AppointmentWaitlistProps> = ({ tenantSlug, o
                         <button
                           type="button"
                           onClick={() => openScheduleModal(entry)}
-                          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700"
+                          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#065F46] text-white text-sm font-semibold hover:bg-[#064E3B]"
                         >
                           <CheckCircle2 className="w-4 h-4" />
                           Schedule
@@ -692,7 +692,7 @@ const AppointmentWaitlist: React.FC<AppointmentWaitlistProps> = ({ tenantSlug, o
                   <button
                     type="submit"
                     disabled={scheduleSubmitting}
-                    className="px-5 py-2 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 flex items-center gap-2 disabled:opacity-50"
+                    className="px-5 py-2 rounded-xl bg-[#065F46] text-white font-semibold hover:bg-[#064E3B] flex items-center gap-2 disabled:opacity-50"
                   >
                     {scheduleSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
                     Schedule Appointment

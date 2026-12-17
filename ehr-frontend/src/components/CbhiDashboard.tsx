@@ -223,12 +223,12 @@ export default function CbhiDashboard({ tenantSlug, token }: { tenantSlug: strin
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 px-4 py-6 text-slate-100 md:px-6">
+    <div className="border border-slate-300 min-h-screen bg-white/80 px-4 py-6 text-[#1E1B4B] md:px-6">
       <div className="mx-auto max-w-7xl space-y-6">
         <div>
           <p className="text-xs uppercase tracking-[0.25em] text-cyan-300">Sprint 154</p>
-          <h1 className="text-3xl font-semibold text-white">CBHI Deep Module</h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <h1 className="text-3xl font-semibold text-[#1E1B4B]">CBHI Deep Module</h1>
+          <p className="mt-1 text-sm text-[#6B7280]">
             Household registry, contributions, exemptions, and claims adjudication AI.
           </p>
         </div>
@@ -247,7 +247,7 @@ export default function CbhiDashboard({ tenantSlug, token }: { tenantSlug: strin
               className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium ${
                 tab === item.key
                   ? 'border-cyan-500 bg-cyan-500/15 text-cyan-100'
-                  : 'border-slate-700 bg-slate-900/80 text-slate-300 hover:border-slate-600'
+                  : 'border-slate-200 bg-white/70 text-[#3F3F46] hover:border-[#4338CA]'
               }`}
             >
               <item.icon className="h-4 w-4" />
@@ -258,26 +258,26 @@ export default function CbhiDashboard({ tenantSlug, token }: { tenantSlug: strin
 
         {tab === 'households' && (
           <div className="grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-              <h2 className="text-lg font-semibold text-white">Register Household</h2>
+            <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+              <h2 className="text-lg font-semibold text-[#1E1B4B]">Register Household</h2>
               <div className="mt-4 grid gap-3 md:grid-cols-2">
-                <input value={householdForm.householdId} onChange={(e) => setHouseholdForm((p) => ({ ...p, householdId: e.target.value }))} placeholder="Household ID" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={householdForm.schemeId} onChange={(e) => setHouseholdForm((p) => ({ ...p, schemeId: e.target.value }))} placeholder="Scheme ID" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={householdForm.schemeName} onChange={(e) => setHouseholdForm((p) => ({ ...p, schemeName: e.target.value }))} placeholder="Scheme name" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={householdForm.householdName} onChange={(e) => setHouseholdForm((p) => ({ ...p, householdName: e.target.value }))} placeholder="Household name" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={householdForm.headOfHouseholdPatientId} onChange={(e) => setHouseholdForm((p) => ({ ...p, headOfHouseholdPatientId: e.target.value }))} placeholder="Head patient ID" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={householdForm.phone} onChange={(e) => setHouseholdForm((p) => ({ ...p, phone: e.target.value }))} placeholder="Phone" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={householdForm.village} onChange={(e) => setHouseholdForm((p) => ({ ...p, village: e.target.value }))} placeholder="Village" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={householdForm.ward} onChange={(e) => setHouseholdForm((p) => ({ ...p, ward: e.target.value }))} placeholder="Ward" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={householdForm.district} onChange={(e) => setHouseholdForm((p) => ({ ...p, district: e.target.value }))} placeholder="District" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input type="date" value={householdForm.membershipStartDate} onChange={(e) => setHouseholdForm((p) => ({ ...p, membershipStartDate: e.target.value }))} className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input type="date" value={householdForm.membershipExpiryDate} onChange={(e) => setHouseholdForm((p) => ({ ...p, membershipExpiryDate: e.target.value }))} className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={householdForm.annualPremiumAmount} onChange={(e) => setHouseholdForm((p) => ({ ...p, annualPremiumAmount: e.target.value }))} placeholder="Annual premium" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={householdForm.waiverPercentage} onChange={(e) => setHouseholdForm((p) => ({ ...p, waiverPercentage: e.target.value }))} placeholder="Waiver %" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={householdForm.waiverType} onChange={(e) => setHouseholdForm((p) => ({ ...p, waiverType: e.target.value }))} placeholder="Waiver type" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={householdForm.waiverSponsor} onChange={(e) => setHouseholdForm((p) => ({ ...p, waiverSponsor: e.target.value }))} placeholder="Waiver sponsor" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
+                <input value={householdForm.householdId} onChange={(e) => setHouseholdForm((p) => ({ ...p, householdId: e.target.value }))} placeholder="Household ID" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={householdForm.schemeId} onChange={(e) => setHouseholdForm((p) => ({ ...p, schemeId: e.target.value }))} placeholder="Scheme ID" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={householdForm.schemeName} onChange={(e) => setHouseholdForm((p) => ({ ...p, schemeName: e.target.value }))} placeholder="Scheme name" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={householdForm.householdName} onChange={(e) => setHouseholdForm((p) => ({ ...p, householdName: e.target.value }))} placeholder="Household name" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={householdForm.headOfHouseholdPatientId} onChange={(e) => setHouseholdForm((p) => ({ ...p, headOfHouseholdPatientId: e.target.value }))} placeholder="Head patient ID" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={householdForm.phone} onChange={(e) => setHouseholdForm((p) => ({ ...p, phone: e.target.value }))} placeholder="Phone" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={householdForm.village} onChange={(e) => setHouseholdForm((p) => ({ ...p, village: e.target.value }))} placeholder="Village" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={householdForm.ward} onChange={(e) => setHouseholdForm((p) => ({ ...p, ward: e.target.value }))} placeholder="Ward" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={householdForm.district} onChange={(e) => setHouseholdForm((p) => ({ ...p, district: e.target.value }))} placeholder="District" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input type="date" value={householdForm.membershipStartDate} onChange={(e) => setHouseholdForm((p) => ({ ...p, membershipStartDate: e.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input type="date" value={householdForm.membershipExpiryDate} onChange={(e) => setHouseholdForm((p) => ({ ...p, membershipExpiryDate: e.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={householdForm.annualPremiumAmount} onChange={(e) => setHouseholdForm((p) => ({ ...p, annualPremiumAmount: e.target.value }))} placeholder="Annual premium" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={householdForm.waiverPercentage} onChange={(e) => setHouseholdForm((p) => ({ ...p, waiverPercentage: e.target.value }))} placeholder="Waiver %" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={householdForm.waiverType} onChange={(e) => setHouseholdForm((p) => ({ ...p, waiverType: e.target.value }))} placeholder="Waiver type" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={householdForm.waiverSponsor} onChange={(e) => setHouseholdForm((p) => ({ ...p, waiverSponsor: e.target.value }))} placeholder="Waiver sponsor" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
               </div>
-              <label className="mt-3 flex items-center gap-2 text-sm text-slate-200">
+              <label className="mt-3 flex items-center gap-2 text-sm text-[#1E1B4B]">
                 <input type="checkbox" checked={householdForm.indigentStatus} onChange={(e) => setHouseholdForm((p) => ({ ...p, indigentStatus: e.target.checked }))} />
                 Indigent or waiver-supported household
               </label>
@@ -285,10 +285,10 @@ export default function CbhiDashboard({ tenantSlug, token }: { tenantSlug: strin
                 Save Household
               </button>
 
-              <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
-                <h3 className="text-sm font-semibold text-white">Verify Membership</h3>
+              <div className="mt-6 rounded-2xl border border-slate-200 bg-white/80/70 p-4">
+                <h3 className="text-sm font-semibold text-[#1E1B4B]">Verify Membership</h3>
                 <div className="mt-3 flex gap-2">
-                  <input value={verifyPatientId} onChange={(e) => setVerifyPatientId(e.target.value)} placeholder="Patient ID" className="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
+                  <input value={verifyPatientId} onChange={(e) => setVerifyPatientId(e.target.value)} placeholder="Patient ID" className="flex-1 rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
                   <button type="button" onClick={verifyMember} className="rounded-xl border border-cyan-500/40 px-4 py-2 text-sm text-cyan-100">
                     Verify
                   </button>
@@ -302,21 +302,21 @@ export default function CbhiDashboard({ tenantSlug, token }: { tenantSlug: strin
             </div>
 
             <div className="space-y-4">
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+              <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
                 <div className="flex gap-2">
-                  <input value={schemeIdFilter} onChange={(e) => setSchemeIdFilter(e.target.value)} placeholder="Filter by scheme ID" className="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                  <button type="button" onClick={() => void loadData()} className="rounded-xl border border-slate-700 px-4 py-2 text-sm text-slate-200">Refresh</button>
+                  <input value={schemeIdFilter} onChange={(e) => setSchemeIdFilter(e.target.value)} placeholder="Filter by scheme ID" className="flex-1 rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                  <button type="button" onClick={() => void loadData()} className="rounded-xl border border-slate-200 px-4 py-2 text-sm text-[#1E1B4B]">Refresh</button>
                 </div>
               </div>
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-                <h2 className="text-lg font-semibold text-white">Household Registry</h2>
+              <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+                <h2 className="text-lg font-semibold text-[#1E1B4B]">Household Registry</h2>
                 <div className="mt-4 space-y-3">
                   {households.map((household) => (
                     <button key={household.id} type="button" onClick={async () => {
                       setSelectedHouseholdId(household.id);
                       const detail = await cbhiApi.getHousehold(household.id, token, tenantSlug);
                       setSelectedHousehold(detail);
-                    }} className="block w-full rounded-xl border border-slate-800 bg-slate-950/70 p-4 text-left hover:border-slate-700">
+                    }} className="block w-full rounded-xl border border-slate-200 bg-white/80/70 p-4 text-left hover:border-slate-200">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs ${household.membershipStatus === 'active' ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-100' : household.membershipStatus === 'exempted' ? 'border-cyan-500/40 bg-cyan-500/10 text-cyan-100' : 'border-amber-500/40 bg-amber-500/10 text-amber-100'}`}>
                           {household.membershipStatus}
@@ -327,34 +327,34 @@ export default function CbhiDashboard({ tenantSlug, token }: { tenantSlug: strin
                           </span>
                         )}
                       </div>
-                      <p className="mt-2 text-sm font-medium text-white">{household.householdName}</p>
-                      <p className="mt-1 text-xs text-slate-400">{household.householdId} · {household.schemeId} · {household.memberCount} members</p>
+                      <p className="mt-2 text-sm font-medium text-[#1E1B4B]">{household.householdName}</p>
+                      <p className="mt-1 text-xs text-[#6B7280]">{household.householdId} · {household.schemeId} · {household.memberCount} members</p>
                     </button>
                   ))}
                 </div>
               </div>
 
               {selectedHousehold && (
-                <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-                  <h2 className="text-lg font-semibold text-white">Selected Household</h2>
-                  <p className="mt-2 text-sm text-slate-300">Premium paid total: {selectedHouseholdBalance.toFixed(2)} {selectedHousehold.premiumCurrency || 'USD'}</p>
+                <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+                  <h2 className="text-lg font-semibold text-[#1E1B4B]">Selected Household</h2>
+                  <p className="mt-2 text-sm text-[#3F3F46]">Premium paid total: {selectedHouseholdBalance.toFixed(2)} {selectedHousehold.premiumCurrency || 'USD'}</p>
                   <div className="mt-4 grid gap-3 md:grid-cols-2">
-                    <input value={memberForm.patientId} onChange={(e) => setMemberForm((p) => ({ ...p, patientId: e.target.value }))} placeholder="Patient ID" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                    <input value={memberForm.memberNumber} onChange={(e) => setMemberForm((p) => ({ ...p, memberNumber: e.target.value }))} placeholder="Member number" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                    <select value={memberForm.relationshipToHead} onChange={(e) => setMemberForm((p) => ({ ...p, relationshipToHead: e.target.value }))} className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm">
+                    <input value={memberForm.patientId} onChange={(e) => setMemberForm((p) => ({ ...p, patientId: e.target.value }))} placeholder="Patient ID" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                    <input value={memberForm.memberNumber} onChange={(e) => setMemberForm((p) => ({ ...p, memberNumber: e.target.value }))} placeholder="Member number" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                    <select value={memberForm.relationshipToHead} onChange={(e) => setMemberForm((p) => ({ ...p, relationshipToHead: e.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm">
                       <option value="head">Head</option>
                       <option value="spouse">Spouse</option>
                       <option value="child">Child</option>
                       <option value="dependent">Dependent</option>
                     </select>
-                    <input type="date" value={memberForm.joinedDate} onChange={(e) => setMemberForm((p) => ({ ...p, joinedDate: e.target.value }))} className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
+                    <input type="date" value={memberForm.joinedDate} onChange={(e) => setMemberForm((p) => ({ ...p, joinedDate: e.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
                   </div>
                   <button type="button" onClick={addMember} className="mt-4 rounded-xl border border-cyan-500/40 px-4 py-2 text-sm text-cyan-100">
                     Add Member
                   </button>
                   <div className="mt-4 space-y-2">
                     {(selectedHousehold.members || []).map((member: any) => (
-                      <div key={member.id} className="rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2 text-sm text-slate-200">
+                      <div key={member.id} className="rounded-xl border border-slate-200 bg-white/80/70 px-3 py-2 text-sm text-[#1E1B4B]">
                         {member.patientId} · {member.relationshipToHead} · {member.memberStatus}
                       </div>
                     ))}
@@ -367,40 +367,40 @@ export default function CbhiDashboard({ tenantSlug, token }: { tenantSlug: strin
 
         {tab === 'contributions' && (
           <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-              <h2 className="text-lg font-semibold text-white">Record Contribution</h2>
+            <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+              <h2 className="text-lg font-semibold text-[#1E1B4B]">Record Contribution</h2>
               <div className="mt-4 grid gap-3 md:grid-cols-2">
-                <input value={contributionForm.householdId} onChange={(e) => setContributionForm((p) => ({ ...p, householdId: e.target.value }))} placeholder="Household ID" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input type="date" value={contributionForm.paymentDate} onChange={(e) => setContributionForm((p) => ({ ...p, paymentDate: e.target.value }))} className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input type="date" value={contributionForm.periodCoveredFrom} onChange={(e) => setContributionForm((p) => ({ ...p, periodCoveredFrom: e.target.value }))} className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input type="date" value={contributionForm.periodCoveredTo} onChange={(e) => setContributionForm((p) => ({ ...p, periodCoveredTo: e.target.value }))} className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={contributionForm.amountPaid} onChange={(e) => setContributionForm((p) => ({ ...p, amountPaid: e.target.value }))} placeholder="Amount paid" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={contributionForm.memberContribution} onChange={(e) => setContributionForm((p) => ({ ...p, memberContribution: e.target.value }))} placeholder="Member contribution" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={contributionForm.subsidyAmount} onChange={(e) => setContributionForm((p) => ({ ...p, subsidyAmount: e.target.value }))} placeholder="Subsidy amount" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <select value={contributionForm.paymentMethod} onChange={(e) => setContributionForm((p) => ({ ...p, paymentMethod: e.target.value }))} className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm">
+                <input value={contributionForm.householdId} onChange={(e) => setContributionForm((p) => ({ ...p, householdId: e.target.value }))} placeholder="Household ID" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input type="date" value={contributionForm.paymentDate} onChange={(e) => setContributionForm((p) => ({ ...p, paymentDate: e.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input type="date" value={contributionForm.periodCoveredFrom} onChange={(e) => setContributionForm((p) => ({ ...p, periodCoveredFrom: e.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input type="date" value={contributionForm.periodCoveredTo} onChange={(e) => setContributionForm((p) => ({ ...p, periodCoveredTo: e.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={contributionForm.amountPaid} onChange={(e) => setContributionForm((p) => ({ ...p, amountPaid: e.target.value }))} placeholder="Amount paid" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={contributionForm.memberContribution} onChange={(e) => setContributionForm((p) => ({ ...p, memberContribution: e.target.value }))} placeholder="Member contribution" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={contributionForm.subsidyAmount} onChange={(e) => setContributionForm((p) => ({ ...p, subsidyAmount: e.target.value }))} placeholder="Subsidy amount" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <select value={contributionForm.paymentMethod} onChange={(e) => setContributionForm((p) => ({ ...p, paymentMethod: e.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm">
                   <option value="cash">Cash</option>
                   <option value="mobile_money">Mobile money</option>
                   <option value="bank_transfer">Bank transfer</option>
                   <option value="subsidy_credit">Subsidy credit</option>
                 </select>
-                <input value={contributionForm.mobileMoneyRef} onChange={(e) => setContributionForm((p) => ({ ...p, mobileMoneyRef: e.target.value }))} placeholder="Mobile money ref" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={contributionForm.receiptNumber} onChange={(e) => setContributionForm((p) => ({ ...p, receiptNumber: e.target.value }))} placeholder="Receipt number" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
+                <input value={contributionForm.mobileMoneyRef} onChange={(e) => setContributionForm((p) => ({ ...p, mobileMoneyRef: e.target.value }))} placeholder="Mobile money ref" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={contributionForm.receiptNumber} onChange={(e) => setContributionForm((p) => ({ ...p, receiptNumber: e.target.value }))} placeholder="Receipt number" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
               </div>
-              <textarea value={contributionForm.notes} onChange={(e) => setContributionForm((p) => ({ ...p, notes: e.target.value }))} placeholder="Notes" className="mt-3 min-h-[90px] w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
+              <textarea value={contributionForm.notes} onChange={(e) => setContributionForm((p) => ({ ...p, notes: e.target.value }))} placeholder="Notes" className="mt-3 min-h-[90px] w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
               <button type="button" onClick={recordContribution} className="mt-4 rounded-xl bg-cyan-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-cyan-400">
                 Record Contribution
               </button>
             </div>
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-              <h2 className="text-lg font-semibold text-white">Contribution History</h2>
+            <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+              <h2 className="text-lg font-semibold text-[#1E1B4B]">Contribution History</h2>
               {!selectedHousehold ? (
-                <p className="mt-4 text-sm text-slate-400">Select a household in the registry tab to inspect full contribution history.</p>
+                <p className="mt-4 text-sm text-[#6B7280]">Select a household in the registry tab to inspect full contribution history.</p>
               ) : (
                 <div className="mt-4 space-y-3">
                   {(selectedHousehold.contributions || []).map((item: any) => (
-                    <div key={item.id} className="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
-                      <p className="text-sm text-white">{item.paymentDate} · {Number(item.amountPaid || 0).toFixed(2)} {item.currency}</p>
-                      <p className="mt-1 text-xs text-slate-400">{item.paymentMethod} · {item.paymentStatus} · {item.receiptNumber || 'no receipt'}</p>
+                    <div key={item.id} className="rounded-xl border border-slate-200 bg-white/80/70 p-4">
+                      <p className="text-sm text-[#1E1B4B]">{item.paymentDate} · {Number(item.amountPaid || 0).toFixed(2)} {item.currency}</p>
+                      <p className="mt-1 text-xs text-[#6B7280]">{item.paymentMethod} · {item.paymentStatus} · {item.receiptNumber || 'no receipt'}</p>
                     </div>
                   ))}
                 </div>
@@ -411,39 +411,39 @@ export default function CbhiDashboard({ tenantSlug, token }: { tenantSlug: strin
 
         {tab === 'claims' && (
           <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-              <h2 className="text-lg font-semibold text-white">Submit Claim</h2>
+            <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+              <h2 className="text-lg font-semibold text-[#1E1B4B]">Submit Claim</h2>
               <div className="mt-4 grid gap-3 md:grid-cols-2">
-                <input value={claimForm.householdId} onChange={(e) => setClaimForm((p) => ({ ...p, householdId: e.target.value }))} placeholder="Household ID" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={claimForm.patientId} onChange={(e) => setClaimForm((p) => ({ ...p, patientId: e.target.value }))} placeholder="Patient ID" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={claimForm.schemeId} onChange={(e) => setClaimForm((p) => ({ ...p, schemeId: e.target.value }))} placeholder="Scheme ID" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={claimForm.encounterId} onChange={(e) => setClaimForm((p) => ({ ...p, encounterId: e.target.value }))} placeholder="Encounter ID" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input type="date" value={claimForm.admissionDate} onChange={(e) => setClaimForm((p) => ({ ...p, admissionDate: e.target.value }))} className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input type="date" value={claimForm.dischargeDate} onChange={(e) => setClaimForm((p) => ({ ...p, dischargeDate: e.target.value }))} className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={claimForm.principalDiagnosisIcd} onChange={(e) => setClaimForm((p) => ({ ...p, principalDiagnosisIcd: e.target.value }))} placeholder="Principal ICD" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={claimForm.secondaryDiagnoses} onChange={(e) => setClaimForm((p) => ({ ...p, secondaryDiagnoses: e.target.value }))} placeholder="Secondary ICDs CSV" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={claimForm.totalBilled} onChange={(e) => setClaimForm((p) => ({ ...p, totalBilled: e.target.value }))} placeholder="Total billed" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={claimForm.claimedAmount} onChange={(e) => setClaimForm((p) => ({ ...p, claimedAmount: e.target.value }))} placeholder="Claimed amount" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={claimForm.coPaymentAmount} onChange={(e) => setClaimForm((p) => ({ ...p, coPaymentAmount: e.target.value }))} placeholder="Co-payment" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm md:col-span-2" />
+                <input value={claimForm.householdId} onChange={(e) => setClaimForm((p) => ({ ...p, householdId: e.target.value }))} placeholder="Household ID" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={claimForm.patientId} onChange={(e) => setClaimForm((p) => ({ ...p, patientId: e.target.value }))} placeholder="Patient ID" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={claimForm.schemeId} onChange={(e) => setClaimForm((p) => ({ ...p, schemeId: e.target.value }))} placeholder="Scheme ID" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={claimForm.encounterId} onChange={(e) => setClaimForm((p) => ({ ...p, encounterId: e.target.value }))} placeholder="Encounter ID" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input type="date" value={claimForm.admissionDate} onChange={(e) => setClaimForm((p) => ({ ...p, admissionDate: e.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input type="date" value={claimForm.dischargeDate} onChange={(e) => setClaimForm((p) => ({ ...p, dischargeDate: e.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={claimForm.principalDiagnosisIcd} onChange={(e) => setClaimForm((p) => ({ ...p, principalDiagnosisIcd: e.target.value }))} placeholder="Principal ICD" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={claimForm.secondaryDiagnoses} onChange={(e) => setClaimForm((p) => ({ ...p, secondaryDiagnoses: e.target.value }))} placeholder="Secondary ICDs CSV" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={claimForm.totalBilled} onChange={(e) => setClaimForm((p) => ({ ...p, totalBilled: e.target.value }))} placeholder="Total billed" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={claimForm.claimedAmount} onChange={(e) => setClaimForm((p) => ({ ...p, claimedAmount: e.target.value }))} placeholder="Claimed amount" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={claimForm.coPaymentAmount} onChange={(e) => setClaimForm((p) => ({ ...p, coPaymentAmount: e.target.value }))} placeholder="Co-payment" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm md:col-span-2" />
               </div>
-              <textarea value={claimForm.proceduresJson} onChange={(e) => setClaimForm((p) => ({ ...p, proceduresJson: e.target.value }))} className="mt-3 min-h-[120px] w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
+              <textarea value={claimForm.proceduresJson} onChange={(e) => setClaimForm((p) => ({ ...p, proceduresJson: e.target.value }))} className="mt-3 min-h-[120px] w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
               <button type="button" onClick={submitClaim} className="mt-4 rounded-xl bg-cyan-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-cyan-400">
                 Submit Claim
               </button>
             </div>
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+            <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
               <div className="flex gap-2">
-                <input value={claimStatusFilter} onChange={(e) => setClaimStatusFilter(e.target.value)} placeholder="Filter by status" className="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <button type="button" onClick={() => void loadData()} className="rounded-xl border border-slate-700 px-4 py-2 text-sm text-slate-200">Refresh</button>
+                <input value={claimStatusFilter} onChange={(e) => setClaimStatusFilter(e.target.value)} placeholder="Filter by status" className="flex-1 rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <button type="button" onClick={() => void loadData()} className="rounded-xl border border-slate-200 px-4 py-2 text-sm text-[#1E1B4B]">Refresh</button>
               </div>
               <div className="mt-4 space-y-3">
                 {claims.map((claim) => (
-                  <div key={claim.id} className="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+                  <div key={claim.id} className="rounded-xl border border-slate-200 bg-white/80/70 p-4">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
-                        <p className="text-sm font-medium text-white">{claim.claimNumber}</p>
-                        <p className="mt-1 text-xs text-slate-400">{claim.schemeId} · {claim.principalDiagnosisIcd} · {claim.claimStatus}</p>
-                        <p className="mt-2 text-sm text-slate-200">
+                        <p className="text-sm font-medium text-[#1E1B4B]">{claim.claimNumber}</p>
+                        <p className="mt-1 text-xs text-[#6B7280]">{claim.schemeId} · {claim.principalDiagnosisIcd} · {claim.claimStatus}</p>
+                        <p className="mt-2 text-sm text-[#1E1B4B]">
                           Fraud score: {claim.cdssFraudScore !== null && claim.cdssFraudScore !== undefined ? Number(claim.cdssFraudScore).toFixed(2) : 'n/a'}
                           {claim.cdssConfidence !== null && claim.cdssConfidence !== undefined ? ` · ${(Number(claim.cdssConfidence) * 100).toFixed(0)}% confidence` : ''}
                         </p>
@@ -474,25 +474,25 @@ export default function CbhiDashboard({ tenantSlug, token }: { tenantSlug: strin
 
         {tab === 'summary' && (
           <div className="grid gap-4 md:grid-cols-5">
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-              <div className="flex items-center gap-2 text-slate-300"><Users className="h-4 w-4 text-cyan-300" /> Households</div>
-              <p className="mt-3 text-3xl font-semibold text-white">{summary?.households ?? 0}</p>
+            <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+              <div className="flex items-center gap-2 text-[#3F3F46]"><Users className="h-4 w-4 text-cyan-300" /> Households</div>
+              <p className="mt-3 text-3xl font-semibold text-[#1E1B4B]">{summary?.households ?? 0}</p>
             </div>
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-              <div className="flex items-center gap-2 text-slate-300"><ShieldCheck className="h-4 w-4 text-emerald-300" /> Active</div>
-              <p className="mt-3 text-3xl font-semibold text-white">{summary?.activeHouseholds ?? 0}</p>
+            <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+              <div className="flex items-center gap-2 text-[#3F3F46]"><ShieldCheck className="h-4 w-4 text-emerald-300" /> Active</div>
+              <p className="mt-3 text-3xl font-semibold text-[#1E1B4B]">{summary?.activeHouseholds ?? 0}</p>
             </div>
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-              <div className="flex items-center gap-2 text-slate-300"><AlertTriangle className="h-4 w-4 text-violet-300" /> Indigent</div>
-              <p className="mt-3 text-3xl font-semibold text-white">{summary?.indigent ?? 0}</p>
+            <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+              <div className="flex items-center gap-2 text-[#3F3F46]"><AlertTriangle className="h-4 w-4 text-violet-300" /> Indigent</div>
+              <p className="mt-3 text-3xl font-semibold text-[#1E1B4B]">{summary?.indigent ?? 0}</p>
             </div>
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-              <div className="flex items-center gap-2 text-slate-300"><CreditCard className="h-4 w-4 text-amber-300" /> Pending claims</div>
-              <p className="mt-3 text-3xl font-semibold text-white">{summary?.pendingClaims ?? 0}</p>
+            <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+              <div className="flex items-center gap-2 text-[#3F3F46]"><CreditCard className="h-4 w-4 text-amber-300" /> Pending claims</div>
+              <p className="mt-3 text-3xl font-semibold text-[#1E1B4B]">{summary?.pendingClaims ?? 0}</p>
             </div>
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-              <div className="flex items-center gap-2 text-slate-300"><BadgeDollarSign className="h-4 w-4 text-red-300" /> Flagged</div>
-              <p className="mt-3 text-3xl font-semibold text-white">{summary?.flaggedClaims ?? 0}</p>
+            <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+              <div className="flex items-center gap-2 text-[#3F3F46]"><BadgeDollarSign className="h-4 w-4 text-red-300" /> Flagged</div>
+              <p className="mt-3 text-3xl font-semibold text-[#1E1B4B]">{summary?.flaggedClaims ?? 0}</p>
             </div>
           </div>
         )}

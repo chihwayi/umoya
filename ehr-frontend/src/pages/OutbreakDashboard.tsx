@@ -46,7 +46,7 @@ const StatusBadge: React.FC<{ status: string }> = ({ status }) => {
   const map: Record<string, string> = {
     suspected: 'bg-yellow-900/40 text-yellow-300 border border-yellow-700/50',
     probable: 'bg-orange-900/40 text-orange-300 border border-orange-700/50',
-    confirmed: 'bg-red-900/40 text-red-300 border border-red-700/50',
+    confirmed: 'bg-red-900/40 text-[#9D174D] border border-red-700/50',
     discarded: 'bg-[#1E1B4B] text-[#6B7280] border border-slate-200',
   };
   return (
@@ -365,8 +365,8 @@ const OutbreakDashboard: React.FC = () => {
             <ArrowLeft className="w-4 h-4 text-[#6B7280]" />
           </button>
           <div className="flex items-center gap-2">
-            <div className="p-1.5 bg-red-500/10 rounded-lg">
-              <Activity className="w-5 h-5 text-red-400" />
+            <div className="p-1.5 bg-[#FCE7F3] rounded-lg">
+              <Activity className="w-5 h-5 text-[#9D174D]" />
             </div>
             <div>
               <h1 className="text-lg font-bold text-[#1E1B4B]">Outbreak Surveillance</h1>
@@ -376,7 +376,7 @@ const OutbreakDashboard: React.FC = () => {
         </div>
         <button
           onClick={() => { fetchDashboard(); fetchDiseases(); }}
-          className="flex items-center gap-2 px-3 py-1.5 bg-[#1E1B4B] hover:bg-slate-700 rounded-lg text-sm text-slate-300 transition-colors"
+          className="flex items-center gap-2 px-3 py-1.5 bg-[#1E1B4B] hover:bg-[#312E81] rounded-lg text-sm text-slate-300 transition-colors"
         >
           <RefreshCw className="w-4 h-4" />
           Refresh
@@ -391,7 +391,7 @@ const OutbreakDashboard: React.FC = () => {
               key={t}
               onClick={() => setTab(t)}
               className={`px-4 py-1.5 rounded-lg text-sm font-medium capitalize transition-colors ${
-                tab === t ? 'bg-red-500/20 text-red-300 border border-red-700/40' : 'text-[#6B7280] hover:text-[#1E1B4B]'
+                tab === t ? 'bg-[#FCE7F3] text-[#9D174D] border border-[#F9A8D4]' : 'text-[#6B7280] hover:text-[#1E1B4B]'
               }`}
             >
               {t === 'diseases' ? 'Notifiable Diseases' : (t === 'protocols' ? 'Protocols (S151)' : t.charAt(0).toUpperCase() + t.slice(1))}
@@ -408,7 +408,7 @@ const OutbreakDashboard: React.FC = () => {
             {/* Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <Stat label="Total Cases" value={totalCases} icon={<Users className="w-5 h-5 text-blue-400" />} color="bg-blue-500/10" />
-              <Stat label="Confirmed" value={confirmedCases} icon={<AlertTriangle className="w-5 h-5 text-red-400" />} color="bg-red-500/10" />
+              <Stat label="Confirmed" value={confirmedCases} icon={<AlertTriangle className="w-5 h-5 text-[#9D174D]" />} color="bg-[#FCE7F3]" />
               <Stat label="Active Alerts" value={activeAlerts} icon={<Bell className="w-5 h-5 text-orange-400" />} color="bg-orange-500/10" />
               <Stat label="Diseases Tracked" value={diseases.length} icon={<Globe className="w-5 h-5 text-green-400" />} color="bg-green-500/10" />
             </div>
@@ -416,7 +416,7 @@ const OutbreakDashboard: React.FC = () => {
             {/* Epidemic Curve */}
             <div className="bg-white/70 border border-slate-200 rounded-xl p-5">
               <h2 className="text-sm font-semibold text-[#1E1B4B] mb-4 flex items-center gap-2">
-                <BarChart3 className="w-4 h-4 text-red-400" />
+                <BarChart3 className="w-4 h-4 text-[#9D174D]" />
                 Epidemic Curve — Last 30 Days
               </h2>
               {loading ? (
@@ -463,7 +463,7 @@ const OutbreakDashboard: React.FC = () => {
                       </div>
                       <button
                         onClick={() => handleAcknowledge(alert.id)}
-                        className="flex items-center gap-1.5 px-3 py-1.5 bg-[#1E1B4B] hover:bg-slate-700 rounded-lg text-xs text-slate-300 transition-colors"
+                        className="flex items-center gap-1.5 px-3 py-1.5 bg-[#1E1B4B] hover:bg-[#312E81] rounded-lg text-xs text-slate-300 transition-colors"
                       >
                         <CheckCircle className="w-3.5 h-3.5 text-green-400" />
                         Acknowledge
@@ -518,14 +518,14 @@ const OutbreakDashboard: React.FC = () => {
                 </select>
                 <button
                   onClick={fetchCases}
-                  className="px-3 py-1.5 bg-[#1E1B4B] hover:bg-slate-700 rounded-lg text-sm text-slate-300 flex items-center gap-1.5 transition-colors"
+                  className="px-3 py-1.5 bg-[#1E1B4B] hover:bg-[#312E81] rounded-lg text-sm text-slate-300 flex items-center gap-1.5 transition-colors"
                 >
                   <Search className="w-3.5 h-3.5" /> Filter
                 </button>
               </div>
               <button
                 onClick={() => setShowCaseForm(true)}
-                className="flex items-center gap-2 px-3 py-1.5 bg-red-500/20 hover:bg-red-500/30 border border-red-700/40 rounded-lg text-sm text-red-300 transition-colors"
+                className="flex items-center gap-2 px-3 py-1.5 bg-[#FCE7F3] hover:bg-[#F9A8D4] border border-[#F9A8D4] rounded-lg text-sm text-[#9D174D] transition-colors"
               >
                 <Plus className="w-4 h-4" /> Register Case
               </button>
@@ -598,10 +598,10 @@ const OutbreakDashboard: React.FC = () => {
                   />
                 </div>
                 <div className="flex gap-2">
-                  <button onClick={handleRegisterCase} className="px-4 py-2 bg-red-500/20 hover:bg-red-500/30 border border-red-700/40 rounded-lg text-sm text-red-300 transition-colors">
+                  <button onClick={handleRegisterCase} className="px-4 py-2 bg-[#FCE7F3] hover:bg-[#F9A8D4] border border-[#F9A8D4] rounded-lg text-sm text-[#9D174D] transition-colors">
                     Register
                   </button>
-                  <button onClick={() => setShowCaseForm(false)} className="px-4 py-2 bg-[#1E1B4B] hover:bg-slate-700 rounded-lg text-sm text-slate-300 transition-colors">
+                  <button onClick={() => setShowCaseForm(false)} className="px-4 py-2 bg-[#1E1B4B] hover:bg-[#312E81] rounded-lg text-sm text-slate-300 transition-colors">
                     Cancel
                   </button>
                 </div>
@@ -678,7 +678,7 @@ const OutbreakDashboard: React.FC = () => {
                   ))}
                 </select>
                 {selectedCaseId && (
-                  <button onClick={fetchContacts} className="px-3 py-1.5 bg-[#1E1B4B] hover:bg-slate-700 rounded-lg text-sm text-slate-300 transition-colors">
+                  <button onClick={fetchContacts} className="px-3 py-1.5 bg-[#1E1B4B] hover:bg-[#312E81] rounded-lg text-sm text-slate-300 transition-colors">
                     Load
                   </button>
                 )}
@@ -739,7 +739,7 @@ const OutbreakDashboard: React.FC = () => {
                   <button onClick={handleAddContact} className="px-4 py-2 bg-blue-500/20 hover:bg-blue-500/30 border border-blue-700/40 rounded-lg text-sm text-blue-300 transition-colors">
                     Add
                   </button>
-                  <button onClick={() => setShowContactForm(false)} className="px-4 py-2 bg-[#1E1B4B] hover:bg-slate-700 rounded-lg text-sm text-slate-300 transition-colors">
+                  <button onClick={() => setShowContactForm(false)} className="px-4 py-2 bg-[#1E1B4B] hover:bg-[#312E81] rounded-lg text-sm text-slate-300 transition-colors">
                     Cancel
                   </button>
                 </div>
@@ -859,7 +859,7 @@ const OutbreakDashboard: React.FC = () => {
                   <button onClick={handleSaveDisease} className="px-4 py-2 bg-green-500/20 hover:bg-green-500/30 border border-green-700/40 rounded-lg text-sm text-green-300 transition-colors">
                     Save
                   </button>
-                  <button onClick={() => setShowDiseaseForm(false)} className="px-4 py-2 bg-[#1E1B4B] hover:bg-slate-700 rounded-lg text-sm text-slate-300 transition-colors">
+                  <button onClick={() => setShowDiseaseForm(false)} className="px-4 py-2 bg-[#1E1B4B] hover:bg-[#312E81] rounded-lg text-sm text-slate-300 transition-colors">
                     Cancel
                   </button>
                 </div>

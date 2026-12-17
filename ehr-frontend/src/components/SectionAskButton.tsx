@@ -76,7 +76,7 @@ export const SectionAskButton: React.FC<Props> = ({
               type="button"
               onClick={handleAsk}
               disabled={loading || !question.trim()}
-              className="rounded bg-emerald-600 px-3 py-1 text-sm text-white hover:bg-emerald-700 disabled:opacity-50"
+              className="rounded bg-emerald-600 px-3 py-1 text-sm text-white hover:bg-[#064E3B] disabled:opacity-50"
             >
               {loading ? '...' : 'Ask'}
             </button>

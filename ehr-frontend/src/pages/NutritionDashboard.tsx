@@ -110,16 +110,16 @@ const muacClassification = (muacMm?: string | number | null) => {
 
 const classificationBadgeClass = (classification?: string | null) => {
   const value = String(classification || '').toUpperCase();
-  if (value === 'SAM') return 'border-red-600/40 bg-red-500/10 text-red-200';
-  if (value === 'MAM') return 'border-amber-600/40 bg-amber-500/10 text-amber-200';
+  if (value === 'SAM') return 'border-[#F9A8D4] bg-[#FCE7F3] text-[#9D174D]';
+  if (value === 'MAM') return 'border-[#FDE68A] bg-[#FEF3C7] text-[#92400E]';
   return 'border-emerald-600/40 bg-emerald-500/10 text-emerald-200';
 };
 
 const statusBadgeClass = (value?: string | null) => {
   const normalized = String(value || '').toLowerCase();
   if (normalized === 'recovered') return 'border-emerald-600/40 bg-emerald-500/10 text-emerald-200';
-  if (normalized === 'defaulted') return 'border-amber-600/40 bg-amber-500/10 text-amber-200';
-  if (normalized === 'died') return 'border-red-600/40 bg-red-500/10 text-red-200';
+  if (normalized === 'defaulted') return 'border-[#FDE68A] bg-[#FEF3C7] text-[#92400E]';
+  if (normalized === 'died') return 'border-[#F9A8D4] bg-[#FCE7F3] text-[#9D174D]';
   return 'border-slate-200 bg-[#1E1B4B] text-[#1E1B4B]';
 };
 
@@ -720,7 +720,7 @@ const NutritionDashboard: React.FC = () => {
                         label="Classification"
                         value={assessmentResult.classification}
                         icon={<AlertTriangle className="h-5 w-5 text-[#1E1B4B]" />}
-                        tone="bg-red-500/20 text-red-200"
+                        tone="bg-[#FCE7F3] text-[#9D174D]"
                       />
                       <StatCard
                         label="Program"
@@ -747,7 +747,7 @@ const NutritionDashboard: React.FC = () => {
 
               <section className="rounded-2xl border border-slate-200 bg-white/70 p-5">
                 <div className="mb-4 flex items-center gap-3">
-                  <div className="rounded-xl bg-amber-500/10 p-3 text-amber-200">
+                  <div className="rounded-xl bg-[#FEF3C7] p-3 text-[#92400E]">
                     <AlertTriangle className="h-5 w-5" />
                   </div>
                   <div>
@@ -786,7 +786,7 @@ const NutritionDashboard: React.FC = () => {
                       <h3 className="mb-2 font-medium text-[#1E1B4B]">Danger signs</h3>
                       <ul className="space-y-2">
                         {protocolRecommendation.danger_signs.map((item) => (
-                          <li key={item} className="rounded-xl border border-red-700/40 bg-red-500/5 px-3 py-2 text-red-100">
+                          <li key={item} className="rounded-xl border border-[#F9A8D4] bg-[#FCE7F3] px-3 py-2 text-[#9D174D]">
                             {item}
                           </li>
                         ))}
@@ -1127,8 +1127,8 @@ const NutritionDashboard: React.FC = () => {
 
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               <StatCard label="Total Admissions" value={reportData?.totalAdmissions ?? 0} icon={<ClipboardList className="h-5 w-5 text-[#1E1B4B]" />} tone="bg-cyan-500/20 text-cyan-200" />
-              <StatCard label="SAM" value={reportData?.samCount ?? 0} icon={<AlertTriangle className="h-5 w-5 text-[#1E1B4B]" />} tone="bg-red-500/20 text-red-200" />
-              <StatCard label="MAM" value={reportData?.mamCount ?? 0} icon={<Scale className="h-5 w-5 text-[#1E1B4B]" />} tone="bg-amber-500/20 text-amber-200" />
+              <StatCard label="SAM" value={reportData?.samCount ?? 0} icon={<AlertTriangle className="h-5 w-5 text-[#1E1B4B]" />} tone="bg-[#FCE7F3] text-[#9D174D]" />
+              <StatCard label="MAM" value={reportData?.mamCount ?? 0} icon={<Scale className="h-5 w-5 text-[#1E1B4B]" />} tone="bg-[#FEF3C7] text-[#92400E]" />
               <StatCard label="Active Cases" value={reportData?.activeCases ?? 0} icon={<Activity className="h-5 w-5 text-[#1E1B4B]" />} tone="bg-emerald-500/20 text-emerald-200" />
             </div>
 
@@ -1159,7 +1159,7 @@ const NutritionDashboard: React.FC = () => {
 
               <section className="rounded-2xl border border-slate-200 bg-white/70 p-5">
                 <div className="mb-4 flex items-center gap-3">
-                  <div className="rounded-xl bg-amber-500/10 p-3 text-amber-200">
+                  <div className="rounded-xl bg-[#FEF3C7] p-3 text-[#92400E]">
                     <AlertTriangle className="h-5 w-5" />
                   </div>
                   <div>
@@ -1221,12 +1221,12 @@ const NutritionDashboard: React.FC = () => {
               {/* Outcome summary cards */}
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                 {([
-                  { label: 'Cured', value: pdSummary.discharged_cured, colour: '#0AA98A' },
-                  { label: 'Died', value: pdSummary.discharged_died, colour: '#E8614D' },
-                  { label: 'Defaulted', value: pdSummary.discharged_defaulted, colour: '#F0954A' },
-                  { label: 'Non-responsive', value: pdSummary.discharged_non_responsive, colour: '#F0954A' },
+                  { label: 'Cured', value: pdSummary.discharged_cured, colour: '#065F46' },
+                  { label: 'Died', value: pdSummary.discharged_died, colour: '#9D174D' },
+                  { label: 'Defaulted', value: pdSummary.discharged_defaulted, colour: '#92400E' },
+                  { label: 'Non-responsive', value: pdSummary.discharged_non_responsive, colour: '#92400E' },
                 ] as { label: string; value: number; colour: string }[]).map((c) => (
-                  <div key={c.label} className="rounded-2xl border border-slate-200 bg-[#1E1B4B] p-4">
+                  <div key={c.label} className="ug-card rounded-2xl p-4">
                     <div className="text-xs text-[#6B7280] mb-1">{c.label}</div>
                     <div className="text-2xl font-bold" style={{ color: c.colour }}>{c.value}</div>
                   </div>
@@ -1234,15 +1234,15 @@ const NutritionDashboard: React.FC = () => {
               </div>
 
               {/* Weight gain velocity */}
-              <div className="rounded-2xl border border-slate-200 bg-[#1E1B4B] p-5">
+              <div className="ug-card rounded-2xl p-5">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="rounded-xl bg-teal-500/10 p-3 text-teal-300"><TrendingUp className="h-5 w-5" /></div>
+                  <div className="rounded-xl bg-[#D1FAE5] p-3 text-[#065F46]"><TrendingUp className="h-5 w-5" /></div>
                   <div>
                     <h2 className="text-base font-semibold text-[#1E1B4B]">Weight Gain Velocity</h2>
                     <p className="text-xs text-[#6B7280]">WHO target ≥8 g/kg/day for SAM recovery</p>
                   </div>
                   <div className="ml-auto text-right">
-                    <span className={`text-2xl font-bold ${(pdSummary.avg_weight_gain_velocity ?? 0) >= 8 ? 'text-teal-400' : 'text-red-400'}`}>
+                    <span className={`text-2xl font-bold ${(pdSummary.avg_weight_gain_velocity ?? 0) >= 8 ? 'text-[#065F46]' : 'text-[#9D174D]'}`}>
                       {pdSummary.avg_weight_gain_velocity ?? '—'} g/kg/day
                     </span>
                   </div>
@@ -1255,15 +1255,15 @@ const NutritionDashboard: React.FC = () => {
                   </div>
                   <div className="rounded-xl border border-slate-200 bg-white/80 p-3">
                     <div className="text-[#6B7280] mb-1">Completed</div>
-                    <div className="text-teal-400 font-semibold">{pdSummary.followup_completed_30d}</div>
+                    <div className="text-[#065F46] font-semibold">{pdSummary.followup_completed_30d}</div>
                   </div>
                   <div className="rounded-xl border border-slate-200 bg-white/80 p-3">
                     <div className="text-[#6B7280] mb-1">Relapsed ≤6 months</div>
-                    <div className="text-red-400 font-semibold">{pdSummary.relapsed_within_6mo}</div>
+                    <div className="text-[#9D174D] font-semibold">{pdSummary.relapsed_within_6mo}</div>
                   </div>
                   <div className="rounded-xl border border-slate-200 bg-white/80 p-3">
                     <div className="text-[#6B7280] mb-1">MUAC recovery rate</div>
-                    <div className={`font-semibold ${(pdSummary.muac_recovery_rate ?? 0) >= 80 ? 'text-teal-400' : 'text-amber-400'}`}>
+                    <div className={`font-semibold ${(pdSummary.muac_recovery_rate ?? 0) >= 80 ? 'text-[#065F46]' : 'text-[#92400E]'}`}>
                       {pdSummary.muac_recovery_rate}%
                     </div>
                   </div>
@@ -1273,11 +1273,11 @@ const NutritionDashboard: React.FC = () => {
           )}
 
           {/* Follow-ups due table */}
-          <div className="rounded-2xl border border-slate-200 bg-[#1E1B4B] p-5">
+          <div className="ug-card rounded-2xl p-5">
             <div className="flex items-center gap-3 mb-4">
-              <div className="rounded-xl bg-amber-500/10 p-3 text-amber-300"><UserCheck className="h-5 w-5" /></div>
+              <div className="rounded-xl bg-[#FEF3C7] p-3 text-[#92400E]"><UserCheck className="h-5 w-5" /></div>
               <h2 className="text-base font-semibold text-[#1E1B4B]">Follow-Ups Due — Next 7 Days</h2>
-              <span className="ml-auto rounded-full bg-amber-500/20 px-3 py-0.5 text-xs font-medium text-amber-300">{pdDue.length}</span>
+              <span className="ml-auto rounded-full bg-[#FEF3C7] px-3 py-0.5 text-xs font-medium text-[#92400E]">{pdDue.length}</span>
             </div>
             {pdDue.length === 0 ? (
               <p className="text-sm text-[#6B7280]">No follow-ups due in the next 7 days.</p>
@@ -1300,7 +1300,7 @@ const NutritionDashboard: React.FC = () => {
                         <td className="py-2 text-[#1E1B4B]">{row.due_date?.slice(0, 10)}</td>
                         <td className="py-2">
                           {row.last_muac != null ? (
-                            <span className={row.last_muac < 11.5 ? 'text-red-400' : row.last_muac < 12.5 ? 'text-amber-400' : 'text-teal-400'}>
+                            <span className={row.last_muac < 11.5 ? 'text-[#9D174D]' : row.last_muac < 12.5 ? 'text-[#92400E]' : 'text-[#065F46]'}>
                               {row.last_muac}
                             </span>
                           ) : <span className="text-slate-500">—</span>}

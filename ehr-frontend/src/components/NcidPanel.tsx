@@ -153,7 +153,7 @@ const NcidPanel: React.FC<Props> = ({
                 onClick={() => setActiveTab(t)}
                 className={`px-3 py-1.5 text-sm font-medium rounded-t capitalize ${
                   activeTab === t
-                    ? 'bg-emerald-600 text-white'
+                    ? 'bg-[#065F46] text-white'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -251,7 +251,7 @@ const NcidPanel: React.FC<Props> = ({
                     <button
                       type="button"
                       onClick={() => void handleRegister()}
-                      className="bg-emerald-600 text-white text-sm px-3 py-1.5 rounded-lg hover:bg-emerald-700"
+                      className="bg-[#065F46] text-white text-sm px-3 py-1.5 rounded-lg hover:bg-[#064E3B]"
                     >
                       Save
                     </button>

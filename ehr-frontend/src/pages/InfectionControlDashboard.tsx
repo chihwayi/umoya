@@ -670,7 +670,7 @@ const InfectionControlDashboard: React.FC<InfectionControlDashboardProps> = ({ e
                       type="button"
                       onClick={() => handleReviewInfection(item)}
                       disabled={reviewingInfectionId === item.id}
-                      className="rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+                      className="rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-[#064E3B] disabled:opacity-60"
                     >
                       {reviewingInfectionId === item.id ? 'Saving...' : 'Document Review'}
                     </button>
@@ -756,7 +756,7 @@ const InfectionControlDashboard: React.FC<InfectionControlDashboardProps> = ({ e
                     type="button"
                     onClick={() => handleDiscontinueIsolation(isolation)}
                     disabled={isolationActionId === isolation.id}
-                    className="rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-700 disabled:opacity-60"
+                    className="rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#78350F] disabled:opacity-60"
                   >
                     {isolationActionId === isolation.id ? 'Saving...' : 'Discontinue Isolation'}
                   </button>
@@ -1283,7 +1283,7 @@ const InfectionControlDashboard: React.FC<InfectionControlDashboardProps> = ({ e
               <button
                 onClick={submitIsolationOrder}
                 disabled={!!isolationActionId}
-                className="px-4 py-2 text-sm font-medium text-white bg-amber-600 rounded-lg hover:bg-amber-700 disabled:opacity-50 flex items-center gap-2"
+                className="px-4 py-2 text-sm font-medium text-white bg-amber-600 rounded-lg hover:bg-[#78350F] disabled:opacity-50 flex items-center gap-2"
               >
                 {isolationActionId ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
                 Order Isolation

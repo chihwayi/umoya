@@ -861,7 +861,7 @@ const HIVPatientDetailModal: React.FC<HIVPatientDetailModalProps> = ({
                 <h3 className="text-lg font-semibold text-slate-900">Clinical Visit History</h3>
                 <button
                   onClick={() => setShowCareVisitModal(true)}
-                  className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 flex items-center gap-2 transition-colors"
+                  className="px-4 py-2 bg-[#065F46] text-white rounded-lg hover:bg-[#064E3B] flex items-center gap-2 transition-colors"
                 >
                   <Stethoscope className="w-4 h-4" />
                   Record New Visit
@@ -873,7 +873,7 @@ const HIVPatientDetailModal: React.FC<HIVPatientDetailModalProps> = ({
                   <p className="text-slate-600 mb-4">No clinical visits recorded yet</p>
                   <button
                     onClick={() => setShowCareVisitModal(true)}
-                    className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 flex items-center gap-2 mx-auto"
+                    className="px-4 py-2 bg-[#065F46] text-white rounded-lg hover:bg-[#064E3B] flex items-center gap-2 mx-auto"
                   >
                     <Stethoscope className="w-4 h-4" />
                     Record First Visit
@@ -927,7 +927,7 @@ const HIVPatientDetailModal: React.FC<HIVPatientDetailModalProps> = ({
                             };
                             exportVisitToPDF(visitData);
                           }}
-                          className="px-3 py-1.5 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 flex items-center gap-2 text-sm font-medium transition-colors"
+                          className="px-3 py-1.5 bg-[#065F46] text-white rounded-lg hover:bg-[#064E3B] flex items-center gap-2 text-sm font-medium transition-colors"
                           title="Export Visit to PDF"
                         >
                           <Download className="w-4 h-4" />
@@ -1068,7 +1068,7 @@ const HIVPatientDetailModal: React.FC<HIVPatientDetailModalProps> = ({
                   </h3>
                   <button
                     onClick={() => setShowEacSessionModal(true)}
-                    className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 flex items-center gap-2"
+                    className="px-4 py-2 bg-[#065F46] text-white rounded-lg hover:bg-[#064E3B] flex items-center gap-2"
                   >
                     <FileText className="w-4 h-4" />
                     Record EAC Session

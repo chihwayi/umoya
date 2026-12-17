@@ -279,7 +279,7 @@ export default function PostVisitEscalationQueue({
                   type="button"
                   disabled={resolvingId === item.id}
                   onClick={() => resolveEscalation(item, 'resolved')}
-                  className="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 disabled:opacity-60 flex items-center gap-1"
+                  className="px-2.5 py-1.5 rounded-lg bg-[#065F46] text-white text-xs font-semibold hover:bg-[#064E3B] disabled:opacity-60 flex items-center gap-1"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   Resolve

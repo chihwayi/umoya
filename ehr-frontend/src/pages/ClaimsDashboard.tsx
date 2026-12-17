@@ -330,7 +330,7 @@ const ClaimsDashboard: React.FC = () => {
       submitted: { color: 'bg-blue-500/20 text-blue-400 border-blue-500/30', label: 'Submitted', icon: Send },
       processing: { color: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30', label: 'Processing', icon: Clock },
       approved: { color: 'bg-green-500/20 text-green-400 border-green-500/30', label: 'Approved', icon: CheckCircle },
-      rejected: { color: 'bg-red-500/20 text-red-400 border-red-500/30', label: 'Rejected', icon: XCircle },
+      rejected: { color: 'bg-[#FCE7F3] text-[#9D174D] border-[#F9A8D4]', label: 'Rejected', icon: XCircle },
       paid: { color: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30', label: 'Paid', icon: DollarSign },
     };
 
@@ -355,14 +355,14 @@ const ClaimsDashboard: React.FC = () => {
     }
     if (status === 'at_risk') {
       return (
-        <span className="px-3 py-1 rounded-lg text-xs font-medium border bg-amber-500/20 text-amber-300 border-amber-500/30">
+        <span className="px-3 py-1 rounded-lg text-xs font-medium border bg-[#FEF3C7] text-[#92400E] border-amber-500/30">
           At Risk
         </span>
       );
     }
     if (status === 'blocked') {
       return (
-        <span className="px-3 py-1 rounded-lg text-xs font-medium border bg-red-500/20 text-red-300 border-red-500/30">
+        <span className="px-3 py-1 rounded-lg text-xs font-medium border bg-[#FCE7F3] text-[#9D174D] border-[#F9A8D4]">
           Blocked
         </span>
       );
@@ -562,11 +562,11 @@ const ClaimsDashboard: React.FC = () => {
                   </button>
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  <div className="rounded-xl bg-red-500/10 border border-red-500/20 p-4">
+                  <div className="rounded-xl bg-[#FCE7F3] border border-red-500/20 p-4">
                     <p className="text-sm text-[#3F3F46]">Blocked</p>
                     <p className="text-2xl font-bold text-[#1E1B4B]">{claimReadinessSummary.blocked || 0}</p>
                   </div>
-                  <div className="rounded-xl bg-amber-500/10 border border-amber-500/20 p-4">
+                  <div className="rounded-xl bg-[#FEF3C7] border border-amber-500/20 p-4">
                     <p className="text-sm text-[#3F3F46]">At Risk</p>
                     <p className="text-2xl font-bold text-[#1E1B4B]">{claimReadinessSummary.atRisk || 0}</p>
                   </div>
@@ -977,8 +977,8 @@ const ClaimsDashboard: React.FC = () => {
                           {item.financial?.claimAmount ? ` • ${formatCurrency(item.financial.claimAmount)}` : ''}
                         </p>
                         {item.blockers?.length > 0 && (
-                          <div className="rounded-lg border border-red-500/20 bg-red-500/10 p-3">
-                            <p className="text-xs font-semibold uppercase tracking-wide text-red-300">Blockers</p>
+                          <div className="rounded-lg border border-red-500/20 bg-[#FCE7F3] p-3">
+                            <p className="text-xs font-semibold uppercase tracking-wide text-[#9D174D]">Blockers</p>
                             <div className="mt-2 space-y-1 text-sm text-[#3F3F46]">
                               {item.blockers.slice(0, 3).map((issue: any) => (
                                 <p key={`${item.claimId}-${issue.code}`}>{issue.message}</p>
@@ -987,8 +987,8 @@ const ClaimsDashboard: React.FC = () => {
                           </div>
                         )}
                         {item.warnings?.length > 0 && (
-                          <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 p-3">
-                            <p className="text-xs font-semibold uppercase tracking-wide text-amber-300">Warnings</p>
+                          <div className="rounded-lg border border-amber-500/20 bg-[#FEF3C7] p-3">
+                            <p className="text-xs font-semibold uppercase tracking-wide text-[#92400E]">Warnings</p>
                             <div className="mt-2 space-y-1 text-sm text-[#3F3F46]">
                               {item.warnings.slice(0, 2).map((issue: any) => (
                                 <p key={`${item.claimId}-${issue.code}`}>{issue.message}</p>
@@ -1025,7 +1025,7 @@ const ClaimsDashboard: React.FC = () => {
                           <button
                             onClick={() => handleSubmitClaim(item.claimId, 'api')}
                             disabled={item.status === 'blocked'}
-                            className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-[#1E1B4B] hover:bg-blue-700 disabled:opacity-50"
+                            className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
                           >
                             <Send className="w-4 h-4" />
                             Submit
@@ -1847,7 +1847,7 @@ const CreateClaimTab: React.FC<{
                           {formatCurrency((Number(line.unitAmount) || 0) * (Number(line.quantity) || 1))}
                         </td>
                         <td className="py-2 px-2">
-                          <button onClick={() => removeLine(index)} className="text-[#6B7280] hover:text-red-400">
+                          <button onClick={() => removeLine(index)} className="text-[#6B7280] hover:text-[#9D174D]">
                             <X className="w-4 h-4" />
                           </button>
                         </td>
@@ -2100,7 +2100,7 @@ const PreAuthorizationTab: React.FC<{
                 {item.status === 'pending' && (
                   <button
                     onClick={() => handleSubmitToPayer(item.id)}
-                    className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-[#1E1B4B]"
+                    className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white"
                   >
                     Submit to Payer
                   </button>
@@ -2145,7 +2145,7 @@ const BulkOperationsTab: React.FC<{
           <button
             onClick={() => onBulkSubmit('api')}
             disabled={selectedCount === 0}
-            className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-[#1E1B4B] disabled:opacity-50"
+            className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-50"
           >
             Submit Selected (API)
           </button>
@@ -2357,7 +2357,7 @@ const ApiConfigurationTab: React.FC<{
             <button
               onClick={runDemoSetup}
               disabled={loading}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-[#1E1B4B] disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-[#064E3B] text-[#1E1B4B] disabled:opacity-50"
             >
               <CheckCircle className="w-4 h-4" />
               Demo Setup
@@ -2366,7 +2366,7 @@ const ApiConfigurationTab: React.FC<{
               href={demoPortalUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-[#1E1B4B]"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white"
             >
               <ExternalLink className="w-4 h-4" />
               Open Demo Provider Portal
@@ -2489,7 +2489,7 @@ const ApiConfigurationTab: React.FC<{
           <button
             onClick={verifyMember}
             disabled={loading}
-            className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-[#1E1B4B] disabled:opacity-50"
+            className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-50"
           >
             Verify Member
           </button>
@@ -2715,7 +2715,7 @@ const ClaimDetailModal: React.FC<{
           </div>
           <div>
             <p className="text-[#3F3F46] text-sm">Status</p>
-            <span className={`px-2 py-1 rounded-lg text-xs font-medium ${claim.status === 'approved' ? 'bg-green-500/20 text-green-400' : claim.status === 'rejected' ? 'bg-red-500/20 text-red-400' : 'bg-yellow-500/20 text-yellow-400'}`}>
+            <span className={`px-2 py-1 rounded-lg text-xs font-medium ${claim.status === 'approved' ? 'bg-green-500/20 text-green-400' : claim.status === 'rejected' ? 'bg-[#FCE7F3] text-[#9D174D]' : 'bg-yellow-500/20 text-yellow-400'}`}>
               {claim.status}
             </span>
           </div>
@@ -2757,8 +2757,8 @@ const ClaimDetailModal: React.FC<{
         </div>
 
         {claim.rejectionReason && (
-          <div className="p-4 rounded-lg bg-red-500/20 border border-red-500/30">
-            <p className="text-red-400 font-medium mb-1">Rejection Reason</p>
+          <div className="p-4 rounded-lg bg-[#FCE7F3] border border-[#F9A8D4]">
+            <p className="text-[#9D174D] font-medium mb-1">Rejection Reason</p>
             <p className="text-[#3F3F46] text-sm">{claim.rejectionReason}</p>
           </div>
         )}
@@ -2784,11 +2784,11 @@ const ClaimDetailModal: React.FC<{
                 Ready
               </span>
             ) : readinessStatus === 'at_risk' ? (
-              <span className="px-2 py-1 rounded-lg text-xs font-medium bg-amber-500/20 text-amber-300">
+              <span className="px-2 py-1 rounded-lg text-xs font-medium bg-[#FEF3C7] text-[#92400E]">
                 At Risk
               </span>
             ) : (
-              <span className="px-2 py-1 rounded-lg text-xs font-medium bg-red-500/20 text-red-300">
+              <span className="px-2 py-1 rounded-lg text-xs font-medium bg-[#FCE7F3] text-[#9D174D]">
                 Blocked
               </span>
             )}
@@ -2797,8 +2797,8 @@ const ClaimDetailModal: React.FC<{
           {!loadingReadiness && claimReadiness && (
             <div className="mt-4 space-y-3">
               {claimReadiness.blockers?.length > 0 && (
-                <div className="rounded-lg border border-red-500/20 bg-red-500/10 p-3">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-red-300">Blockers</p>
+                <div className="rounded-lg border border-red-500/20 bg-[#FCE7F3] p-3">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[#9D174D]">Blockers</p>
                   <div className="mt-2 space-y-1 text-sm text-[#3F3F46]">
                     {claimReadiness.blockers.map((issue: any) => (
                       <p key={issue.code}>{issue.message}</p>
@@ -2807,8 +2807,8 @@ const ClaimDetailModal: React.FC<{
                 </div>
               )}
               {claimReadiness.warnings?.length > 0 && (
-                <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 p-3">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-amber-300">Warnings</p>
+                <div className="rounded-lg border border-amber-500/20 bg-[#FEF3C7] p-3">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[#92400E]">Warnings</p>
                   <div className="mt-2 space-y-1 text-sm text-[#3F3F46]">
                     {claimReadiness.warnings.map((issue: any) => (
                       <p key={issue.code}>{issue.message}</p>
@@ -2843,9 +2843,9 @@ const ClaimDetailModal: React.FC<{
             {financialClearance?.denialPrediction?.riskLevel ? (
               <span className={`px-2 py-1 rounded-lg text-xs font-medium ${
                 String(financialClearance.denialPrediction.riskLevel).toLowerCase() === 'high'
-                  ? 'bg-red-500/20 text-red-300'
+                  ? 'bg-[#FCE7F3] text-[#9D174D]'
                   : String(financialClearance.denialPrediction.riskLevel).toLowerCase() === 'medium'
-                    ? 'bg-amber-500/20 text-amber-300'
+                    ? 'bg-[#FEF3C7] text-[#92400E]'
                     : 'bg-emerald-500/20 text-emerald-300'
               }`}>
                 Denial risk: {financialClearance.denialPrediction.riskLevel}
@@ -2879,8 +2879,8 @@ const ClaimDetailModal: React.FC<{
               </div>
 
               {financialClearance.financialClearance?.blockers?.length > 0 && (
-                <div className="rounded-lg border border-red-500/20 bg-red-500/10 p-3">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-red-300">Financial blockers</p>
+                <div className="rounded-lg border border-red-500/20 bg-[#FCE7F3] p-3">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[#9D174D]">Financial blockers</p>
                   <div className="mt-2 space-y-1 text-sm text-[#3F3F46]">
                     {financialClearance.financialClearance.blockers.map((issue: any) => (
                       <p key={issue.code || issue.message}>{issue.message || issue.code}</p>
@@ -2890,8 +2890,8 @@ const ClaimDetailModal: React.FC<{
               )}
 
               {financialClearance.denialPrediction?.topDrivers?.length > 0 && (
-                <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 p-3">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-amber-300">Denial drivers</p>
+                <div className="rounded-lg border border-amber-500/20 bg-[#FEF3C7] p-3">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[#92400E]">Denial drivers</p>
                   <div className="mt-2 space-y-1 text-sm text-[#3F3F46]">
                     {financialClearance.denialPrediction.topDrivers.map((driver: any) => (
                       <p key={driver.code || driver.label || driver}>{driver.label || driver.message || driver.code || String(driver)}</p>
@@ -2967,7 +2967,7 @@ const ClaimDetailModal: React.FC<{
                               history.status === 'approved' || history.status === 'paid'
                                 ? 'bg-green-500/20 text-green-400'
                                 : history.status === 'rejected'
-                                ? 'bg-red-500/20 text-red-400'
+                                ? 'bg-[#FCE7F3] text-[#9D174D]'
                                 : 'bg-yellow-500/20 text-yellow-400'
                             }`}>
                               {history.status}
@@ -3039,7 +3039,7 @@ const ClaimDetailModal: React.FC<{
               <button
                 onClick={() => onSubmit(claim.id, 'api')}
                 disabled={submitBlocked}
-                className="flex-1 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-[#1E1B4B] flex items-center justify-center gap-2 disabled:opacity-50"
+                className="flex-1 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center gap-2 disabled:opacity-50"
                 title="Submit via API"
               >
                 <Send className="w-4 h-4" />

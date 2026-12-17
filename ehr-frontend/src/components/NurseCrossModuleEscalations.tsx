@@ -521,7 +521,7 @@ export default function NurseCrossModuleEscalations({
                                         type="button"
                                         onClick={() => onExecuteRecommendationAction?.(item, bundleItem)}
                                         disabled={isExecuting}
-                                        className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+                                        className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#064E3B] disabled:opacity-60"
                                       >
                                         {isExecuting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ShieldAlert className="h-3.5 w-3.5" />}
                                         Apply
@@ -583,7 +583,7 @@ export default function NurseCrossModuleEscalations({
                           type="button"
                           onClick={() => onAcknowledgeMaternityTask?.(item)}
                           disabled={acknowledgingTaskId === item.id}
-                          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 disabled:opacity-60"
+                          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#065F46] text-white text-sm font-semibold hover:bg-[#064E3B] disabled:opacity-60"
                         >
                           {acknowledgingTaskId === item.id ? (
                             <Loader2 className="w-4 h-4 animate-spin" />
@@ -598,7 +598,7 @@ export default function NurseCrossModuleEscalations({
                           type="button"
                           onClick={() => onUpdateWorkflowStatus?.(item, 'acknowledged')}
                           disabled={isWorkflowBusy}
-                          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-amber-500 text-white text-sm font-semibold hover:bg-amber-600 disabled:opacity-60"
+                          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#92400E] text-white text-sm font-semibold hover:bg-[#78350F] disabled:opacity-60"
                         >
                           {isWorkflowBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <AlertTriangle className="w-4 h-4" />}
                           Acknowledge
@@ -609,7 +609,7 @@ export default function NurseCrossModuleEscalations({
                           type="button"
                           onClick={() => onUpdateWorkflowStatus?.(item, 'completed')}
                           disabled={isWorkflowBusy}
-                          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 disabled:opacity-60"
+                          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#065F46] text-white text-sm font-semibold hover:bg-[#064E3B] disabled:opacity-60"
                         >
                           {isWorkflowBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <ShieldAlert className="w-4 h-4" />}
                           Complete

@@ -84,7 +84,7 @@ const CDSSIngestPanel: React.FC<{
           onClick={() => { setShowUpload((v) => !v); setUploadFile(null); }}
           disabled={status === 'running'}
           title="Upload a single updated guideline PDF"
-          className="inline-flex items-center gap-2 rounded-full border border-[#3B9EFF]/30 bg-[#3B9EFF]/10 px-4 py-3 text-sm font-medium text-[#7DB9FF] transition hover:border-[#3B9EFF]/60 hover:bg-[#3B9EFF]/20 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-full border border-[#A5B4FC] bg-[#E0E7FF]/60 px-4 py-3 text-sm font-medium text-[#1E40AF] transition hover:border-[#3730A3]/60 hover:bg-[#E0E7FF] disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Upload className="h-4 w-4" />
           Upload Guideline
@@ -92,7 +92,7 @@ const CDSSIngestPanel: React.FC<{
         <button
           onClick={onSync}
           disabled={status === 'running'}
-          className="inline-flex items-center gap-2 rounded-full border border-[#0AA98A]/30 bg-[#0AA98A]/10 px-5 py-3 text-sm font-medium text-[#7DE8CA] transition hover:border-[#0AA98A]/60 hover:bg-[#0AA98A]/20 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-full border border-[#A7F3D0] bg-[#D1FAE5]/60 px-5 py-3 text-sm font-medium text-[#065F46] transition hover:border-[#065F46]/60 hover:bg-[#D1FAE5] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {status === 'running' ? <div className="h-4 w-4 animate-spin rounded-full border-b-2 border-[#0AA98A]" /> : <Database className="h-4 w-4" />}
           {status === 'running' ? 'Ingesting...' : status === 'done' ? 'Re-sync Guidelines' : 'Sync CDSS Guidelines'}
@@ -100,10 +100,10 @@ const CDSSIngestPanel: React.FC<{
       </div>
 
       {showUpload && status !== 'running' && (
-        <div className="w-80 rounded-2xl border border-[#3B9EFF]/20 bg-[#0A1525]/90 p-4 shadow-lg backdrop-blur-xl">
+        <div className="ug-modal w-80 rounded-2xl p-4 shadow-lg">
           <div className="mb-3 flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#7DB9FF]">Upload updated guideline PDF</span>
-            <button onClick={() => { setShowUpload(false); setUploadFile(null); }} className="text-[#4A6080] hover:text-white">
+            <span className="text-xs font-semibold text-[#1E40AF]">Upload updated guideline PDF</span>
+            <button onClick={() => { setShowUpload(false); setUploadFile(null); }} className="text-[#6B7280] hover:text-[#1E1B4B]">
               <X className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -112,59 +112,59 @@ const CDSSIngestPanel: React.FC<{
             onDragLeave={() => setDragOver(false)}
             onDrop={handleDrop}
             onClick={() => !uploadFile && fileInputRef.current?.click()}
-            className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed p-5 transition ${dragOver ? 'border-[#3B9EFF]/60 bg-[#3B9EFF]/10' : 'border-white/15 hover:border-[#3B9EFF]/40'}`}
+            className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed p-5 transition ${dragOver ? 'border-[#3730A3]/60 bg-[#E0E7FF]/60' : 'border-slate-300 hover:border-[#3730A3]/40 bg-white/60'}`}
           >
             {uploadFile ? (
-              <div className="flex items-center gap-2 text-xs text-[#7DB9FF]">
+              <div className="flex items-center gap-2 text-xs text-[#1E40AF]">
                 <FileText className="h-4 w-4 flex-shrink-0" />
                 <span className="truncate max-w-[200px]" title={uploadFile.name}>{uploadFile.name}</span>
-                <button onClick={(e) => { e.stopPropagation(); setUploadFile(null); }} className="ml-1 text-[#4A6080] hover:text-white">
+                <button onClick={(e) => { e.stopPropagation(); setUploadFile(null); }} className="ml-1 text-[#6B7280] hover:text-[#1E1B4B]">
                   <X className="h-3 w-3" />
                 </button>
               </div>
             ) : (
               <>
-                <Upload className="h-6 w-6 text-[#4A6080]" />
-                <p className="text-center text-[11px] text-[#4A6080]">Drop PDF here or click to select<br /><span className="text-[#3B9EFF]/70">PDF only · max 50 MB</span></p>
+                <Upload className="h-6 w-6 text-[#6B7280]" />
+                <p className="text-center text-[11px] text-[#3F3F46]">Drop PDF here or click to select<br /><span className="text-[#3730A3]">PDF only · max 50 MB</span></p>
               </>
             )}
           </div>
           <input ref={fileInputRef} type="file" accept=".pdf,application/pdf" className="hidden" onChange={handleFileChange} />
           {uploadFile && (
-            <button onClick={handleConfirmUpload} className="mt-3 w-full rounded-xl bg-[#3B9EFF] py-2 text-xs font-semibold text-white transition hover:bg-[#1a6aee]">
+            <button onClick={handleConfirmUpload} className="mt-3 w-full rounded-xl bg-[#1E40AF] py-2 text-xs font-semibold text-white transition hover:bg-[#1E3A8A]">
               Ingest this guideline
             </button>
           )}
-          <p className="mt-2 text-[10px] text-[#3A5070]">Existing files are skipped automatically via SHA-256 manifest — only new or changed PDFs are re-indexed.</p>
+          <p className="mt-2 text-[10px] text-[#3F3F46]">Existing files are skipped automatically via SHA-256 manifest — only new or changed PDFs are re-indexed.</p>
         </div>
       )}
 
       {(status === 'running' || status === 'done') && progress && (
-        <div className="w-80 rounded-2xl border border-white/10 bg-[#0A1525]/90 p-4 shadow-lg backdrop-blur-xl">
+        <div className="ug-modal w-80 rounded-2xl p-4 shadow-lg">
           <div className="mb-2 flex items-center justify-between text-xs">
-            <span className="font-semibold text-[#7DE8CA]">{status === 'done' ? 'Ingest complete' : 'Ingesting guidelines...'}</span>
-            <span className="tabular-nums text-[#7A92B8]">{processed} / {total} files</span>
+            <span className="font-semibold text-[#065F46]">{status === 'done' ? 'Ingest complete' : 'Ingesting guidelines...'}</span>
+            <span className="tabular-nums text-[#3F3F46]">{processed} / {total} files</span>
           </div>
-          <div className="mb-2 h-2 w-full overflow-hidden rounded-full bg-white/10">
-            <div className="h-2 rounded-full bg-[#0AA98A] transition-all duration-300" style={{ width: `${pct}%`, boxShadow: status === 'running' ? '0 0 8px rgba(0,200,150,0.6)' : 'none' }} />
+          <div className="mb-2 h-2 w-full overflow-hidden rounded-full bg-slate-200">
+            <div className="h-2 rounded-full bg-[#065F46] transition-all duration-300" style={{ width: `${pct}%` }} />
           </div>
-          <div className="mb-2 flex justify-between text-[11px] text-[#587296]">
+          <div className="mb-2 flex justify-between text-[11px] text-[#3F3F46]">
             <span>{pct}%{status === 'running' && eta !== null ? ` · ~${fmt(eta)} left` : ''}</span>
             <span>Elapsed: {fmt(elapsed)}</span>
           </div>
-          <div className="grid grid-cols-3 gap-1 rounded-xl bg-white/5 px-3 py-2 text-center text-[11px]">
-            <div><div className="font-semibold text-white">{processed}</div><div className="text-[#4A6080]">ingested</div></div>
-            <div><div className="font-semibold text-[#7A92B8]">{skipped}</div><div className="text-[#4A6080]">skipped</div></div>
-            <div><div className="font-semibold text-[#7DB9FF]">{chunks.toLocaleString()}</div><div className="text-[#4A6080]">chunks</div></div>
+          <div className="grid grid-cols-3 gap-1 rounded-xl bg-white/60 px-3 py-2 text-center text-[11px] border border-white">
+            <div><div className="font-semibold text-[#1E1B4B]">{processed}</div><div className="text-[#3F3F46]">ingested</div></div>
+            <div><div className="font-semibold text-[#3F3F46]">{skipped}</div><div className="text-[#3F3F46]">skipped</div></div>
+            <div><div className="font-semibold text-[#1E40AF]">{chunks.toLocaleString()}</div><div className="text-[#3F3F46]">chunks</div></div>
           </div>
           {status === 'running' && currentFileName && (
-            <p className="mt-2 truncate text-[11px] text-[#4A6080]" title={currentFileName}>↳ {currentFileName}</p>
+            <p className="mt-2 truncate text-[11px] text-[#3F3F46]" title={currentFileName}>↳ {currentFileName}</p>
           )}
-          {status === 'done' && <p className="mt-2 text-[11px] text-[#7DE8CA]">BM25 index rebuilt · {chunks.toLocaleString()} chunks in ChromaDB</p>}
+          {status === 'done' && <p className="mt-2 text-[11px] text-[#065F46]">BM25 index rebuilt · {chunks.toLocaleString()} chunks in ChromaDB</p>}
         </div>
       )}
 
-      {status === 'error' && error && <span className="max-w-xs text-right text-xs text-[#FF7D92]">{error}</span>}
+      {status === 'error' && error && <span className="max-w-xs text-right text-xs text-[#9D174D]">{error}</span>}
     </div>
   );
 };

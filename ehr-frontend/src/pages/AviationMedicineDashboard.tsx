@@ -25,9 +25,9 @@ interface ExpiringCert {
 }
 
 const LICENCE_CHIP: Record<string, string> = {
-  atpl: 'bg-teal-500/20 text-teal-300',
+  atpl: 'bg-[#D1FAE5] text-[#065F46]',
   cpl:  'bg-blue-500/20 text-blue-300',
-  ppl:  'bg-amber-500/20 text-amber-300',
+  ppl:  'bg-[#FEF3C7] text-[#92400E]',
   lapl: 'bg-yellow-500/20 text-yellow-300',
   atco: 'bg-purple-500/20 text-purple-300',
   student: 'bg-slate-500/20 text-slate-300',
@@ -67,15 +67,15 @@ export default function AviationMedicineDashboard() {
       <div className="flex items-center gap-3">
         <span className="text-3xl">✈</span>
         <div>
-          <h1 className="text-2xl font-bold text-white">Aviation Medicine</h1>
-          <p className="text-sm text-slate-400">CAAZ / ICAO Annex 1 — Class 1 & 2 Medical Examinations</p>
+          <h1 className="text-2xl font-extrabold tracking-tight text-[#1E1B4B]">Aviation Medicine</h1>
+          <p className="text-sm text-[#3F3F46]">CAAZ / ICAO Annex 1 — Class 1 & 2 Medical Examinations</p>
         </div>
       </div>
 
       {/* Expiring certificates alert queue */}
       {expiring.length > 0 && (
-        <div className="bg-amber-900/30 border border-amber-500/40 rounded-xl p-4">
-          <h2 className="text-sm font-semibold text-amber-300 mb-3">
+        <div className="bg-[#FEF3C7]/70 border border-[#FDE68A] rounded-xl p-4">
+          <h2 className="text-sm font-semibold text-[#92400E] mb-3">
             ⚠ Certificates Expiring Within 60 Days ({expiring.length})
           </h2>
           <div className="space-y-2">
@@ -86,7 +86,7 @@ export default function AviationMedicineDashboard() {
                   <span className="ml-2 text-xs text-slate-400 uppercase">{cert.licence_type}</span>
                 </div>
                 <div className="text-right">
-                  <div className="text-xs text-amber-300 font-mono">{cert.cert_number}</div>
+                  <div className="text-xs text-[#92400E] font-mono">{cert.cert_number}</div>
                   <div className="text-xs text-slate-400">{CLASS_LABEL[cert.cert_class] ?? cert.cert_class} — expires {cert.expiry_date} ({cert.days_to_expiry}d)</div>
                 </div>
               </div>
@@ -97,15 +97,15 @@ export default function AviationMedicineDashboard() {
 
       {/* Stats bar */}
       <div className="grid grid-cols-3 gap-4">
-        <div className="bg-slate-800 rounded-xl p-4 border border-slate-700">
-          <div className="text-3xl font-bold text-teal-400">{applicants.length}</div>
+        <div className="ug-card rounded-xl p-4">
+          <div className="text-3xl font-bold text-[#065F46]">{applicants.length}</div>
           <div className="text-xs text-slate-400 mt-1">Registered Applicants</div>
         </div>
-        <div className="bg-slate-800 rounded-xl p-4 border border-slate-700">
-          <div className="text-3xl font-bold text-amber-400">{expiring.length}</div>
+        <div className="ug-card rounded-xl p-4">
+          <div className="text-3xl font-bold text-[#92400E]">{expiring.length}</div>
           <div className="text-xs text-slate-400 mt-1">Certs Expiring ≤60d</div>
         </div>
-        <div className="bg-slate-800 rounded-xl p-4 border border-slate-700">
+        <div className="ug-card rounded-xl p-4">
           <div className="text-3xl font-bold text-blue-400">
             {applicants.filter(a => a.class_required === 'class1').length}
           </div>
@@ -149,7 +149,7 @@ export default function AviationMedicineDashboard() {
                     <td className="px-4 py-3 text-slate-400 font-mono text-xs">{a.caaz_licence_number ?? '—'}</td>
                     <td className="px-4 py-3">
                       {due ? (
-                        <span className={`text-xs font-medium ${overdue ? 'text-red-400' : daysLeft! <= 60 ? 'text-amber-400' : 'text-emerald-400'}`}>
+                        <span className={`text-xs font-medium ${overdue ? 'text-[#9D174D]' : daysLeft! <= 60 ? 'text-[#92400E]' : 'text-emerald-400'}`}>
                           {a.next_medical_due} {overdue ? '(OVERDUE)' : daysLeft !== null ? `(${daysLeft}d)` : ''}
                         </span>
                       ) : (

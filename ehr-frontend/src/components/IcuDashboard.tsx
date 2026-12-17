@@ -172,7 +172,7 @@ export default function IcuDashboard({ patientId, providerId, tenantSubdomain }:
                   ...admForm,
                   apacheIiScore: admForm.apacheIiScore ? Number(admForm.apacheIiScore) : undefined,
                 }, tenantSubdomain).then(() => load())}
-                className="bg-slate-700 text-white px-4 py-1.5 rounded text-sm hover:bg-slate-800">
+                className="bg-[#1E1B4B] text-white px-4 py-1.5 rounded text-sm hover:bg-[#312E81]">
                 Admit Patient
               </button>
             </div>
@@ -230,7 +230,7 @@ export default function IcuDashboard({ patientId, providerId, tenantSubdomain }:
               };
               cdssIcuSofa(payload).then(r => setSofaResult(r.data));
             }}
-              className="bg-slate-700 text-white px-4 py-1.5 rounded text-sm hover:bg-slate-800">
+              className="bg-[#1E1B4B] text-white px-4 py-1.5 rounded text-sm hover:bg-[#312E81]">
               Calculate SOFA
             </button>
             {sofaResult && (
@@ -333,7 +333,7 @@ export default function IcuDashboard({ patientId, providerId, tenantSubdomain }:
               </div>
             </div>
             <button onClick={() => cdssIcuVent(ventCdssForm).then(r => setVentResult(r.data))}
-              className="bg-slate-700 text-white px-4 py-1.5 rounded text-sm hover:bg-slate-800">
+              className="bg-[#1E1B4B] text-white px-4 py-1.5 rounded text-sm hover:bg-[#312E81]">
               Calculate Protocol
             </button>
             {ventResult && (
@@ -385,7 +385,7 @@ export default function IcuDashboard({ patientId, providerId, tenantSubdomain }:
                 spo2Pct: ventForm.spo2Pct ? Number(ventForm.spo2Pct) : undefined,
                 recordedAt: new Date().toISOString(),
               }, tenantSubdomain).then(() => load())}
-              className="bg-slate-700 text-white px-4 py-1.5 rounded text-sm hover:bg-slate-800">
+              className="bg-[#1E1B4B] text-white px-4 py-1.5 rounded text-sm hover:bg-[#312E81]">
               Save Settings
             </button>
           </div>
@@ -456,7 +456,7 @@ export default function IcuDashboard({ patientId, providerId, tenantSubdomain }:
               </div>
             </div>
             <button onClick={() => cdssIcuSedation(sedCdssForm).then(r => setSedResult(r.data))}
-              className="bg-slate-700 text-white px-4 py-1.5 rounded text-sm hover:bg-slate-800">
+              className="bg-[#1E1B4B] text-white px-4 py-1.5 rounded text-sm hover:bg-[#312E81]">
               Assess Sedation
             </button>
             {sedResult && (
@@ -518,7 +518,7 @@ export default function IcuDashboard({ patientId, providerId, tenantSubdomain }:
                 sedative: sedForm.sedative ? { drug: sedForm.sedative } : {},
                 recordedAt: new Date().toISOString(),
               }, tenantSubdomain).then(() => load())}
-              className="bg-slate-700 text-white px-4 py-1.5 rounded text-sm hover:bg-slate-800">
+              className="bg-[#1E1B4B] text-white px-4 py-1.5 rounded text-sm hover:bg-[#312E81]">
               Save Assessment
             </button>
           </div>
@@ -559,7 +559,7 @@ export default function IcuDashboard({ patientId, providerId, tenantSubdomain }:
             </div>
             <button onClick={() =>
               addIcuLine(patientId, { ...lineForm, insertedBy: providerId }, tenantSubdomain).then(() => load())}
-              className="bg-slate-700 text-white px-4 py-1.5 rounded text-sm hover:bg-slate-800">
+              className="bg-[#1E1B4B] text-white px-4 py-1.5 rounded text-sm hover:bg-[#312E81]">
               Add Line
             </button>
           </div>
@@ -628,7 +628,7 @@ export default function IcuDashboard({ patientId, providerId, tenantSubdomain }:
             </div>
             <button onClick={() =>
               addIcuVasopressor(patientId, { ...vasoForm, dose: vasoForm.dose ? Number(vasoForm.dose) : undefined }, tenantSubdomain).then(() => load())}
-              className="bg-slate-700 text-white px-4 py-1.5 rounded text-sm hover:bg-slate-800">
+              className="bg-[#1E1B4B] text-white px-4 py-1.5 rounded text-sm hover:bg-[#312E81]">
               Add Vasopressor
             </button>
           </div>

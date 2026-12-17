@@ -44,16 +44,16 @@ const StatCard: React.FC<{
   subtitle?: string;
   accent: string;
 }> = ({ title, value, icon: Icon, subtitle, accent }) => (
-  <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur">
+  <div className="ug-card relative overflow-hidden rounded-2xl">
     <div className={`absolute inset-0 bg-gradient-to-br ${accent}`} />
     <div className="relative flex items-center gap-4 p-4">
-      <div className="p-3 rounded-2xl bg-black/10 text-white">
+      <div className="p-3 rounded-2xl bg-[#1E1B4B] text-white">
         <Icon className="w-5 h-5" />
       </div>
       <div>
-        <p className="text-xs uppercase tracking-[0.3em] text-white/60">{title}</p>
-        <p className="text-2xl font-semibold text-white">{value}</p>
-        {subtitle && <p className="text-xs text-white/70 mt-1">{subtitle}</p>}
+        <p className="text-xs uppercase tracking-[0.3em] text-[#3F3F46]">{title}</p>
+        <p className="text-2xl font-semibold text-[#1E1B4B]">{value}</p>
+        {subtitle && <p className="text-xs text-[#3F3F46] mt-1">{subtitle}</p>}
       </div>
     </div>
   </div>
@@ -255,37 +255,37 @@ const DiabetesManagementDashboard: React.FC = () => {
   const currentCgm = cgmSummaries?.[0];
 
   return (
-    <div className="min-h-screen bg-slate-950">
+    <div className="min-h-screen">
       <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-indigo-900 to-rose-900" />
-        <div className="absolute inset-x-0 top-0 h-32 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.25),_transparent_70%)]" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-white space-y-8">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#C4B5FD] via-[#F4F2FF] to-[#A7F3D0]" />
+        
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
             <div className="flex items-start gap-4">
-              <div className="p-3 rounded-2xl bg-white/10 backdrop-blur">
+              <div className="p-3 rounded-2xl bg-white/70 backdrop-blur">
                 <Stethoscope className="w-8 h-8" />
               </div>
               <div>
-                <p className="text-xs uppercase tracking-[0.35em] text-white/70">Metabolic Command</p>
-                <h1 className="text-3xl font-semibold tracking-tight mt-2">Diabetes Care Studio</h1>
-                <p className="text-sm text-white/80 max-w-2xl mt-2">
+                <p className="text-xs uppercase tracking-[0.35em] text-[#3730A3]">Metabolic Command</p>
+                <h1 className="text-3xl font-extrabold tracking-tight mt-2 text-[#1E1B4B]">Diabetes Care Studio</h1>
+                <p className="text-sm text-[#3F3F46] max-w-2xl mt-2">
                   Monitor population-level insights, dive into individual registries, and coordinate proactive outreach
                   with a workspace built for chronic care management.
                 </p>
               </div>
             </div>
             {currentUser && (
-              <div className="flex items-center gap-4 bg-white/10 rounded-2xl px-4 py-3 backdrop-blur">
+              <div className="flex items-center gap-4 bg-white/70 rounded-2xl px-4 py-3 backdrop-blur border border-white">
                 <div className="text-sm">
-                  <p className="text-white/70">Signed in as</p>
-                  <p className="font-semibold">
+                  <p className="text-[#3F3F46]">Signed in as</p>
+                  <p className="font-semibold text-[#1E1B4B]">
                     {currentUser.firstName} {currentUser.lastName}
                   </p>
-                  <p className="text-xs uppercase tracking-wide text-white/60">{currentUser.role}</p>
+                  <p className="text-xs uppercase tracking-wide text-[#3F3F46]">{currentUser.role}</p>
                 </div>
                 <button ref={noNativeButtonBackground}
                   onClick={handleLogout}
-                  className="appearance-none p-2 rounded-full bg-white/10 hover:bg-white/20 transition"
+                  className="appearance-none p-2 rounded-full bg-white/70 hover:bg-white transition text-[#1E1B4B]"
                   aria-label="Logout"
                 >
                   <LogOut className="w-5 h-5" />
@@ -295,20 +295,20 @@ const DiabetesManagementDashboard: React.FC = () => {
           </div>
 
           {/* AI Guideline Search Section */}
-          <div className="bg-white/10 backdrop-blur border border-white/20 p-4 rounded-xl">
+          <div className="ug-card p-4 rounded-xl">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <div className="p-2 bg-indigo-500/20 rounded-lg">
-                  <Brain className="w-5 h-5 text-indigo-200" />
+                <div className="p-2 bg-[#E0E7FF] rounded-lg">
+                  <Brain className="w-5 h-5 text-[#3730A3]" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-white">Diabetes Protocols & Guidelines</h3>
-                  <p className="text-sm text-indigo-200">AI-powered search for ADA Standards & Glycemic Targets</p>
+                  <h3 className="ug-card-title font-semibold">Diabetes Protocols & Guidelines</h3>
+                  <p className="text-sm text-[#3F3F46]">AI-powered search for ADA Standards & Glycemic Targets</p>
                 </div>
               </div>
               <button
                 onClick={() => setShowGuidelineSearch(!showGuidelineSearch)}
-                className="text-sm text-indigo-200 font-medium hover:text-white transition"
+                className="text-sm text-[#3730A3] font-medium hover:text-[#1E1B4B] transition"
               >
                 {showGuidelineSearch ? 'Hide Search' : 'Search Protocols'}
               </button>
@@ -318,7 +318,7 @@ const DiabetesManagementDashboard: React.FC = () => {
               <GuidelineSearchPanel
                 searchFn={(q) => cdssApi.searchGuidelines(`Diabetes: ${q}`, token, tenantSlug!)}
                 contextLabel="Diabetes"
-                className="bg-white/90 border-white/20"
+                className="bg-white border-slate-200/70"
               />
             )}
           </div>

@@ -87,33 +87,33 @@ const OncologyFinancialToxicity: React.FC<OncologyFinancialToxicityProps> = ({ t
   };
 
   return (
-    <div className="rounded-3xl border border-slate-800 bg-slate-950 text-slate-100 shadow-xl shadow-rose-900/10">
-      <div className="flex items-center justify-between border-b border-slate-800/80 px-4 p-4">
+    <div className="rounded-3xl border border-slate-200  shadow-xl shadow-rose-900/10">
+      <div className="flex items-center justify-between border-b border-slate-200/80 px-4 p-4">
         <div className="flex items-center gap-3">
           <CreditCard className="text-rose-300" size={20} />
           <div>
             <p className="text-lg font-semibold">Financial Toxicity Dashboard</p>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#6B7280]">
               Track patient cost exposure and route to assistance programs.
             </p>
           </div>
         </div>
-        {loading && <Loader2 className="h-4 w-4 animate-spin text-slate-400" />}
+        {loading && <Loader2 className="h-4 w-4 animate-spin text-[#6B7280]" />}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 p-4">
         <div className="space-y-4">
-          <div className="rounded-2xl border border-slate-800/70 p-4 bg-slate-900/60">
-            <p className="text-sm text-slate-400 uppercase tracking-wide mb-2">Latest Snapshot</p>
+          <div className="rounded-2xl border border-slate-200/70 p-4 bg-white/70">
+            <p className="text-sm text-[#6B7280] uppercase tracking-wide mb-2">Latest Snapshot</p>
             {summary?.latestAssessment ? (
               <div className="space-y-2 text-sm">
-                <p className="text-slate-200">
+                <p className="text-[#1E1B4B]">
                   Assessment Date:{' '}
-                  <span className="font-semibold text-white">
+                  <span className="font-semibold text-[#1E1B4B]">
                     {new Date(summary.latestAssessment.assessment_date).toLocaleDateString()}
                   </span>
                 </p>
-                <p className="text-slate-200">
+                <p className="text-[#1E1B4B]">
                   Total Cost:{' '}
                   <span className="font-semibold">
                     {summary.latestAssessment.total_cost_to_date
@@ -121,7 +121,7 @@ const OncologyFinancialToxicity: React.FC<OncologyFinancialToxicityProps> = ({ t
                       : 'N/A'}
                   </span>
                 </p>
-                <p className="text-slate-200">
+                <p className="text-[#1E1B4B]">
                   Out-of-pocket:{' '}
                   <span className="font-semibold">
                     {summary.latestAssessment.out_of_pocket_total
@@ -129,7 +129,7 @@ const OncologyFinancialToxicity: React.FC<OncologyFinancialToxicityProps> = ({ t
                       : 'N/A'}
                   </span>
                 </p>
-                <p className="text-slate-200">
+                <p className="text-[#1E1B4B]">
                   Stress Score:{' '}
                   <span
                     className={`font-semibold ${
@@ -145,8 +145,8 @@ const OncologyFinancialToxicity: React.FC<OncologyFinancialToxicityProps> = ({ t
             )}
           </div>
 
-          <div className="rounded-2xl border border-slate-800/70 p-4 bg-slate-900/60">
-            <div className="flex items-center gap-2 mb-3 text-sm font-semibold text-slate-200">
+          <div className="rounded-2xl border border-slate-200/70 p-4 bg-white/70">
+            <div className="flex items-center gap-2 mb-3 text-sm font-semibold text-[#1E1B4B]">
               <HeartHandshake size={16} className="text-emerald-300" />
               Assistance Programs
             </div>
@@ -154,7 +154,7 @@ const OncologyFinancialToxicity: React.FC<OncologyFinancialToxicityProps> = ({ t
               {Array.isArray(assistance?.activePrograms) && assistance.activePrograms.length > 0 ? (
                 assistance.activePrograms.map((program: string) => (
                   <div key={program} className="flex items-center justify-between">
-                    <span className="text-slate-300">{program}</span>
+                    <span className="text-[#3F3F46]">{program}</span>
                     <span className="text-emerald-300 text-xs">Active</span>
                   </div>
                 ))
@@ -162,11 +162,11 @@ const OncologyFinancialToxicity: React.FC<OncologyFinancialToxicityProps> = ({ t
                 <p className="text-slate-500 text-sm">No active programs recorded.</p>
               )}
             </div>
-            <div className="mt-4 space-y-2 text-xs text-slate-400">
+            <div className="mt-4 space-y-2 text-xs text-[#6B7280]">
               {Array.isArray(assistance?.suggestedPrograms) &&
                 assistance.suggestedPrograms.map((program: any) => (
-                  <div key={program.program} className="border border-slate-800 rounded-xl p-2">
-                    <p className="text-slate-200 font-semibold">{program.program}</p>
+                  <div key={program.program} className="border border-slate-200 rounded-xl p-2">
+                    <p className="text-[#1E1B4B] font-semibold">{program.program}</p>
                     <p>{program.description}</p>
                     <a
                       className="text-emerald-300 hover:text-emerald-100"
@@ -182,20 +182,20 @@ const OncologyFinancialToxicity: React.FC<OncologyFinancialToxicityProps> = ({ t
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="rounded-2xl border border-slate-800/70 p-4 bg-slate-900/70 space-y-3">
-          <p className="text-sm text-slate-400 uppercase tracking-wide">Add Assessment</p>
+        <form onSubmit={handleSubmit} className="rounded-2xl border border-slate-200/70 p-4 bg-white/70 space-y-3">
+          <p className="text-sm text-[#6B7280] uppercase tracking-wide">Add Assessment</p>
           <div className="grid grid-cols-2 gap-3">
-            <label className="flex flex-col text-xs text-slate-400 gap-1">
+            <label className="flex flex-col text-xs text-[#6B7280] gap-1">
               Assessment Date
               <input
                 type="date"
                 name="assessmentDate"
                 value={formState.assessmentDate}
                 onChange={handleChange}
-                className="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-sm text-white focus:outline-none focus:ring focus:ring-emerald-500/40"
+                className="rounded-xl bg-white/80 border border-slate-200 px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:ring focus:ring-[#4338CA]/20"
               />
             </label>
-            <label className="flex flex-col text-xs text-slate-400 gap-1">
+            <label className="flex flex-col text-xs text-[#6B7280] gap-1">
               Stress Score (1-10)
               <input
                 type="number"
@@ -204,66 +204,66 @@ const OncologyFinancialToxicity: React.FC<OncologyFinancialToxicityProps> = ({ t
                 name="financialStressScore"
                 value={formState.financialStressScore}
                 onChange={handleChange}
-                className="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-sm text-white focus:outline-none focus:ring focus:ring-emerald-500/40"
+                className="rounded-xl bg-white/80 border border-slate-200 px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:ring focus:ring-[#4338CA]/20"
               />
             </label>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <label className="flex flex-col text-xs text-slate-400 gap-1">
+            <label className="flex flex-col text-xs text-[#6B7280] gap-1">
               Total Cost to Date
               <input
                 type="number"
                 name="totalCostToDate"
                 value={formState.totalCostToDate}
                 onChange={handleChange}
-                className="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-sm text-white focus:outline-none focus:ring focus:ring-emerald-500/40"
+                className="rounded-xl bg-white/80 border border-slate-200 px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:ring focus:ring-[#4338CA]/20"
                 placeholder="12000"
               />
             </label>
-            <label className="flex flex-col text-xs text-slate-400 gap-1">
+            <label className="flex flex-col text-xs text-[#6B7280] gap-1">
               Insurance Covered
               <input
                 type="number"
                 name="insuranceCoverageTotal"
                 value={formState.insuranceCoverageTotal}
                 onChange={handleChange}
-                className="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-sm text-white focus:outline-none focus:ring focus:ring-emerald-500/40"
+                className="rounded-xl bg-white/80 border border-slate-200 px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:ring focus:ring-[#4338CA]/20"
                 placeholder="8000"
               />
             </label>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <label className="flex flex-col text-xs text-slate-400 gap-1">
+            <label className="flex flex-col text-xs text-[#6B7280] gap-1">
               Out of Pocket
               <input
                 type="number"
                 name="outOfPocketTotal"
                 value={formState.outOfPocketTotal}
                 onChange={handleChange}
-                className="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-sm text-white focus:outline-none focus:ring focus:ring-emerald-500/40"
+                className="rounded-xl bg-white/80 border border-slate-200 px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:ring focus:ring-[#4338CA]/20"
                 placeholder="2400"
               />
             </label>
-            <label className="flex flex-col text-xs text-slate-400 gap-1">
+            <label className="flex flex-col text-xs text-[#6B7280] gap-1">
               Assistance Received
               <input
                 type="number"
                 name="financialAssistanceTotal"
                 value={formState.financialAssistanceTotal}
                 onChange={handleChange}
-                className="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-sm text-white focus:outline-none focus:ring focus:ring-emerald-500/40"
+                className="rounded-xl bg-white/80 border border-slate-200 px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:ring focus:ring-[#4338CA]/20"
                 placeholder="450"
               />
             </label>
           </div>
-          <label className="flex flex-col text-xs text-slate-400 gap-1">
+          <label className="flex flex-col text-xs text-[#6B7280] gap-1">
             Notes
             <textarea
               name="notes"
               value={formState.notes}
               onChange={handleChange}
               rows={3}
-              className="rounded-2xl bg-slate-950 border border-slate-800 px-3 py-2 text-sm text-white focus:outline-none focus:ring focus:ring-emerald-500/40 resize-none"
+              className="rounded-2xl bg-white/80 border border-slate-200 px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:ring focus:ring-[#4338CA]/20 resize-none"
               placeholder="Co-pay assistance pending approval..."
             />
           </label>

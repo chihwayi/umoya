@@ -20,10 +20,10 @@ const AnalyticsCard: React.FC<{ title: string; value: string | number; subLabel?
   value,
   subLabel,
 }) => (
-  <div className="flex flex-col rounded-2xl bg-slate-900/60 border border-slate-800 p-4 gap-1 text-slate-100 shadow-inner">
-    <span className="text-sm uppercase tracking-wide text-slate-400">{title}</span>
+  <div className="ug-card flex flex-col rounded-2xl p-4 gap-1 shadow-inner">
+    <span className="text-sm uppercase tracking-wide text-[#3F3F46]">{title}</span>
     <span className="text-3xl font-semibold">{value}</span>
-    {subLabel && <span className="text-xs text-slate-400">{subLabel}</span>}
+    {subLabel && <span className="text-xs text-[#3F3F46]">{subLabel}</span>}
   </div>
 );
 
@@ -71,13 +71,13 @@ const OncologyAnalyticsPanel: React.FC<OncologyAnalyticsPanelProps> = ({ tenantS
   }, [loadAnalytics]);
 
   return (
-    <div className="rounded-3xl border border-slate-800 bg-gradient-to-b from-slate-950 to-slate-900/70 text-slate-100 shadow-lg shadow-emerald-900/10">
+    <div className="ug-card rounded-3xl shadow-lg">
       <div className="flex items-center justify-between p-4 border-b border-slate-800/80">
         <div className="flex items-center gap-3">
           <BarChart3 className="text-emerald-400" size={20} />
           <div>
             <p className="text-lg font-semibold">Precision Analytics Snapshot</p>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#3F3F46]">
               Filtered by diagnosis/stage to keep the insights clinically relevant.
             </p>
           </div>
@@ -127,14 +127,14 @@ const OncologyAnalyticsPanel: React.FC<OncologyAnalyticsPanelProps> = ({ tenantS
 
       <div className="px-4 pb-4 grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="rounded-2xl border border-slate-800/70 p-4 bg-slate-900/60">
-          <div className="flex items-center gap-2 mb-3 text-sm font-semibold text-slate-200">
+          <div className="flex items-center gap-2 mb-3 text-sm font-semibold text-[#1E1B4B]">
             <Activity size={16} className="text-emerald-400" />
             Response Distribution
           </div>
           <div className="space-y-2 text-sm">
             {Array.isArray(responseAnalytics?.responseDistribution) && responseAnalytics.responseDistribution.length > 0 ? (
               responseAnalytics.responseDistribution.map((row: any) => (
-                <div key={row.recist_response} className="flex items-center justify-between text-slate-300">
+                <div key={row.recist_response} className="flex items-center justify-between text-[#3F3F46]">
                   <span>{row.recist_response}</span>
                   <span className="font-semibold">{row.count}</span>
                 </div>
@@ -146,14 +146,14 @@ const OncologyAnalyticsPanel: React.FC<OncologyAnalyticsPanelProps> = ({ tenantS
         </div>
 
         <div className="rounded-2xl border border-slate-800/70 p-4 bg-slate-900/60">
-          <div className="flex items-center gap-2 mb-3 text-sm font-semibold text-slate-200">
+          <div className="flex items-center gap-2 mb-3 text-sm font-semibold text-[#1E1B4B]">
             <LineChart size={16} className="text-sky-400" />
             Top Biomarkers
           </div>
           <div className="space-y-2 text-sm">
             {Array.isArray(biomarkerAnalytics?.topBiomarkers) && biomarkerAnalytics.topBiomarkers.length > 0 ? (
               biomarkerAnalytics.topBiomarkers.map((item: any) => (
-                <div key={item.marker} className="flex items-center justify-between text-slate-300">
+                <div key={item.marker} className="flex items-center justify-between text-[#3F3F46]">
                   <span>{item.marker}</span>
                   <span className="font-semibold">{item.count}</span>
                 </div>
@@ -170,14 +170,14 @@ const OncologyAnalyticsPanel: React.FC<OncologyAnalyticsPanelProps> = ({ tenantS
         </div>
 
         <div className="rounded-2xl border border-slate-800/70 p-4 bg-slate-900/60">
-          <div className="flex items-center gap-2 mb-3 text-sm font-semibold text-slate-200">
+          <div className="flex items-center gap-2 mb-3 text-sm font-semibold text-[#1E1B4B]">
             <BarChart3 size={16} className="text-purple-400" />
             Trial Status Mix
           </div>
           <div className="space-y-2 text-sm">
             {trialAnalytics?.statusBreakdown
               ? Object.entries(trialAnalytics.statusBreakdown).map(([status, count]) => (
-                  <div key={status} className="flex items-center justify-between text-slate-300">
+                  <div key={status} className="flex items-center justify-between text-[#3F3F46]">
                     <span className="capitalize">{status.replace('_', ' ')}</span>
                     <span className="font-semibold">{count as number}</span>
                   </div>

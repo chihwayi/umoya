@@ -160,7 +160,7 @@ const TBScreeningComponent: React.FC<TBScreeningComponentProps> = ({ tenantSlug 
           <button
             onClick={searchPatients}
             disabled={loading || !searchTerm.trim()}
-            className="px-6 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 disabled:opacity-50"
+            className="px-6 py-2 bg-amber-600 text-white rounded-lg hover:bg-[#78350F] disabled:opacity-50"
           >
             {loading ? 'Searching...' : 'Search'}
           </button>
@@ -392,7 +392,7 @@ const TBScreeningComponent: React.FC<TBScreeningComponentProps> = ({ tenantSlug 
             <button
               onClick={handleSubmit}
               disabled={loading}
-              className="w-full px-6 py-3 bg-amber-600 text-white rounded-lg hover:bg-amber-700 disabled:opacity-50 flex items-center justify-center gap-2 font-semibold"
+              className="w-full px-6 py-3 bg-amber-600 text-white rounded-lg hover:bg-[#78350F] disabled:opacity-50 flex items-center justify-center gap-2 font-semibold"
             >
               <Save className="w-5 h-5" />
               {loading ? 'Recording...' : 'Record TB Screening'}

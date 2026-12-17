@@ -185,7 +185,7 @@ const ClinicianNetworkNewTopic: React.FC = () => {
             <button
               onClick={() => submit(true)}
               disabled={submitting}
-              className="mt-3 text-sm font-medium text-white bg-slate-800 hover:bg-slate-900 rounded px-3 py-2 disabled:opacity-50"
+              className="mt-3 text-sm font-medium text-white bg-[#1E1B4B] hover:bg-[#312E81] rounded px-3 py-2 disabled:opacity-50"
             >
               {submitting ? 'Posting…' : 'No — post anyway'}
             </button>

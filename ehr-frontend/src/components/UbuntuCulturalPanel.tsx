@@ -15,7 +15,7 @@ const badgeClasses: Record<string, string> = {
   low: 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30',
   moderate: 'bg-amber-500/15 text-amber-300 border border-amber-500/30',
   high: 'bg-rose-500/15 text-rose-300 border border-rose-500/30',
-  none: 'bg-slate-800 text-slate-300 border border-slate-700',
+  none: 'bg-[#1E1B4B] text-[#3F3F46] border border-slate-200',
   possible: 'bg-amber-500/15 text-amber-300 border border-amber-500/30',
 };
 
@@ -214,7 +214,7 @@ const UbuntuCulturalPanel: React.FC<Props> = ({ patientId, tenantSlug, token }) 
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-6 text-slate-200">
+      <div className="rounded-2xl border border-slate-200 bg-white/70 p-6 text-[#1E1B4B]">
         <div className="flex items-center gap-3">
           <Loader2 className="h-5 w-5 animate-spin text-emerald-400" />
           <span>Loading Ubuntu cultural health module...</span>
@@ -224,14 +224,14 @@ const UbuntuCulturalPanel: React.FC<Props> = ({ patientId, tenantSlug, token }) 
   }
 
   return (
-    <section className="rounded-3xl border border-slate-800 bg-slate-900/80 p-6 text-slate-100 shadow-2xl">
+    <section className="rounded-3xl border border-slate-200 bg-white/70 p-6 text-[#1E1B4B] shadow-2xl">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div>
           <div className="flex items-center gap-3">
             <HeartHandshake className="h-6 w-6 text-emerald-400" />
             <h2 className="text-xl font-semibold">Ubuntu Cultural Health</h2>
           </div>
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="mt-2 text-sm text-[#6B7280]">
             Social determinants, family council consent, and culturally grounded wellbeing for this patient.
           </p>
         </div>
@@ -294,23 +294,23 @@ const UbuntuCulturalPanel: React.FC<Props> = ({ patientId, tenantSlug, token }) 
           </form>
 
           <div className="space-y-4">
-            <div className="rounded-2xl border border-slate-800 bg-slate-950 p-5">
-              <div className="text-sm uppercase tracking-wide text-slate-400">CDSS Social Risk</div>
+            <div className="rounded-2xl border border-slate-200 bg-white/80 p-5">
+              <div className="text-sm uppercase tracking-wide text-[#6B7280]">CDSS Social Risk</div>
               <div className="mt-3 flex items-end gap-3">
-                <div className="text-4xl font-semibold text-white">{sdohRisk?.sdoh_risk_score ?? summary?.sdohRiskScore ?? '--'}</div>
+                <div className="text-4xl font-semibold text-[#1E1B4B]">{sdohRisk?.sdoh_risk_score ?? summary?.sdohRiskScore ?? '--'}</div>
                 <span className={`rounded-full px-3 py-1 text-sm ${badgeClasses[sdohRisk?.sdoh_risk_level || summary?.sdohRiskLevel || 'none'] || badgeClasses.none}`}>
                   {sdohRisk?.sdoh_risk_level || summary?.sdohRiskLevel || 'pending'}
                 </span>
               </div>
               <div className="mt-4">
                 <div className="text-xs uppercase tracking-wide text-slate-500">Key Risk Factors</div>
-                <ul className="mt-2 space-y-2 text-sm text-slate-300">
+                <ul className="mt-2 space-y-2 text-sm text-[#3F3F46]">
                   {(sdohRisk?.key_risk_factors || []).map((factor: string) => <li key={factor}>• {factor}</li>)}
                 </ul>
               </div>
               <div className="mt-4">
                 <div className="text-xs uppercase tracking-wide text-slate-500">Recommended Community Resources</div>
-                <ul className="mt-2 space-y-2 text-sm text-slate-300">
+                <ul className="mt-2 space-y-2 text-sm text-[#3F3F46]">
                   {(sdohRisk?.recommended_community_resources || []).map((item: string) => <li key={item}>• {item}</li>)}
                 </ul>
               </div>
@@ -349,17 +349,17 @@ const UbuntuCulturalPanel: React.FC<Props> = ({ patientId, tenantSlug, token }) 
           <div className="space-y-3">
             {familyConsents.length === 0 && <EmptyState message="No family council records yet." />}
             {familyConsents.map((record) => (
-              <div key={record.id} className="rounded-2xl border border-slate-800 bg-slate-950 p-4">
+              <div key={record.id} className="rounded-2xl border border-slate-200 bg-white/80 p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <div className="font-medium text-white">{record.decisionType?.replace(/_/g, ' ')}</div>
-                    <div className="mt-1 text-sm text-slate-400">{formatDate(record.meetingDate)}</div>
+                    <div className="font-medium text-[#1E1B4B]">{record.decisionType?.replace(/_/g, ' ')}</div>
+                    <div className="mt-1 text-sm text-[#6B7280]">{formatDate(record.meetingDate)}</div>
                   </div>
                   <span className={`rounded-full px-2.5 py-1 text-xs ${record.culturalConflictNoted ? badgeClasses.moderate : badgeClasses.low}`}>
                     {record.culturalConflictNoted ? 'Conflict noted' : 'Stable'}
                   </span>
                 </div>
-                <p className="mt-3 text-sm text-slate-300">{record.decisionMade}</p>
+                <p className="mt-3 text-sm text-[#3F3F46]">{record.decisionMade}</p>
               </div>
             ))}
           </div>
@@ -394,28 +394,28 @@ const UbuntuCulturalPanel: React.FC<Props> = ({ patientId, tenantSlug, token }) 
           </form>
 
           <div className="space-y-4">
-            <div className="rounded-2xl border border-slate-800 bg-slate-950 p-5">
+            <div className="rounded-2xl border border-slate-200 bg-white/80 p-5">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <div className="text-sm uppercase tracking-wide text-slate-400">Latest Psychosocial Risk</div>
-                  <div className="mt-2 text-2xl font-semibold text-white">{wellbeingHistory[0]?.cdssPsychosocialRisk || summary?.wellbeingRisk || 'Pending'}</div>
+                  <div className="text-sm uppercase tracking-wide text-[#6B7280]">Latest Psychosocial Risk</div>
+                  <div className="mt-2 text-2xl font-semibold text-[#1E1B4B]">{wellbeingHistory[0]?.cdssPsychosocialRisk || summary?.wellbeingRisk || 'Pending'}</div>
                 </div>
                 <span className={`rounded-full px-3 py-1 text-sm ${tmRiskClass}`}>
                   {wellbeingHistory[0]?.herbDrugInteractionRisk || summary?.herbDrugInteractionRisk || 'none'} HDI risk
                 </span>
               </div>
               {wellbeingHistory[0]?.cdssRecommendation && (
-                <p className="mt-4 text-sm text-slate-300">{wellbeingHistory[0].cdssRecommendation}</p>
+                <p className="mt-4 text-sm text-[#3F3F46]">{wellbeingHistory[0].cdssRecommendation}</p>
               )}
             </div>
 
             {wellbeingHistory.length === 0 && <EmptyState message="No Ubuntu wellbeing assessments yet." />}
             {wellbeingHistory.map((record) => (
-              <div key={record.id} className="rounded-2xl border border-slate-800 bg-slate-950 p-4">
+              <div key={record.id} className="rounded-2xl border border-slate-200 bg-white/80 p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <div className="font-medium text-white">{formatDate(record.assessmentDate)}</div>
-                    <div className="mt-1 text-sm text-slate-400">
+                    <div className="font-medium text-[#1E1B4B]">{formatDate(record.assessmentDate)}</div>
+                    <div className="mt-1 text-sm text-[#6B7280]">
                       Connectedness: {record.socialConnectedness} • Belonging: {record.communityBelonging || 'n/a'}
                     </div>
                   </div>
@@ -437,7 +437,7 @@ const TabButton = ({ icon: Icon, label, active, onClick }: { icon: React.Element
     type="button"
     onClick={onClick}
     className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm transition ${
-      active ? 'bg-emerald-500 text-slate-950' : 'border border-slate-700 bg-slate-950 text-slate-300 hover:border-slate-600'
+      active ? 'bg-emerald-500 text-slate-950' : 'border border-slate-200  hover:border-[#4338CA]'
     }`}
   >
     <Icon className="h-4 w-4" />
@@ -446,10 +446,10 @@ const TabButton = ({ icon: Icon, label, active, onClick }: { icon: React.Element
 );
 
 const StatCard = ({ label, value, tone }: { label: string; value: string; tone: string }) => (
-  <div className="rounded-2xl border border-slate-800 bg-slate-950 px-4 py-3">
+  <div className="rounded-2xl border border-slate-200 bg-white/80 px-4 py-3">
     <div className="text-xs uppercase tracking-wide text-slate-500">{label}</div>
     <div className="mt-2 flex items-center gap-2">
-      <span className="text-lg font-semibold text-white">{value}</span>
+      <span className="text-lg font-semibold text-[#1E1B4B]">{value}</span>
       <span className={`rounded-full px-2 py-0.5 text-xs ${badgeClasses[tone] || badgeClasses.none}`}>{tone}</span>
     </div>
   </div>
@@ -457,15 +457,15 @@ const StatCard = ({ label, value, tone }: { label: string; value: string; tone: 
 
 const InputField = ({ label, value, onChange, type = 'text' }: { label: string; value: string | number; onChange: (value: string) => void; type?: string }) => (
   <label className="block">
-    <span className="mb-1.5 block text-sm text-slate-300">{label}</span>
-    <input type={type} value={value} onChange={(event) => onChange(event.target.value)} className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100 outline-none transition focus:border-emerald-400" />
+    <span className="mb-1.5 block text-sm text-[#3F3F46]">{label}</span>
+    <input type={type} value={value} onChange={(event) => onChange(event.target.value)} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B] outline-none transition focus:border-[#4338CA]" />
   </label>
 );
 
 const SelectField = ({ label, value, onChange, options }: { label: string; value: string; onChange: (value: string) => void; options: string[] }) => (
   <label className="block">
-    <span className="mb-1.5 block text-sm text-slate-300">{label}</span>
-    <select value={value} onChange={(event) => onChange(event.target.value)} className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100 outline-none transition focus:border-emerald-400">
+    <span className="mb-1.5 block text-sm text-[#3F3F46]">{label}</span>
+    <select value={value} onChange={(event) => onChange(event.target.value)} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B] outline-none transition focus:border-[#4338CA]">
       {options.map((option) => (
         <option key={option || 'blank'} value={option}>
           {option || 'Select...'}
@@ -476,22 +476,22 @@ const SelectField = ({ label, value, onChange, options }: { label: string; value
 );
 
 const CheckboxField = ({ label, checked, onChange }: { label: string; checked: boolean; onChange: (checked: boolean) => void }) => (
-  <label className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-slate-200">
-    <input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} className="h-4 w-4 rounded border-slate-600 bg-slate-950 text-emerald-500" />
+  <label className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]">
+    <input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} className="h-4 w-4 rounded border-slate-600 bg-white/80 text-[#065F46]" />
     <span>{label}</span>
   </label>
 );
 
 const TextAreaField = ({ label, value, onChange, rows, helper }: { label: string; value: string; onChange: (value: string) => void; rows: number; helper?: string }) => (
   <label className="block">
-    <span className="mb-1.5 block text-sm text-slate-300">{label}</span>
-    <textarea rows={rows} value={value} onChange={(event) => onChange(event.target.value)} className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100 outline-none transition focus:border-emerald-400" />
+    <span className="mb-1.5 block text-sm text-[#3F3F46]">{label}</span>
+    <textarea rows={rows} value={value} onChange={(event) => onChange(event.target.value)} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B] outline-none transition focus:border-[#4338CA]" />
     {helper ? <span className="mt-1 block text-xs text-slate-500">{helper}</span> : null}
   </label>
 );
 
 const EmptyState = ({ message }: { message: string }) => (
-  <div className="rounded-2xl border border-dashed border-slate-700 bg-slate-950/60 p-6 text-sm text-slate-400">
+  <div className="rounded-2xl border border-dashed border-slate-200 bg-white/80/60 p-6 text-sm text-[#6B7280]">
     <div className="flex items-center gap-2">
       <AlertTriangle className="h-4 w-4" />
       <span>{message}</span>

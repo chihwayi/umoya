@@ -304,8 +304,8 @@ const Field: React.FC<{ label: string; children: React.ReactNode; className?: st
   </div>
 );
 
-const selectCls = 'w-full px-3 py-2 bg-[#060C16] border border-white/[0.1] rounded-xl text-white text-sm focus:outline-none focus:ring-1 focus:ring-[#0AA98A]/50 focus:border-[#0AA98A]/50 transition';
-const inputCls = 'w-full px-3 py-2 bg-[#060C16] border border-white/[0.1] rounded-xl text-white text-sm placeholder-[#3A5A7A] focus:outline-none focus:ring-1 focus:ring-[#0AA98A]/50 focus:border-[#0AA98A]/50 transition';
+const selectCls = 'w-full px-3 py-2 bg-white/80 border border-slate-300 rounded-xl text-[#1E1B4B] text-sm focus:outline-none focus:ring-1 focus:ring-[#4338CA]/40 focus:border-[#4338CA] transition';
+const inputCls = 'w-full px-3 py-2 bg-white/80 border border-slate-300 rounded-xl text-[#1E1B4B] text-sm placeholder-[#9CA3AF] focus:outline-none focus:ring-1 focus:ring-[#4338CA]/40 focus:border-[#4338CA] transition';
 
 const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, patientId, initialData, onDataChange }) => {
   const { showSuccess, showError } = useNotification();
@@ -749,17 +749,17 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
       `}</style>
 
       {/* ── Header ── */}
-      <div className="relative overflow-hidden rounded-2xl border border-white/[0.07] bg-gradient-to-br from-[#0A1A1A] via-[#0D1F2D] to-[#080E1A] p-5">
+      <div className="ug-card relative overflow-hidden rounded-2xl p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#0AA98A]" />
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#0AA98A]">WHO 2024 · Zimbabwe National Algorithm</p>
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#065F46]" />
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#065F46]">WHO 2024 · Zimbabwe National Algorithm</p>
             </div>
-            <h1 className="text-xl font-bold text-white">HIV Testing Workspace</h1>
-            <p className="text-sm text-[#5A78A0] mt-0.5">Algorithm-driven · Test 1 → 2 → 3 · Integrated STI screening</p>
+            <h1 className="text-xl font-bold text-[#1E1B4B]">HIV Testing Workspace</h1>
+            <p className="text-sm text-[#3F3F46] mt-0.5">Algorithm-driven · Test 1 → 2 → 3 · Integrated STI screening</p>
           </div>
-          <TestTube className="w-10 h-10 text-[#0AA98A]/40" />
+          <TestTube className="w-10 h-10 text-[#065F46]/40" />
         </div>
 
         {/* Algorithm progress */}
@@ -768,25 +768,25 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
             <React.Fragment key={stage.key}>
               <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold transition-all ${
                 stage.done
-                  ? 'border-[#0AA98A]/40 bg-[#0AA98A]/10 text-[#0AA98A]'
+                  ? 'border-[#A7F3D0] bg-[#D1FAE5]/60 text-[#065F46]'
                   : stage.active && wizardStep === 'run_test'
                   ? 'border-[#E8614D]/40 bg-[#E8614D]/10 text-[#E8614D]'
-                  : 'border-white/[0.07] bg-white/[0.03] text-[#3A5A7A]'
+                  : 'border-white bg-white/[0.03] text-[#6B7280]'
               }`}>
                 {stage.done ? <CheckCircle className="w-3 h-3" /> : <span className="w-3 h-3 rounded-full border border-current flex items-center justify-center text-[8px]">{i+1}</span>}
                 <span className="hidden sm:inline">{stage.sublabel}</span>
                 <span className="sm:hidden">{stage.label}</span>
               </div>
-              {i < algoStages.length - 1 && <ChevronRight className="w-3 h-3 text-[#3A5A7A] shrink-0" />}
+              {i < algoStages.length - 1 && <ChevronRight className="w-3 h-3 text-[#6B7280] shrink-0" />}
             </React.Fragment>
           ))}
           {isFinalAlgorithmResult && (
             <>
-              <ChevronRight className="w-3 h-3 text-[#3A5A7A] shrink-0" />
+              <ChevronRight className="w-3 h-3 text-[#6B7280] shrink-0" />
               <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold ${
                 (algorithmResult?.result || algorithmResult?.algorithm_result) === 'positive'
                   ? 'border-[#FF4D6A]/40 bg-[#FF4D6A]/10 text-[#FF4D6A]'
-                  : 'border-[#0AA98A]/40 bg-[#0AA98A]/10 text-[#0AA98A]'
+                  : 'border-[#A7F3D0] bg-[#D1FAE5]/60 text-[#065F46]'
               }`}>
                 <CheckCircle className="w-3 h-3" />
                 Final Result
@@ -794,19 +794,19 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
             </>
           )}
         </div>
-        <div className="absolute -bottom-8 -right-8 w-32 h-32 rounded-full bg-[#0AA98A]/[0.06] blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-8 -right-8 w-32 h-32 rounded-full bg-[#D1FAE5]/60 blur-3xl pointer-events-none" />
       </div>
 
       {/* ── Patient Search ── */}
       {!patientId && (
-        <div className="rounded-2xl border border-white/[0.07] bg-[#0A1525]/90 p-5">
+        <div className="rounded-2xl border border-white ug-card p-5">
           <div className="flex items-center gap-3 mb-4">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#3B9EFF]/15 border border-[#3B9EFF]/25">
               <User className="w-4 h-4 text-[#3B9EFF]" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-white">Patient Search</h3>
-              <p className="text-[11px] text-[#5A78A0]">Search by name or patient number</p>
+              <h3 className="text-sm font-bold text-[#1E1B4B]">Patient Search</h3>
+              <p className="text-[11px] text-[#3F3F46]">Search by name or patient number</p>
             </div>
           </div>
           <div className="flex gap-2">
@@ -821,13 +821,13 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
             <button
               onClick={searchPatients}
               disabled={searching || !searchTerm.trim()}
-              className="px-4 py-2 bg-[#3B9EFF] text-white rounded-xl text-sm font-semibold hover:bg-[#3A8FFF] disabled:opacity-40 transition shrink-0"
+              className="px-4 py-2 bg-[#3B9EFF] text-[#1E1B4B] rounded-xl text-sm font-semibold hover:bg-[#3A8FFF] disabled:opacity-40 transition shrink-0"
             >
               {searching ? '...' : 'Search'}
             </button>
           </div>
           {patients.length > 0 && (
-            <div className="mt-3 rounded-xl border border-white/[0.07] overflow-hidden">
+            <div className="mt-3 rounded-xl border border-white overflow-hidden">
               {patients.map(patient => (
                 <button
                   key={patient.id}
@@ -842,8 +842,8 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
                   }}
                   className="w-full text-left px-4 py-3 hover:bg-white/[0.04] transition-colors border-b border-white/[0.04] last:border-0"
                 >
-                  <div className="font-semibold text-white text-sm">{patient.firstName} {patient.lastName}</div>
-                  <div className="text-xs text-[#5A78A0]">ID: {patient.patientNumber}</div>
+                  <div className="font-semibold text-[#1E1B4B] text-sm">{patient.firstName} {patient.lastName}</div>
+                  <div className="text-xs text-[#3F3F46]">ID: {patient.patientNumber}</div>
                 </button>
               ))}
             </div>
@@ -853,16 +853,16 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
 
       {/* ── Selected Patient Card ── */}
       {selectedPatient && (
-        <div className="flex items-center justify-between rounded-2xl border border-[#0AA98A]/25 bg-[#0AA98A]/[0.05] px-4 py-3">
+        <div className="flex items-center justify-between rounded-2xl border border-[#A7F3D0] bg-[#D1FAE5]/60 px-4 py-3">
           <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-full bg-[#0AA98A]/15 border border-[#0AA98A]/30 flex items-center justify-center">
-              <User className="w-4 h-4 text-[#0AA98A]" />
+            <div className="h-9 w-9 rounded-full bg-[#D1FAE5] border border-[#A7F3D0] flex items-center justify-center">
+              <User className="w-4 h-4 text-[#065F46]" />
             </div>
             <div>
-              <p className="text-sm font-bold text-white">
+              <p className="text-sm font-bold text-[#1E1B4B]">
                 {selectedPatient.first_name || selectedPatient.firstName} {selectedPatient.last_name || selectedPatient.lastName}
               </p>
-              <p className="text-xs text-[#5A78A0]">
+              <p className="text-xs text-[#3F3F46]">
                 {selectedPatient.patientNumber || selectedPatient.patient_number} · {selectedPatient.gender}
                 {selectedPatient.date_of_birth || selectedPatient.dateOfBirth
                   ? ` · ${Math.floor((new Date().getTime() - new Date(selectedPatient.date_of_birth || selectedPatient.dateOfBirth).getTime()) / (365.25 * 24 * 60 * 60 * 1000))} yrs`
@@ -873,7 +873,7 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
           {!patientId && (
             <button
               onClick={() => { setSelectedPatient(null); setSearchTerm(''); setTestHistory([]); setAlgorithmResult(null); setWizardStep('context'); }}
-              className="p-1.5 text-[#3A5A7A] hover:text-white transition-colors"
+              className="p-1.5 text-[#6B7280] hover:text-[#1E1B4B] transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -885,15 +885,15 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
         <>
           {/* ── Wizard Step: CONTEXT ── */}
           {wizardStep === 'context' && (
-            <div className="rounded-2xl border border-white/[0.07] bg-[#0A1525]/90 overflow-hidden">
+            <div className="rounded-2xl border border-white ug-card overflow-hidden">
               <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.05]">
                 <div className="flex items-center gap-3">
                   <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#3B9EFF]/15 border border-[#3B9EFF]/25">
                     <ClipboardList className="w-4 h-4 text-[#3B9EFF]" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-white">Testing Context</h3>
-                    <p className="text-[11px] text-[#5A78A0]">Reason · approach · location · cadre</p>
+                    <h3 className="text-sm font-bold text-[#1E1B4B]">Testing Context</h3>
+                    <p className="text-[11px] text-[#3F3F46]">Reason · approach · location · cadre</p>
                   </div>
                 </div>
                 <span className="text-[10px] font-bold text-[#3B9EFF] bg-[#3B9EFF]/10 border border-[#3B9EFF]/20 px-2 py-1 rounded-full">Step 1 of flow</span>
@@ -954,14 +954,14 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
 
           {/* ── Wizard Step: RUN TEST ── */}
           {wizardStep === 'run_test' && (
-            <div className="rounded-2xl border border-white/[0.07] bg-[#0A1525]/90 overflow-hidden">
+            <div className="rounded-2xl border border-white ug-card overflow-hidden">
               {/* Algorithm step banner */}
               <div className="px-5 py-3 border-b border-white/[0.05] bg-[#E8614D]/[0.05]">
                 <div className="flex items-center gap-3">
                   <Zap className="w-4 h-4 text-[#E8614D]" />
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#E8614D]">Algorithm in progress</p>
-                    <p className="text-sm font-bold text-white">{currentStageLabel}</p>
+                    <p className="text-sm font-bold text-[#1E1B4B]">{currentStageLabel}</p>
                   </div>
                   {testForm.testStage === 'confirmatory' && (
                     <span className="ml-auto text-[10px] text-[#E8614D] bg-[#E8614D]/10 border border-[#E8614D]/20 px-2 py-1 rounded-full font-semibold">
@@ -991,17 +991,17 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
                           disabled={disabled}
                           onClick={() => !disabled && setTestForm({ ...testForm, testKitName: kit })}
                           className={`relative text-left px-3 py-2.5 rounded-xl border text-xs font-medium transition-all ${
-                            disabled ? 'opacity-30 cursor-not-allowed border-white/[0.05] bg-white/[0.02] text-[#3A5A7A]'
-                            : selected ? 'border-[#0AA98A]/60 bg-[#0AA98A]/10 text-white'
-                            : 'border-white/[0.07] bg-white/[0.02] text-[#8FA8CC] hover:border-white/[0.14] hover:text-white'
+                            disabled ? 'opacity-30 cursor-not-allowed border-white/[0.05] bg-white/60 text-[#6B7280]'
+                            : selected ? 'border-[#A7F3D0] bg-[#D1FAE5]/60 text-[#1E1B4B]'
+                            : 'border-white bg-white/60 text-[#3F3F46] hover:border-slate-300 hover:text-[#1E1B4B]'
                           }`}
                         >
-                          {selected && <span className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-[#0AA98A]" />}
+                          {selected && <span className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-[#065F46]" />}
                           <span className="block truncate">{kit}</span>
                           {isDual && !disabled && (
                             <span className="mt-1 block text-[9px] text-[#E8614D] font-bold">HIV + Syphilis</span>
                           )}
-                          {disabled && <span className="mt-1 block text-[9px] text-[#3A5A7A]">Used in previous test</span>}
+                          {disabled && <span className="mt-1 block text-[9px] text-[#6B7280]">Used in previous test</span>}
                         </button>
                       );
                     })}
@@ -1075,12 +1075,12 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
                     { field: 'selfTestReported', label: 'Client self-tested before visit' },
                     { field: 'selfTestConfirmed', label: 'Self-test confirmed by provider' },
                   ].map(({ field, label }) => (
-                    <label key={field} className="flex items-center gap-2 text-xs text-[#8FA8CC] font-medium cursor-pointer">
+                    <label key={field} className="flex items-center gap-2 text-xs text-[#3F3F46] font-medium cursor-pointer">
                       <input
                         type="checkbox"
                         checked={testForm[field as keyof typeof testForm] as boolean}
                         onChange={e => setTestForm({ ...testForm, [field]: e.target.checked })}
-                        className="rounded border-white/20 bg-[#060C16] text-[#0AA98A] focus:ring-[#0AA98A]/30"
+                        className="rounded border-slate-300 bg-white/80 text-[#065F46] focus:ring-[#4338CA]/30"
                       />
                       {label}
                     </label>
@@ -1104,7 +1104,7 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
                     <button
                       type="button"
                       onClick={() => setShowSnomedExpanded(p => !p)}
-                      className="text-xs text-[#5A78A0] hover:text-[#0AA98A] transition-colors font-semibold"
+                      className="text-xs text-[#3F3F46] hover:text-[#065F46] transition-colors font-semibold"
                     >
                       {showSnomedExpanded ? '▲ Hide' : '▼ Add'} SNOMED CT concepts (optional)
                     </button>
@@ -1123,7 +1123,7 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
                         <Activity className="w-4 h-4 text-[#E8614D]" />
-                        <p className="text-sm font-bold text-white">Integrated STI Testing</p>
+                        <p className="text-sm font-bold text-[#1E1B4B]">Integrated STI Testing</p>
                         <span className="text-[10px] text-[#E8614D] bg-[#E8614D]/10 border border-[#E8614D]/20 px-2 py-0.5 rounded-full">Dual kit detected</span>
                       </div>
                       <button type="button" onClick={addStiPanel} className="text-xs text-[#E8614D] hover:text-[#FFB380] font-semibold flex items-center gap-1 transition-colors">
@@ -1132,9 +1132,9 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
                     </div>
                     <div className="space-y-3">
                       {stiPanels.map((panel, index) => (
-                        <div key={`${panel.infectionType}-${index}`} className="rounded-xl border border-white/[0.07] bg-[#080E1A]/60 p-4">
+                        <div key={`${panel.infectionType}-${index}`} className="rounded-xl border border-white bg-[#080E1A]/60 p-4">
                           <div className="flex items-center justify-between mb-3">
-                            <p className="text-xs font-bold text-[#8FA8CC]">STI Panel {index + 1}</p>
+                            <p className="text-xs font-bold text-[#3F3F46]">STI Panel {index + 1}</p>
                             {stiPanels.length > 1 && (
                               <button type="button" onClick={() => removeStiPanel(index)} className="text-[#FF4D6A] hover:text-[#FF7A9A] transition-colors">
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -1169,8 +1169,8 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
                               <input type="date" value={panel.treatmentDate} onChange={e => handleStiChange(index, 'treatmentDate', e.target.value)} className={inputCls} />
                             </Field>
                           </div>
-                          <label className="mt-2 flex items-center gap-2 text-xs text-[#8FA8CC] cursor-pointer">
-                            <input type="checkbox" checked={panel.treatmentProvided} onChange={e => handleStiChange(index, 'treatmentProvided', e.target.checked)} className="rounded border-white/20 bg-[#060C16] text-[#0AA98A]" />
+                          <label className="mt-2 flex items-center gap-2 text-xs text-[#3F3F46] cursor-pointer">
+                            <input type="checkbox" checked={panel.treatmentProvided} onChange={e => handleStiChange(index, 'treatmentProvided', e.target.checked)} className="rounded border-slate-300 bg-white/80 text-[#065F46]" />
                             Treatment provided during this visit
                           </label>
                           {snomedReady && (
@@ -1190,7 +1190,7 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
                   <button
                     type="button"
                     onClick={() => setWizardStep('context')}
-                    className="text-sm text-[#5A78A0] hover:text-white transition-colors font-medium"
+                    className="text-sm text-[#3F3F46] hover:text-[#1E1B4B] transition-colors font-medium"
                   >
                     ← Back to Context
                   </button>
@@ -1208,7 +1208,7 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
                       {submitting ? 'Recording...' : `Record ${currentStageLabel}`}
                     </button>
                   ) : (
-                    <div className="text-xs text-[#3A5A7A] italic">Select a result to enable recording</div>
+                    <div className="text-xs text-[#6B7280] italic">Select a result to enable recording</div>
                   )}
                 </div>
               </div>
@@ -1233,17 +1233,17 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
                     <p className="text-[10px] font-bold uppercase tracking-[0.15em]" style={{ color: algorithmDecision.color }}>
                       WHO Algorithm Decision
                     </p>
-                    <h3 className="text-lg font-black text-white">{algorithmDecision.title}</h3>
+                    <h3 className="text-lg font-black text-[#1E1B4B]">{algorithmDecision.title}</h3>
                   </div>
                 </div>
               </div>
-              <div className="p-5 bg-[#0A1525]/90">
-                <p className="text-sm text-[#8FA8CC] leading-relaxed mb-4">{algorithmDecision.message}</p>
+              <div className="p-5 ug-card">
+                <p className="text-sm text-[#3F3F46] leading-relaxed mb-4">{algorithmDecision.message}</p>
 
                 {/* CDSS explanation toggle */}
                 <button
                   onClick={() => setShowAlgorithmExplanation(p => !p)}
-                  className="text-xs font-semibold text-[#5A78A0] hover:text-[#0AA98A] transition-colors mb-4 flex items-center gap-1.5"
+                  className="text-xs font-semibold text-[#3F3F46] hover:text-[#065F46] transition-colors mb-4 flex items-center gap-1.5"
                 >
                   <Shield className="w-3.5 h-3.5" />
                   {showAlgorithmExplanation ? 'Hide' : 'Show'} CDSS explanation
@@ -1252,9 +1252,9 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
                   <div className="mb-4 rounded-xl border border-[#3B9EFF]/20 bg-[#3B9EFF]/[0.05] p-4 space-y-2">
                     <p className="text-xs font-bold text-[#3B9EFF]">Why this decision?</p>
                     {algorithmResult?.interpretation ? (
-                      <p className="text-xs text-[#8FA8CC]">{algorithmResult.interpretation}</p>
+                      <p className="text-xs text-[#3F3F46]">{algorithmResult.interpretation}</p>
                     ) : (
-                      <p className="text-xs text-[#8FA8CC]">
+                      <p className="text-xs text-[#3F3F46]">
                         {(algorithmResult?.result || algorithmResult?.algorithm_result) === 'positive'
                           ? 'The national HIV testing algorithm classified this case as HIV Positive because at least two rapid tests in this episode were reactive/positive — consistent with the Zimbabwe/WHO 3-test algorithm.'
                           : (algorithmResult?.result || algorithmResult?.algorithm_result) === 'negative'
@@ -1264,7 +1264,7 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
                     )}
                     {Array.isArray(algorithmResult?.algorithm_steps) && algorithmResult.algorithm_steps.length > 0 && (
                       <div>
-                        <p className="text-[10px] font-bold uppercase tracking-wide text-[#5A78A0] mb-1">Steps considered</p>
+                        <p className="text-[10px] font-bold uppercase tracking-wide text-[#3F3F46] mb-1">Steps considered</p>
                         <ul className="text-xs text-[#7A9AB8] space-y-0.5 list-disc list-inside">
                           {algorithmResult.algorithm_steps.slice(0, 3).map((step: any, idx: number) => (
                             <li key={idx}>{step.test_kit && <span className="font-semibold">{step.test_kit}: </span>}{step.step_result || step.test_result}</li>
@@ -1305,7 +1305,7 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
                   )}
                   <button
                     onClick={() => setWizardStep('run_test')}
-                    className="px-4 py-2.5 text-xs text-[#5A78A0] border border-white/[0.07] rounded-xl hover:text-white hover:border-white/[0.14] transition"
+                    className="px-4 py-2.5 text-xs text-[#3F3F46] border border-white rounded-xl hover:text-[#1E1B4B] hover:border-slate-300 transition"
                   >
                     View Test Form
                   </button>
@@ -1316,13 +1316,13 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
 
           {/* ── Wizard Step: POST RECORD (no algorithm yet) ── */}
           {wizardStep === 'post_record' && !algorithmDecision && (
-            <div className="rounded-2xl border border-[#0AA98A]/20 bg-[#0AA98A]/[0.05] p-5">
+            <div className="rounded-2xl border border-[#0AA98A]/20 bg-[#D1FAE5]/60 p-5">
               <div className="flex items-center gap-3 mb-3">
-                <CheckCircle className="w-5 h-5 text-[#0AA98A]" />
-                <p className="text-sm font-bold text-white">Test result recorded</p>
+                <CheckCircle className="w-5 h-5 text-[#065F46]" />
+                <p className="text-sm font-bold text-[#1E1B4B]">Test result recorded</p>
               </div>
-              <p className="text-xs text-[#5A78A0] mb-4">The result has been saved. Review the testing timeline below and proceed as guided by the algorithm.</p>
-              <button onClick={() => setWizardStep('linkage_sti')} className="px-4 py-2 text-sm font-semibold text-[#0AA98A] border border-[#0AA98A]/30 rounded-xl hover:bg-[#0AA98A]/10 transition">
+              <p className="text-xs text-[#3F3F46] mb-4">The result has been saved. Review the testing timeline below and proceed as guided by the algorithm.</p>
+              <button onClick={() => setWizardStep('linkage_sti')} className="px-4 py-2 text-sm font-semibold text-[#065F46] border border-[#A7F3D0] rounded-xl hover:bg-[#D1FAE5]/60 transition">
                 Record Follow-up &amp; Close →
               </button>
             </div>
@@ -1330,14 +1330,14 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
 
           {/* ── Wizard Step: LINKAGE & STI ── */}
           {wizardStep === 'linkage_sti' && (
-            <div className="rounded-2xl border border-white/[0.07] bg-[#0A1525]/90 overflow-hidden">
+            <div className="rounded-2xl border border-white ug-card overflow-hidden">
               <div className="flex items-center gap-3 px-5 py-4 border-b border-white/[0.05]">
                 <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#A66CFF]/15 border border-[#A66CFF]/25">
                   <Shield className="w-4 h-4 text-[#A66CFF]" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-white">Linkage, Follow-up & Partner Services</h3>
-                  <p className="text-[11px] text-[#5A78A0]">Post-test actions, partner notification, recency assay</p>
+                  <h3 className="text-sm font-bold text-[#1E1B4B]">Linkage, Follow-up & Partner Services</h3>
+                  <p className="text-[11px] text-[#3F3F46]">Post-test actions, partner notification, recency assay</p>
                 </div>
               </div>
               <div className="p-5 space-y-5">
@@ -1352,8 +1352,8 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
                         onClick={() => toggleFollowUpAction(option.value)}
                         className={`px-3 py-1.5 text-xs rounded-full border font-semibold transition ${
                           followUpActions.includes(option.value)
-                            ? 'border-[#0AA98A]/40 bg-[#0AA98A]/10 text-[#0AA98A]'
-                            : 'border-white/[0.07] bg-white/[0.02] text-[#5A78A0] hover:border-white/[0.14] hover:text-white'
+                            ? 'border-[#A7F3D0] bg-[#D1FAE5]/60 text-[#065F46]'
+                            : 'border-white bg-white/60 text-[#3F3F46] hover:border-slate-300 hover:text-[#1E1B4B]'
                         }`}
                       >
                         {option.label}
@@ -1377,8 +1377,8 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
                     </select>
                   </Field>
                   <div className="flex items-end pb-1">
-                    <label className="flex items-center gap-2 text-xs text-[#8FA8CC] font-medium cursor-pointer">
-                      <input type="checkbox" checked={testForm.linkageCompleted} onChange={e => setTestForm({ ...testForm, linkageCompleted: e.target.checked })} className="rounded border-white/20 bg-[#060C16] text-[#0AA98A]" />
+                    <label className="flex items-center gap-2 text-xs text-[#3F3F46] font-medium cursor-pointer">
+                      <input type="checkbox" checked={testForm.linkageCompleted} onChange={e => setTestForm({ ...testForm, linkageCompleted: e.target.checked })} className="rounded border-slate-300 bg-white/80 text-[#065F46]" />
                       Linkage completed
                     </label>
                   </div>
@@ -1414,7 +1414,7 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
                 </div>
 
                 <div className="flex items-center justify-between pt-2 border-t border-white/[0.05]">
-                  <button onClick={() => setWizardStep('post_record')} className="text-sm text-[#5A78A0] hover:text-white transition-colors font-medium">
+                  <button onClick={() => setWizardStep('post_record')} className="text-sm text-[#3F3F46] hover:text-[#1E1B4B] transition-colors font-medium">
                     ← Back
                   </button>
                   <button
@@ -1438,14 +1438,14 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
 
           {/* ── Testing History ── */}
           {historyWithParsed.length > 0 && (
-            <div className="rounded-2xl border border-white/[0.07] bg-[#0A1525]/90 overflow-hidden">
+            <div className="rounded-2xl border border-white ug-card overflow-hidden">
               <div className="flex items-center gap-3 px-5 py-4 border-b border-white/[0.05]">
                 <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E8614D]/15 border border-[#E8614D]/25">
                   <Calendar className="w-4 h-4 text-[#E8614D]" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-white">Testing Timeline</h3>
-                  <p className="text-[11px] text-[#5A78A0]">HIV &amp; STI history for this patient</p>
+                  <h3 className="text-sm font-bold text-[#1E1B4B]">Testing Timeline</h3>
+                  <p className="text-[11px] text-[#3F3F46]">HIV &amp; STI history for this patient</p>
                 </div>
               </div>
               <div className="p-5 space-y-2.5">
@@ -1462,28 +1462,28 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
                       <div key={test.id} className={`rounded-xl border px-4 py-3 ${
                         isPositive ? 'border-[#FF4D6A]/25 bg-[#FF4D6A]/[0.05]'
                         : isOverdue ? 'border-[#E8614D]/25 bg-[#E8614D]/[0.04]'
-                        : 'border-white/[0.06] bg-white/[0.02]'
+                        : 'border-white/[0.06] bg-white/60'
                       }`}>
                         <div className="flex items-center justify-between gap-2">
                           <div className="min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <p className="text-sm font-semibold text-white truncate">{test.test_kit_name || '—'}</p>
+                              <p className="text-sm font-semibold text-[#1E1B4B] truncate">{test.test_kit_name || '—'}</p>
                               <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                                 isPositive ? 'bg-[#FF4D6A]/15 text-[#FF4D6A] border border-[#FF4D6A]/25'
                                 : test.test_result === 'non_reactive' || test.test_result === 'negative'
-                                ? 'bg-[#0AA98A]/10 text-[#0AA98A] border border-[#0AA98A]/20'
+                                ? 'bg-[#D1FAE5]/60 text-[#065F46] border border-[#0AA98A]/20'
                                 : 'bg-[#E8614D]/10 text-[#E8614D] border border-[#E8614D]/20'
                               }`}>
                                 {test.test_result}
                               </span>
                             </div>
-                            <p className="text-xs text-[#5A78A0] mt-0.5">
+                            <p className="text-xs text-[#3F3F46] mt-0.5">
                               {formatDateToDDMMYYYY(test.test_date)} · {stageLabel} · {testingReasonLookup[test.testing_reason] || test.testing_reason || '—'}
                             </p>
                             {isPositive && <p className="text-xs font-semibold text-[#FF4D6A] mt-1">{cdssConfig.messages.testingTimelinePositive}</p>}
                             {isOverdue && <p className="text-xs font-semibold text-[#E8614D] mt-1">{cdssConfig.messages.testingTimelineOverduePrefix} {formatDateToDDMMYYYY(test.next_test_due_date)}</p>}
                             {test.follow_up_actions?.length > 0 && (
-                              <p className="text-[11px] text-[#5A78A0] mt-1">Follow-up: {test.follow_up_actions.join(', ')}</p>
+                              <p className="text-[11px] text-[#3F3F46] mt-1">Follow-up: {test.follow_up_actions.join(', ')}</p>
                             )}
                             {test.sti_tests?.length > 0 && (
                               <p className="text-[11px] text-[#E8614D] mt-0.5">
@@ -1494,7 +1494,7 @@ const HIVTestingComponent: React.FC<HIVTestingComponentProps> = ({ tenantSlug, p
                           {test.algorithm_result && (
                             <span className={`shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full border ${
                               test.algorithm_result === 'positive' ? 'bg-[#FF4D6A]/10 text-[#FF4D6A] border-[#FF4D6A]/25'
-                              : test.algorithm_result === 'negative' ? 'bg-[#0AA98A]/10 text-[#0AA98A] border-[#0AA98A]/25'
+                              : test.algorithm_result === 'negative' ? 'bg-[#D1FAE5]/60 text-[#065F46] border-[#A7F3D0]'
                               : 'bg-[#E8614D]/10 text-[#E8614D] border-[#E8614D]/25'
                             }`}>
                               {test.algorithm_result}

@@ -56,7 +56,7 @@ const NtdDashboard: React.FC = () => {
         </div>
         <button 
           onClick={fetchData}
-          className="p-2 hover:bg-slate-800 rounded-lg text-slate-400 transition-colors"
+          className="p-2 hover:bg-slate-800 rounded-lg text-[#6B7280] transition-colors"
         >
           <RefreshCw className={`w-5 h-5 ${loading ? 'animate-spin' : ''}`} />
         </button>
@@ -69,11 +69,11 @@ const NtdDashboard: React.FC = () => {
         </p>
       </div>
 
-      <div className="flex gap-2 p-1 bg-slate-900/60 border border-slate-800 rounded-lg w-fit">
+      <div className="flex gap-2 p-1 bg-white/60 border border-slate-200 rounded-lg w-fit">
         <button
           onClick={() => setActiveTab('leprosy')}
           className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${
-            activeTab === 'leprosy' ? 'bg-slate-800 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
+            activeTab === 'leprosy' ? 'bg-[#1E1B4B] text-white shadow-sm' : 'text-[#6B7280] hover:text-[#1E1B4B]'
           }`}
         >
           Leprosy MDT ({leprosyCases.length})
@@ -81,7 +81,7 @@ const NtdDashboard: React.FC = () => {
         <button
           onClick={() => setActiveTab('oncho')}
           className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${
-            activeTab === 'oncho' ? 'bg-slate-800 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
+            activeTab === 'oncho' ? 'bg-[#1E1B4B] text-white shadow-sm' : 'text-[#6B7280] hover:text-[#1E1B4B]'
           }`}
         >
           Onchocerciasis ({onchoCases.length})
@@ -89,21 +89,21 @@ const NtdDashboard: React.FC = () => {
         <button
           onClick={() => setActiveTab('filariasis')}
           className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${
-            activeTab === 'filariasis' ? 'bg-slate-800 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
+            activeTab === 'filariasis' ? 'bg-[#1E1B4B] text-white shadow-sm' : 'text-[#6B7280] hover:text-[#1E1B4B]'
           }`}
         >
           Filariasis ({filariasisCases.length})
         </button>
       </div>
 
-      <div className="bg-slate-900/40 border border-slate-800 rounded-xl overflow-hidden">
+      <div className="bg-white/60 border border-slate-200 rounded-xl overflow-hidden">
         {loading ? (
           <div className="flex justify-center p-20">
             <Loader2 className="w-8 h-8 text-slate-600 animate-spin" />
           </div>
         ) : (
           <table className="w-full text-sm text-left">
-            <thead className="bg-slate-900/80 text-slate-400 border-b border-slate-800">
+            <thead className="bg-slate-900/80 text-slate-400 border-b border-slate-200">
               <tr>
                 <th className="px-4 py-3 font-medium">Reg. Date</th>
                 <th className="px-4 py-3 font-medium">Patient ID</th>
@@ -216,7 +216,7 @@ const NtdDashboard: React.FC = () => {
 };
 
 const FeatureCard: React.FC<{ title: string, icon: React.ReactNode, description: string }> = ({ title, icon, description }) => (
-  <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-4 flex gap-4 items-center">
+  <div className="bg-white/60 border border-slate-200 rounded-xl p-4 flex gap-4 items-center">
     <div className="p-2 bg-slate-800 rounded-lg text-slate-300">{icon}</div>
     <div>
       <h4 className="text-sm font-bold text-white">{title}</h4>

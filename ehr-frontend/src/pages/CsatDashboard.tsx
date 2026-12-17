@@ -15,7 +15,7 @@ interface Stats {
 }
 
 function Star({ filled }: { filled: boolean }) {
-  return <span className={filled ? 'text-amber-400' : 'text-gray-200'}>★</span>;
+  return <span className={filled ? 'text-[#92400E]' : 'text-gray-200'}>★</span>;
 }
 
 function Stars({ value }: { value: number }) {

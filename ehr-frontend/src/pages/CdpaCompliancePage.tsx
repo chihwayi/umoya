@@ -115,7 +115,7 @@ const CdpaCompliancePage: React.FC = () => {
             <button onClick={loadControls} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-100">
               <RefreshCw className="h-4 w-4" /> Refresh
             </button>
-            <button onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-lg bg-slate-950 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-slate-800">
+            <button onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-lg bg-[#1E1B4B] px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-[#312E81]">
               <Printer className="h-4 w-4" /> Export PDF
             </button>
           </div>
@@ -193,7 +193,7 @@ const CdpaCompliancePage: React.FC = () => {
                           <input className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" type="date" value={toInputDate(control.last_reviewed)} onChange={(event) => updateLocal(control.id, { last_reviewed: event.target.value })} />
                           <input className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" type="date" value={toInputDate(control.next_review)} onChange={(event) => updateLocal(control.id, { next_review: event.target.value })} />
                         </div>
-                        <button onClick={() => saveControl(control)} disabled={savingId === control.id} className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-3 py-2 text-sm font-bold text-white hover:bg-emerald-700 disabled:opacity-60">
+                        <button onClick={() => saveControl(control)} disabled={savingId === control.id} className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-3 py-2 text-sm font-bold text-white hover:bg-[#064E3B] disabled:opacity-60">
                           {savingId === control.id ? <RefreshCw className="h-4 w-4 animate-spin" /> : control.status === 'compliant' ? <CheckCircle className="h-4 w-4" /> : <Save className="h-4 w-4" />}
                           Save control
                         </button>

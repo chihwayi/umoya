@@ -97,7 +97,7 @@ export function ConflictResolutionQueue({ patientId, onCountChange }: Props) {
             </button>
             <button
               onClick={() => resolve(e.id, 'resolved_keep_client')}
-              className="px-3 py-1 text-xs bg-amber-500 text-white rounded hover:bg-amber-600"
+              className="px-3 py-1 text-xs bg-[#92400E] text-white rounded hover:bg-[#78350F]"
             >
               ✓ Keep device version
             </button>

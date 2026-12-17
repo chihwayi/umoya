@@ -140,7 +140,7 @@ export function IntraVisitAlertBar({
                     type="button"
                     onClick={() => onResolve(item.id, 'confirmed')}
                     disabled={workingActionKey === `intravisit-resolve:${item.id}:confirmed`}
-                    className="rounded-md bg-emerald-600 px-2 py-1 text-[11px] font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+                    className="rounded-md bg-emerald-600 px-2 py-1 text-[11px] font-semibold text-white hover:bg-[#064E3B] disabled:opacity-60"
                   >
                     Confirm
                   </button>

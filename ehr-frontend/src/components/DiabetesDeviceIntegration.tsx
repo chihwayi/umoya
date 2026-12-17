@@ -120,7 +120,7 @@ const DiabetesDeviceIntegration: React.FC<DiabetesDeviceIntegrationProps> = ({
           </button>
           <button
             onClick={() => setShowForm((prev) => !prev)}
-            className="inline-flex items-center gap-1 rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white shadow hover:bg-slate-800"
+            className="inline-flex items-center gap-1 rounded-full bg-[#1E1B4B] px-3 py-1 text-xs font-semibold text-white shadow hover:bg-[#312E81]"
           >
             <PlugZap className="h-3.5 w-3.5" />
             Connect device
@@ -183,7 +183,7 @@ const DiabetesDeviceIntegration: React.FC<DiabetesDeviceIntegrationProps> = ({
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center gap-2 rounded-2xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-slate-800 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-2xl bg-[#1E1B4B] px-4 py-2 text-sm font-semibold text-white shadow hover:bg-[#312E81] disabled:opacity-50"
             >
               {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
               Register device

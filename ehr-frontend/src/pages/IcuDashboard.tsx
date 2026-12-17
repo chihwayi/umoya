@@ -37,7 +37,7 @@ export default function IcuDashboard() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-64 text-[#7A9CBC]">
+      <div className="flex items-center justify-center h-64 text-[#3F3F46]">
         Loading…
       </div>
     );
@@ -52,7 +52,7 @@ export default function IcuDashboard() {
     : census;
 
   return (
-    <div className="min-h-screen bg-[#080E1A] text-[#E2EDF8] p-6">
+    <div className="min-h-screen p-6">
       {/* Header */}
       <div className="mb-6 flex items-center gap-3">
         <div className="p-2 rounded-xl" style={{ background: '#3B9EFF22' }}>
@@ -65,7 +65,7 @@ export default function IcuDashboard() {
           >
             Intensive Care Unit
           </h1>
-          <p className="text-[#7A9CBC] text-sm">ICU / SICU / MICU / NICU / HDU census</p>
+          <p className="text-[#3F3F46] text-sm">ICU / SICU / MICU / NICU / HDU census</p>
         </div>
       </div>
 
@@ -76,7 +76,7 @@ export default function IcuDashboard() {
           style={{ background: '#E8614D18', border: '1px solid #E8614D44' }}
         >
           <Wind size={18} color="#E8614D" />
-          <span className="text-[#E8614D] font-semibold text-sm">
+          <span className="text-[#9D174D] font-semibold text-sm">
             {ventAlarms} ventilator alarm{ventAlarms > 1 ? 's' : ''} in the last hour — driving pressure or plateau exceeded
           </span>
         </div>
@@ -93,15 +93,15 @@ export default function IcuDashboard() {
         >
           <div className="flex items-center gap-2 mb-2">
             <TrendingDown size={16} color="#F0954A" />
-            <span className="text-[#F0954A] font-semibold text-sm">
+            <span className="text-[#92400E] font-semibold text-sm">
               Deterioration Trend Watch — {watchList.length} patient{watchList.length > 1 ? 's' : ''} trending worse
             </span>
           </div>
           <div className="space-y-1.5">
             {watchList.map((w: any) => (
               <div key={w.id} className="flex items-center justify-between text-xs">
-                <span className="text-[#E2EDF8]">{w.first_name} {w.last_name}</span>
-                <span className="text-[#7A9CBC]">
+                <span className="text-[#1E1B4B]">{w.first_name} {w.last_name}</span>
+                <span className="text-[#3F3F46]">
                   Score {Number(w.deterioration_score).toFixed(0)} ({w.model_used})
                   {w.trend_direction === 'worsening' && w.projected_hours_to_critical != null && (
                     <> · trending toward critical in ~{w.projected_hours_to_critical}h</>
@@ -140,7 +140,7 @@ export default function IcuDashboard() {
 
       {/* Bed Grid */}
       {filtered.length === 0 ? (
-        <div className="text-center text-[#7A9CBC] py-16 text-sm">No active admissions.</div>
+        <div className="text-center text-[#3F3F46] py-16 text-sm">No active admissions.</div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
           {filtered.map((pt: any) => (
@@ -160,7 +160,7 @@ function StatCard({ icon, label, value, accent }: { icon: React.ReactNode; label
     >
       <div className="flex items-center gap-2 mb-2">
         {icon}
-        <span className="text-[#7A9CBC] text-xs">{label}</span>
+        <span className="text-[#3F3F46] text-xs">{label}</span>
       </div>
       <span className="text-2xl font-bold" style={{ color: accent, fontFamily: 'Plus Jakarta Sans' }}>
         {value}
@@ -189,7 +189,7 @@ function BedCard({ pt }: { pt: any }) {
           >
             {pt.bed_code}
           </span>
-          <span className="text-[10px] text-[#7A9CBC] uppercase tracking-wider">
+          <span className="text-[10px] text-[#3F3F46] uppercase tracking-wider">
             {ICU_TYPE_LABEL[pt.icu_type] ?? pt.icu_type}
           </span>
         </div>
@@ -203,7 +203,7 @@ function BedCard({ pt }: { pt: any }) {
         </div>
       </div>
 
-      <p className="font-semibold text-[#E2EDF8] text-[15px] mb-1">
+      <p className="font-semibold text-[#1E1B4B] text-[15px] mb-1">
         {pt.first_name} {pt.last_name}
       </p>
 
@@ -216,11 +216,11 @@ function BedCard({ pt }: { pt: any }) {
         </div>
         <div className="flex items-center gap-3">
           {pt.ventilator_required && (
-            <span className="text-[10px] text-[#3B9EFF] flex items-center gap-1">
+            <span className="text-[10px] text-[#1E40AF] flex items-center gap-1">
               <Wind size={10} color="#3B9EFF" /> Vent
             </span>
           )}
-          <span className="text-[#7A9CBC] text-xs">
+          <span className="text-[#3F3F46] text-xs">
             Day {losDays}
           </span>
         </div>
@@ -228,7 +228,7 @@ function BedCard({ pt }: { pt: any }) {
 
       {hasAlarm && (
         <div className="mt-2 rounded-lg px-3 py-1.5" style={{ background: '#E8614D12' }}>
-          <p className="text-[#E8614D] text-[11px]">
+          <p className="text-[#9D174D] text-[11px]">
             {pt.is_alarm_driving_pressure && pt.is_alarm_plateau
               ? 'Driving pressure & plateau alarm'
               : pt.is_alarm_driving_pressure

@@ -672,7 +672,7 @@ const VitalsPanel: React.FC<VitalsPanelProps> = ({ patient, onClose, onSave }) =
                         disabled={copilotDecisionSaving || rationaleMissing}
                         title={rationaleTitle}
                         onClick={() => handleVitalsCopilotDecision('accept')}
-                        className="px-3 py-1.5 rounded-md text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="px-3 py-1.5 rounded-md text-xs font-semibold bg-[#065F46] text-white hover:bg-[#064E3B] disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         Accept
                       </button>
@@ -681,7 +681,7 @@ const VitalsPanel: React.FC<VitalsPanelProps> = ({ patient, onClose, onSave }) =
                         disabled={copilotDecisionSaving || rationaleMissing}
                         title={rationaleTitle}
                         onClick={() => handleVitalsCopilotDecision('modify')}
-                        className="px-3 py-1.5 rounded-md text-xs font-semibold bg-amber-600 text-white hover:bg-amber-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="px-3 py-1.5 rounded-md text-xs font-semibold bg-amber-600 text-white hover:bg-[#78350F] disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         Modify
                       </button>

@@ -1121,8 +1121,8 @@ const PatientAssessment: React.FC<PatientAssessmentProps> = ({
                   className="w-full px-2 py-1 border border-amber-200 rounded text-xs focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                 />
                 <div className="flex gap-1.5 pt-1">
-                  <button type="button" onClick={() => handleTriageCopilotDecision('accept')} className="flex-1 px-2 py-1 rounded bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">Accept</button>
-                  <button type="button" onClick={() => handleTriageCopilotDecision('modify')} className="flex-1 px-2 py-1 rounded bg-amber-600 text-white text-xs font-semibold hover:bg-amber-700">Modify</button>
+                  <button type="button" onClick={() => handleTriageCopilotDecision('accept')} className="flex-1 px-2 py-1 rounded bg-[#065F46] text-white text-xs font-semibold hover:bg-[#064E3B]">Accept</button>
+                  <button type="button" onClick={() => handleTriageCopilotDecision('modify')} className="flex-1 px-2 py-1 rounded bg-amber-600 text-white text-xs font-semibold hover:bg-[#78350F]">Modify</button>
                   <button type="button" onClick={() => handleTriageCopilotDecision('reject')} className="flex-1 px-2 py-1 rounded bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700">Reject</button>
                 </div>
               </div>
@@ -1490,7 +1490,7 @@ const PatientAssessment: React.FC<PatientAssessmentProps> = ({
               <div className="p-4 border-t border-slate-100 bg-slate-50 flex justify-end">
                 <button
                   onClick={() => setSelectedHistory(null)}
-                  className="px-6 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-colors font-medium"
+                  className="px-6 py-2 bg-[#1E1B4B] text-white rounded-lg hover:bg-[#312E81] transition-colors font-medium"
                 >
                   Close
                 </button>

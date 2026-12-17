@@ -1678,7 +1678,7 @@ const OncologyDashboard: React.FC<OncologyDashboardProps> = ({ embedded = false 
                   </button>
                   <button
                     onClick={() => setModalState({ type: 'addRegimen', caseId: selectedCaseId })}
-                    className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 text-sm"
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-[#065F46] text-white hover:bg-[#064E3B] text-sm"
                   >
                     <Plus className="w-4 h-4" />
                     Regimen

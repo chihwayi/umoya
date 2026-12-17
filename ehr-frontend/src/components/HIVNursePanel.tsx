@@ -263,7 +263,7 @@ const HIVNursePanel: React.FC<HIVNursePanelProps> = ({ appointmentId, patientId,
           <button onClick={orderVL} disabled={loading} className="px-3 py-2 rounded-lg border border-blue-200 text-blue-700 hover:bg-blue-50 text-sm flex items-center gap-2">
             <TestTube className="w-4 h-4" /> Order Viral Load
           </button>
-          <button onClick={save} disabled={submitting || loadingExisting} className="px-3 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 text-sm flex items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+          <button onClick={save} disabled={submitting || loadingExisting} className="px-3 py-2 rounded-lg bg-[#065F46] text-white hover:bg-[#064E3B] text-sm flex items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
             <Save className="w-4 h-4" /> {submitting ? 'Saving…' : 'Save HIV Intake'}
           </button>
         </div>

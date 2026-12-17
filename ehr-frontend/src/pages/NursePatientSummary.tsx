@@ -1150,7 +1150,7 @@ const NursePatientSummary: React.FC = () => {
                         />
                       )}
                       <div className="mt-2 flex gap-2">
-                        <button type="button" onClick={() => handleVitalsCopilotDecision('accept')} className="px-2 py-1 rounded bg-emerald-600 text-white text-xs font-semibold">Accept</button>
+                        <button type="button" onClick={() => handleVitalsCopilotDecision('accept')} className="px-2 py-1 rounded bg-[#065F46] text-white text-xs font-semibold">Accept</button>
                         <button type="button" onClick={() => handleVitalsCopilotDecision('modify')} className="px-2 py-1 rounded bg-amber-600 text-white text-xs font-semibold">Modify</button>
                         <button type="button" onClick={() => handleVitalsCopilotDecision('reject')} className="px-2 py-1 rounded bg-rose-600 text-white text-xs font-semibold">Reject</button>
                       </div>

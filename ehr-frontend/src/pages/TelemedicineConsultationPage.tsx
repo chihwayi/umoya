@@ -215,7 +215,7 @@ const TelemedicineConsultationPage: React.FC = () => {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="max-w-md w-full bg-white/60 backdrop-blur-sm rounded-2xl shadow-xl p-8 text-center border border-slate-200/70">
-          <AlertCircle className="w-16 h-16 text-red-400 mx-auto mb-4" />
+          <AlertCircle className="w-16 h-16 text-[#9D174D] mx-auto mb-4" />
           <h2 className="text-2xl font-bold text-[#1E1B4B] mb-2">Consultation Not Found</h2>
           <p className="text-[#1E1B4B]/60 mb-6">The consultation you're looking for doesn't exist.</p>
           <button
@@ -320,7 +320,7 @@ const TelemedicineConsultationPage: React.FC = () => {
               <button
                 onClick={handleEndAndOpenPostVisit}
                 disabled={endingConsultation}
-                className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 disabled:cursor-not-allowed text-[#1E1B4B] transition-colors flex items-center gap-2"
+                className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-[#064E3B] disabled:opacity-60 disabled:cursor-not-allowed text-[#1E1B4B] transition-colors flex items-center gap-2"
               >
                 <ClipboardList className="w-4 h-4" />
                 End + PostVisitAI

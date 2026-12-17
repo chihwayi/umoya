@@ -349,7 +349,7 @@ const PharmacyDashboard: React.FC = () => {
               <button
                 onClick={() => setShowCopilot((prev) => !prev)}
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg transition ${
-                  showCopilot ? 'bg-emerald-600 text-white' : 'bg-white text-emerald-700 border border-emerald-200 hover:bg-emerald-50'
+                  showCopilot ? 'bg-[#065F46] text-white' : 'bg-white text-emerald-700 border border-emerald-200 hover:bg-emerald-50'
                 }`}
               >
                 <Brain className="w-4 h-4" />
@@ -606,7 +606,7 @@ const PharmacyDashboard: React.FC = () => {
                         <button
                           onClick={() => runHighRiskReview(prescription.id)}
                           disabled={stewardshipLoadingId === prescription.id}
-                          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-sm hover:bg-emerald-700 disabled:opacity-60"
+                          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#065F46] text-white text-sm hover:bg-[#064E3B] disabled:opacity-60"
                         >
                           {stewardshipLoadingId === prescription.id ? <RefreshCw className="w-3 h-3 animate-spin" /> : <Brain className="w-3 h-3" />}
                           Review

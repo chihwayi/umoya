@@ -939,7 +939,7 @@ const HIVDoctorDashboard: React.FC<HIVDoctorDashboardProps> = ({ embedded = fals
               <button
                 onClick={handleGuidelineSearch}
                 disabled={loadingGuidelines}
-                className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 disabled:opacity-50 flex items-center gap-2"
+                className="px-4 py-2 bg-[#065F46] text-white rounded-lg hover:bg-[#064E3B] disabled:opacity-50 flex items-center gap-2"
               >
                 {loadingGuidelines ? (
                   <RefreshCw className="w-4 h-4 animate-spin" />
@@ -1115,7 +1115,7 @@ const HIVDoctorDashboard: React.FC<HIVDoctorDashboardProps> = ({ embedded = fals
                     onClick={() => setCohortWorklistFocus(focus.key as HivOperationsFocus)}
                     className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
                       cohortWorklistFocus === focus.key
-                        ? 'bg-emerald-600 text-white'
+                        ? 'bg-[#065F46] text-white'
                         : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                     }`}
                   >
@@ -1232,7 +1232,7 @@ const HIVDoctorDashboard: React.FC<HIVDoctorDashboardProps> = ({ embedded = fals
                         <div className="flex flex-col gap-2 xl:min-w-[180px]">
                           <button
                             onClick={() => openCohortPatient(item)}
-                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-[#064E3B]"
                           >
                             <Eye className="w-4 h-4" />
                             Open Patient
@@ -1406,7 +1406,7 @@ const HIVDoctorDashboard: React.FC<HIVDoctorDashboardProps> = ({ embedded = fals
                                   setSelectedEnrollment(enrollment);
                                   setShowPatientDetail(true);
                                 }}
-                                className="px-3 py-1.5 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 flex items-center gap-2 text-sm"
+                                className="px-3 py-1.5 bg-[#065F46] text-white rounded-lg hover:bg-[#064E3B] flex items-center gap-2 text-sm"
                               >
                                 <Eye className="w-4 h-4" />
                                 View
@@ -2084,7 +2084,7 @@ const HIVDoctorDashboard: React.FC<HIVDoctorDashboardProps> = ({ embedded = fals
                           onClick={() => {
                             openRegimenChangeModalWithContext(alert.enrollment);
                           }}
-                          className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 flex items-center gap-2 font-semibold"
+                          className="px-4 py-2 bg-[#065F46] text-white rounded-lg hover:bg-[#064E3B] flex items-center gap-2 font-semibold"
                         >
                           <Pill className="w-4 h-4" />
                           Consider Regimen Change
@@ -2113,7 +2113,7 @@ const HIVDoctorDashboard: React.FC<HIVDoctorDashboardProps> = ({ embedded = fals
                 </button>
                 <button
                   onClick={loadData}
-                  className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 flex items-center gap-2 font-semibold"
+                  className="px-4 py-2 bg-[#065F46] text-white rounded-lg hover:bg-[#064E3B] flex items-center gap-2 font-semibold"
                 >
                   <RefreshCw className="w-4 h-4" />
                   Refresh Metrics
@@ -2275,7 +2275,7 @@ const HIVDoctorDashboard: React.FC<HIVDoctorDashboardProps> = ({ embedded = fals
                                     setShowPatientDetail(true);
                                   }
                                 }}
-                                className="px-3 py-1 bg-emerald-600 text-white rounded hover:bg-emerald-700 text-sm font-semibold"
+                                className="px-3 py-1 bg-[#065F46] text-white rounded hover:bg-[#064E3B] text-sm font-semibold"
                               >
                                 View Details
                               </button>
@@ -2338,7 +2338,7 @@ const HIVDoctorDashboard: React.FC<HIVDoctorDashboardProps> = ({ embedded = fals
                 <div className="flex gap-3">
                   <button
                     onClick={handleApproveRegimenChange}
-                    className="flex-1 px-4 py-3 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 font-semibold"
+                    className="flex-1 px-4 py-3 bg-[#065F46] text-white rounded-lg hover:bg-[#064E3B] font-semibold"
                   >
                     Approve Regimen Change
                   </button>

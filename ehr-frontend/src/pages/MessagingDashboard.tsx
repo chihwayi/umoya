@@ -190,7 +190,7 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
     const colors: Record<string, string> = {
       sent: 'bg-blue-500/20 text-blue-300',
       delivered: 'bg-emerald-500/20 text-emerald-300',
-      failed: 'bg-red-500/20 text-red-300',
+      failed: 'bg-[#FCE7F3] text-[#9D174D]',
       received: 'bg-purple-500/20 text-purple-300',
     };
     return (
@@ -260,7 +260,7 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
                     value={smsTo}
                     onChange={(e) => setSmsTo(e.target.value)}
                     placeholder="+254712345678"
-                    className="w-full bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:border-blue-500"
+                    className="w-full bg-white/80 border border-slate-200 rounded-lg px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:border-blue-500"
                   />
                 </div>
                 <div className="md:col-span-1" />
@@ -272,7 +272,7 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
                     rows={3}
                     maxLength={160}
                     placeholder="Message text (160 chars)"
-                    className="w-full bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:border-blue-500 resize-none"
+                    className="w-full bg-white/80 border border-slate-200 rounded-lg px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:border-blue-500 resize-none"
                   />
                   <div className="text-right text-xs text-slate-500 mt-1">{smsMessage.length}/160</div>
                 </div>
@@ -295,7 +295,7 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
                   <select
                     value={logsChannel}
                     onChange={(e) => { setLogsChannel(e.target.value); setLogsPage(1); }}
-                    className="bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-[#1E1B4B]"
+                    className="bg-white/80 border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-[#1E1B4B]"
                   >
                     <option value="">All channels</option>
                     <option value="sms">SMS</option>
@@ -305,7 +305,7 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
                   <button
                     onClick={fetchLogs}
                     disabled={logsLoading}
-                    className="p-2 rounded-lg bg-[#1E1B4B] hover:bg-slate-700 transition-colors"
+                    className="p-2 rounded-lg bg-[#1E1B4B] hover:bg-[#312E81] transition-colors"
                   >
                     <RefreshCw size={14} className={logsLoading ? 'animate-spin' : ''} />
                   </button>
@@ -362,7 +362,7 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
                     <button
                       onClick={() => setLogsPage((p) => Math.max(1, p - 1))}
                       disabled={logsPage === 1}
-                      className="px-3 py-1 rounded bg-[#1E1B4B] hover:bg-slate-700 disabled:opacity-40"
+                      className="px-3 py-1 rounded bg-[#1E1B4B] hover:bg-[#312E81] disabled:opacity-40"
                     >
                       Prev
                     </button>
@@ -370,7 +370,7 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
                     <button
                       onClick={() => setLogsPage((p) => p + 1)}
                       disabled={logsPage * 20 >= logsTotal}
-                      className="px-3 py-1 rounded bg-[#1E1B4B] hover:bg-slate-700 disabled:opacity-40"
+                      className="px-3 py-1 rounded bg-[#1E1B4B] hover:bg-[#312E81] disabled:opacity-40"
                     >
                       Next
                     </button>
@@ -404,7 +404,7 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
                 <button
                   onClick={fetchTemplates}
                   disabled={templatesLoading}
-                  className="p-2 rounded-lg bg-[#1E1B4B] hover:bg-slate-700 transition-colors"
+                  className="p-2 rounded-lg bg-[#1E1B4B] hover:bg-[#312E81] transition-colors"
                 >
                   <RefreshCw size={14} className={templatesLoading ? 'animate-spin' : ''} />
                 </button>
@@ -424,7 +424,7 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
                       type="text"
                       value={editingTemplate.templateKey ?? ''}
                       onChange={(e) => setEditingTemplate((t) => ({ ...t!, templateKey: e.target.value }))}
-                      className="w-full bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:border-blue-500"
+                      className="w-full bg-white/80 border border-slate-200 rounded-lg px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:border-blue-500"
                       placeholder="appointment_reminder"
                     />
                   </div>
@@ -433,7 +433,7 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
                     <select
                       value={editingTemplate.channel ?? 'sms'}
                       onChange={(e) => setEditingTemplate((t) => ({ ...t!, channel: e.target.value }))}
-                      className="w-full bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-[#1E1B4B]"
+                      className="w-full bg-white/80 border border-slate-200 rounded-lg px-3 py-2 text-sm text-[#1E1B4B]"
                     >
                       <option value="sms">SMS</option>
                       <option value="ussd">USSD</option>
@@ -447,7 +447,7 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
                       type="text"
                       value={editingTemplate.language ?? 'en'}
                       onChange={(e) => setEditingTemplate((t) => ({ ...t!, language: e.target.value }))}
-                      className="w-full bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:border-blue-500"
+                      className="w-full bg-white/80 border border-slate-200 rounded-lg px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:border-blue-500"
                     />
                   </div>
                   <div className="md:col-span-3">
@@ -458,7 +458,7 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
                       value={editingTemplate.bodyTemplate ?? ''}
                       onChange={(e) => setEditingTemplate((t) => ({ ...t!, bodyTemplate: e.target.value }))}
                       rows={4}
-                      className="w-full bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:border-blue-500 resize-none font-mono"
+                      className="w-full bg-white/80 border border-slate-200 rounded-lg px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:border-blue-500 resize-none font-mono"
                       placeholder="Hello {{patientName}}, your appointment is on {{appointmentDate}}."
                     />
                   </div>
@@ -544,7 +544,7 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
               <button
                 onClick={fetchSessions}
                 disabled={sessionsLoading}
-                className="p-2 rounded-lg bg-[#1E1B4B] hover:bg-slate-700 transition-colors"
+                className="p-2 rounded-lg bg-[#1E1B4B] hover:bg-[#312E81] transition-colors"
               >
                 <RefreshCw size={14} className={sessionsLoading ? 'animate-spin' : ''} />
               </button>
@@ -606,7 +606,7 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
                   <button
                     onClick={() => setSessionsPage((p) => Math.max(1, p - 1))}
                     disabled={sessionsPage === 1}
-                    className="px-3 py-1 rounded bg-[#1E1B4B] hover:bg-slate-700 disabled:opacity-40"
+                    className="px-3 py-1 rounded bg-[#1E1B4B] hover:bg-[#312E81] disabled:opacity-40"
                   >
                     Prev
                   </button>
@@ -614,7 +614,7 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
                   <button
                     onClick={() => setSessionsPage((p) => p + 1)}
                     disabled={sessionsPage * 20 >= sessionsTotal}
-                    className="px-3 py-1 rounded bg-[#1E1B4B] hover:bg-slate-700 disabled:opacity-40"
+                    className="px-3 py-1 rounded bg-[#1E1B4B] hover:bg-[#312E81] disabled:opacity-40"
                   >
                     Next
                   </button>

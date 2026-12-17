@@ -1255,7 +1255,7 @@ const HIVEnrollmentModal: React.FC<HIVEnrollmentModalProps> = ({
           {currentStep < totalSteps ? (
             <button
               onClick={() => setCurrentStep(currentStep + 1)}
-              className="px-6 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 flex items-center gap-2"
+              className="px-6 py-2 bg-[#065F46] text-white rounded-lg hover:bg-[#064E3B] flex items-center gap-2"
             >
               Next
               <ChevronRight className="w-5 h-5" />
@@ -1264,7 +1264,7 @@ const HIVEnrollmentModal: React.FC<HIVEnrollmentModalProps> = ({
             <button
               onClick={handleSubmit}
               disabled={loading}
-              className="px-6 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 disabled:opacity-50 flex items-center gap-2"
+              className="px-6 py-2 bg-[#065F46] text-white rounded-lg hover:bg-[#064E3B] disabled:opacity-50 flex items-center gap-2"
             >
               <Save className="w-5 h-5" />
               {loading ? 'Enrolling...' : 'Enroll Patient'}

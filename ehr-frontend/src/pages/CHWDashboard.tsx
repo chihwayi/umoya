@@ -726,7 +726,7 @@ const CHWDashboard: React.FC = () => {
               <div className="space-y-6">
                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                   <StatCard label="Total Households" value={overviewStats.totalHouseholds} icon={<Home className="h-5 w-5 text-cyan-200" />} tone="bg-cyan-500/10 text-cyan-200" />
-                  <StatCard label="Open Tasks Due Today" value={overviewStats.openTasksToday} icon={<ClipboardList className="h-5 w-5 text-amber-200" />} tone="bg-amber-500/10 text-amber-200" />
+                  <StatCard label="Open Tasks Due Today" value={overviewStats.openTasksToday} icon={<ClipboardList className="h-5 w-5 text-[#92400E]" />} tone="bg-[#FEF3C7] text-[#92400E]" />
                   <StatCard label="SAM Cases This Month" value={overviewStats.samCasesMonth} icon={<AlertTriangle className="h-5 w-5 text-rose-200" />} tone="bg-rose-500/10 text-rose-200" />
                   <StatCard label="Referrals This Week" value={overviewStats.referralsWeek} icon={<Users className="h-5 w-5 text-emerald-200" />} tone="bg-emerald-500/10 text-emerald-200" />
                 </div>
@@ -927,14 +927,14 @@ const CHWDashboard: React.FC = () => {
                                 visit.muacClassification === 'SAM'
                                   ? 'bg-rose-500/15 text-rose-300'
                                   : visit.muacClassification === 'MAM'
-                                    ? 'bg-amber-500/15 text-amber-300'
+                                    ? 'bg-amber-500/15 text-[#92400E]'
                                     : 'bg-emerald-500/15 text-emerald-300'
                               }`}>
                                 {visit.muacClassification || 'N/A'}
                               </span>
                             </td>
                             <td className="px-4 py-3">
-                              <span className={`rounded-full px-2 py-1 text-xs ${visit.referredToFacility ? 'bg-amber-500/15 text-amber-300' : 'bg-[#1E1B4B] text-[#3F3F46]'}`}>
+                              <span className={`rounded-full px-2 py-1 text-xs ${visit.referredToFacility ? 'bg-amber-500/15 text-[#92400E]' : 'bg-[#1E1B4B] text-[#3F3F46]'}`}>
                                 {visit.referredToFacility ? 'Yes' : 'No'}
                               </span>
                             </td>
@@ -999,7 +999,7 @@ const CHWDashboard: React.FC = () => {
                             </td>
                             <td className="px-4 py-3">
                               <span className={`rounded-full px-2 py-1 text-xs ${
-                                task.status === 'completed' ? 'bg-emerald-500/15 text-emerald-300' : 'bg-amber-500/15 text-amber-300'
+                                task.status === 'completed' ? 'bg-emerald-500/15 text-emerald-300' : 'bg-amber-500/15 text-[#92400E]'
                               }`}>
                                 {task.status}
                               </span>

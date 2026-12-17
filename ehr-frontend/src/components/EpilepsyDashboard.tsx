@@ -34,7 +34,7 @@ const toxicityTypes = [
 function badgeTone(severity: string): string {
   if (severity === 'critical' || severity === 'severe') return 'border-red-500/40 bg-red-500/15 text-red-100';
   if (severity === 'major' || severity === 'moderate') return 'border-amber-500/40 bg-amber-500/15 text-amber-100';
-  return 'border-slate-700 bg-slate-800/80 text-slate-200';
+  return 'border-slate-200 bg-[#1E1B4B]/80 text-[#1E1B4B]';
 }
 
 function safeJsonParse(value: string): Record<string, any> | null {
@@ -395,7 +395,7 @@ export default function EpilepsyDashboard({ patientId }: { patientId: string }) 
   };
 
   return (
-    <div className="space-y-6 rounded-3xl border border-slate-800 bg-slate-950 p-4 text-slate-100">
+    <div className="space-y-6 rounded-3xl border border-slate-200 bg-white/80 p-4 text-[#1E1B4B]">
       <div className="flex flex-wrap gap-2">
         {tabMeta.map((tab) => {
           const Icon = tab.icon;
@@ -407,7 +407,7 @@ export default function EpilepsyDashboard({ patientId }: { patientId: string }) 
               className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
                 activeTab === tab.key
                   ? 'border-cyan-500 bg-cyan-500/15 text-cyan-200'
-                  : 'border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-700'
+                  : 'border-slate-200 bg-white/70 text-[#3F3F46] hover:border-slate-200'
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -419,11 +419,11 @@ export default function EpilepsyDashboard({ patientId }: { patientId: string }) 
 
       {activeTab === 'register' && (
         <div className="grid gap-6 lg:grid-cols-2">
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-            <h3 className="mb-4 text-lg font-semibold text-white">Epilepsy Register</h3>
+          <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+            <h3 className="mb-4 text-lg font-semibold text-[#1E1B4B]">Epilepsy Register</h3>
             <div className="grid gap-3 md:grid-cols-2">
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={registerForm.diagnosisDate} onChange={(e) => setRegisterForm((s) => ({ ...s, diagnosisDate: e.target.value }))} type="date" />
-              <select className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={registerForm.ilaeSeizureType} onChange={(e) => setRegisterForm((s) => ({ ...s, ilaeSeizureType: e.target.value }))}>
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={registerForm.diagnosisDate} onChange={(e) => setRegisterForm((s) => ({ ...s, diagnosisDate: e.target.value }))} type="date" />
+              <select className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={registerForm.ilaeSeizureType} onChange={(e) => setRegisterForm((s) => ({ ...s, ilaeSeizureType: e.target.value }))}>
                 <option value="focal_aware">Focal aware</option>
                 <option value="focal_impaired">Focal impaired</option>
                 <option value="generalised_tonic_clonic">Generalised tonic clonic</option>
@@ -431,8 +431,8 @@ export default function EpilepsyDashboard({ patientId }: { patientId: string }) 
                 <option value="myoclonic">Myoclonic</option>
                 <option value="unknown_onset">Unknown onset</option>
               </select>
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={registerForm.ilaeSyndrome} onChange={(e) => setRegisterForm((s) => ({ ...s, ilaeSyndrome: e.target.value }))} placeholder="ILAE syndrome" />
-              <select className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={registerForm.etiology} onChange={(e) => setRegisterForm((s) => ({ ...s, etiology: e.target.value }))}>
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={registerForm.ilaeSyndrome} onChange={(e) => setRegisterForm((s) => ({ ...s, ilaeSyndrome: e.target.value }))} placeholder="ILAE syndrome" />
+              <select className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={registerForm.etiology} onChange={(e) => setRegisterForm((s) => ({ ...s, etiology: e.target.value }))}>
                 <option value="unknown">Unknown</option>
                 <option value="structural">Structural</option>
                 <option value="genetic">Genetic</option>
@@ -440,13 +440,13 @@ export default function EpilepsyDashboard({ patientId }: { patientId: string }) 
                 <option value="metabolic">Metabolic</option>
                 <option value="immune">Immune</option>
               </select>
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 md:col-span-2" value={registerForm.etiologyDetail} onChange={(e) => setRegisterForm((s) => ({ ...s, etiologyDetail: e.target.value }))} placeholder="Etiology detail" />
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={registerForm.icd11Code} onChange={(e) => setRegisterForm((s) => ({ ...s, icd11Code: e.target.value }))} placeholder="ICD-11 code" />
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={registerForm.nextReviewDate} onChange={(e) => setRegisterForm((s) => ({ ...s, nextReviewDate: e.target.value }))} type="date" />
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={registerForm.seizureFreedomSince} onChange={(e) => setRegisterForm((s) => ({ ...s, seizureFreedomSince: e.target.value }))} type="date" />
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={registerForm.lastSeizureDate} onChange={(e) => setRegisterForm((s) => ({ ...s, lastSeizureDate: e.target.value }))} type="date" />
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={registerForm.seizureFrequencyPerMonth} onChange={(e) => setRegisterForm((s) => ({ ...s, seizureFrequencyPerMonth: e.target.value }))} placeholder="Seizures per month" />
-              <select className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={registerForm.currentStatus} onChange={(e) => setRegisterForm((s) => ({ ...s, currentStatus: e.target.value }))}>
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 md:col-span-2" value={registerForm.etiologyDetail} onChange={(e) => setRegisterForm((s) => ({ ...s, etiologyDetail: e.target.value }))} placeholder="Etiology detail" />
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={registerForm.icd11Code} onChange={(e) => setRegisterForm((s) => ({ ...s, icd11Code: e.target.value }))} placeholder="ICD-11 code" />
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={registerForm.nextReviewDate} onChange={(e) => setRegisterForm((s) => ({ ...s, nextReviewDate: e.target.value }))} type="date" />
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={registerForm.seizureFreedomSince} onChange={(e) => setRegisterForm((s) => ({ ...s, seizureFreedomSince: e.target.value }))} type="date" />
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={registerForm.lastSeizureDate} onChange={(e) => setRegisterForm((s) => ({ ...s, lastSeizureDate: e.target.value }))} type="date" />
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={registerForm.seizureFrequencyPerMonth} onChange={(e) => setRegisterForm((s) => ({ ...s, seizureFrequencyPerMonth: e.target.value }))} placeholder="Seizures per month" />
+              <select className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={registerForm.currentStatus} onChange={(e) => setRegisterForm((s) => ({ ...s, currentStatus: e.target.value }))}>
                 <option value="active">Active</option>
                 <option value="stable">Stable</option>
                 <option value="seizure_free">Seizure free</option>
@@ -454,13 +454,13 @@ export default function EpilepsyDashboard({ patientId }: { patientId: string }) 
               </select>
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={registerForm.drivingRestriction} onChange={(e) => setRegisterForm((s) => ({ ...s, drivingRestriction: e.target.checked }))} /> Driving restriction</label>
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={registerForm.pregnancyRiskCounselled} onChange={(e) => setRegisterForm((s) => ({ ...s, pregnancyRiskCounselled: e.target.checked }))} /> Pregnancy risk counselled</label>
-              <textarea className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 md:col-span-2" rows={3} value={registerForm.notes} onChange={(e) => setRegisterForm((s) => ({ ...s, notes: e.target.value }))} placeholder="Clinical notes" />
+              <textarea className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 md:col-span-2" rows={3} value={registerForm.notes} onChange={(e) => setRegisterForm((s) => ({ ...s, notes: e.target.value }))} placeholder="Clinical notes" />
             </div>
             <button type="button" onClick={submitRegister} className="mt-4 rounded-xl bg-cyan-500 px-4 py-2 font-semibold text-slate-950">
               {registerEntry ? 'Update register' : 'Enroll patient'}
             </button>
             {registerEntry && (
-              <div className="mt-4 rounded-2xl border border-slate-800 bg-slate-950 p-4 text-sm text-slate-300">
+              <div className="mt-4 rounded-2xl border border-slate-200 bg-white/80 p-4 text-sm text-[#3F3F46]">
                 <div className="flex flex-wrap gap-2">
                   <span className={`rounded-full border px-3 py-1 ${badgeTone(registerEntry.currentStatus)}`}>{registerEntry.currentStatus}</span>
                   <span>Next review: {registerEntry.nextReviewDate || 'Not set'}</span>
@@ -472,18 +472,18 @@ export default function EpilepsyDashboard({ patientId }: { patientId: string }) 
             )}
           </div>
 
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-            <h3 className="mb-4 text-lg font-semibold text-white">AED Dose Advisor</h3>
+          <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+            <h3 className="mb-4 text-lg font-semibold text-[#1E1B4B]">AED Dose Advisor</h3>
             <div className="grid gap-3 md:grid-cols-2">
-              <select className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={doseAdvisorForm.seizureType} onChange={(e) => setDoseAdvisorForm((s) => ({ ...s, seizureType: e.target.value }))}>
+              <select className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={doseAdvisorForm.seizureType} onChange={(e) => setDoseAdvisorForm((s) => ({ ...s, seizureType: e.target.value }))}>
                 <option value="focal_aware">Focal aware</option>
                 <option value="generalised_tonic_clonic">Generalised tonic clonic</option>
                 <option value="absence">Absence</option>
                 <option value="myoclonic">Myoclonic</option>
               </select>
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={doseAdvisorForm.patientAgeYears} onChange={(e) => setDoseAdvisorForm((s) => ({ ...s, patientAgeYears: e.target.value }))} placeholder="Age in years" />
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={doseAdvisorForm.patientWeightKg} onChange={(e) => setDoseAdvisorForm((s) => ({ ...s, patientWeightKg: e.target.value }))} placeholder="Weight kg" />
-              <select className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={doseAdvisorForm.sex} onChange={(e) => setDoseAdvisorForm((s) => ({ ...s, sex: e.target.value }))}>
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={doseAdvisorForm.patientAgeYears} onChange={(e) => setDoseAdvisorForm((s) => ({ ...s, patientAgeYears: e.target.value }))} placeholder="Age in years" />
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={doseAdvisorForm.patientWeightKg} onChange={(e) => setDoseAdvisorForm((s) => ({ ...s, patientWeightKg: e.target.value }))} placeholder="Weight kg" />
+              <select className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={doseAdvisorForm.sex} onChange={(e) => setDoseAdvisorForm((s) => ({ ...s, sex: e.target.value }))}>
                 <option value="female">Female</option>
                 <option value="male">Male</option>
               </select>
@@ -491,18 +491,18 @@ export default function EpilepsyDashboard({ patientId }: { patientId: string }) 
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={doseAdvisorForm.concurrentArv} onChange={(e) => setDoseAdvisorForm((s) => ({ ...s, concurrentArv: e.target.checked }))} /> Concurrent ARVs</label>
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={doseAdvisorForm.concurrentTbTreatment} onChange={(e) => setDoseAdvisorForm((s) => ({ ...s, concurrentTbTreatment: e.target.checked }))} /> TB treatment</label>
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={doseAdvisorForm.lowResourceSetting} onChange={(e) => setDoseAdvisorForm((s) => ({ ...s, lowResourceSetting: e.target.checked }))} /> Low-resource setting</label>
-              <textarea className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 md:col-span-2" rows={2} value={doseAdvisorForm.comorbidities} onChange={(e) => setDoseAdvisorForm((s) => ({ ...s, comorbidities: e.target.value }))} placeholder="Comorbidities, comma separated" />
+              <textarea className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 md:col-span-2" rows={2} value={doseAdvisorForm.comorbidities} onChange={(e) => setDoseAdvisorForm((s) => ({ ...s, comorbidities: e.target.value }))} placeholder="Comorbidities, comma separated" />
             </div>
             <button type="button" onClick={runDoseAdvisor} className="mt-4 rounded-xl bg-emerald-500 px-4 py-2 font-semibold text-slate-950">
               Run dose advisor
             </button>
             {aedDoseResult && (
-              <div className="mt-4 space-y-3 rounded-2xl border border-slate-800 bg-slate-950 p-4">
-                <div className="flex items-center gap-2 text-lg font-semibold text-white">
+              <div className="mt-4 space-y-3 rounded-2xl border border-slate-200 bg-white/80 p-4">
+                <div className="flex items-center gap-2 text-lg font-semibold text-[#1E1B4B]">
                   <Pill className="h-5 w-5 text-cyan-300" />
                   {aedDoseResult.recommended_aed}
                 </div>
-                <pre className="whitespace-pre-wrap text-sm text-slate-300">{JSON.stringify(aedDoseResult.dose_recommendation, null, 2)}</pre>
+                <pre className="whitespace-pre-wrap text-sm text-[#3F3F46]">{JSON.stringify(aedDoseResult.dose_recommendation, null, 2)}</pre>
                 {Array.isArray(aedDoseResult.warnings) && aedDoseResult.warnings.map((warning: string) => (
                   <div key={warning} className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-100">
                     {warning}
@@ -512,7 +512,7 @@ export default function EpilepsyDashboard({ patientId }: { patientId: string }) 
                   <div key={`${alert.interaction}-${index}`} className={`rounded-xl border p-3 text-sm ${badgeTone(alert.severity)}`}>
                     <div className="font-semibold">{alert.severity}</div>
                     <div>{alert.interaction}</div>
-                    <div className="mt-1 text-slate-200/90">{alert.management}</div>
+                    <div className="mt-1 text-[#1E1B4B]/90">{alert.management}</div>
                   </div>
                 ))}
               </div>
@@ -523,20 +523,20 @@ export default function EpilepsyDashboard({ patientId }: { patientId: string }) 
 
       {activeTab === 'seizures' && (
         <div className="grid gap-6 lg:grid-cols-2">
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-            <h3 className="mb-4 text-lg font-semibold text-white">Seizure Diary</h3>
+          <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+            <h3 className="mb-4 text-lg font-semibold text-[#1E1B4B]">Seizure Diary</h3>
             <div className="grid gap-3 md:grid-cols-2">
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" type="date" value={seizureForm.seizureDate} onChange={(e) => setSeizureForm((s) => ({ ...s, seizureDate: e.target.value }))} />
-              <select className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={seizureForm.seizureType} onChange={(e) => setSeizureForm((s) => ({ ...s, seizureType: e.target.value }))}>
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" type="date" value={seizureForm.seizureDate} onChange={(e) => setSeizureForm((s) => ({ ...s, seizureDate: e.target.value }))} />
+              <select className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={seizureForm.seizureType} onChange={(e) => setSeizureForm((s) => ({ ...s, seizureType: e.target.value }))}>
                 <option value="generalised_tonic_clonic">Generalised tonic clonic</option>
                 <option value="focal_aware">Focal aware</option>
                 <option value="focal_impaired">Focal impaired</option>
                 <option value="absence">Absence</option>
               </select>
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={seizureForm.durationMinutes} onChange={(e) => setSeizureForm((s) => ({ ...s, durationMinutes: e.target.value }))} placeholder="Duration minutes" />
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={seizureForm.durationMinutes} onChange={(e) => setSeizureForm((s) => ({ ...s, durationMinutes: e.target.value }))} placeholder="Duration minutes" />
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={seizureForm.statusEpilepticus} onChange={(e) => setSeizureForm((s) => ({ ...s, statusEpilepticus: e.target.checked }))} /> Status epilepticus</label>
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 md:col-span-2" value={seizureForm.triggers} onChange={(e) => setSeizureForm((s) => ({ ...s, triggers: e.target.value }))} placeholder="Triggers" />
-              <textarea className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 md:col-span-2" rows={2} value={seizureForm.postictalState} onChange={(e) => setSeizureForm((s) => ({ ...s, postictalState: e.target.value }))} placeholder="Postictal state" />
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 md:col-span-2" value={seizureForm.triggers} onChange={(e) => setSeizureForm((s) => ({ ...s, triggers: e.target.value }))} placeholder="Triggers" />
+              <textarea className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 md:col-span-2" rows={2} value={seizureForm.postictalState} onChange={(e) => setSeizureForm((s) => ({ ...s, postictalState: e.target.value }))} placeholder="Postictal state" />
             </div>
             <button type="button" onClick={submitSeizure} className="mt-4 rounded-xl bg-cyan-500 px-4 py-2 font-semibold text-slate-950">
               Record seizure
@@ -544,9 +544,9 @@ export default function EpilepsyDashboard({ patientId }: { patientId: string }) 
 
             <div className="mt-6 space-y-3">
               {seizureHistory.map((item, index) => (
-                <div key={item.id ?? index} className="rounded-2xl border border-slate-800 bg-slate-950 p-4 text-sm text-slate-300">
+                <div key={item.id ?? index} className="rounded-2xl border border-slate-200 bg-white/80 p-4 text-sm text-[#3F3F46]">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-white">{item.seizureType ?? item.type ?? 'Seizure'}</span>
+                    <span className="font-semibold text-[#1E1B4B]">{item.seizureType ?? item.type ?? 'Seizure'}</span>
                     {Boolean(item.statusEpilepticus ?? item.status_epilepticus) && (
                       <span className="rounded-full border border-red-500/40 bg-red-500/15 px-3 py-1 text-red-100">Status epilepticus</span>
                     )}
@@ -560,22 +560,22 @@ export default function EpilepsyDashboard({ patientId }: { patientId: string }) 
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-            <h3 className="mb-4 text-lg font-semibold text-white">Status Epilepticus Protocol</h3>
+          <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+            <h3 className="mb-4 text-lg font-semibold text-[#1E1B4B]">Status Epilepticus Protocol</h3>
             <div className="grid gap-3 md:grid-cols-2">
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={statusForm.durationMinutes} onChange={(e) => setStatusForm((s) => ({ ...s, durationMinutes: e.target.value }))} placeholder="Duration minutes" />
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={statusForm.patientAgeYears} onChange={(e) => setStatusForm((s) => ({ ...s, patientAgeYears: e.target.value }))} placeholder="Age in years" />
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={statusForm.patientWeightKg} onChange={(e) => setStatusForm((s) => ({ ...s, patientWeightKg: e.target.value }))} placeholder="Weight kg" />
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={statusForm.durationMinutes} onChange={(e) => setStatusForm((s) => ({ ...s, durationMinutes: e.target.value }))} placeholder="Duration minutes" />
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={statusForm.patientAgeYears} onChange={(e) => setStatusForm((s) => ({ ...s, patientAgeYears: e.target.value }))} placeholder="Age in years" />
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={statusForm.patientWeightKg} onChange={(e) => setStatusForm((s) => ({ ...s, patientWeightKg: e.target.value }))} placeholder="Weight kg" />
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={statusForm.ivAccess} onChange={(e) => setStatusForm((s) => ({ ...s, ivAccess: e.target.checked }))} /> IV access available</label>
-              <textarea className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 md:col-span-2" rows={2} value={statusForm.drugsAvailable} onChange={(e) => setStatusForm((s) => ({ ...s, drugsAvailable: e.target.value }))} placeholder="Available drugs, comma separated" />
+              <textarea className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 md:col-span-2" rows={2} value={statusForm.drugsAvailable} onChange={(e) => setStatusForm((s) => ({ ...s, drugsAvailable: e.target.value }))} placeholder="Available drugs, comma separated" />
             </div>
-            <button type="button" onClick={runStatusProtocol} className="mt-4 rounded-xl bg-red-500 px-4 py-2 font-semibold text-white">
+            <button type="button" onClick={runStatusProtocol} className="mt-4 rounded-xl bg-red-500 px-4 py-2 font-semibold text-[#1E1B4B]">
               Run protocol
             </button>
 
             {statusResult?.current_recommendation && (
               <div className="mt-4 rounded-2xl border border-red-500/40 bg-red-500/10 p-4">
-                <div className="flex items-center gap-2 text-lg font-semibold text-white">
+                <div className="flex items-center gap-2 text-lg font-semibold text-[#1E1B4B]">
                   <AlertTriangle className="h-5 w-5 text-red-300" />
                   Phase {statusResult.current_recommendation.phase}
                 </div>
@@ -593,33 +593,33 @@ export default function EpilepsyDashboard({ patientId }: { patientId: string }) 
 
       {activeTab === 'aed' && (
         <div className="grid gap-6 lg:grid-cols-2">
-          <div className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-            <h3 className="text-lg font-semibold text-white">AED Therapy</h3>
+          <div className="space-y-4 rounded-2xl border border-slate-200 bg-white/70 p-5">
+            <h3 className="text-lg font-semibold text-[#1E1B4B]">AED Therapy</h3>
             <div className="grid gap-3 md:grid-cols-2">
-              <select className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={aedForm.drugName} onChange={(e) => setAedForm((s) => ({ ...s, drugName: e.target.value }))}>
+              <select className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={aedForm.drugName} onChange={(e) => setAedForm((s) => ({ ...s, drugName: e.target.value }))}>
                 {knownAeds.map((drug) => <option key={drug} value={drug}>{drug}</option>)}
               </select>
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={aedForm.doseMg} onChange={(e) => setAedForm((s) => ({ ...s, doseMg: e.target.value }))} placeholder="Dose mg" />
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={aedForm.frequency} onChange={(e) => setAedForm((s) => ({ ...s, frequency: e.target.value }))} placeholder="Frequency" />
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={aedForm.route} onChange={(e) => setAedForm((s) => ({ ...s, route: e.target.value }))} placeholder="Route" />
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" type="date" value={aedForm.startDate} onChange={(e) => setAedForm((s) => ({ ...s, startDate: e.target.value }))} />
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={aedForm.indication} onChange={(e) => setAedForm((s) => ({ ...s, indication: e.target.value }))} placeholder="Indication" />
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={aedForm.drugLevelResult} onChange={(e) => setAedForm((s) => ({ ...s, drugLevelResult: e.target.value }))} placeholder="Drug level result" />
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={aedForm.drugLevelUnit} onChange={(e) => setAedForm((s) => ({ ...s, drugLevelUnit: e.target.value }))} placeholder="Drug level unit" />
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" type="date" value={aedForm.drugLevelDate} onChange={(e) => setAedForm((s) => ({ ...s, drugLevelDate: e.target.value }))} />
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={aedForm.drugLevelInterpretation} onChange={(e) => setAedForm((s) => ({ ...s, drugLevelInterpretation: e.target.value }))} placeholder="Drug level interpretation" />
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={aedForm.doseMg} onChange={(e) => setAedForm((s) => ({ ...s, doseMg: e.target.value }))} placeholder="Dose mg" />
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={aedForm.frequency} onChange={(e) => setAedForm((s) => ({ ...s, frequency: e.target.value }))} placeholder="Frequency" />
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={aedForm.route} onChange={(e) => setAedForm((s) => ({ ...s, route: e.target.value }))} placeholder="Route" />
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" type="date" value={aedForm.startDate} onChange={(e) => setAedForm((s) => ({ ...s, startDate: e.target.value }))} />
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={aedForm.indication} onChange={(e) => setAedForm((s) => ({ ...s, indication: e.target.value }))} placeholder="Indication" />
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={aedForm.drugLevelResult} onChange={(e) => setAedForm((s) => ({ ...s, drugLevelResult: e.target.value }))} placeholder="Drug level result" />
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={aedForm.drugLevelUnit} onChange={(e) => setAedForm((s) => ({ ...s, drugLevelUnit: e.target.value }))} placeholder="Drug level unit" />
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" type="date" value={aedForm.drugLevelDate} onChange={(e) => setAedForm((s) => ({ ...s, drugLevelDate: e.target.value }))} />
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={aedForm.drugLevelInterpretation} onChange={(e) => setAedForm((s) => ({ ...s, drugLevelInterpretation: e.target.value }))} placeholder="Drug level interpretation" />
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={aedForm.isWra} onChange={(e) => setAedForm((s) => ({ ...s, isWra: e.target.checked }))} /> Woman of reproductive age</label>
-              <textarea className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 md:col-span-2" rows={2} value={aedForm.concurrentDrugs} onChange={(e) => setAedForm((s) => ({ ...s, concurrentDrugs: e.target.value }))} placeholder="Concurrent drugs, comma separated" />
-              <textarea className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 md:col-span-2" rows={2} value={aedForm.notes} onChange={(e) => setAedForm((s) => ({ ...s, notes: e.target.value }))} placeholder="Therapy notes" />
+              <textarea className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 md:col-span-2" rows={2} value={aedForm.concurrentDrugs} onChange={(e) => setAedForm((s) => ({ ...s, concurrentDrugs: e.target.value }))} placeholder="Concurrent drugs, comma separated" />
+              <textarea className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 md:col-span-2" rows={2} value={aedForm.notes} onChange={(e) => setAedForm((s) => ({ ...s, notes: e.target.value }))} placeholder="Therapy notes" />
             </div>
             <button type="button" onClick={submitAed} className="rounded-xl bg-cyan-500 px-4 py-2 font-semibold text-slate-950">
               Save AED therapy
             </button>
             {interactionResult && (
-              <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4">
-                <h4 className="mb-2 font-semibold text-white">Interaction alerts</h4>
+              <div className="rounded-2xl border border-slate-200 bg-white/80 p-4">
+                <h4 className="mb-2 font-semibold text-[#1E1B4B]">Interaction alerts</h4>
                 {(interactionResult.alerts || []).length === 0 ? (
-                  <p className="text-sm text-slate-400">No interaction alerts returned.</p>
+                  <p className="text-sm text-[#6B7280]">No interaction alerts returned.</p>
                 ) : (
                   <div className="space-y-2">
                     {(interactionResult.alerts || []).map((alert: any, index: number) => (
@@ -635,18 +635,18 @@ export default function EpilepsyDashboard({ patientId }: { patientId: string }) 
             )}
           </div>
 
-          <div className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-            <h3 className="text-lg font-semibold text-white">Active AEDs</h3>
+          <div className="space-y-4 rounded-2xl border border-slate-200 bg-white/70 p-5">
+            <h3 className="text-lg font-semibold text-[#1E1B4B]">Active AEDs</h3>
             <div className="space-y-3">
               {activeAed.map((record) => {
                 const range = aedLevelRanges[(record.drugName || '').toLowerCase()];
                 const level = record.drugLevelResult ? Number(record.drugLevelResult) : null;
                 const inRange = range && level !== null ? level >= range.min && level <= range.max : null;
                 return (
-                  <div key={record.id} className="rounded-2xl border border-slate-800 bg-slate-950 p-4 text-sm text-slate-300">
+                  <div key={record.id} className="rounded-2xl border border-slate-200 bg-white/80 p-4 text-sm text-[#3F3F46]">
                     <div className="flex items-center justify-between gap-3">
                       <div>
-                        <div className="font-semibold text-white">{record.drugName}</div>
+                        <div className="font-semibold text-[#1E1B4B]">{record.drugName}</div>
                         <div>{record.doseMg} mg, {record.frequency}</div>
                       </div>
                       <button type="button" onClick={() => void stopAed(record.id)} className="rounded-lg border border-red-500/40 px-3 py-1 text-red-200">
@@ -665,13 +665,13 @@ export default function EpilepsyDashboard({ patientId }: { patientId: string }) 
               })}
             </div>
 
-            <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4">
-              <h4 className="mb-3 font-semibold text-white">Drug interaction checker</h4>
+            <div className="rounded-2xl border border-slate-200 bg-white/80 p-4">
+              <h4 className="mb-3 font-semibold text-[#1E1B4B]">Drug interaction checker</h4>
               <div className="grid gap-3">
-                <select className="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2" value={interactionForm.aedName} onChange={(e) => setInteractionForm((s) => ({ ...s, aedName: e.target.value }))}>
+                <select className="rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2" value={interactionForm.aedName} onChange={(e) => setInteractionForm((s) => ({ ...s, aedName: e.target.value }))}>
                   {knownAeds.map((drug) => <option key={drug} value={drug}>{drug}</option>)}
                 </select>
-                <textarea className="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2" rows={2} value={interactionForm.concurrentDrugs} onChange={(e) => setInteractionForm((s) => ({ ...s, concurrentDrugs: e.target.value }))} placeholder="Concurrent drugs, comma separated" />
+                <textarea className="rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2" rows={2} value={interactionForm.concurrentDrugs} onChange={(e) => setInteractionForm((s) => ({ ...s, concurrentDrugs: e.target.value }))} placeholder="Concurrent drugs, comma separated" />
                 <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={interactionForm.isWra} onChange={(e) => setInteractionForm((s) => ({ ...s, isWra: e.target.checked }))} /> Woman of reproductive age</label>
                 <button type="button" onClick={runInteractionChecker} className="rounded-xl bg-amber-500 px-4 py-2 font-semibold text-slate-950">
                   Check interactions
@@ -684,40 +684,40 @@ export default function EpilepsyDashboard({ patientId }: { patientId: string }) 
 
       {activeTab === 'toxicity' && (
         <div className="grid gap-6 lg:grid-cols-2">
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-            <h3 className="mb-4 text-lg font-semibold text-white">Record Toxicity Event</h3>
+          <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+            <h3 className="mb-4 text-lg font-semibold text-[#1E1B4B]">Record Toxicity Event</h3>
             <div className="grid gap-3 md:grid-cols-2">
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" type="date" value={toxicityForm.eventDate} onChange={(e) => setToxicityForm((s) => ({ ...s, eventDate: e.target.value }))} />
-              <select className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={toxicityForm.drugName} onChange={(e) => setToxicityForm((s) => ({ ...s, drugName: e.target.value }))}>
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" type="date" value={toxicityForm.eventDate} onChange={(e) => setToxicityForm((s) => ({ ...s, eventDate: e.target.value }))} />
+              <select className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={toxicityForm.drugName} onChange={(e) => setToxicityForm((s) => ({ ...s, drugName: e.target.value }))}>
                 {knownAeds.map((drug) => <option key={drug} value={drug}>{drug}</option>)}
               </select>
-              <select className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={toxicityForm.toxicityType} onChange={(e) => setToxicityForm((s) => ({ ...s, toxicityType: e.target.value }))}>
+              <select className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={toxicityForm.toxicityType} onChange={(e) => setToxicityForm((s) => ({ ...s, toxicityType: e.target.value }))}>
                 {toxicityTypes.map((item) => <option key={item} value={item}>{item}</option>)}
               </select>
-              <select className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={toxicityForm.severity} onChange={(e) => setToxicityForm((s) => ({ ...s, severity: e.target.value }))}>
+              <select className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={toxicityForm.severity} onChange={(e) => setToxicityForm((s) => ({ ...s, severity: e.target.value }))}>
                 <option value="mild">Mild</option>
                 <option value="moderate">Moderate</option>
                 <option value="severe">Severe</option>
                 <option value="critical">Critical</option>
               </select>
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={toxicityForm.organSystem} onChange={(e) => setToxicityForm((s) => ({ ...s, organSystem: e.target.value }))} placeholder="Organ system" />
-              <input className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2" value={toxicityForm.outcome} onChange={(e) => setToxicityForm((s) => ({ ...s, outcome: e.target.value }))} placeholder="Outcome" />
-              <textarea className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 md:col-span-2" rows={2} value={toxicityForm.clinicalFindings} onChange={(e) => setToxicityForm((s) => ({ ...s, clinicalFindings: e.target.value }))} placeholder="Clinical findings" />
-              <textarea className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 md:col-span-2" rows={3} value={toxicityForm.labMarkers} onChange={(e) => setToxicityForm((s) => ({ ...s, labMarkers: e.target.value }))} placeholder="Lab markers JSON" />
-              <textarea className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 md:col-span-2" rows={2} value={toxicityForm.actionTaken} onChange={(e) => setToxicityForm((s) => ({ ...s, actionTaken: e.target.value }))} placeholder="Action taken" />
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={toxicityForm.organSystem} onChange={(e) => setToxicityForm((s) => ({ ...s, organSystem: e.target.value }))} placeholder="Organ system" />
+              <input className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2" value={toxicityForm.outcome} onChange={(e) => setToxicityForm((s) => ({ ...s, outcome: e.target.value }))} placeholder="Outcome" />
+              <textarea className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 md:col-span-2" rows={2} value={toxicityForm.clinicalFindings} onChange={(e) => setToxicityForm((s) => ({ ...s, clinicalFindings: e.target.value }))} placeholder="Clinical findings" />
+              <textarea className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 md:col-span-2" rows={3} value={toxicityForm.labMarkers} onChange={(e) => setToxicityForm((s) => ({ ...s, labMarkers: e.target.value }))} placeholder="Lab markers JSON" />
+              <textarea className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 md:col-span-2" rows={2} value={toxicityForm.actionTaken} onChange={(e) => setToxicityForm((s) => ({ ...s, actionTaken: e.target.value }))} placeholder="Action taken" />
             </div>
-            <button type="button" onClick={submitToxicity} className="mt-4 rounded-xl bg-red-500 px-4 py-2 font-semibold text-white">
+            <button type="button" onClick={submitToxicity} className="mt-4 rounded-xl bg-red-500 px-4 py-2 font-semibold text-[#1E1B4B]">
               Record toxicity
             </button>
           </div>
 
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-            <h3 className="mb-4 text-lg font-semibold text-white">Toxicity History</h3>
+          <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+            <h3 className="mb-4 text-lg font-semibold text-[#1E1B4B]">Toxicity History</h3>
             <div className="space-y-3">
               {toxicityEvents.map((event, index) => (
-                <div key={event.id ?? index} className="rounded-2xl border border-slate-800 bg-slate-950 p-4 text-sm text-slate-300">
+                <div key={event.id ?? index} className="rounded-2xl border border-slate-200 bg-white/80 p-4 text-sm text-[#3F3F46]">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-white">{event.drugName}</span>
+                    <span className="font-semibold text-[#1E1B4B]">{event.drugName}</span>
                     <span className={`rounded-full border px-3 py-1 ${badgeTone(event.severity)}`}>{event.severity}</span>
                   </div>
                   <div className="mt-2">Date: {event.eventDate}</div>

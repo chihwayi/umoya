@@ -293,7 +293,7 @@ const OpenMrsMflDashboard: React.FC<OpenMrsMflDashboardProps> = ({ tenantSlug: t
                               ? 'bg-emerald-500/15 text-emerald-300'
                               : row.syncStatus === 'failed'
                                 ? 'bg-rose-500/15 text-rose-300'
-                                : 'bg-amber-500/15 text-amber-300'
+                                : 'bg-amber-500/15 text-[#92400E]'
                           }`}>
                             {row.syncStatus}
                           </span>

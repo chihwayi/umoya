@@ -559,7 +559,7 @@ const NhifDashboard: React.FC<NhifDashboardProps> = ({ tenantSlug: tenantSlugPro
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           <StatCard label="Active Schemes" value={activeSchemeCount} icon={<ShieldCheck className="h-5 w-5 text-[#1E1B4B]" />} tone="bg-cyan-500/20 text-cyan-200" />
           <StatCard label="Active Members" value={activeMembersCount} icon={<Users className="h-5 w-5 text-[#1E1B4B]" />} tone="bg-emerald-500/20 text-emerald-200" />
-          <StatCard label="Submitted Claims" value={submittedClaimsCount} icon={<FileCheck2 className="h-5 w-5 text-[#1E1B4B]" />} tone="bg-amber-500/20 text-amber-200" />
+          <StatCard label="Submitted Claims" value={submittedClaimsCount} icon={<FileCheck2 className="h-5 w-5 text-[#1E1B4B]" />} tone="bg-[#FEF3C7] text-[#92400E]" />
           <StatCard label="Capitation Total" value={capitationTotal.toFixed(2)} icon={<BadgeDollarSign className="h-5 w-5 text-[#1E1B4B]" />} tone="bg-violet-500/20 text-violet-200" />
         </div>
 

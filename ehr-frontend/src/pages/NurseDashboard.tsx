@@ -2327,7 +2327,7 @@ const NurseDashboard: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => openPaymentForAppointment(appointment)}
-                          className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-amber-600 text-white font-semibold hover:bg-amber-700 transition-colors"
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-amber-600 text-white font-semibold hover:bg-[#78350F] transition-colors"
                         >
                           <CreditCard className="w-3 h-3" />
                           Record Payment
@@ -2853,7 +2853,7 @@ const NurseDashboard: React.FC = () => {
               <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-sm backdrop-blur-sm ring-1 ring-white/15">
                 {attentionCount > 0 ? (
                   <>
-                    <AlertTriangle className="h-4 w-4 text-amber-300" />
+                    <AlertTriangle className="h-4 w-4 text-[#92400E]" />
                     <span><span className="font-bold">{attentionCount}</span> item{attentionCount === 1 ? '' : 's'} need your attention</span>
                   </>
                 ) : (
@@ -3284,7 +3284,7 @@ const NurseDashboard: React.FC = () => {
         <div className="p-6 border-t border-slate-700/50">
            <button
              onClick={handleLogout}
-             className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-red-500/20 hover:text-red-400 transition-all duration-200"
+             className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-[#FCE7F3] hover:text-[#9D174D] transition-all duration-200"
            >
              <LogOut className="w-5 h-5" />
              <span className="font-medium">Sign Out</span>
@@ -3642,7 +3642,7 @@ const NurseDashboard: React.FC = () => {
                       setNurseCopilotKpisLoading(false);
                     }
                   }}
-                  className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 flex items-center gap-2 font-semibold text-sm"
+                  className="px-4 py-2 bg-[#065F46] text-white rounded-lg hover:bg-[#064E3B] flex items-center gap-2 font-semibold text-sm"
                 >
                   <RefreshCw className={`w-4 h-4 ${nurseCopilotKpisLoading ? 'animate-spin' : ''}`} />
                   Refresh KPIs & Outcomes
@@ -4334,7 +4334,7 @@ const NurseDashboard: React.FC = () => {
                     />
                   )}
                   <div className="flex gap-2">
-                    <button type="button" onClick={() => handleCopilotDecision('vitals', 'accept', `Risk ${vitalsCopilotResult.riskLevel || 'unknown'}`)} className="px-2 py-1 rounded bg-emerald-600 text-white text-xs font-semibold">Accept</button>
+                    <button type="button" onClick={() => handleCopilotDecision('vitals', 'accept', `Risk ${vitalsCopilotResult.riskLevel || 'unknown'}`)} className="px-2 py-1 rounded bg-[#065F46] text-white text-xs font-semibold">Accept</button>
                     <button type="button" onClick={() => handleCopilotDecision('vitals', 'modify', `Risk ${vitalsCopilotResult.riskLevel || 'unknown'}`)} className="px-2 py-1 rounded bg-amber-600 text-white text-xs font-semibold">Modify</button>
                     <button type="button" onClick={() => handleCopilotDecision('vitals', 'reject', `Risk ${vitalsCopilotResult.riskLevel || 'unknown'}`)} className="px-2 py-1 rounded bg-rose-600 text-white text-xs font-semibold">Reject</button>
                   </div>
@@ -4428,7 +4428,7 @@ const NurseDashboard: React.FC = () => {
                       type="button"
                       onClick={handleGenerateNursingDraft}
                       disabled={notesCopilotLoading || !selectedPatient}
-                      className="px-3 py-2 rounded-lg bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 disabled:opacity-50"
+                      className="px-3 py-2 rounded-lg bg-[#065F46] text-white text-sm font-semibold hover:bg-[#064E3B] disabled:opacity-50"
                     >
                       {notesCopilotLoading ? 'Drafting...' : 'Generate Note Draft'}
                     </button>
@@ -4457,7 +4457,7 @@ const NurseDashboard: React.FC = () => {
                     <p className="text-xs font-semibold text-emerald-800 mb-1">Draft Note</p>
                     <p className="text-sm text-slate-700 whitespace-pre-wrap">{notesCopilotDraft}</p>
                     <div className="mt-2 flex gap-2">
-                      <button type="button" onClick={() => handleCopilotDecision('notes', 'accept', 'Generated note draft')} className="px-2 py-1 rounded bg-emerald-600 text-white text-xs font-semibold">Accept</button>
+                      <button type="button" onClick={() => handleCopilotDecision('notes', 'accept', 'Generated note draft')} className="px-2 py-1 rounded bg-[#065F46] text-white text-xs font-semibold">Accept</button>
                       <button type="button" onClick={() => handleCopilotDecision('notes', 'modify', 'Generated note draft')} className="px-2 py-1 rounded bg-amber-600 text-white text-xs font-semibold">Modify</button>
                       <button type="button" onClick={() => handleCopilotDecision('notes', 'reject', 'Generated note draft')} className="px-2 py-1 rounded bg-rose-600 text-white text-xs font-semibold">Reject</button>
                     </div>
@@ -4514,7 +4514,7 @@ const NurseDashboard: React.FC = () => {
                       )}
                     </div>
                     <div className="mt-2 flex gap-2">
-                      <button type="button" onClick={() => handleCopilotDecision('handoff', 'accept', 'Generated handoff summary')} className="px-2 py-1 rounded bg-emerald-600 text-white text-xs font-semibold">Accept</button>
+                      <button type="button" onClick={() => handleCopilotDecision('handoff', 'accept', 'Generated handoff summary')} className="px-2 py-1 rounded bg-[#065F46] text-white text-xs font-semibold">Accept</button>
                       <button type="button" onClick={() => handleCopilotDecision('handoff', 'modify', 'Generated handoff summary')} className="px-2 py-1 rounded bg-amber-600 text-white text-xs font-semibold">Modify</button>
                       <button type="button" onClick={() => handleCopilotDecision('handoff', 'reject', 'Generated handoff summary')} className="px-2 py-1 rounded bg-rose-600 text-white text-xs font-semibold">Reject</button>
                     </div>
@@ -4633,7 +4633,7 @@ const NurseDashboard: React.FC = () => {
                     }
                   }
                 }}
-                className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 flex items-center gap-2 font-semibold"
+                className="px-4 py-2 bg-[#065F46] text-white rounded-lg hover:bg-[#064E3B] flex items-center gap-2 font-semibold"
               >
                 <RefreshCw className="w-4 h-4" />
                 Refresh Metrics
@@ -4773,7 +4773,7 @@ const NurseDashboard: React.FC = () => {
                                 onClick={() => {
                                   navigate(`/ehr/${tenantSlug}/nurse/hiv-patients?patient=${patient.patient_id}`);
                                 }}
-                                className="px-3 py-1 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 text-sm font-semibold"
+                                className="px-3 py-1 bg-[#065F46] text-white rounded-lg hover:bg-[#064E3B] text-sm font-semibold"
                               >
                                 View Patient
                               </button>

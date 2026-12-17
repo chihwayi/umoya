@@ -694,7 +694,7 @@ const PopulationHealthDashboard: React.FC<PopulationHealthDashboardProps> = ({ e
                                   <button
                                     onClick={() => handleUpdateReminderStatus(reminder.id, 'completed')}
                                     disabled={updatingReminderId === reminder.id}
-                                    className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50"
+                                    className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#065F46] text-white hover:bg-[#064E3B] disabled:opacity-50"
                                   >
                                     {updatingReminderId === reminder.id ? 'Saving...' : 'Mark complete'}
                                   </button>

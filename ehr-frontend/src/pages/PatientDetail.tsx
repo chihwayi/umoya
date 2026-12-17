@@ -155,7 +155,7 @@ const PatientDetail: React.FC = () => {
             </div>
           </div>
           
-          <button className="flex items-center gap-2 px-4 py-2 bg-emerald-500 text-white rounded-lg hover:bg-emerald-600 transition-colors">
+          <button className="flex items-center gap-2 px-4 py-2 bg-emerald-500 text-white rounded-lg hover:bg-[#064E3B] transition-colors">
             <Edit className="w-4 h-4" />
             Edit Patient
           </button>

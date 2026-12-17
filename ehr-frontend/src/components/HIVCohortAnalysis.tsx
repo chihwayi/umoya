@@ -203,7 +203,7 @@ const HIVCohortAnalysis: React.FC<HIVCohortAnalysisProps> = ({ tenantSlug }) => 
             </select>
             <button
               onClick={loadCohortData}
-              className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 flex items-center gap-2"
+              className="px-4 py-2 bg-[#065F46] text-white rounded-lg hover:bg-[#064E3B] flex items-center gap-2"
             >
               <RefreshCw className="w-4 h-4" />
               Refresh

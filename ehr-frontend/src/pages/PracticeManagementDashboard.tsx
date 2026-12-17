@@ -177,7 +177,7 @@ const PracticeManagementDashboard: React.FC = () => {
             onClick={() => setActiveTab('feeSchedules')}
             className={`flex-1 px-4 py-2 rounded-lg font-semibold transition-all ${
               activeTab === 'feeSchedules'
-                ? 'bg-emerald-600 text-white shadow-lg'
+                ? 'bg-[#065F46] text-white shadow-lg'
                 : 'text-slate-700 hover:bg-slate-100'
             }`}
           >
@@ -187,7 +187,7 @@ const PracticeManagementDashboard: React.FC = () => {
             onClick={() => setActiveTab('superbills')}
             className={`flex-1 px-4 py-2 rounded-lg font-semibold transition-all ${
               activeTab === 'superbills'
-                ? 'bg-emerald-600 text-white shadow-lg'
+                ? 'bg-[#065F46] text-white shadow-lg'
                 : 'text-slate-700 hover:bg-slate-100'
             }`}
           >
@@ -197,7 +197,7 @@ const PracticeManagementDashboard: React.FC = () => {
             onClick={() => setActiveTab('verifications')}
             className={`flex-1 px-4 py-2 rounded-lg font-semibold transition-all ${
               activeTab === 'verifications'
-                ? 'bg-emerald-600 text-white shadow-lg'
+                ? 'bg-[#065F46] text-white shadow-lg'
                 : 'text-slate-700 hover:bg-slate-100'
             }`}
           >
@@ -218,7 +218,7 @@ const PracticeManagementDashboard: React.FC = () => {
                 />
                 <button
                   onClick={createFeeSchedule}
-                  className="flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 text-sm"
+                  className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#065F46] text-white hover:bg-[#064E3B] text-sm"
                 >
                   <Plus className="w-4 h-4" />
                   Create
@@ -270,7 +270,7 @@ const PracticeManagementDashboard: React.FC = () => {
                 />
                 <button
                   onClick={createSuperbill}
-                  className="flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 text-sm"
+                  className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#065F46] text-white hover:bg-[#064E3B] text-sm"
                 >
                   <Plus className="w-4 h-4" />
                   Create

@@ -546,7 +546,7 @@ export default function MaternityDoctorView({ tenantSlug, token }: MaternityDoct
                       <button
                         onClick={() => handleTaskTransition(task.id, 'actioned')}
                         disabled={updatingTaskId === task.id}
-                        className="rounded-lg bg-amber-600 px-3 py-2 text-xs font-semibold text-white hover:bg-amber-700 disabled:opacity-60"
+                        className="rounded-lg bg-amber-600 px-3 py-2 text-xs font-semibold text-white hover:bg-[#78350F] disabled:opacity-60"
                       >
                         Mark Actioned
                       </button>
@@ -555,7 +555,7 @@ export default function MaternityDoctorView({ tenantSlug, token }: MaternityDoct
                       <button
                         onClick={() => handleTaskTransition(task.id, 'closed')}
                         disabled={updatingTaskId === task.id}
-                        className="rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+                        className="rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-[#064E3B] disabled:opacity-60"
                       >
                         Close
                       </button>

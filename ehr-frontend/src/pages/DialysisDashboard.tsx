@@ -30,9 +30,9 @@ interface AccessRow {
 }
 
 const ACCESS_CHIP: Record<string, string> = {
-  avf: 'bg-teal-500/20 text-teal-300',
+  avf: 'bg-[#D1FAE5] text-[#065F46]',
   avg: 'bg-cyan-500/20 text-cyan-300',
-  cvc_tunnelled: 'bg-amber-500/20 text-amber-300',
+  cvc_tunnelled: 'bg-[#FEF3C7] text-[#92400E]',
   cvc_non_tunnelled: 'bg-orange-500/20 text-orange-300',
   pd_catheter: 'bg-blue-500/20 text-blue-300',
 };
@@ -78,12 +78,12 @@ export default function DialysisDashboard() {
         {/* Stat Cards */}
         {!loading && stats && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <StatCard label="Active Patients" value={String(stats.active_patients)} color="text-teal-300" />
+            <StatCard label="Active Patients" value={String(stats.active_patients)} color="text-[#065F46]" />
             <StatCard label="Sessions Today" value={String(stats.sessions_today)} color="text-blue-300" />
             <StatCard
               label="Inadequate Kt/V (30d)"
               value={String(stats.inadequate_sessions_30d)}
-              color={stats.inadequate_sessions_30d > 0 ? 'text-red-300' : 'text-emerald-300'}
+              color={stats.inadequate_sessions_30d > 0 ? 'text-[#9D174D]' : 'text-emerald-300'}
             />
           </div>
         )}
@@ -112,7 +112,7 @@ export default function DialysisDashboard() {
                         <td className="py-2 pr-4 text-[#3F3F46]">{s.session_date}</td>
                         <td className="py-2 pr-4">
                           {s.kt_v_measured != null ? (
-                            <span className={`rounded px-2 py-0.5 text-xs font-semibold ${s.kt_v_adequate ? 'bg-emerald-500/20 text-emerald-300' : 'bg-red-500/20 text-red-300'}`}>
+                            <span className={`rounded px-2 py-0.5 text-xs font-semibold ${s.kt_v_adequate ? 'bg-emerald-500/20 text-emerald-300' : 'bg-[#FCE7F3] text-[#9D174D]'}`}>
                               {Number(s.kt_v_measured).toFixed(2)}
                             </span>
                           ) : (
@@ -126,7 +126,7 @@ export default function DialysisDashboard() {
                           {s.duration_hours != null ? `${Number(s.duration_hours).toFixed(1)}h` : '—'}
                         </td>
                         <td className="py-2">
-                          <span className={`rounded-full px-2 py-0.5 text-xs ${s.session_completed ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}`}>
+                          <span className={`rounded-full px-2 py-0.5 text-xs ${s.session_completed ? 'bg-emerald-500/20 text-emerald-300' : 'bg-[#FEF3C7] text-[#92400E]'}`}>
                             {s.session_completed ? 'Complete' : 'In Progress'}
                           </span>
                         </td>

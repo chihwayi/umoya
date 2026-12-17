@@ -38,8 +38,8 @@ const todayIso = () => new Date().toISOString().slice(0, 10);
 
 const riskBadge = (risk?: string | null) => {
   const value = String(risk || '').toLowerCase();
-  if (value === 'high') return 'border-red-500/40 bg-red-500/10 text-red-100';
-  if (value === 'medium' || value === 'moderate') return 'border-amber-500/40 bg-amber-500/10 text-amber-100';
+  if (value === 'high') return 'border-red-500/40 bg-[#FCE7F3] text-[#9D174D]';
+  if (value === 'medium' || value === 'moderate') return 'border-amber-500/40 bg-[#FEF3C7] text-amber-100';
   if (value === 'low') return 'border-emerald-500/40 bg-emerald-500/10 text-emerald-100';
   return 'border-slate-200 bg-[#1E1B4B] text-[#3F3F46]';
 };
@@ -284,7 +284,7 @@ const TbaDashboard: React.FC<{ tenantSlug?: string; token?: string }> = ({ tenan
         </div>
 
         {highRiskOverdue.length > 0 && (
-          <div className="mb-6 rounded-2xl border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-100">
+          <div className="mb-6 rounded-2xl border border-red-500/40 bg-[#FCE7F3] p-4 text-sm text-[#9D174D]">
             <div className="flex items-start gap-3">
               <ShieldAlert className="mt-0.5 h-5 w-5" />
               <div>
@@ -413,7 +413,7 @@ const TbaDashboard: React.FC<{ tenantSlug?: string; token?: string }> = ({ tenan
 
             <div className="space-y-4">
               {births.some((birth) => birth.referred) && (
-                <div className="rounded-2xl border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-100">
+                <div className="rounded-2xl border border-red-500/40 bg-[#FCE7F3] p-4 text-sm text-[#9D174D]">
                   <div className="flex items-start gap-3">
                     <AlertTriangle className="mt-0.5 h-5 w-5" />
                     <div>
@@ -435,10 +435,10 @@ const TbaDashboard: React.FC<{ tenantSlug?: string; token?: string }> = ({ tenan
                           <div className="mt-2 flex flex-wrap gap-2">
                             <span className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs ${riskBadge(birth.cdssRiskLevel)}`}>{birth.cdssRiskLevel || 'unscored'}</span>
                             <span className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs ${birth.crvsNotified ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-100' : 'border-slate-200 bg-[#1E1B4B] text-[#3F3F46]'}`}>{birth.crvsNotified ? 'CRVS notified' : 'Unregistered'}</span>
-                            {birth.referred && <span className="inline-flex rounded-full border border-red-500/40 bg-red-500/10 px-2.5 py-0.5 text-xs text-red-100">Immediate referral</span>}
+                            {birth.referred && <span className="inline-flex rounded-full border border-red-500/40 bg-[#FCE7F3] px-2.5 py-0.5 text-xs text-[#9D174D]">Immediate referral</span>}
                           </div>
                           {birth.cdssRecommendation && <p className="mt-2 text-sm text-[#3F3F46]">{birth.cdssRecommendation}</p>}
-                          {birth.referralReason && <p className="mt-1 text-xs text-red-200">Referral reason: {birth.referralReason}</p>}
+                          {birth.referralReason && <p className="mt-1 text-xs text-[#9D174D]">Referral reason: {birth.referralReason}</p>}
                         </div>
                         {!birth.crvsNotified && <button type="button" onClick={() => void notifyCrvs(birth.id)} className="rounded-lg border border-cyan-500/40 px-3 py-1.5 text-xs text-cyan-100">Notify CRVS</button>}
                       </div>
@@ -462,9 +462,9 @@ const TbaDashboard: React.FC<{ tenantSlug?: string; token?: string }> = ({ tenan
             <div className="grid gap-4 md:grid-cols-3 xl:grid-cols-6">
               <div className="rounded-2xl border border-slate-200 bg-white/70 p-4"><div className="flex items-center gap-2 text-[#3F3F46]"><Users className="h-4 w-4 text-cyan-300" />TBA count</div><p className="mt-3 text-3xl font-semibold text-[#1E1B4B]">{summary?.tbaCount ?? 0}</p></div>
               <div className="rounded-2xl border border-slate-200 bg-white/70 p-4"><div className="flex items-center gap-2 text-[#3F3F46]"><ClipboardCheck className="h-4 w-4 text-emerald-300" />Active %</div><p className="mt-3 text-3xl font-semibold text-[#1E1B4B]">{summary?.activePercent ?? 0}%</p></div>
-              <div className="rounded-2xl border border-slate-200 bg-white/70 p-4"><div className="flex items-center gap-2 text-[#3F3F46]"><ShieldAlert className="h-4 w-4 text-red-300" />High-risk TBAs</div><p className="mt-3 text-3xl font-semibold text-[#1E1B4B]">{summary?.highRiskTbaCount ?? 0}</p></div>
+              <div className="rounded-2xl border border-slate-200 bg-white/70 p-4"><div className="flex items-center gap-2 text-[#3F3F46]"><ShieldAlert className="h-4 w-4 text-[#9D174D]" />High-risk TBAs</div><p className="mt-3 text-3xl font-semibold text-[#1E1B4B]">{summary?.highRiskTbaCount ?? 0}</p></div>
               <div className="rounded-2xl border border-slate-200 bg-white/70 p-4"><div className="flex items-center gap-2 text-[#3F3F46]"><Home className="h-4 w-4 text-cyan-300" />Home births</div><p className="mt-3 text-3xl font-semibold text-[#1E1B4B]">{summary?.homeBirthsThisMonth ?? 0}</p></div>
-              <div className="rounded-2xl border border-slate-200 bg-white/70 p-4"><div className="flex items-center gap-2 text-[#3F3F46]"><AlertTriangle className="h-4 w-4 text-amber-300" />Unregistered births</div><p className="mt-3 text-3xl font-semibold text-[#1E1B4B]">{summary?.unregisteredBirths ?? 0}</p></div>
+              <div className="rounded-2xl border border-slate-200 bg-white/70 p-4"><div className="flex items-center gap-2 text-[#3F3F46]"><AlertTriangle className="h-4 w-4 text-[#92400E]" />Unregistered births</div><p className="mt-3 text-3xl font-semibold text-[#1E1B4B]">{summary?.unregisteredBirths ?? 0}</p></div>
               <div className="rounded-2xl border border-slate-200 bg-white/70 p-4"><div className="flex items-center gap-2 text-[#3F3F46]"><Baby className="h-4 w-4 text-rose-300" />Deaths</div><p className="mt-3 text-3xl font-semibold text-[#1E1B4B]">{(summary?.maternalDeaths ?? 0) + (summary?.neonatalDeaths ?? 0)}</p></div>
             </div>
           </div>

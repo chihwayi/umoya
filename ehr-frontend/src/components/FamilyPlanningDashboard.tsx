@@ -211,7 +211,7 @@ export default function FamilyPlanningDashboard({ patientId }: { patientId: stri
             type="button"
             onClick={() => setTab(item.key as TabKey)}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold ${
-              tab === item.key ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              tab === item.key ? 'bg-[#065F46] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
             }`}
           >
             <item.icon className="h-4 w-4" />
@@ -275,7 +275,7 @@ export default function FamilyPlanningDashboard({ patientId }: { patientId: stri
               <button type="button" onClick={() => void runEligibility()} className="rounded-xl bg-emerald-100 px-4 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-200">
                 Run MEC check
               </button>
-              <button type="button" onClick={() => void saveEnrollment()} className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">
+              <button type="button" onClick={() => void saveEnrollment()} className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-[#064E3B]">
                 Save enrollment
               </button>
             </div>
@@ -359,7 +359,7 @@ export default function FamilyPlanningDashboard({ patientId }: { patientId: stri
             <input type="date" value={followupForm.nextVisitDate} onChange={(e) => setFollowupForm((c) => ({ ...c, nextVisitDate: e.target.value }))} className="rounded-xl border border-slate-200 px-3 py-2 text-sm" />
             <textarea value={followupForm.notes} onChange={(e) => setFollowupForm((c) => ({ ...c, notes: e.target.value }))} placeholder="Notes" className="md:col-span-2 min-h-[96px] rounded-xl border border-slate-200 px-3 py-2 text-sm" />
           </div>
-          <button type="button" onClick={() => void saveFollowup()} className="mt-4 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">
+          <button type="button" onClick={() => void saveFollowup()} className="mt-4 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-[#064E3B]">
             Save follow-up
           </button>
         </div>

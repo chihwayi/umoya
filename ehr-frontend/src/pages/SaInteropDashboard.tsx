@@ -335,8 +335,8 @@ const SaInteropDashboard: React.FC<SaInteropDashboardProps> = ({ tenantSlug: ten
           <StatCard
             label="Patient NHLS Results"
             value={patientResults.length}
-            icon={<Activity className="h-5 w-5 text-amber-200" />}
-            tone="bg-amber-500/10"
+            icon={<Activity className="h-5 w-5 text-[#92400E]" />}
+            tone="bg-[#FEF3C7]"
           />
           <StatCard
             label="TIER Exports"
@@ -413,7 +413,7 @@ const SaInteropDashboard: React.FC<SaInteropDashboardProps> = ({ tenantSlug: ten
                             </div>
                             <div>
                               <p className="text-xs uppercase tracking-wide text-slate-500">Flag</p>
-                              <p className="text-sm font-medium text-amber-300">{row.abnormalFlag || 'Normal'}</p>
+                              <p className="text-sm font-medium text-[#92400E]">{row.abnormalFlag || 'Normal'}</p>
                             </div>
                             <div>
                               <p className="text-xs uppercase tracking-wide text-slate-500">Resulted</p>
@@ -495,7 +495,7 @@ const SaInteropDashboard: React.FC<SaInteropDashboardProps> = ({ tenantSlug: ten
                             <td className="py-3 pr-4 text-[#3F3F46]">{row.referenceRange || 'N/A'}</td>
                             <td className="py-3 pr-4">
                               <span className={`rounded-full px-2 py-1 text-xs font-medium ${
-                                row.abnormalFlag ? 'bg-amber-500/15 text-amber-300' : 'bg-emerald-500/15 text-emerald-300'
+                                row.abnormalFlag ? 'bg-amber-500/15 text-[#92400E]' : 'bg-emerald-500/15 text-emerald-300'
                               }`}>
                                 {row.abnormalFlag || 'Normal'}
                               </span>

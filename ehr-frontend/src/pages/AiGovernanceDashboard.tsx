@@ -20,11 +20,11 @@ const fmtNum = (v: number | null | undefined) =>
 
 const StatusBadge: React.FC<{ drift: boolean }> = ({ drift }) =>
   drift ? (
-    <span className="flex items-center gap-1 text-xs text-red-400 font-semibold">
+    <span className="flex items-center gap-1 text-xs text-[#9D174D] font-semibold">
       <AlertTriangle className="h-3 w-3" /> DRIFT
     </span>
   ) : (
-    <span className="flex items-center gap-1 text-xs text-teal-400 font-semibold">
+    <span className="flex items-center gap-1 text-xs text-[#065F46] font-semibold">
       <CheckCircle className="h-3 w-3" /> OK
     </span>
   );
@@ -32,12 +32,12 @@ const StatusBadge: React.FC<{ drift: boolean }> = ({ drift }) =>
 const ErrorBanner: React.FC<{ message: string | null; onRetry?: () => void }> = ({ message, onRetry }) =>
   !message ? null : (
     <div className="bg-red-900/30 border border-red-700/50 rounded-lg p-3 flex items-center justify-between gap-3">
-      <div className="flex items-center gap-2 text-sm text-red-300">
+      <div className="flex items-center gap-2 text-sm text-[#9D174D]">
         <AlertTriangle className="h-4 w-4 flex-shrink-0" />
         {message}
       </div>
       {onRetry && (
-        <button onClick={onRetry} className="text-xs bg-red-700 hover:bg-red-600 text-white px-3 py-1 rounded flex-shrink-0">
+        <button onClick={onRetry} className="text-xs bg-[#9D174D] hover:bg-[#831843] text-white px-3 py-1 rounded flex-shrink-0">
           Retry
         </button>
       )}
@@ -195,7 +195,7 @@ const AiGovernanceDashboard: React.FC = () => {
     <button
       onClick={() => setTab(id)}
       className={`px-4 py-2 text-sm font-medium rounded-t ${
-        tab === id ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-white'
+        tab === id ? 'bg-slate-200 text-[#1E1B4B]' : 'text-[#6B7280] hover:text-[#1E1B4B]'
       }`}
     >
       {label}
@@ -234,45 +234,45 @@ const AiGovernanceDashboard: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 text-white p-6">
+    <div className="min-h-screen p-6">
       <div className="max-w-6xl mx-auto space-y-6">
         {/* Header */}
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div>
             <h1 className="text-2xl font-bold flex items-center gap-2">
-              <ShieldCheck className="h-6 w-6 text-teal-400" /> AI Model Governance Registry
+              <ShieldCheck className="h-6 w-6 text-[#065F46]" /> AI Model Governance Registry
             </h1>
-            <p className="text-sm text-slate-400 mt-1">
+            <p className="text-sm text-[#6B7280] mt-1">
               {models.length} models active · {driftCount > 0
-                ? <span className="text-red-400">{driftCount} drift alert{driftCount > 1 ? 's' : ''}</span>
-                : <span className="text-teal-400">No drift alerts</span>}
+                ? <span className="text-[#9D174D]">{driftCount} drift alert{driftCount > 1 ? 's' : ''}</span>
+                : <span className="text-[#065F46]">No drift alerts</span>}
             </p>
           </div>
 
           {/* Model selector */}
           <div className="flex items-center gap-3">
-            <label className="text-xs text-slate-400">Model</label>
+            <label className="text-xs text-[#6B7280]">Model</label>
             <select
               value={selectedModel}
               onChange={e => setSelectedModel(e.target.value)}
-              className="bg-slate-800 border border-slate-600 rounded px-3 py-1 text-sm text-white"
+              className="ug-card border border-slate-300 rounded px-3 py-1 text-sm text-[#1E1B4B]"
             >
               {models.map((m: any) => (
                 <option key={m.name} value={m.name}>{m.name}</option>
               ))}
             </select>
-            <label className="text-xs text-slate-400">Period</label>
+            <label className="text-xs text-[#6B7280]">Period</label>
             <input
               value={period}
               onChange={e => setPeriod(e.target.value)}
-              className="bg-slate-800 border border-slate-600 rounded px-3 py-1 text-sm w-28 text-white"
+              className="ug-card border border-slate-300 rounded px-3 py-1 text-sm w-28 text-[#1E1B4B]"
               placeholder="YYYY-MM"
             />
           </div>
         </div>
 
         {/* Tabs */}
-        <div className="border-b border-slate-700 flex gap-1 overflow-x-auto">
+        <div className="border-b border-slate-200 flex gap-1 overflow-x-auto">
           <TabButton id="overview" label="Model Overview" />
           <TabButton id="detail" label="Performance Detail" />
           <TabButton id="calibration" label="Calibration" />
@@ -284,31 +284,31 @@ const AiGovernanceDashboard: React.FC = () => {
         {tab === 'overview' && (
           <div className="space-y-4">
             <ErrorBanner message={loadErrors.overview} onRetry={loadOverview} />
-            {loading && <div className="text-slate-400 text-sm">Loading…</div>}
+            {loading && <div className="text-[#6B7280] text-sm">Loading…</div>}
 
             {/* Summary KPIs */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
-                { label: 'Active Models', val: models.length, icon: <Activity className="h-5 w-5 text-teal-400" /> },
-                { label: 'Drift Alerts', val: driftCount, icon: <AlertTriangle className="h-5 w-5 text-red-400" />, red: driftCount > 0 },
+                { label: 'Active Models', val: models.length, icon: <Activity className="h-5 w-5 text-[#065F46]" /> },
+                { label: 'Drift Alerts', val: driftCount, icon: <AlertTriangle className="h-5 w-5 text-[#9D174D]" />, red: driftCount > 0 },
                 { label: 'Predictions (30d)', val: overview?.last30d_total ?? 0, icon: <BarChart2 className="h-5 w-5 text-blue-400" /> },
                 { label: 'Verified (30d)', val: overview?.last30d_verified ?? 0, icon: <CheckCircle className="h-5 w-5 text-green-400" /> },
               ].map(c => (
-                <div key={c.label} className="bg-slate-800 rounded-lg p-4 flex items-start gap-3">
+                <div key={c.label} className="ug-card rounded-lg p-4 flex items-start gap-3">
                   {c.icon}
                   <div>
-                    <div className="text-xs text-slate-400">{c.label}</div>
-                    <div className={`text-2xl font-bold ${c.red ? 'text-red-400' : 'text-white'}`}>{c.val}</div>
+                    <div className="text-xs text-[#6B7280]">{c.label}</div>
+                    <div className={`text-2xl font-bold ${c.red ? 'text-[#9D174D]' : 'text-[#1E1B4B]'}`}>{c.val}</div>
                   </div>
                 </div>
               ))}
             </div>
 
             {/* Models table */}
-            <div className="bg-slate-800 rounded-lg p-4 overflow-x-auto">
+            <div className="ug-card rounded-lg p-4 overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-xs text-slate-400 border-b border-slate-700">
+                  <tr className="text-xs text-[#6B7280] border-b border-slate-200">
                     <th className="text-left py-2 pr-4">Model</th>
                     <th className="text-right py-2 pr-4">AUC</th>
                     <th className="text-right py-2 pr-4">F1</th>
@@ -321,20 +321,20 @@ const AiGovernanceDashboard: React.FC = () => {
                 </thead>
                 <tbody>
                   {models.map((m: any) => (
-                    <tr key={m.name} className={`border-b border-slate-700/50 ${m.driftFlag ? 'bg-red-900/10' : ''}`}>
-                      <td className="py-2 pr-4 font-medium text-slate-200">{m.name}</td>
-                      <td className={`py-2 pr-4 text-right font-bold ${m.auc >= 0.8 ? 'text-teal-400' : m.auc >= 0.7 ? 'text-yellow-400' : 'text-red-400'}`}>
+                    <tr key={m.name} className={`border-b border-slate-200/50 ${m.driftFlag ? 'bg-red-900/10' : ''}`}>
+                      <td className="py-2 pr-4 font-medium text-[#1E1B4B]">{m.name}</td>
+                      <td className={`py-2 pr-4 text-right font-bold ${m.auc >= 0.8 ? 'text-[#065F46]' : m.auc >= 0.7 ? 'text-yellow-400' : 'text-[#9D174D]'}`}>
                         {fmtNum(m.auc)}
                       </td>
-                      <td className="py-2 pr-4 text-right text-slate-300">{fmtNum(m.f1)}</td>
-                      <td className="py-2 pr-4 text-right text-slate-300">{fmtNum(m.precision)}</td>
-                      <td className="py-2 pr-4 text-right text-slate-300">{fmtNum(m.recall)}</td>
-                      <td className="py-2 pr-4 text-right text-slate-300">{m.verificationRate ?? 0}%</td>
+                      <td className="py-2 pr-4 text-right text-[#3F3F46]">{fmtNum(m.f1)}</td>
+                      <td className="py-2 pr-4 text-right text-[#3F3F46]">{fmtNum(m.precision)}</td>
+                      <td className="py-2 pr-4 text-right text-[#3F3F46]">{fmtNum(m.recall)}</td>
+                      <td className="py-2 pr-4 text-right text-[#3F3F46]">{m.verificationRate ?? 0}%</td>
                       <td className="py-2 pr-4"><StatusBadge drift={m.driftFlag} /></td>
                       <td className="py-2">
                         <button
                           onClick={() => { setSelectedModel(m.name); setTab('detail'); }}
-                          className="text-xs text-teal-400 hover:underline"
+                          className="text-xs text-[#065F46] hover:underline"
                         >
                           Details →
                         </button>
@@ -342,7 +342,7 @@ const AiGovernanceDashboard: React.FC = () => {
                     </tr>
                   ))}
                   {models.length === 0 && (
-                    <tr><td colSpan={8} className="py-6 text-center text-slate-400">No model snapshots yet. Run performance compute to populate.</td></tr>
+                    <tr><td colSpan={8} className="py-6 text-center text-[#6B7280]">No model snapshots yet. Run performance compute to populate.</td></tr>
                   )}
                 </tbody>
               </table>
@@ -351,14 +351,14 @@ const AiGovernanceDashboard: React.FC = () => {
             {/* Drift alerts */}
             {driftCount > 0 && models.filter((m: any) => m.driftFlag).map((m: any) => (
               <div key={m.name} className="bg-red-900/30 border border-red-700/50 rounded-lg p-4 flex items-start gap-3">
-                <AlertTriangle className="h-5 w-5 text-red-400 flex-shrink-0 mt-0.5" />
+                <AlertTriangle className="h-5 w-5 text-[#9D174D] flex-shrink-0 mt-0.5" />
                 <div className="flex-1">
-                  <div className="font-semibold text-red-300">{m.name}: AUC drift detected</div>
-                  <div className="text-sm text-slate-300 mt-1">Current AUC {fmtNum(m.auc)} — review recommended.</div>
+                  <div className="font-semibold text-[#9D174D]">{m.name}: AUC drift detected</div>
+                  <div className="text-sm text-[#3F3F46] mt-1">Current AUC {fmtNum(m.auc)} — review recommended.</div>
                 </div>
                 <button
                   onClick={() => { setSelectedModel(m.name); setTab('audit'); }}
-                  className="text-xs bg-red-700 hover:bg-red-600 text-white px-3 py-1 rounded"
+                  className="text-xs bg-[#9D174D] hover:bg-[#831843] text-white px-3 py-1 rounded"
                 >
                   Raise Review
                 </button>
@@ -372,10 +372,10 @@ const AiGovernanceDashboard: React.FC = () => {
           <div className="space-y-4">
             <ErrorBanner message={loadErrors.detail} onRetry={loadDetail} />
             {selectedModelData && (
-              <div className="bg-slate-800 rounded-lg p-4">
+              <div className="ug-card rounded-lg p-4">
                 <div className="flex items-center gap-3 mb-4">
-                  <h2 className="text-lg font-bold text-slate-100">{selectedModelData.name}</h2>
-                  <span className="text-xs text-slate-400">v{selectedModelData.version}</span>
+                  <h2 className="text-lg font-bold text-[#1E1B4B]">{selectedModelData.name}</h2>
+                  <span className="text-xs text-[#6B7280]">v{selectedModelData.version}</span>
                   <StatusBadge drift={selectedModelData.driftFlag} />
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -385,32 +385,32 @@ const AiGovernanceDashboard: React.FC = () => {
                     { label: 'Recall', val: fmtNum(selectedModelData.recall), good: (selectedModelData.recall ?? 0) >= 0.65 },
                     { label: 'F1 Score', val: fmtNum(selectedModelData.f1), good: (selectedModelData.f1 ?? 0) >= 0.65 },
                   ].map(c => (
-                    <div key={c.label} className="bg-slate-700 rounded p-3">
-                      <div className="text-xs text-slate-400">{c.label}</div>
-                      <div className={`text-xl font-bold ${c.good ? 'text-teal-400' : 'text-red-400'}`}>{c.val}</div>
+                    <div key={c.label} className="bg-slate-200 rounded p-3">
+                      <div className="text-xs text-[#6B7280]">{c.label}</div>
+                      <div className={`text-xl font-bold ${c.good ? 'text-[#065F46]' : 'text-[#9D174D]'}`}>{c.val}</div>
                     </div>
                   ))}
                 </div>
-                <div className="mt-4 grid grid-cols-3 gap-4 text-sm text-slate-300">
-                  <div>Total Predictions: <span className="font-bold text-white">{selectedModelData.totalPredictions}</span></div>
-                  <div>Verification Rate: <span className="font-bold text-white">{selectedModelData.verificationRate}%</span></div>
-                  <div>Last Period: <span className="font-bold text-white">{selectedModelData.lastPeriod}</span></div>
+                <div className="mt-4 grid grid-cols-3 gap-4 text-sm text-[#3F3F46]">
+                  <div>Total Predictions: <span className="font-bold text-[#1E1B4B]">{selectedModelData.totalPredictions}</span></div>
+                  <div>Verification Rate: <span className="font-bold text-[#1E1B4B]">{selectedModelData.verificationRate}%</span></div>
+                  <div>Last Period: <span className="font-bold text-[#1E1B4B]">{selectedModelData.lastPeriod}</span></div>
                 </div>
               </div>
             )}
 
             {/* AUC Trend table */}
-            <div className="bg-slate-800 rounded-lg p-4">
-              <h3 className="text-sm font-semibold text-slate-300 mb-3 flex items-center gap-2">
-                <TrendingUp className="h-4 w-4 text-teal-400" /> AUC Trend — Last 12 Periods
+            <div className="ug-card rounded-lg p-4">
+              <h3 className="text-sm font-semibold text-[#3F3F46] mb-3 flex items-center gap-2">
+                <TrendingUp className="h-4 w-4 text-[#065F46]" /> AUC Trend — Last 12 Periods
               </h3>
               {trend.length === 0 ? (
-                <div className="text-slate-400 text-sm">No trend data yet.</div>
+                <div className="text-[#6B7280] text-sm">No trend data yet.</div>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="text-xs text-slate-400 border-b border-slate-700">
+                      <tr className="text-xs text-[#6B7280] border-b border-slate-200">
                         <th className="text-left py-2 pr-4">Period</th>
                         <th className="text-right py-2 pr-4">AUC</th>
                         <th className="text-right py-2 pr-4">Precision</th>
@@ -424,21 +424,21 @@ const AiGovernanceDashboard: React.FC = () => {
                         const prev = trend[i - 1];
                         const delta = prev?.auc != null && r.auc != null ? (Number(r.auc) - Number(prev.auc)) : null;
                         return (
-                          <tr key={r.period} className="border-b border-slate-700/50">
-                            <td className="py-2 pr-4 text-slate-300">{r.period}</td>
-                            <td className="py-2 pr-4 text-right font-bold text-slate-100">
+                          <tr key={r.period} className="border-b border-slate-200/50">
+                            <td className="py-2 pr-4 text-[#3F3F46]">{r.period}</td>
+                            <td className="py-2 pr-4 text-right font-bold text-[#1E1B4B]">
                               {fmtNum(r.auc)}
                               {delta != null && (
-                                <span className={`ml-1 text-xs ${delta >= 0 ? 'text-teal-400' : 'text-red-400'}`}>
+                                <span className={`ml-1 text-xs ${delta >= 0 ? 'text-[#065F46]' : 'text-[#9D174D]'}`}>
                                   {delta >= 0 ? <TrendingUp className="inline h-3 w-3" /> : <TrendingDown className="inline h-3 w-3" />}
                                   {delta >= 0 ? '+' : ''}{(delta * 100).toFixed(1)}pp
                                 </span>
                               )}
                             </td>
-                            <td className="py-2 pr-4 text-right text-slate-300">{fmtNum(r.precision)}</td>
-                            <td className="py-2 pr-4 text-right text-slate-300">{fmtNum(r.recall)}</td>
-                            <td className="py-2 pr-4 text-right text-slate-300">{fmtNum(r.f1)}</td>
-                            <td className="py-2">{r.drift_flag ? <AlertTriangle className="h-4 w-4 text-red-400" /> : null}</td>
+                            <td className="py-2 pr-4 text-right text-[#3F3F46]">{fmtNum(r.precision)}</td>
+                            <td className="py-2 pr-4 text-right text-[#3F3F46]">{fmtNum(r.recall)}</td>
+                            <td className="py-2 pr-4 text-right text-[#3F3F46]">{fmtNum(r.f1)}</td>
+                            <td className="py-2">{r.drift_flag ? <AlertTriangle className="h-4 w-4 text-[#9D174D]" /> : null}</td>
                           </tr>
                         );
                       })}
@@ -454,13 +454,13 @@ const AiGovernanceDashboard: React.FC = () => {
         {tab === 'calibration' && (
           <div className="space-y-4">
             <ErrorBanner message={loadErrors.calibration} onRetry={loadCalibration} />
-            <div className="bg-slate-800 rounded-lg p-6">
-              <h3 className="text-sm font-semibold text-slate-300 mb-1">Calibration Plot — {selectedModel} ({period})</h3>
-              <p className="text-xs text-slate-400 mb-4">
+            <div className="ug-card rounded-lg p-6">
+              <h3 className="text-sm font-semibold text-[#3F3F46] mb-1">Calibration Plot — {selectedModel} ({period})</h3>
+              <p className="text-xs text-[#6B7280] mb-4">
                 A perfectly calibrated model: patients predicted at X% should have X% actual positive rate. Grey dashed = perfect; teal points = actual.
               </p>
               {calibration.length === 0 ? (
-                <div className="text-slate-400 text-sm">
+                <div className="text-[#6B7280] text-sm">
                   No calibration data for this model/period. Requires verified predictions with probability scores.
                 </div>
               ) : (
@@ -469,7 +469,7 @@ const AiGovernanceDashboard: React.FC = () => {
                   <div className="flex-1">
                     <table className="w-full text-sm">
                       <thead>
-                        <tr className="text-xs text-slate-400 border-b border-slate-700">
+                        <tr className="text-xs text-[#6B7280] border-b border-slate-200">
                           <th className="text-left py-2 pr-4">Predicted Bin</th>
                           <th className="text-right py-2 pr-4">Actual Rate</th>
                           <th className="text-right py-2">Count</th>
@@ -479,12 +479,12 @@ const AiGovernanceDashboard: React.FC = () => {
                         {calibration.map((pt: any, i: number) => {
                           const diff = pt.actual_rate != null ? pt.actual_rate - ((i + 0.5) / 10) : null;
                           return (
-                            <tr key={i} className="border-b border-slate-700/50">
-                              <td className="py-2 pr-4 text-slate-300">{pt.predicted_bin}</td>
-                              <td className={`py-2 pr-4 text-right font-bold ${diff != null && Math.abs(diff) < 0.05 ? 'text-teal-400' : 'text-yellow-400'}`}>
+                            <tr key={i} className="border-b border-slate-200/50">
+                              <td className="py-2 pr-4 text-[#3F3F46]">{pt.predicted_bin}</td>
+                              <td className={`py-2 pr-4 text-right font-bold ${diff != null && Math.abs(diff) < 0.05 ? 'text-[#065F46]' : 'text-yellow-400'}`}>
                                 {pt.actual_rate != null ? fmtPct(pt.actual_rate) : '—'}
                               </td>
-                              <td className="py-2 text-right text-slate-400">{pt.count}</td>
+                              <td className="py-2 text-right text-[#6B7280]">{pt.count}</td>
                             </tr>
                           );
                         })}
@@ -501,32 +501,32 @@ const AiGovernanceDashboard: React.FC = () => {
         {tab === 'fairness' && (
           <div className="space-y-4">
             <ErrorBanner message={loadErrors.fairness} onRetry={loadFairness} />
-            <div className="bg-slate-800 rounded-lg p-4">
-              <h3 className="text-sm font-semibold text-slate-300 mb-1 flex items-center gap-2">
-                <Users className="h-4 w-4 text-teal-400" /> Model Fairness — {selectedModel} ({period})
+            <div className="ug-card rounded-lg p-4">
+              <h3 className="text-sm font-semibold text-[#3F3F46] mb-1 flex items-center gap-2">
+                <Users className="h-4 w-4 text-[#065F46]" /> Model Fairness — {selectedModel} ({period})
               </h3>
-              <p className="text-xs text-slate-400 mb-4">
+              <p className="text-xs text-[#6B7280] mb-4">
                 AUC gap &gt;0.05 across groups indicates potential demographic bias. Threshold: flag if max AUC gap &gt; 0.05.
               </p>
 
               {fairnessLoading ? (
-                <div className="text-slate-400 text-sm">Loading fairness data…</div>
+                <div className="text-[#6B7280] text-sm">Loading fairness data…</div>
               ) : !fairness ? (
-                <div className="text-slate-400 text-sm">
+                <div className="text-[#6B7280] text-sm">
                   {loadErrors.fairness ? 'Unable to load fairness data.' : 'No fairness data available for this model/period.'}
                 </div>
               ) : (
                 <>
                   {/* By Sex */}
                   <div className="mb-5">
-                    <h4 className="text-xs font-semibold text-slate-400 uppercase mb-2">By Sex</h4>
+                    <h4 className="text-xs font-semibold text-[#6B7280] uppercase mb-2">By Sex</h4>
                     {fairness.by_sex?.length === 0 ? (
                       <div className="text-slate-500 text-sm">Insufficient data.</div>
                     ) : (
                       <>
                         <table className="w-full text-sm mb-1">
                           <thead>
-                            <tr className="text-xs text-slate-400 border-b border-slate-700">
+                            <tr className="text-xs text-[#6B7280] border-b border-slate-200">
                               <th className="text-left py-2 pr-4">Group</th>
                               <th className="text-right py-2 pr-4">AUC</th>
                               <th className="text-right py-2 pr-4">Precision</th>
@@ -536,12 +536,12 @@ const AiGovernanceDashboard: React.FC = () => {
                           </thead>
                           <tbody>
                             {fairness.by_sex.map((r: any) => (
-                              <tr key={r.group} className="border-b border-slate-700/50">
-                                <td className="py-2 pr-4 text-slate-200">{r.group}</td>
-                                <td className="py-2 pr-4 text-right font-bold text-slate-100">{fmtNum(r.auc)}</td>
-                                <td className="py-2 pr-4 text-right text-slate-300">{fmtNum(r.precision)}</td>
-                                <td className="py-2 pr-4 text-right text-slate-300">{fmtNum(r.recall)}</td>
-                                <td className="py-2 text-right text-slate-400">{r.count}</td>
+                              <tr key={r.group} className="border-b border-slate-200/50">
+                                <td className="py-2 pr-4 text-[#1E1B4B]">{r.group}</td>
+                                <td className="py-2 pr-4 text-right font-bold text-[#1E1B4B]">{fmtNum(r.auc)}</td>
+                                <td className="py-2 pr-4 text-right text-[#3F3F46]">{fmtNum(r.precision)}</td>
+                                <td className="py-2 pr-4 text-right text-[#3F3F46]">{fmtNum(r.recall)}</td>
+                                <td className="py-2 text-right text-[#6B7280]">{r.count}</td>
                               </tr>
                             ))}
                           </tbody>
@@ -550,7 +550,7 @@ const AiGovernanceDashboard: React.FC = () => {
                           const aucs = fairness.by_sex.map((r: any) => r.auc);
                           const gap = Math.max(...aucs) - Math.min(...aucs);
                           return (
-                            <div className={`text-xs ${gap > 0.05 ? 'text-yellow-400' : 'text-teal-400'}`}>
+                            <div className={`text-xs ${gap > 0.05 ? 'text-yellow-400' : 'text-[#065F46]'}`}>
                               Max AUC gap: {gap.toFixed(3)} — {gap > 0.05 ? 'Monitor — exceeds 0.05 threshold' : 'Acceptable'}
                             </div>
                           );
@@ -561,14 +561,14 @@ const AiGovernanceDashboard: React.FC = () => {
 
                   {/* By Age Band */}
                   <div>
-                    <h4 className="text-xs font-semibold text-slate-400 uppercase mb-2">By Age Band</h4>
+                    <h4 className="text-xs font-semibold text-[#6B7280] uppercase mb-2">By Age Band</h4>
                     {fairness.by_age_band?.length === 0 ? (
                       <div className="text-slate-500 text-sm">Insufficient data.</div>
                     ) : (
                       <>
                         <table className="w-full text-sm mb-1">
                           <thead>
-                            <tr className="text-xs text-slate-400 border-b border-slate-700">
+                            <tr className="text-xs text-[#6B7280] border-b border-slate-200">
                               <th className="text-left py-2 pr-4">Age Band</th>
                               <th className="text-right py-2 pr-4">AUC</th>
                               <th className="text-right py-2 pr-4">Precision</th>
@@ -578,12 +578,12 @@ const AiGovernanceDashboard: React.FC = () => {
                           </thead>
                           <tbody>
                             {fairness.by_age_band.map((r: any) => (
-                              <tr key={r.group} className="border-b border-slate-700/50">
-                                <td className="py-2 pr-4 text-slate-200">{r.group}</td>
-                                <td className="py-2 pr-4 text-right font-bold text-slate-100">{fmtNum(r.auc)}</td>
-                                <td className="py-2 pr-4 text-right text-slate-300">{fmtNum(r.precision)}</td>
-                                <td className="py-2 pr-4 text-right text-slate-300">{fmtNum(r.recall)}</td>
-                                <td className="py-2 text-right text-slate-400">{r.count}</td>
+                              <tr key={r.group} className="border-b border-slate-200/50">
+                                <td className="py-2 pr-4 text-[#1E1B4B]">{r.group}</td>
+                                <td className="py-2 pr-4 text-right font-bold text-[#1E1B4B]">{fmtNum(r.auc)}</td>
+                                <td className="py-2 pr-4 text-right text-[#3F3F46]">{fmtNum(r.precision)}</td>
+                                <td className="py-2 pr-4 text-right text-[#3F3F46]">{fmtNum(r.recall)}</td>
+                                <td className="py-2 text-right text-[#6B7280]">{r.count}</td>
                               </tr>
                             ))}
                           </tbody>
@@ -592,7 +592,7 @@ const AiGovernanceDashboard: React.FC = () => {
                           const aucs = fairness.by_age_band.map((r: any) => r.auc);
                           const gap = Math.max(...aucs) - Math.min(...aucs);
                           return (
-                            <div className={`text-xs ${gap > 0.05 ? 'text-yellow-400' : 'text-teal-400'}`}>
+                            <div className={`text-xs ${gap > 0.05 ? 'text-yellow-400' : 'text-[#065F46]'}`}>
                               Max AUC gap: {gap.toFixed(3)} — {gap > 0.05 ? 'Monitor — exceeds 0.05 threshold' : 'Acceptable'}
                             </div>
                           );
@@ -611,12 +611,12 @@ const AiGovernanceDashboard: React.FC = () => {
           <div className="space-y-4">
             <ErrorBanner message={loadErrors.audit} onRetry={loadAudit} />
             {/* Governance log */}
-            <div className="bg-slate-800 rounded-lg p-4">
-              <h3 className="text-sm font-semibold text-slate-300 mb-3 flex items-center gap-2">
-                <Clock className="h-4 w-4 text-teal-400" /> Governance Audit Log — {selectedModel}
+            <div className="ug-card rounded-lg p-4">
+              <h3 className="text-sm font-semibold text-[#3F3F46] mb-3 flex items-center gap-2">
+                <Clock className="h-4 w-4 text-[#065F46]" /> Governance Audit Log — {selectedModel}
               </h3>
               {auditLog.length === 0 ? (
-                <div className="text-slate-400 text-sm">No governance events yet for this model.</div>
+                <div className="text-[#6B7280] text-sm">No governance events yet for this model.</div>
               ) : (
                 <div className="space-y-3">
                   {auditLog.map((evt: any, i: number) => (
@@ -624,16 +624,16 @@ const AiGovernanceDashboard: React.FC = () => {
                       <div className="flex items-center gap-2">
                         <span className={`text-xs font-semibold uppercase ${
                           evt.event_type === 'review_requested' ? 'text-yellow-400' :
-                          evt.event_type === 'approved' ? 'text-teal-400' :
-                          evt.event_type === 'retired' ? 'text-red-400' :
-                          'text-slate-300'
+                          evt.event_type === 'approved' ? 'text-[#065F46]' :
+                          evt.event_type === 'retired' ? 'text-[#9D174D]' :
+                          'text-[#3F3F46]'
                         }`}>{evt.event_type.replace(/_/g, ' ')}</span>
-                        <span className="text-xs text-slate-400">
+                        <span className="text-xs text-[#6B7280]">
                           {new Date(evt.created_at).toLocaleDateString()} — {evt.performed_by}
                         </span>
                       </div>
-                      {evt.reason && <div className="text-xs text-slate-400 mt-0.5">Reason: {evt.reason}</div>}
-                      {evt.notes && <div className="text-sm text-slate-300 mt-0.5">{evt.notes}</div>}
+                      {evt.reason && <div className="text-xs text-[#6B7280] mt-0.5">Reason: {evt.reason}</div>}
+                      {evt.notes && <div className="text-sm text-[#3F3F46] mt-0.5">{evt.notes}</div>}
                     </div>
                   ))}
                 </div>
@@ -641,15 +641,15 @@ const AiGovernanceDashboard: React.FC = () => {
             </div>
 
             {/* Submit review request */}
-            <div className="bg-slate-800 rounded-lg p-4 space-y-3">
-              <h3 className="text-sm font-semibold text-slate-300">Raise Formal Review Request</h3>
+            <div className="ug-card rounded-lg p-4 space-y-3">
+              <h3 className="text-sm font-semibold text-[#3F3F46]">Raise Formal Review Request</h3>
               <div className="flex gap-3 flex-wrap">
                 <div>
-                  <label className="text-xs text-slate-400 block mb-1">Reason</label>
+                  <label className="text-xs text-[#6B7280] block mb-1">Reason</label>
                   <select
                     value={reviewReason}
                     onChange={e => setReviewReason(e.target.value)}
-                    className="bg-slate-700 border border-slate-600 rounded px-3 py-1 text-sm text-white"
+                    className="bg-slate-200 border border-slate-300 rounded px-3 py-1 text-sm text-[#1E1B4B]"
                   >
                     <option value="drift_detected">Drift Detected</option>
                     <option value="user_reported">User Reported</option>
@@ -658,16 +658,16 @@ const AiGovernanceDashboard: React.FC = () => {
                   </select>
                 </div>
                 <div className="flex-1 min-w-48">
-                  <label className="text-xs text-slate-400 block mb-1">Notes</label>
+                  <label className="text-xs text-[#6B7280] block mb-1">Notes</label>
                   <input
                     value={reviewNotes}
                     onChange={e => setReviewNotes(e.target.value)}
-                    className="w-full bg-slate-700 border border-slate-600 rounded px-3 py-1 text-sm text-white"
+                    className="w-full bg-slate-200 border border-slate-300 rounded px-3 py-1 text-sm text-[#1E1B4B]"
                     placeholder="Optional notes…"
                   />
                 </div>
                 <div className="flex items-end">
-                  <button onClick={submitReview} className="bg-yellow-600 hover:bg-yellow-500 text-white px-4 py-1.5 rounded text-sm">
+                  <button onClick={submitReview} className="bg-yellow-600 hover:bg-yellow-500 text-[#1E1B4B] px-4 py-1.5 rounded text-sm">
                     Submit Request
                   </button>
                 </div>
@@ -675,15 +675,15 @@ const AiGovernanceDashboard: React.FC = () => {
             </div>
 
             {/* Medical director decision */}
-            <div className="bg-slate-800 rounded-lg p-4 space-y-3">
-              <h3 className="text-sm font-semibold text-slate-300">Record Director Decision</h3>
+            <div className="ug-card rounded-lg p-4 space-y-3">
+              <h3 className="text-sm font-semibold text-[#3F3F46]">Record Director Decision</h3>
               <div className="flex gap-3 flex-wrap">
                 <div>
-                  <label className="text-xs text-slate-400 block mb-1">Action</label>
+                  <label className="text-xs text-[#6B7280] block mb-1">Action</label>
                   <select
                     value={actionType}
                     onChange={e => setActionType(e.target.value)}
-                    className="bg-slate-700 border border-slate-600 rounded px-3 py-1 text-sm text-white"
+                    className="bg-slate-200 border border-slate-300 rounded px-3 py-1 text-sm text-[#1E1B4B]"
                   >
                     <option value="approved">Approve Continued Use</option>
                     <option value="retraining_requested">Request Retraining</option>
@@ -692,11 +692,11 @@ const AiGovernanceDashboard: React.FC = () => {
                   </select>
                 </div>
                 <div className="flex-1 min-w-48">
-                  <label className="text-xs text-slate-400 block mb-1">Decision Notes</label>
+                  <label className="text-xs text-[#6B7280] block mb-1">Decision Notes</label>
                   <input
                     value={actionNotes}
                     onChange={e => setActionNotes(e.target.value)}
-                    className="w-full bg-slate-700 border border-slate-600 rounded px-3 py-1 text-sm text-white"
+                    className="w-full bg-slate-200 border border-slate-300 rounded px-3 py-1 text-sm text-[#1E1B4B]"
                     placeholder="Required…"
                   />
                 </div>
@@ -704,14 +704,14 @@ const AiGovernanceDashboard: React.FC = () => {
                   <button
                     onClick={submitAction}
                     disabled={!actionNotes.trim()}
-                    className="bg-teal-600 hover:bg-teal-500 text-white px-4 py-1.5 rounded text-sm disabled:opacity-50"
+                    className="bg-[#065F46] hover:bg-[#064E3B] text-white px-4 py-1.5 rounded text-sm disabled:opacity-50"
                   >
                     Record Decision
                   </button>
                 </div>
               </div>
               {submitMsg && (
-                <div className="text-xs text-teal-400">{submitMsg}</div>
+                <div className="text-xs text-[#065F46]">{submitMsg}</div>
               )}
             </div>
           </div>

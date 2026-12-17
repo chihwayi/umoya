@@ -1065,7 +1065,7 @@ const ImagingReportComposer: React.FC<ImagingReportComposerProps> = ({
                 type="button"
                 onClick={handleAmendReport}
                 disabled={amending}
-                className="rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-50"
+                className="rounded-lg bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-[#78350F] disabled:opacity-50"
               >
                 {amending ? 'Submitting amendment...' : 'Submit amendment'}
               </button>

@@ -1,5 +1,15 @@
 # UMOYA — Brand Identity & Design System
 
+> **SUPERSEDED FOR VISUAL DIRECTION (2026-12-17, UI/UX revamp waves 1–8).**
+> The color palette, card styles, button specs, fonts (Sora / deep-navy `#080E1A` / teal `#0AA98A`),
+> and any dark-theme guidance in this document are **stale** and must not be used for new work.
+> The live design system is the light glass-morphism system defined in
+> [UI-UX-REVAMP-BRIEF.md](./UI-UX-REVAMP-BRIEF.md), `ehr-frontend/src/pages/LandingPage.css`,
+> `ehr-frontend/src/pages/TenantDirectory.css`, and `ehr-frontend/src/styles/umoya-glass.css`
+> (mobile: `mobile/src/design/tokens.ts`).
+> Only the non-visual sections below (naming, brand voice, copy guidance) remain authoritative.
+> This file is kept for those sections; do not add new visual specs here.
+
 ---
 
 ## The Name

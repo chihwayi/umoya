@@ -373,11 +373,11 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
 
           <div className="rounded-3xl bg-gradient-to-br from-amber-900/40 to-amber-800/40 p-5 shadow-lg border border-amber-500/40">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-amber-200">Awaiting Payment</h3>
-              <CreditCard className="h-5 w-5 text-amber-300" />
+              <h3 className="text-sm font-semibold text-[#92400E]">Awaiting Payment</h3>
+              <CreditCard className="h-5 w-5 text-[#92400E]" />
             </div>
             <p className="mt-4 text-3xl font-bold text-amber-100">{awaitingPayment}</p>
-            <p className="text-xs text-amber-200/70">Encounters locked until Accounts clears payment</p>
+            <p className="text-xs text-[#92400E]/70">Encounters locked until Accounts clears payment</p>
           </div>
 
           <div className="rounded-3xl bg-gradient-to-br from-purple-900/40 to-indigo-900/40 p-5 shadow-lg border border-indigo-500/40">
@@ -488,7 +488,7 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
           <div className="rounded-3xl border border-amber-500/40 bg-amber-900/40 p-5 shadow-lg">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-semibold text-amber-100">Outstanding</h3>
-              <AlertTriangle className="h-5 w-5 text-amber-200" />
+              <AlertTriangle className="h-5 w-5 text-[#92400E]" />
             </div>
             <p className="mt-4 text-3xl font-bold text-amber-50">${outstandingFees.toFixed(2)}</p>
             <p className="text-xs text-amber-100/70">Requires Accounts clearance before proceeding</p>
@@ -500,10 +500,10 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
             </div>
             <div className="mt-3 flex flex-wrap gap-2 text-xs">
               {(summary?.riskMix ?? []).length === 0 && (
-                <span className="rounded-lg bg-slate-800 px-3 py-1 text-slate-400">No risk data yet</span>
+                <span className="rounded-lg bg-[#E0E7FF] px-3 py-1 text-[#3730A3]">No risk data yet</span>
               )}
               {(summary?.riskMix ?? []).map((risk) => (
-                <span key={risk.risk_score} className="rounded-lg bg-slate-800 px-3 py-1 text-[#1E1B4B]">
+                <span key={risk.risk_score} className="rounded-lg bg-[#E0E7FF] px-3 py-1 text-[#3730A3]">
                   {risk.risk_score === 'unknown' ? 'Unspecified' : risk.risk_score.replace('_', ' ')} · {risk.count}
                 </span>
               ))}
@@ -713,7 +713,7 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
                           </button>
                           <button
                             onClick={() => handleStatusChange(encounter, 'cancelled')}
-                            className="inline-flex items-center gap-1 rounded-lg border border-red-500/40 px-3 py-1.5 text-xs font-semibold text-red-200 hover:bg-red-800/40"
+                            className="inline-flex items-center gap-1 rounded-lg border border-red-500/40 px-3 py-1.5 text-xs font-semibold text-[#9D174D] hover:bg-red-800/40"
                           >
                             <XCircle className="h-3 w-3" /> Cancel
                           </button>

@@ -207,7 +207,7 @@ const BillingDashboard: React.FC = () => {
     const statusConfig: Record<string, { color: string; label: string }> = {
       paid: { color: 'bg-green-500/20 text-green-400 border-green-500/30', label: 'Paid' },
       pending: { color: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30', label: 'Pending' },
-      overdue: { color: 'bg-red-500/20 text-red-400 border-red-500/30', label: 'Overdue' },
+      overdue: { color: 'bg-[#FCE7F3] text-[#9D174D] border-[#F9A8D4]', label: 'Overdue' },
       draft: { color: 'bg-gray-500/20 text-gray-400 border-gray-500/30', label: 'Draft' },
       cancelled: { color: 'bg-gray-500/20 text-gray-400 border-gray-500/30', label: 'Cancelled' },
     };
@@ -680,7 +680,7 @@ const PaymentModal: React.FC<{
   const isMM = formData.paymentMethod === 'mobile_money';
 
   return (
-    <div className="bg-slate-800 rounded-2xl p-6 max-w-md w-full">
+    <div className="ug-modal rounded-2xl p-6 max-w-md w-full">
       <h2 className="text-2xl font-bold text-[#1E1B4B] mb-4">Record Payment</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
@@ -772,8 +772,8 @@ const PaymentModal: React.FC<{
         )}
 
         {isMM && mmState === 'failed' && (
-          <div className="bg-red-900/30 border border-red-700/40 rounded-xl px-4 py-3 space-y-2">
-            <p className="text-red-300 text-sm font-medium">Payment Failed</p>
+          <div className="bg-red-900/30 border border-[#F9A8D4] rounded-xl px-4 py-3 space-y-2">
+            <p className="text-[#9D174D] text-sm font-medium">Payment Failed</p>
             <p className="text-[#3F3F46] text-xs">{mmFailReason}</p>
             <button
               type="button"
@@ -1116,7 +1116,7 @@ const ReportsTab: React.FC<{ tenantSlug: string; token: string }> = ({ tenantSlu
                       <p className="text-[#3F3F46] text-sm">Total Revenue</p>
                       <p className="text-2xl font-bold text-[#1E1B4B]">{formatCurrency(reportData.revenue?.total || 0)}</p>
                     </div>
-                    <div className="p-4 rounded-lg bg-red-500/20 border border-red-500/30">
+                    <div className="p-4 rounded-lg bg-[#FCE7F3] border border-[#F9A8D4]">
                       <p className="text-[#3F3F46] text-sm">Total Expenses</p>
                       <p className="text-2xl font-bold text-[#1E1B4B]">{formatCurrency(reportData.expenses?.total || 0)}</p>
                       {reportData.expenses?.note && (
@@ -1590,7 +1590,7 @@ const ReconcilePaymentModal: React.FC<{
   };
 
   return (
-    <div className="bg-slate-800 rounded-2xl p-6 max-w-md w-full">
+    <div className="ug-modal rounded-2xl p-6 max-w-md w-full">
       <h2 className="text-2xl font-bold text-[#1E1B4B] mb-4">Reconcile Payment</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>

@@ -91,7 +91,7 @@ const TabButton: React.FC<{
 const statusBadge = (ok: boolean, pendingText: string) =>
   ok
     ? 'bg-emerald-500/15 text-emerald-300 border-emerald-600/40'
-    : `bg-amber-500/15 text-amber-300 border-amber-600/40 ${pendingText}`;
+    : `bg-amber-500/15 text-[#92400E] border-[#FDE68A] ${pendingText}`;
 
 const CrvsDashboard: React.FC<CrvsDashboardProps> = ({ tenantSlug: tenantSlugProp, token: tokenProp }) => {
   const params = useParams<{ tenantSlug: string }>();

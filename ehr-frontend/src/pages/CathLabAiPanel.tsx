@@ -62,7 +62,7 @@ export default function CathLabAiPanel() {
 
   if (error) {
     return (
-      <div className="p-6 text-red-400">{error}</div>
+      <div className="p-6 text-[#9D174D]">{error}</div>
     );
   }
 
@@ -168,14 +168,14 @@ export default function CathLabAiPanel() {
             <span>Stent: {dapt.stent_type}</span>
             <span>Indication: {dapt.indication?.toUpperCase()}</span>
             {dapt.dapt_score != null && <span>DAPT Score: {dapt.dapt_score}</span>}
-            {dapt.bleeding_risk_high && <span className="text-amber-400 font-semibold">HIGH BLEEDING RISK</span>}
+            {dapt.bleeding_risk_high && <span className="text-[#92400E] font-semibold">HIGH BLEEDING RISK</span>}
           </div>
           {dapt.interaction_flags?.length > 0 && (
-            <div className="bg-red-900/30 border border-red-700/40 rounded p-3 space-y-1">
-              <p className="text-xs font-semibold text-red-400 mb-1">Drug Interactions</p>
+            <div className="bg-red-900/30 border border-[#F9A8D4] rounded p-3 space-y-1">
+              <p className="text-xs font-semibold text-[#9D174D] mb-1">Drug Interactions</p>
               {dapt.interaction_flags.map((f: any, i: number) => (
-                <p key={i} className="text-xs text-red-300">
-                  <span className="font-bold text-red-400">[{f.severity?.toUpperCase()}]</span> {f.message}
+                <p key={i} className="text-xs text-[#9D174D]">
+                  <span className="font-bold text-[#9D174D]">[{f.severity?.toUpperCase()}]</span> {f.message}
                 </p>
               ))}
             </div>

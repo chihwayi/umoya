@@ -39,9 +39,9 @@ interface AbrPending {
 
 const RESULT_BADGE: Record<string, string> = {
   bilateral_pass: 'bg-emerald-500/20 text-emerald-300',
-  unilateral_refer: 'bg-amber-500/20 text-amber-300',
-  bilateral_refer: 'bg-red-500/20 text-red-300',
-  incomplete: 'bg-slate-500/20 text-slate-400',
+  unilateral_refer: 'bg-[#FEF3C7] text-[#92400E]',
+  bilateral_refer: 'bg-[#FCE7F3] text-[#9D174D]',
+  incomplete: 'bg-slate-500/20 text-[#6B7280]',
 };
 
 export default function NeonatalScreeningDashboard() {
@@ -67,50 +67,50 @@ export default function NeonatalScreeningDashboard() {
   const hearingDone = coverage.reduce((a, r) => a + Number(r.hearing_completed), 0);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-6">
+    <div className="min-h-screen p-6">
       <div className="max-w-6xl mx-auto space-y-6">
 
         {/* Header */}
         <div>
-          <h1 className="text-2xl font-bold text-white">Neonatal Screening Programme</h1>
-          <p className="text-slate-400 text-sm mt-1">NBS heel prick · Hearing OAE · CCHD pulse-ox · Coverage tracking</p>
+          <h1 className="text-2xl font-bold text-[#1E1B4B]">Neonatal Screening Programme</h1>
+          <p className="text-[#6B7280] text-sm mt-1">NBS heel prick · Hearing OAE · CCHD pulse-ox · Coverage tracking</p>
         </div>
 
-        {loading && <div className="text-slate-400 text-sm">Loading…</div>}
+        {loading && <div className="text-[#6B7280] text-sm">Loading…</div>}
 
         {/* Stat cards */}
         {!loading && (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <StatCard label="NBS Coverage" value={`${nbsCovPct}%`} color="text-teal-300" />
-            <StatCard label="Abnormal NBS" value={String(abnormal.length)} color={abnormal.length > 0 ? 'text-red-300' : 'text-emerald-300'} />
+            <StatCard label="NBS Coverage" value={`${nbsCovPct}%`} color="text-[#065F46]" />
+            <StatCard label="Abnormal NBS" value={String(abnormal.length)} color={abnormal.length > 0 ? 'text-[#9D174D]' : 'text-emerald-300'} />
             <StatCard label="Hearing Screened (YTD)" value={String(hearingDone)} color="text-blue-300" />
-            <StatCard label="ABR Pending" value={String(abrPending.length)} color={abrPending.length > 0 ? 'text-amber-300' : 'text-emerald-300'} />
+            <StatCard label="ABR Pending" value={String(abrPending.length)} color={abrPending.length > 0 ? 'text-[#92400E]' : 'text-emerald-300'} />
           </div>
         )}
 
         {/* Abnormal NBS Alert Queue */}
         {!loading && abnormal.length > 0 && (
           <section className="rounded-xl border border-red-800/60 bg-red-900/20 p-5">
-            <h2 className="font-semibold text-red-300 mb-3">⚠ Abnormal NBS — Unnotified ({abnormal.length})</h2>
+            <h2 className="font-semibold text-[#9D174D] mb-3">⚠ Abnormal NBS — Unnotified ({abnormal.length})</h2>
             <div className="space-y-2">
               {abnormal.map(r => (
-                <div key={r.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-slate-800/60 px-4 py-3">
+                <div key={r.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-[#1E1B4B]/60 px-4 py-3">
                   <div>
-                    <span className="font-medium text-white">{r.first_name} {r.last_name}</span>
-                    <span className="ml-2 text-xs text-slate-400">Card: {r.card_number} · Batch: {r.batch_ref}</span>
+                    <span className="font-medium text-[#1E1B4B]">{r.first_name} {r.last_name}</span>
+                    <span className="ml-2 text-xs text-[#6B7280]">Card: {r.card_number} · Batch: {r.batch_ref}</span>
                   </div>
                   <div className="flex gap-2 text-xs">
                     {r.tsh_result != null && (
-                      <span className="rounded bg-red-500/20 px-2 py-0.5 text-red-300">TSH: {r.tsh_result} mIU/L</span>
+                      <span className="rounded bg-[#FCE7F3] px-2 py-0.5 text-[#9D174D]">TSH: {r.tsh_result} mIU/L</span>
                     )}
                     {r.pku_result != null && (
-                      <span className="rounded bg-red-500/20 px-2 py-0.5 text-red-300">PKU: {r.pku_result}</span>
+                      <span className="rounded bg-[#FCE7F3] px-2 py-0.5 text-[#9D174D]">PKU: {r.pku_result}</span>
                     )}
                     {r.g6pd_result === 'deficient' && (
-                      <span className="rounded bg-amber-500/20 px-2 py-0.5 text-amber-300">G6PD deficient</span>
+                      <span className="rounded bg-[#FEF3C7] px-2 py-0.5 text-[#92400E]">G6PD deficient</span>
                     )}
                     {r.scd_abnormal && (
-                      <span className="rounded bg-red-500/20 px-2 py-0.5 text-red-300">SCD: {r.scd_result}</span>
+                      <span className="rounded bg-[#FCE7F3] px-2 py-0.5 text-[#9D174D]">SCD: {r.scd_result}</span>
                     )}
                   </div>
                   <span className="rounded-full bg-red-600 px-3 py-1 text-xs font-semibold text-white cursor-pointer hover:bg-red-500">
@@ -125,15 +125,15 @@ export default function NeonatalScreeningDashboard() {
         {/* ABR Pending */}
         {!loading && abrPending.length > 0 && (
           <section className="rounded-xl border border-amber-800/60 bg-amber-900/20 p-5">
-            <h2 className="font-semibold text-amber-300 mb-3">Hearing — ABR Referrals Pending ({abrPending.length})</h2>
+            <h2 className="font-semibold text-[#92400E] mb-3">Hearing — ABR Referrals Pending ({abrPending.length})</h2>
             <div className="space-y-2">
               {abrPending.map(r => (
-                <div key={r.id} className="flex items-center justify-between gap-3 rounded-lg bg-slate-800/60 px-4 py-3">
-                  <span className="font-medium text-white">{r.first_name} {r.last_name}</span>
+                <div key={r.id} className="flex items-center justify-between gap-3 rounded-lg bg-[#1E1B4B]/60 px-4 py-3">
+                  <span className="font-medium text-[#1E1B4B]">{r.first_name} {r.last_name}</span>
                   <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${RESULT_BADGE[r.overall_result] ?? 'bg-slate-700 text-slate-300'}`}>
                     {r.overall_result?.replace(/_/g, ' ')}
                   </span>
-                  <span className="text-xs text-slate-400">Screened: {new Date(r.screened_at).toLocaleDateString()}</span>
+                  <span className="text-xs text-[#6B7280]">Screened: {new Date(r.screened_at).toLocaleDateString()}</span>
                 </div>
               ))}
             </div>
@@ -142,12 +142,12 @@ export default function NeonatalScreeningDashboard() {
 
         {/* Coverage Table */}
         {!loading && coverage.length > 0 && (
-          <section className="rounded-xl border border-slate-800 bg-slate-900/80 p-5">
-            <h2 className="font-semibold text-slate-200 mb-4">Monthly Coverage</h2>
+          <section className="rounded-xl border border-slate-800 ug-card p-5">
+            <h2 className="font-semibold text-[#1E1B4B] mb-4">Monthly Coverage</h2>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-slate-400 border-b border-slate-800">
+                  <tr className="text-left text-[#6B7280] border-b border-slate-800">
                     <th className="pb-2 pr-4">Month</th>
                     <th className="pb-2 pr-4">Registered</th>
                     <th className="pb-2 pr-4">NBS</th>
@@ -158,13 +158,13 @@ export default function NeonatalScreeningDashboard() {
                 </thead>
                 <tbody>
                   {coverage.map((row, i) => (
-                    <tr key={i} className="border-b border-slate-800/50 hover:bg-slate-800/30">
-                      <td className="py-2 pr-4 text-slate-300">{String(row.month ?? '').slice(0, 7)}</td>
-                      <td className="py-2 pr-4 text-slate-300">{row.newborns_registered}</td>
-                      <td className="py-2 pr-4 text-teal-300">{row.nbs_completed}</td>
+                    <tr key={i} className="border-b border-slate-800/50 hover:bg-[#1E1B4B]/30">
+                      <td className="py-2 pr-4 text-[#3F3F46]">{String(row.month ?? '').slice(0, 7)}</td>
+                      <td className="py-2 pr-4 text-[#3F3F46]">{row.newborns_registered}</td>
+                      <td className="py-2 pr-4 text-[#065F46]">{row.nbs_completed}</td>
                       <td className="py-2 pr-4 text-blue-300">{row.hearing_completed}</td>
                       <td className="py-2 pr-4 text-purple-300">{row.cchd_completed}</td>
-                      <td className={`py-2 font-semibold ${Number(row.nbs_coverage_pct) >= 90 ? 'text-emerald-300' : Number(row.nbs_coverage_pct) >= 70 ? 'text-amber-300' : 'text-red-300'}`}>
+                      <td className={`py-2 font-semibold ${Number(row.nbs_coverage_pct) >= 90 ? 'text-emerald-300' : Number(row.nbs_coverage_pct) >= 70 ? 'text-[#92400E]' : 'text-[#9D174D]'}`}>
                         {row.nbs_coverage_pct}%
                       </td>
                     </tr>
@@ -176,7 +176,7 @@ export default function NeonatalScreeningDashboard() {
         )}
 
         {!loading && coverage.length === 0 && abnormal.length === 0 && (
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-10 text-center text-slate-500">
+          <div className="rounded-xl border border-slate-800 ug-card p-10 text-center">
             No screening records yet. Start by recording NBS, hearing, or CCHD screens.
           </div>
         )}
@@ -187,8 +187,8 @@ export default function NeonatalScreeningDashboard() {
 
 function StatCard({ label, value, color }: { label: string; value: string; color: string }) {
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
-      <p className="text-xs text-slate-400 mb-1">{label}</p>
+    <div className="rounded-xl border border-slate-800 ug-card p-4">
+      <p className="text-xs text-[#6B7280] mb-1">{label}</p>
       <p className={`text-2xl font-bold ${color}`}>{value}</p>
     </div>
   );

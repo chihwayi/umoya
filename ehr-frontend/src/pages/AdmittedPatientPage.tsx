@@ -761,7 +761,7 @@ const AdmittedPatientPage: React.FC = () => {
           <div className="bg-white rounded-xl shadow-2xl max-w-2xl w-full my-8">
             <div className="bg-gradient-to-r from-red-500 to-rose-600 text-white p-6 rounded-t-xl">
               <h3 className="text-xl font-bold">Discharge Patient</h3>
-              <p className="text-red-100 mt-1">{admission.patient_first_name} {admission.patient_last_name}</p>
+              <p className="text-[#9D174D] mt-1">{admission.patient_first_name} {admission.patient_last_name}</p>
             </div>
             
             <div className="p-6 space-y-4 max-h-[60vh] overflow-y-auto">

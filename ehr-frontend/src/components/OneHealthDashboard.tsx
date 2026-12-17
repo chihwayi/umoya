@@ -252,7 +252,7 @@ export default function OneHealthDashboard({ patientId }: { patientId: string })
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-emerald-500/20 bg-slate-950/80 p-5 shadow-lg shadow-emerald-950/20">
+      <div className="rounded-2xl border border-emerald-500/20 bg-white/80/80 p-5 shadow-lg shadow-emerald-950/20">
         <div className="flex flex-wrap gap-3">
           {tabs.map(({ key, label, icon: Icon }) => (
             <button
@@ -262,7 +262,7 @@ export default function OneHealthDashboard({ patientId }: { patientId: string })
               className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition ${
                 activeTab === key
                   ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-100'
-                  : 'border-slate-700 bg-slate-900/70 text-slate-300 hover:border-slate-600'
+                  : 'border-slate-200 bg-white/70 text-[#3F3F46] hover:border-[#4338CA]'
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -274,49 +274,49 @@ export default function OneHealthDashboard({ patientId }: { patientId: string })
 
       {activeTab === 'exposures' && (
         <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
-          <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-5">
-            <h3 className="text-lg font-semibold text-white">Record Animal Exposure</h3>
+          <div className="rounded-2xl border border-slate-200 bg-white/80/80 p-5">
+            <h3 className="text-lg font-semibold text-[#1E1B4B]">Record Animal Exposure</h3>
             <div className="mt-4 grid gap-4 md:grid-cols-2">
-              <label className="text-sm text-slate-300">
+              <label className="text-sm text-[#3F3F46]">
                 Animal type
-                <select className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2" value={exposureForm.animalType} onChange={(e) => setExposureForm((prev) => ({ ...prev, animalType: e.target.value }))}>
+                <select className="mt-1 w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2" value={exposureForm.animalType} onChange={(e) => setExposureForm((prev) => ({ ...prev, animalType: e.target.value }))}>
                   {animalTypes.map((option) => <option key={option} value={option}>{option}</option>)}
                 </select>
               </label>
-              <label className="text-sm text-slate-300">
+              <label className="text-sm text-[#3F3F46]">
                 Exposure type
-                <select className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2" value={exposureForm.exposureType} onChange={(e) => setExposureForm((prev) => ({ ...prev, exposureType: e.target.value }))}>
+                <select className="mt-1 w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2" value={exposureForm.exposureType} onChange={(e) => setExposureForm((prev) => ({ ...prev, exposureType: e.target.value }))}>
                   {exposureTypes.map((option) => <option key={option} value={option}>{option}</option>)}
                 </select>
               </label>
-              <label className="text-sm text-slate-300">
+              <label className="text-sm text-[#3F3F46]">
                 Exposure date
-                <input className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2" type="date" value={exposureForm.exposureDate} onChange={(e) => setExposureForm((prev) => ({ ...prev, exposureDate: e.target.value }))} />
+                <input className="mt-1 w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2" type="date" value={exposureForm.exposureDate} onChange={(e) => setExposureForm((prev) => ({ ...prev, exposureDate: e.target.value }))} />
               </label>
-              <label className="text-sm text-slate-300">
+              <label className="text-sm text-[#3F3F46]">
                 Exposure location
-                <input className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2" value={exposureForm.exposureLocation} onChange={(e) => setExposureForm((prev) => ({ ...prev, exposureLocation: e.target.value }))} />
+                <input className="mt-1 w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2" value={exposureForm.exposureLocation} onChange={(e) => setExposureForm((prev) => ({ ...prev, exposureLocation: e.target.value }))} />
               </label>
-              <label className="text-sm text-slate-300">
+              <label className="text-sm text-[#3F3F46]">
                 Animal ill
-                <select className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2" value={exposureForm.animalIll} onChange={(e) => setExposureForm((prev) => ({ ...prev, animalIll: e.target.value }))}>
+                <select className="mt-1 w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2" value={exposureForm.animalIll} onChange={(e) => setExposureForm((prev) => ({ ...prev, animalIll: e.target.value }))}>
                   <option value="">Unknown</option>
                   <option value="true">Yes</option>
                   <option value="false">No</option>
                 </select>
               </label>
-              <label className="text-sm text-slate-300">
+              <label className="text-sm text-[#3F3F46]">
                 Animal vaccinated
-                <select className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2" value={exposureForm.animalVaccinated} onChange={(e) => setExposureForm((prev) => ({ ...prev, animalVaccinated: e.target.value }))}>
+                <select className="mt-1 w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2" value={exposureForm.animalVaccinated} onChange={(e) => setExposureForm((prev) => ({ ...prev, animalVaccinated: e.target.value }))}>
                   <option value="">Unknown</option>
                   <option value="true">Yes</option>
                   <option value="false">No</option>
                 </select>
               </label>
             </div>
-            <label className="mt-4 block text-sm text-slate-300">
+            <label className="mt-4 block text-sm text-[#3F3F46]">
               Notes
-              <textarea className="mt-1 min-h-[96px] w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2" value={exposureForm.notes} onChange={(e) => setExposureForm((prev) => ({ ...prev, notes: e.target.value }))} />
+              <textarea className="mt-1 min-h-[96px] w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2" value={exposureForm.notes} onChange={(e) => setExposureForm((prev) => ({ ...prev, notes: e.target.value }))} />
             </label>
             <button type="button" onClick={submitExposure} className="mt-4 rounded-xl bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-emerald-400">
               Save exposure
@@ -324,16 +324,16 @@ export default function OneHealthDashboard({ patientId }: { patientId: string })
           </div>
 
           <div className="space-y-4">
-            <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-5">
-              <h3 className="text-lg font-semibold text-white">Live Zoonotic Assessment</h3>
+            <div className="rounded-2xl border border-slate-200 bg-white/80/80 p-5">
+              <h3 className="text-lg font-semibold text-[#1E1B4B]">Live Zoonotic Assessment</h3>
               {latestAssessment ? (
                 <div className="mt-4 space-y-3 text-sm">
                   <div className={`inline-flex rounded-full border px-3 py-1 font-semibold ${urgencyTone(latestAssessment?.urgency)}`}>
                     {latestAssessment?.urgency || 'routine'}
                   </div>
-                  <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-                    <p className="text-xs uppercase tracking-wide text-slate-400">Primary suspect</p>
-                    <p className="mt-1 text-base font-semibold text-white">{latestAssessment?.primary_suspect || 'No primary suspect'}</p>
+                  <div className="rounded-xl border border-slate-200 bg-white/70 p-4">
+                    <p className="text-xs uppercase tracking-wide text-[#6B7280]">Primary suspect</p>
+                    <p className="mt-1 text-base font-semibold text-[#1E1B4B]">{latestAssessment?.primary_suspect || 'No primary suspect'}</p>
                   </div>
                   {latestAssessment?.pep_indication && (
                     <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-amber-100">
@@ -351,42 +351,42 @@ export default function OneHealthDashboard({ patientId }: { patientId: string })
                   )}
                   <div className="space-y-2">
                     {(latestAssessment?.management_summaries || []).map((item: any) => (
-                      <div key={item.disease} className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+                      <div key={item.disease} className="rounded-xl border border-slate-200 bg-white/70 p-4">
                         <div className="flex items-center justify-between gap-3">
-                          <p className="font-semibold text-white">{item.disease}</p>
-                          <span className="text-xs text-slate-400">{item.icd11}</span>
+                          <p className="font-semibold text-[#1E1B4B]">{item.disease}</p>
+                          <span className="text-xs text-[#6B7280]">{item.icd11}</span>
                         </div>
-                        <p className="mt-2 text-slate-300">{item.management}</p>
+                        <p className="mt-2 text-[#3F3F46]">{item.management}</p>
                       </div>
                     ))}
                   </div>
                 </div>
               ) : (
-                <div className="mt-4 rounded-xl border border-dashed border-slate-700 p-4 text-sm text-slate-400">
+                <div className="mt-4 rounded-xl border border-dashed border-slate-200 p-4 text-sm text-[#6B7280]">
                   Save an exposure to see immediate zoonotic guidance.
                 </div>
               )}
             </div>
 
-            <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-5">
-              <h3 className="text-lg font-semibold text-white">Exposure History</h3>
+            <div className="rounded-2xl border border-slate-200 bg-white/80/80 p-5">
+              <h3 className="text-lg font-semibold text-[#1E1B4B]">Exposure History</h3>
               <div className="mt-4 space-y-3">
                 {loading && exposures.length === 0 ? (
-                  <div className="text-sm text-slate-400">Loading exposures…</div>
+                  <div className="text-sm text-[#6B7280]">Loading exposures…</div>
                 ) : exposures.length === 0 ? (
-                  <div className="text-sm text-slate-400">No animal exposures recorded yet.</div>
+                  <div className="text-sm text-[#6B7280]">No animal exposures recorded yet.</div>
                 ) : (
                   exposures.map((exposure) => (
                     <button
                       type="button"
                       key={exposure.id}
                       onClick={() => setSelectedExposureId(exposure.id)}
-                      className={`w-full rounded-xl border p-4 text-left ${selectedExposureId === exposure.id ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-slate-800 bg-slate-900/70'}`}
+                      className={`w-full rounded-xl border p-4 text-left ${selectedExposureId === exposure.id ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-slate-200 bg-white/70'}`}
                     >
                       <div className="flex items-center justify-between gap-3">
                         <div>
-                          <p className="font-semibold text-white">{exposure.animalType} · {exposure.exposureType}</p>
-                          <p className="text-sm text-slate-400">{exposure.exposureDate || exposure.recordedDate} · {exposure.exposureLocation || 'No location recorded'}</p>
+                          <p className="font-semibold text-[#1E1B4B]">{exposure.animalType} · {exposure.exposureType}</p>
+                          <p className="text-sm text-[#6B7280]">{exposure.exposureDate || exposure.recordedDate} · {exposure.exposureLocation || 'No location recorded'}</p>
                         </div>
                         {exposure.rabiesPepStarted ? (
                           <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 text-xs text-emerald-100">
@@ -404,15 +404,15 @@ export default function OneHealthDashboard({ patientId }: { patientId: string })
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-5">
-              <h3 className="text-lg font-semibold text-white">PACTR Trial Matching</h3>
-              <p className="mt-1 text-sm text-slate-400">
+            <div className="rounded-2xl border border-slate-200 bg-white/80/80 p-5">
+              <h3 className="text-lg font-semibold text-[#1E1B4B]">PACTR Trial Matching</h3>
+              <p className="mt-1 text-sm text-[#6B7280]">
                 Use the suspected zoonosis or exposure pathway to search African trial options.
               </p>
-              <label className="mt-4 block text-sm text-slate-300">
+              <label className="mt-4 block text-sm text-[#3F3F46]">
                 Condition / pathway
                 <input
-                  className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2"
+                  className="mt-1 w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2"
                   value={pactrCondition}
                   onChange={(e) => setPactrCondition(e.target.value)}
                   placeholder={latestAssessment?.primary_suspect || 'rabies'}
@@ -431,7 +431,7 @@ export default function OneHealthDashboard({ patientId }: { patientId: string })
                   type="button"
                   onClick={runPactrSearch}
                   disabled={pactrLoading !== null}
-                  className="rounded-xl border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-100 hover:border-slate-600 disabled:opacity-60"
+                  className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-[#1E1B4B] hover:border-[#4338CA] disabled:opacity-60"
                 >
                   {pactrLoading === 'search' ? 'Searching…' : 'Search Registry'}
                 </button>
@@ -442,9 +442,9 @@ export default function OneHealthDashboard({ patientId }: { patientId: string })
                     <div className="space-y-2">
                       <p className="text-xs font-semibold uppercase tracking-wide text-cyan-300">Matched for this patient</p>
                       {pactrMatches.slice(0, 5).map((trial) => (
-                        <div key={trial.id || trial.registryId || trial.nctId} className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-                          <p className="font-semibold text-white">{trial.trialTitle || trial.title || 'Untitled trial'}</p>
-                          <p className="mt-1 text-sm text-slate-400">
+                        <div key={trial.id || trial.registryId || trial.nctId} className="rounded-xl border border-slate-200 bg-white/70 p-4">
+                          <p className="font-semibold text-[#1E1B4B]">{trial.trialTitle || trial.title || 'Untitled trial'}</p>
+                          <p className="mt-1 text-sm text-[#6B7280]">
                             {(trial.registry || 'PACTR').toUpperCase()} · {trial.registryId || trial.nctId || 'No ID'} · Score {Number(trial.eligibilityScore || 0).toFixed(2)}
                           </p>
                         </div>
@@ -455,9 +455,9 @@ export default function OneHealthDashboard({ patientId }: { patientId: string })
                     <div className="space-y-2">
                       <p className="text-xs font-semibold uppercase tracking-wide text-emerald-300">Registry search results</p>
                       {pactrSearchResults.slice(0, 5).map((trial) => (
-                        <div key={trial.registryId || trial.id} className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-                          <p className="font-semibold text-white">{trial.title || 'Untitled trial'}</p>
-                          <p className="mt-1 text-sm text-slate-400">
+                        <div key={trial.registryId || trial.id} className="rounded-xl border border-slate-200 bg-white/70 p-4">
+                          <p className="font-semibold text-[#1E1B4B]">{trial.title || 'Untitled trial'}</p>
+                          <p className="mt-1 text-sm text-[#6B7280]">
                             PACTR · {trial.registryId || 'No ID'} · {trial.phase || 'Phase n/a'}
                           </p>
                           {trial.url ? (
@@ -478,12 +478,12 @@ export default function OneHealthDashboard({ patientId }: { patientId: string })
 
       {activeTab === 'pep' && (
         <div className="grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
-          <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-5">
-            <h3 className="text-lg font-semibold text-white">Start Rabies PEP</h3>
+          <div className="rounded-2xl border border-slate-200 bg-white/80/80 p-5">
+            <h3 className="text-lg font-semibold text-[#1E1B4B]">Start Rabies PEP</h3>
             <div className="mt-4 grid gap-4">
-              <label className="text-sm text-slate-300">
+              <label className="text-sm text-[#3F3F46]">
                 Exposure
-                <select className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2" value={selectedExposureId} onChange={(e) => setSelectedExposureId(e.target.value)}>
+                <select className="mt-1 w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2" value={selectedExposureId} onChange={(e) => setSelectedExposureId(e.target.value)}>
                   <option value="">Latest exposure</option>
                   {exposures.map((exposure) => (
                     <option key={exposure.id} value={exposure.id}>
@@ -492,24 +492,24 @@ export default function OneHealthDashboard({ patientId }: { patientId: string })
                   ))}
                 </select>
               </label>
-              <label className="text-sm text-slate-300">
+              <label className="text-sm text-[#3F3F46]">
                 Exposure date
-                <input className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2" type="date" value={pepForm.exposureDate} onChange={(e) => setPepForm((prev) => ({ ...prev, exposureDate: e.target.value }))} />
+                <input className="mt-1 w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2" type="date" value={pepForm.exposureDate} onChange={(e) => setPepForm((prev) => ({ ...prev, exposureDate: e.target.value }))} />
               </label>
-              <label className="text-sm text-slate-300">
+              <label className="text-sm text-[#3F3F46]">
                 Protocol
-                <select className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2" value={pepForm.protocol} onChange={(e) => setPepForm((prev) => ({ ...prev, protocol: e.target.value }))}>
+                <select className="mt-1 w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2" value={pepForm.protocol} onChange={(e) => setPepForm((prev) => ({ ...prev, protocol: e.target.value }))}>
                   <option value="essen">Essen</option>
                   <option value="zagreb">Zagreb</option>
                 </select>
               </label>
-              <label className="text-sm text-slate-300">
+              <label className="text-sm text-[#3F3F46]">
                 Weight (kg)
-                <input className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2" value={pepForm.weightKg} onChange={(e) => setPepForm((prev) => ({ ...prev, weightKg: e.target.value }))} />
+                <input className="mt-1 w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2" value={pepForm.weightKg} onChange={(e) => setPepForm((prev) => ({ ...prev, weightKg: e.target.value }))} />
               </label>
-              <label className="text-sm text-slate-300">
+              <label className="text-sm text-[#3F3F46]">
                 Facility ID
-                <input className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2" value={pepForm.facilityId} onChange={(e) => setPepForm((prev) => ({ ...prev, facilityId: e.target.value }))} />
+                <input className="mt-1 w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2" value={pepForm.facilityId} onChange={(e) => setPepForm((prev) => ({ ...prev, facilityId: e.target.value }))} />
               </label>
             </div>
             <button type="button" onClick={submitPep} className="mt-4 rounded-xl bg-amber-400 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-300">
@@ -517,11 +517,11 @@ export default function OneHealthDashboard({ patientId }: { patientId: string })
             </button>
           </div>
 
-          <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-5">
-            <h3 className="text-lg font-semibold text-white">PEP Dose Timeline</h3>
+          <div className="rounded-2xl border border-slate-200 bg-white/80/80 p-5">
+            <h3 className="text-lg font-semibold text-[#1E1B4B]">PEP Dose Timeline</h3>
             <div className="mt-4 space-y-3">
               {pepStatus.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-slate-700 p-4 text-sm text-slate-400">
+                <div className="rounded-xl border border-dashed border-slate-200 p-4 text-sm text-[#6B7280]">
                   No rabies PEP schedule recorded yet.
                 </div>
               ) : (
@@ -530,11 +530,11 @@ export default function OneHealthDashboard({ patientId }: { patientId: string })
                   const status = dose.status || 'given';
                   const isOverdue = status === 'missed';
                   return (
-                    <div key={`${dose.id || index}-${scheduledDate}`} className={`rounded-xl border p-4 ${isOverdue ? 'border-red-500/30 bg-red-500/10' : 'border-slate-800 bg-slate-900/70'}`}>
+                    <div key={`${dose.id || index}-${scheduledDate}`} className={`rounded-xl border p-4 ${isOverdue ? 'border-red-500/30 bg-red-500/10' : 'border-slate-200 bg-white/70'}`}>
                       <div className="flex items-center justify-between gap-3">
                         <div>
-                          <p className="font-semibold text-white">Dose {dose.doseNumber ?? index + 1}</p>
-                          <p className="text-sm text-slate-400">{scheduledDate} · Rabies vaccine (HDCV/PCECV/PVRV)</p>
+                          <p className="font-semibold text-[#1E1B4B]">Dose {dose.doseNumber ?? index + 1}</p>
+                          <p className="text-sm text-[#6B7280]">{scheduledDate} · Rabies vaccine (HDCV/PCECV/PVRV)</p>
                           <p className="text-xs text-slate-500">Route: {dose.route || 'IM'} · Site: {dose.site || 'deltoid'}</p>
                         </div>
                         <span className={`rounded-full px-3 py-1 text-xs font-semibold ${isOverdue ? 'bg-red-500/20 text-red-100' : 'bg-emerald-500/15 text-emerald-100'}`}>
@@ -552,26 +552,26 @@ export default function OneHealthDashboard({ patientId }: { patientId: string })
 
       {activeTab === 'reports' && (
         <div className="grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
-          <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-5">
-            <h3 className="text-lg font-semibold text-white">Create One Health Report</h3>
+          <div className="rounded-2xl border border-slate-200 bg-white/80/80 p-5">
+            <h3 className="text-lg font-semibold text-[#1E1B4B]">Create One Health Report</h3>
             <div className="mt-4 grid gap-4">
-              <label className="text-sm text-slate-300">
+              <label className="text-sm text-[#3F3F46]">
                 Suspected zoonosis
-                <select className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2" value={reportForm.suspectedZoonosis} onChange={(e) => onZoonosisChange(e.target.value)}>
+                <select className="mt-1 w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2" value={reportForm.suspectedZoonosis} onChange={(e) => onZoonosisChange(e.target.value)}>
                   {zoonosisOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
                 </select>
               </label>
-              <label className="text-sm text-slate-300">
+              <label className="text-sm text-[#3F3F46]">
                 ICD-11 code
-                <input className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2" value={reportForm.icd11Code} onChange={(e) => setReportForm((prev) => ({ ...prev, icd11Code: e.target.value }))} />
+                <input className="mt-1 w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2" value={reportForm.icd11Code} onChange={(e) => setReportForm((prev) => ({ ...prev, icd11Code: e.target.value }))} />
               </label>
-              <label className="text-sm text-slate-300">
+              <label className="text-sm text-[#3F3F46]">
                 Report date
-                <input className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2" type="date" value={reportForm.reportDate} onChange={(e) => setReportForm((prev) => ({ ...prev, reportDate: e.target.value }))} />
+                <input className="mt-1 w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2" type="date" value={reportForm.reportDate} onChange={(e) => setReportForm((prev) => ({ ...prev, reportDate: e.target.value }))} />
               </label>
-              <label className="text-sm text-slate-300">
+              <label className="text-sm text-[#3F3F46]">
                 Linked exposure
-                <select className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2" value={reportForm.animalExposureId} onChange={(e) => setReportForm((prev) => ({ ...prev, animalExposureId: e.target.value }))}>
+                <select className="mt-1 w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2" value={reportForm.animalExposureId} onChange={(e) => setReportForm((prev) => ({ ...prev, animalExposureId: e.target.value }))}>
                   <option value="">None</option>
                   {exposures.map((exposure) => (
                     <option key={exposure.id} value={exposure.id}>
@@ -580,17 +580,17 @@ export default function OneHealthDashboard({ patientId }: { patientId: string })
                   ))}
                 </select>
               </label>
-              <label className="text-sm text-slate-300">
+              <label className="text-sm text-[#3F3F46]">
                 Clinical summary
-                <textarea className="mt-1 min-h-[110px] w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2" value={reportForm.clinicalSummary} onChange={(e) => setReportForm((prev) => ({ ...prev, clinicalSummary: e.target.value }))} />
+                <textarea className="mt-1 min-h-[110px] w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2" value={reportForm.clinicalSummary} onChange={(e) => setReportForm((prev) => ({ ...prev, clinicalSummary: e.target.value }))} />
               </label>
-              <label className="text-sm text-slate-300">
+              <label className="text-sm text-[#3F3F46]">
                 Lab evidence (JSON)
-                <textarea className="mt-1 min-h-[96px] w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-xs" value={reportForm.labEvidence} onChange={(e) => setReportForm((prev) => ({ ...prev, labEvidence: e.target.value }))} />
+                <textarea className="mt-1 min-h-[96px] w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2 font-mono text-xs" value={reportForm.labEvidence} onChange={(e) => setReportForm((prev) => ({ ...prev, labEvidence: e.target.value }))} />
               </label>
-              <label className="text-sm text-slate-300">
+              <label className="text-sm text-[#3F3F46]">
                 Outcome
-                <input className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2" value={reportForm.outcome} onChange={(e) => setReportForm((prev) => ({ ...prev, outcome: e.target.value }))} />
+                <input className="mt-1 w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2" value={reportForm.outcome} onChange={(e) => setReportForm((prev) => ({ ...prev, outcome: e.target.value }))} />
               </label>
             </div>
             <button type="button" onClick={submitReport} className="mt-4 rounded-xl bg-sky-400 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-sky-300">
@@ -598,32 +598,32 @@ export default function OneHealthDashboard({ patientId }: { patientId: string })
             </button>
           </div>
 
-          <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-5">
-            <h3 className="text-lg font-semibold text-white">Report Register</h3>
+          <div className="rounded-2xl border border-slate-200 bg-white/80/80 p-5">
+            <h3 className="text-lg font-semibold text-[#1E1B4B]">Report Register</h3>
             <div className="mt-4 space-y-3">
               {reports.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-slate-700 p-4 text-sm text-slate-400">
+                <div className="rounded-xl border border-dashed border-slate-200 p-4 text-sm text-[#6B7280]">
                   No One Health reports recorded yet.
                 </div>
               ) : (
                 reports.map((report) => (
-                  <div key={report.id} className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+                  <div key={report.id} className="rounded-xl border border-slate-200 bg-white/70 p-4">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <p className="font-semibold text-white">{report.suspectedZoonosis}</p>
-                        <p className="text-sm text-slate-400">{report.reportDate} · {report.icd11Code || 'No ICD-11 code'}</p>
+                        <p className="font-semibold text-[#1E1B4B]">{report.suspectedZoonosis}</p>
+                        <p className="text-sm text-[#6B7280]">{report.reportDate} · {report.icd11Code || 'No ICD-11 code'}</p>
                         {report.vetAuthorityReference ? (
                           <p className="mt-1 text-xs text-slate-500">Vet reference: {report.vetAuthorityReference}</p>
                         ) : null}
                       </div>
-                      <span className={`rounded-full px-3 py-1 text-xs font-semibold ${report.submittedToVetAuthority ? 'bg-emerald-500/15 text-emerald-100' : 'bg-slate-800 text-slate-300'}`}>
+                      <span className={`rounded-full px-3 py-1 text-xs font-semibold ${report.submittedToVetAuthority ? 'bg-emerald-500/15 text-emerald-100' : 'bg-[#1E1B4B] text-[#3F3F46]'}`}>
                         {report.submittedToVetAuthority ? 'submitted' : 'local'}
                       </span>
                     </div>
                     {report.clinicalSummary ? (
-                      <p className="mt-3 text-sm text-slate-300">{report.clinicalSummary}</p>
+                      <p className="mt-3 text-sm text-[#3F3F46]">{report.clinicalSummary}</p>
                     ) : null}
-                    <button type="button" onClick={() => submitToVet(report.id)} className="mt-3 inline-flex items-center gap-2 rounded-xl border border-slate-700 px-3 py-2 text-sm text-slate-200 hover:border-slate-600">
+                    <button type="button" onClick={() => submitToVet(report.id)} className="mt-3 inline-flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm text-[#1E1B4B] hover:border-[#4338CA]">
                       <AlertTriangle className="h-4 w-4" />
                       Submit to Vet Authority
                     </button>

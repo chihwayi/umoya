@@ -325,9 +325,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ tenantSlug }) =>
       <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 pointer-events-none">
         <div className="w-full max-w-2xl mx-4 pointer-events-auto">
           {/* Search Input Section */}
-          <div className="bg-slate-900 rounded-lg shadow-2xl border border-slate-700">
-            <div className="flex items-center px-4 py-3 border-b border-slate-700">
-              <Search className="w-5 h-5 text-slate-400 mr-3 flex-shrink-0" />
+          <div className="ug-modal rounded-lg shadow-2xl">
+            <div className="flex items-center px-4 py-3 border-b border-slate-200/70">
+              <Search className="w-5 h-5 text-[#6B7280] mr-3 flex-shrink-0" />
               <input
                 ref={inputRef}
                 type="text"
@@ -335,11 +335,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ tenantSlug }) =>
                 value={searchQuery}
                 onChange={(e) => handleSearchChange(e.target.value)}
                 onKeyDown={handleKeyDown}
-                className="flex-1 bg-transparent text-slate-100 placeholder-slate-500 outline-none text-lg"
+                className="flex-1 bg-transparent text-[#1E1B4B] placeholder-[#9CA3AF] outline-none text-lg"
               />
               <button
                 onClick={() => setIsOpen(false)}
-                className="text-slate-400 hover:text-slate-200 transition-colors p-2"
+                className="text-[#6B7280] hover:text-[#1E1B4B] transition-colors p-2"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -351,13 +351,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ tenantSlug }) =>
                 <div className="inline-block">
                   <div className="w-5 h-5 border-2 border-blue-500/30 border-t-blue-500 rounded-full animate-spin" />
                 </div>
-                <p className="text-slate-400 text-sm mt-2">Searching guidelines...</p>
+                <p className="text-[#3F3F46] text-sm mt-2">Searching guidelines...</p>
               </div>
             )}
 
             {/* Error State */}
             {error && (
-              <div className="px-4 py-3 bg-red-900/20 border-t border-slate-700 text-red-300 text-sm flex items-start gap-2">
+              <div className="px-4 py-3 bg-[#FCE7F3] border-t border-[#F9A8D4] text-[#9D174D] text-sm flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
                 <span>{error}</span>
               </div>
@@ -376,21 +376,21 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ tenantSlug }) =>
                       <button
                         key={action.id}
                         onClick={() => executeAction(action)}
-                        className={`w-full px-4 py-3 text-left border-t border-slate-700 first:border-t-0 transition-colors ${
+                        className={`w-full px-4 py-3 text-left border-t border-slate-200/70 first:border-t-0 transition-colors ${
                           isSelected
-                            ? 'bg-blue-600/20 text-blue-100'
-                            : 'hover:bg-slate-800/50 text-slate-300'
+                            ? 'bg-[#E0E7FF] text-[#1E40AF]'
+                            : 'hover:bg-white/80 text-[#1E1B4B]'
                         }`}
                       >
                         <div className="flex items-start justify-between">
                           <div className="flex-1">
                             <div className="font-medium text-sm">{action.label}</div>
                             {action.description && (
-                              <div className="text-xs text-slate-400 mt-1">{action.description}</div>
+                              <div className="text-xs text-[#3F3F46] mt-1">{action.description}</div>
                             )}
                           </div>
                           {isSelected && (
-                            <ChevronRight className="w-4 h-4 text-blue-400 mt-1 flex-shrink-0 ml-2" />
+                            <ChevronRight className="w-4 h-4 text-[#3730A3] mt-1 flex-shrink-0 ml-2" />
                           )}
                         </div>
                       </button>
@@ -403,19 +403,19 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ tenantSlug }) =>
                       <button
                         key={`cn-discussion-${hit.topicId}`}
                         onClick={() => openDiscussion(hit)}
-                        className={`w-full px-4 py-3 text-left border-t border-teal-800/60 transition-colors ${
-                          isSelected ? 'bg-teal-600/20' : 'hover:bg-slate-800/50'
+                        className={`w-full px-4 py-3 text-left border-t border-slate-200/70 transition-colors ${
+                          isSelected ? 'bg-[#E0E7FF]' : 'hover:bg-white/80'
                         }`}
                       >
-                        <div className="text-xs font-semibold text-teal-300 mb-1">
+                        <div className="text-xs font-semibold text-[#065F46] mb-1">
                           Related Clinician Network discussion
                           {hit.panelName ? ` · ${hit.panelName}` : ''}
                           {hit.similarity > 0
                             ? ` · ${Math.round(hit.similarity * 100)}% match`
                             : ''}
                         </div>
-                        <div className="text-sm font-medium text-slate-100">{hit.title}</div>
-                        <div className="text-xs text-slate-400 mt-1">
+                        <div className="text-sm font-medium text-[#1E1B4B]">{hit.title}</div>
+                        <div className="text-xs text-[#3F3F46] mt-1">
                           Open thread →
                         </div>
                       </button>
@@ -426,26 +426,26 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ tenantSlug }) =>
                     return (
                       <div
                         key={`clinical-${idx}`}
-                        className={`px-4 py-3 border-t border-slate-700 first:border-t-0 transition-colors ${
-                          isSelected ? 'bg-blue-600/20' : ''
+                        className={`px-4 py-3 border-t border-slate-200/70 first:border-t-0 transition-colors ${
+                          isSelected ? 'bg-[#E0E7FF]' : ''
                         }`}
                       >
-                        <div className="text-sm font-medium text-slate-100 mb-1">
+                        <div className="text-sm font-medium text-[#1E1B4B] mb-1">
                           {clinical.title}
                         </div>
-                        <p className="text-xs text-slate-400 mb-2 leading-relaxed">
+                        <p className="text-xs text-[#3F3F46] mb-2 leading-relaxed">
                           {clinical.summary}
                         </p>
 
                         {/* Citations */}
                         {clinical.citations && clinical.citations.length > 0 && (
-                          <div className="mt-2 pt-2 border-t border-slate-700/50">
-                            <div className="text-xs font-semibold text-slate-300 mb-1">
+                          <div className="mt-2 pt-2 border-t border-slate-200/70">
+                            <div className="text-xs font-semibold text-[#3730A3] mb-1">
                               Sources:
                             </div>
                             <ul className="space-y-1">
                               {clinical.citations.map((citation, cidx) => (
-                                <li key={cidx} className="text-xs text-blue-300">
+                                <li key={cidx} className="text-xs text-[#1E40AF]">
                                   {citation.source}
                                   {citation.page ? `, p.${citation.page}` : ''}
                                   {citation.relevance ? ` (${Math.round(citation.relevance * 100)}%)` : ''}
@@ -463,7 +463,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ tenantSlug }) =>
 
             {/* Empty State */}
             {!isLoading && searchQuery && results.length === 0 && !error && (
-              <div className="px-4 py-8 text-center text-slate-400 text-sm">
+              <div className="px-4 py-8 text-center text-[#3F3F46] text-sm">
                 {isClinicalMode
                   ? 'No guidelines found. Try rephrasing your question.'
                   : 'No commands found. Try a different search.'}
@@ -488,10 +488,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ tenantSlug }) =>
           onClick={() => setShowShortcuts(false)}
         >
           <div
-            className="bg-slate-900 rounded-lg border border-slate-700 p-6 max-w-sm mx-4 shadow-2xl"
+            className="ug-modal rounded-lg border p-6 max-w-sm mx-4 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="text-lg font-semibold text-slate-100 mb-4">Keyboard Shortcuts</h3>
+            <h3 className="ug-modal-title text-lg font-semibold mb-4">Keyboard Shortcuts</h3>
             <dl className="space-y-3 text-sm">
               {[
                 ['⌘K / Ctrl+K', 'Open command palette'],
@@ -500,8 +500,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ tenantSlug }) =>
                 ['Esc', 'Close palette'],
               ].map(([keys, desc]) => (
                 <div key={keys} className="flex items-center justify-between">
-                  <dt className="text-slate-400">{desc}</dt>
-                  <dd className="px-2 py-1 bg-slate-800 border border-slate-700 rounded text-xs font-mono text-slate-300">
+                  <dt className="text-[#3F3F46]">{desc}</dt>
+                  <dd className="px-2 py-1 bg-slate-200 border border-slate-300 rounded text-xs font-mono text-[#1E1B4B]">
                     {keys}
                   </dd>
                 </div>
@@ -520,17 +520,17 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ tenantSlug }) =>
       {/* Confirmation Modal */}
       {confirmingAction && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50">
-          <div className="bg-slate-900 rounded-lg border border-slate-700 p-6 max-w-sm mx-4 shadow-2xl">
-            <h3 className="text-lg font-semibold text-slate-100 mb-2">
+          <div className="ug-modal rounded-lg border p-6 max-w-sm mx-4 shadow-2xl">
+            <h3 className="ug-modal-title text-lg font-semibold mb-2">
               Confirm Action
             </h3>
-            <p className="text-slate-400 text-sm mb-6">
+            <p className="text-[#3F3F46] text-sm mb-6">
               Are you sure you want to execute "{confirmingAction.label}"?
             </p>
             <div className="flex gap-3 justify-end">
               <button
                 onClick={() => setConfirmingAction(null)}
-                className="px-4 py-2 rounded text-sm font-medium text-slate-300 hover:bg-slate-800 transition-colors"
+                className="px-4 py-2 rounded text-sm font-medium text-[#3F3F46] hover:bg-white transition-colors"
               >
                 Cancel
               </button>

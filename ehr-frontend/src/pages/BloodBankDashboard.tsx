@@ -571,7 +571,7 @@ const BloodBankDashboard: React.FC<BloodBankDashboardProps> = ({ embedded = fals
                     <Droplet className="w-8 h-8" />
                     Blood Bank Dashboard
                   </h1>
-                  <p className="text-red-100 mt-1">Inventory & transfusion management</p>
+                  <p className="text-[#9D174D] mt-1">Inventory & transfusion management</p>
                 </div>
               </div>
             </div>
@@ -968,7 +968,7 @@ const BloodBankDashboard: React.FC<BloodBankDashboardProps> = ({ embedded = fals
                               type="button"
                               onClick={() => handleCompleteTransfusion(transfusion)}
                               disabled={actionTransfusionId === transfusion.id}
-                              className="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 disabled:opacity-60"
+                              className="px-3 py-1.5 rounded-lg bg-[#065F46] text-white text-sm font-semibold hover:bg-[#064E3B] disabled:opacity-60"
                             >
                               Complete
                             </button>

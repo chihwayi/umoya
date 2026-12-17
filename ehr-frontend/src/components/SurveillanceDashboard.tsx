@@ -19,7 +19,7 @@ type Props = {
 type TabKey = 'ebs' | 'ihr' | 'sormas' | 'summary';
 
 const riskBadge: Record<string, string> = {
-  low: 'bg-slate-700/60 text-slate-200 border-slate-600',
+  low: 'bg-slate-700/60 text-[#1E1B4B] border-slate-600',
   moderate: 'bg-amber-500/20 text-amber-200 border-amber-500/40',
   high: 'bg-orange-500/20 text-orange-200 border-orange-500/40',
   critical: 'bg-red-500/20 text-red-200 border-red-500/40',
@@ -30,10 +30,10 @@ const statusBadge: Record<string, string> = {
   failed: 'bg-red-500/20 text-red-200 border-red-500/40',
   pending: 'bg-amber-500/20 text-amber-200 border-amber-500/40',
   conflict: 'bg-orange-500/20 text-orange-200 border-orange-500/40',
-  unverified: 'bg-slate-700/60 text-slate-200 border-slate-600',
+  unverified: 'bg-slate-700/60 text-[#1E1B4B] border-slate-600',
   under_investigation: 'bg-blue-500/20 text-blue-200 border-blue-500/40',
   verified_event: 'bg-emerald-500/20 text-emerald-200 border-emerald-500/40',
-  discarded: 'bg-slate-700/60 text-slate-300 border-slate-600',
+  discarded: 'bg-slate-700/60 text-[#3F3F46] border-slate-600',
 };
 
 const diseaseBadge: Record<string, string> = {
@@ -271,20 +271,20 @@ export default function SurveillanceDashboard({ tenantSlug, token }: Props) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 px-4 py-6 text-slate-100 md:px-6">
+    <div className="border border-slate-300 min-h-screen bg-white/80 px-4 py-6 text-[#1E1B4B] md:px-6">
       <div className="mx-auto max-w-7xl space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-xs uppercase tracking-[0.25em] text-cyan-300">Sprint 152</p>
-            <h1 className="text-3xl font-semibold text-white">SORMAS Bridge & IHR Alert Pipeline</h1>
-            <p className="mt-1 text-sm text-slate-400">
+            <h1 className="text-3xl font-semibold text-[#1E1B4B]">SORMAS Bridge & IHR Alert Pipeline</h1>
+            <p className="mt-1 text-sm text-[#6B7280]">
               Event-based surveillance, IHR Annex 2 assessment, and national SORMAS sync in one workflow.
             </p>
           </div>
           <button
             type="button"
             onClick={() => void loadData()}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-2 text-sm font-medium text-slate-200 hover:border-slate-600"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/70 px-4 py-2 text-sm font-medium text-[#1E1B4B] hover:border-[#4338CA]"
           >
             <RefreshCcw className="h-4 w-4" />
             {loading ? 'Refreshing…' : 'Refresh'}
@@ -305,7 +305,7 @@ export default function SurveillanceDashboard({ tenantSlug, token }: Props) {
               className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium ${
                 tab === key
                   ? 'border-cyan-500 bg-cyan-500/15 text-cyan-100'
-                  : 'border-slate-700 bg-slate-900/80 text-slate-300 hover:border-slate-600'
+                  : 'border-slate-200 bg-white/70 text-[#3F3F46] hover:border-[#4338CA]'
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -316,10 +316,10 @@ export default function SurveillanceDashboard({ tenantSlug, token }: Props) {
 
         {tab === 'ebs' && (
           <div className="grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-              <h2 className="text-lg font-semibold text-white">Report Signal</h2>
+            <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+              <h2 className="text-lg font-semibold text-[#1E1B4B]">Report Signal</h2>
               <div className="mt-4 grid gap-3 md:grid-cols-2">
-                <select value={signalForm.signalSource} onChange={(e) => setSignalForm((p) => ({ ...p, signalSource: e.target.value }))} className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm">
+                <select value={signalForm.signalSource} onChange={(e) => setSignalForm((p) => ({ ...p, signalSource: e.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm">
                   <option value="community_report">Community report</option>
                   <option value="media">Media</option>
                   <option value="chw">CHW</option>
@@ -327,30 +327,30 @@ export default function SurveillanceDashboard({ tenantSlug, token }: Props) {
                   <option value="clinical">Clinical</option>
                   <option value="social_media">Social media</option>
                 </select>
-                <select value={signalForm.signalType} onChange={(e) => setSignalForm((p) => ({ ...p, signalType: e.target.value }))} className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm">
+                <select value={signalForm.signalType} onChange={(e) => setSignalForm((p) => ({ ...p, signalType: e.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm">
                   <option value="disease_cluster">Disease cluster</option>
                   <option value="unusual_death">Unusual death</option>
                   <option value="rumour">Rumour</option>
                   <option value="laboratory_alert">Laboratory alert</option>
                   <option value="outbreak_alert">Outbreak alert</option>
                 </select>
-                <input value={signalForm.diseaseSuspected} onChange={(e) => setSignalForm((p) => ({ ...p, diseaseSuspected: e.target.value }))} placeholder="Disease suspected" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={signalForm.district} onChange={(e) => setSignalForm((p) => ({ ...p, district: e.target.value }))} placeholder="District" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={signalForm.villageArea} onChange={(e) => setSignalForm((p) => ({ ...p, villageArea: e.target.value }))} placeholder="Village or area" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm md:col-span-2" />
-                <textarea value={signalForm.description} onChange={(e) => setSignalForm((p) => ({ ...p, description: e.target.value }))} placeholder="Signal description" className="min-h-[96px] rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm md:col-span-2" />
-                <textarea value={signalForm.rawSourceText} onChange={(e) => setSignalForm((p) => ({ ...p, rawSourceText: e.target.value }))} placeholder="Raw source text or media extract" className="min-h-[80px] rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm md:col-span-2" />
-                <input value={signalForm.caseCount} onChange={(e) => setSignalForm((p) => ({ ...p, caseCount: e.target.value }))} placeholder="Case count" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={signalForm.deathCount} onChange={(e) => setSignalForm((p) => ({ ...p, deathCount: e.target.value }))} placeholder="Death count" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
+                <input value={signalForm.diseaseSuspected} onChange={(e) => setSignalForm((p) => ({ ...p, diseaseSuspected: e.target.value }))} placeholder="Disease suspected" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={signalForm.district} onChange={(e) => setSignalForm((p) => ({ ...p, district: e.target.value }))} placeholder="District" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={signalForm.villageArea} onChange={(e) => setSignalForm((p) => ({ ...p, villageArea: e.target.value }))} placeholder="Village or area" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm md:col-span-2" />
+                <textarea value={signalForm.description} onChange={(e) => setSignalForm((p) => ({ ...p, description: e.target.value }))} placeholder="Signal description" className="min-h-[96px] rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm md:col-span-2" />
+                <textarea value={signalForm.rawSourceText} onChange={(e) => setSignalForm((p) => ({ ...p, rawSourceText: e.target.value }))} placeholder="Raw source text or media extract" className="min-h-[80px] rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm md:col-span-2" />
+                <input value={signalForm.caseCount} onChange={(e) => setSignalForm((p) => ({ ...p, caseCount: e.target.value }))} placeholder="Case count" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={signalForm.deathCount} onChange={(e) => setSignalForm((p) => ({ ...p, deathCount: e.target.value }))} placeholder="Death count" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
               </div>
               <button type="button" onClick={submitSignal} className="mt-4 rounded-xl bg-cyan-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-cyan-400">
                 Submit Signal
               </button>
             </div>
 
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+            <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
               <div className="flex items-center justify-between gap-3">
-                <h2 className="text-lg font-semibold text-white">Signal Queue</h2>
-                <select value={signalStatusFilter} onChange={(e) => setSignalStatusFilter(e.target.value)} className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm">
+                <h2 className="text-lg font-semibold text-[#1E1B4B]">Signal Queue</h2>
+                <select value={signalStatusFilter} onChange={(e) => setSignalStatusFilter(e.target.value)} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm">
                   <option value="">All statuses</option>
                   <option value="unverified">Unverified</option>
                   <option value="under_investigation">Under investigation</option>
@@ -360,7 +360,7 @@ export default function SurveillanceDashboard({ tenantSlug, token }: Props) {
               </div>
               <div className="mt-4 space-y-3">
                 {signals.map((signal) => (
-                  <div key={signal.id} className="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+                  <div key={signal.id} className="rounded-xl border border-slate-200 bg-white/80/70 p-4">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
                         <div className="flex flex-wrap gap-2">
@@ -373,21 +373,21 @@ export default function SurveillanceDashboard({ tenantSlug, token }: Props) {
                             </span>
                           )}
                         </div>
-                        <p className="mt-2 text-sm text-white">{signal.description}</p>
-                        <p className="mt-1 text-xs text-slate-400">
+                        <p className="mt-2 text-sm text-[#1E1B4B]">{signal.description}</p>
+                        <p className="mt-1 text-xs text-[#6B7280]">
                           {signal.signalSource} · {signal.signalType} · {signal.district || 'Unknown district'}
                         </p>
                         {signal.cdssRecommendedAction && (
                           <p className="mt-2 text-sm text-cyan-100">{signal.cdssRecommendedAction}</p>
                         )}
                         {signal.cdssConfidence !== null && signal.cdssConfidence !== undefined && (
-                          <p className="mt-1 text-xs text-slate-400">
+                          <p className="mt-1 text-xs text-[#6B7280]">
                             {(Number(signal.cdssConfidence) * 100).toFixed(0)}% confidence
                           </p>
                         )}
                       </div>
                       <div className="flex flex-wrap gap-2">
-                        <button type="button" onClick={() => void markSignalStatus(signal.id, 'under_investigation')} className="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-200 hover:border-slate-600">
+                        <button type="button" onClick={() => void markSignalStatus(signal.id, 'under_investigation')} className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-[#1E1B4B] hover:border-[#4338CA]">
                           Investigate
                         </button>
                         <button type="button" onClick={() => void markSignalStatus(signal.id, 'verified_event')} className="rounded-lg border border-emerald-700 px-3 py-1.5 text-xs text-emerald-200 hover:border-emerald-600">
@@ -398,7 +398,7 @@ export default function SurveillanceDashboard({ tenantSlug, token }: Props) {
                   </div>
                 ))}
                 {signals.length === 0 && (
-                  <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-4 text-sm text-slate-400">
+                  <div className="rounded-xl border border-slate-200 bg-white/80/70 p-4 text-sm text-[#6B7280]">
                     No EBS signals found for this filter.
                   </div>
                 )}
@@ -409,16 +409,16 @@ export default function SurveillanceDashboard({ tenantSlug, token }: Props) {
 
         {tab === 'ihr' && (
           <div className="grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-              <h2 className="text-lg font-semibold text-white">Create IHR Notification</h2>
+            <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+              <h2 className="text-lg font-semibold text-[#1E1B4B]">Create IHR Notification</h2>
               <div className="mt-4 grid gap-3 md:grid-cols-2">
-                <input value={ihrForm.disease} onChange={(e) => setIhrForm((p) => ({ ...p, disease: e.target.value }))} placeholder="Disease" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={ihrForm.affectedCountry} onChange={(e) => setIhrForm((p) => ({ ...p, affectedCountry: e.target.value }))} placeholder="Affected country" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={ihrForm.caseCount} onChange={(e) => setIhrForm((p) => ({ ...p, caseCount: e.target.value }))} placeholder="Case count" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={ihrForm.deathCount} onChange={(e) => setIhrForm((p) => ({ ...p, deathCount: e.target.value }))} placeholder="Death count" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={ihrForm.facilityName} onChange={(e) => setIhrForm((p) => ({ ...p, facilityName: e.target.value }))} placeholder="Facility name" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={ihrForm.district} onChange={(e) => setIhrForm((p) => ({ ...p, district: e.target.value }))} placeholder="District" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm" />
-                <input value={ihrForm.province} onChange={(e) => setIhrForm((p) => ({ ...p, province: e.target.value }))} placeholder="Province" className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm md:col-span-2" />
+                <input value={ihrForm.disease} onChange={(e) => setIhrForm((p) => ({ ...p, disease: e.target.value }))} placeholder="Disease" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={ihrForm.affectedCountry} onChange={(e) => setIhrForm((p) => ({ ...p, affectedCountry: e.target.value }))} placeholder="Affected country" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={ihrForm.caseCount} onChange={(e) => setIhrForm((p) => ({ ...p, caseCount: e.target.value }))} placeholder="Case count" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={ihrForm.deathCount} onChange={(e) => setIhrForm((p) => ({ ...p, deathCount: e.target.value }))} placeholder="Death count" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={ihrForm.facilityName} onChange={(e) => setIhrForm((p) => ({ ...p, facilityName: e.target.value }))} placeholder="Facility name" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={ihrForm.district} onChange={(e) => setIhrForm((p) => ({ ...p, district: e.target.value }))} placeholder="District" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm" />
+                <input value={ihrForm.province} onChange={(e) => setIhrForm((p) => ({ ...p, province: e.target.value }))} placeholder="Province" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm md:col-span-2" />
               </div>
               <div className="mt-4 grid gap-2 md:grid-cols-2">
                 {[
@@ -429,7 +429,7 @@ export default function SurveillanceDashboard({ tenantSlug, token }: Props) {
                   ['healthcareWorkersAffected', 'Healthcare workers affected'],
                   ['laboratoryConfirmed', 'Laboratory confirmed'],
                 ].map(([key, label]) => (
-                  <label key={key} className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2 text-sm text-slate-200">
+                  <label key={key} className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white/80/70 px-3 py-2 text-sm text-[#1E1B4B]">
                     <input type="checkbox" checked={(ihrForm as any)[key]} onChange={(e) => setIhrForm((p) => ({ ...p, [key]: e.target.checked }))} />
                     {label}
                   </label>
@@ -446,34 +446,34 @@ export default function SurveillanceDashboard({ tenantSlug, token }: Props) {
                 )}
               </div>
               {selectedAssessment && (
-                <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+                <div className="mt-4 rounded-xl border border-slate-200 bg-white/80/70 p-4">
                   {selectedAssessment.abstained && (
                     <div className="mb-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-100">
                       CDSS abstained. Manual public-health review is required.
                     </div>
                   )}
-                  <div className="grid gap-2 text-sm text-slate-200">
-                    <p><span className="font-medium text-white">PHEIC required:</span> {selectedAssessment.pheic_notification_required ? 'Yes' : 'No'}</p>
-                    <p><span className="font-medium text-white">Urgency:</span> {selectedAssessment.notification_urgency || 'n/a'}</p>
-                    <p><span className="font-medium text-white">Criteria met:</span> {Array.isArray(selectedAssessment.annex2_criteria_met) ? selectedAssessment.annex2_criteria_met.join(', ') : 'None'}</p>
+                  <div className="grid gap-2 text-sm text-[#1E1B4B]">
+                    <p><span className="font-medium text-[#1E1B4B]">PHEIC required:</span> {selectedAssessment.pheic_notification_required ? 'Yes' : 'No'}</p>
+                    <p><span className="font-medium text-[#1E1B4B]">Urgency:</span> {selectedAssessment.notification_urgency || 'n/a'}</p>
+                    <p><span className="font-medium text-[#1E1B4B]">Criteria met:</span> {Array.isArray(selectedAssessment.annex2_criteria_met) ? selectedAssessment.annex2_criteria_met.join(', ') : 'None'}</p>
                     {selectedAssessment.confidence !== null && selectedAssessment.confidence !== undefined && (
-                      <p className="text-slate-400">{(Number(selectedAssessment.confidence) * 100).toFixed(0)}% confidence</p>
+                      <p className="text-[#6B7280]">{(Number(selectedAssessment.confidence) * 100).toFixed(0)}% confidence</p>
                     )}
-                    <textarea readOnly value={selectedAssessment.reporting_template || ''} className="mt-2 min-h-[120px] rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-200" />
+                    <textarea readOnly value={selectedAssessment.reporting_template || ''} className="mt-2 min-h-[120px] rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2 text-sm text-[#1E1B4B]" />
                   </div>
                 </div>
               )}
             </div>
 
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-              <h2 className="text-lg font-semibold text-white">IHR Queue</h2>
+            <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+              <h2 className="text-lg font-semibold text-[#1E1B4B]">IHR Queue</h2>
               <div className="mt-4 space-y-3">
                 {ihrNotifications.map((item) => (
-                  <div key={item.id} className="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+                  <div key={item.id} className="rounded-xl border border-slate-200 bg-white/80/70 p-4">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
-                        <p className="text-sm font-medium text-white">{item.disease}</p>
-                        <p className="mt-1 text-xs text-slate-400">
+                        <p className="text-sm font-medium text-[#1E1B4B]">{item.disease}</p>
+                        <p className="mt-1 text-xs text-[#6B7280]">
                           {item.affectedCountry} · {item.caseCount} cases · {item.deathCount} deaths
                         </p>
                         {item.cdssAnnex2Assessment?.notification_urgency && (
@@ -499,7 +499,7 @@ export default function SurveillanceDashboard({ tenantSlug, token }: Props) {
                             Mark WHO AFRO notified
                           </button>
                         )}
-                        <button type="button" onClick={() => void runAssessment(item.id)} className="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-200 hover:border-slate-600">
+                        <button type="button" onClick={() => void runAssessment(item.id)} className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-[#1E1B4B] hover:border-[#4338CA]">
                           Re-run assessment
                         </button>
                       </div>
@@ -507,7 +507,7 @@ export default function SurveillanceDashboard({ tenantSlug, token }: Props) {
                   </div>
                 ))}
                 {ihrNotifications.length === 0 && (
-                  <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-4 text-sm text-slate-400">
+                  <div className="rounded-xl border border-slate-200 bg-white/80/70 p-4 text-sm text-[#6B7280]">
                     No IHR notifications created yet.
                   </div>
                 )}
@@ -518,8 +518,8 @@ export default function SurveillanceDashboard({ tenantSlug, token }: Props) {
 
         {tab === 'sormas' && (
           <div className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-              <h2 className="text-lg font-semibold text-white">Case Push Queue</h2>
+            <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+              <h2 className="text-lg font-semibold text-[#1E1B4B]">Case Push Queue</h2>
               <div className="mt-4 space-y-3">
                 {caseRows.map((row) => {
                   const log = latestLogByCaseId[row.id];
@@ -532,11 +532,11 @@ export default function SurveillanceDashboard({ tenantSlug, token }: Props) {
                           ? 'YELLOW_FEVER'
                           : 'CSM';
                   return (
-                    <div key={`${row.sourceTable}-${row.id}`} className="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+                    <div key={`${row.sourceTable}-${row.id}`} className="rounded-xl border border-slate-200 bg-white/80/70 p-4">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
                           <div className="flex flex-wrap gap-2">
-                            <span className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs ${diseaseBadge[diseaseLabel] || 'border-slate-600 bg-slate-700/60 text-slate-200'}`}>
+                            <span className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs ${diseaseBadge[diseaseLabel] || 'border-slate-600 bg-slate-700/60 text-[#1E1B4B]'}`}>
                               {diseaseLabel.replace(/_/g, ' ')}
                             </span>
                             {log && (
@@ -545,8 +545,8 @@ export default function SurveillanceDashboard({ tenantSlug, token }: Props) {
                               </span>
                             )}
                           </div>
-                          <p className="mt-2 text-sm text-white">Case ID: {row.id}</p>
-                          <p className="mt-1 text-xs text-slate-400">
+                          <p className="mt-2 text-sm text-[#1E1B4B]">Case ID: {row.id}</p>
+                          <p className="mt-1 text-xs text-[#6B7280]">
                             Source: {row.sourceTable} · Classification: {row.classification || 'n/a'}
                           </p>
                           {log?.errorMessage && (
@@ -563,23 +563,23 @@ export default function SurveillanceDashboard({ tenantSlug, token }: Props) {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-              <h2 className="text-lg font-semibold text-white">Sync Log</h2>
+            <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+              <h2 className="text-lg font-semibold text-[#1E1B4B]">Sync Log</h2>
               <div className="mt-4 space-y-3">
                 {sormasLogs.map((log) => (
-                  <div key={log.id} className="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+                  <div key={log.id} className="rounded-xl border border-slate-200 bg-white/80/70 p-4">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
                         <div className="flex flex-wrap gap-2">
-                          <span className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs ${diseaseBadge[log.sormasDisease] || 'border-slate-600 bg-slate-700/60 text-slate-200'}`}>
+                          <span className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs ${diseaseBadge[log.sormasDisease] || 'border-slate-600 bg-slate-700/60 text-[#1E1B4B]'}`}>
                             {String(log.sormasDisease || 'OTHER').replace(/_/g, ' ')}
                           </span>
                           <span className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs ${statusBadge[log.syncStatus] || statusBadge.pending}`}>
                             {log.syncStatus}
                           </span>
                         </div>
-                        <p className="mt-2 text-sm text-white">{log.sourceTable} · {log.localCaseId}</p>
-                        <p className="mt-1 text-xs text-slate-400">
+                        <p className="mt-2 text-sm text-[#1E1B4B]">{log.sourceTable} · {log.localCaseId}</p>
+                        <p className="mt-1 text-xs text-[#6B7280]">
                           HTTP {log.httpStatusCode || '—'} · retries {log.retryCount || 0}
                         </p>
                         {log.errorMessage && <p className="mt-2 text-sm text-red-200">{log.errorMessage}</p>}
@@ -593,7 +593,7 @@ export default function SurveillanceDashboard({ tenantSlug, token }: Props) {
                   </div>
                 ))}
                 {sormasLogs.length === 0 && (
-                  <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-4 text-sm text-slate-400">
+                  <div className="rounded-xl border border-slate-200 bg-white/80/70 p-4 text-sm text-[#6B7280]">
                     No SORMAS sync attempts recorded yet.
                   </div>
                 )}
@@ -605,49 +605,49 @@ export default function SurveillanceDashboard({ tenantSlug, token }: Props) {
         {tab === 'summary' && (
           <div className="space-y-6">
             <div className="grid gap-4 md:grid-cols-3">
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-                <div className="flex items-center gap-2 text-slate-300">
+              <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+                <div className="flex items-center gap-2 text-[#3F3F46]">
                   <CloudUpload className="h-4 w-4 text-cyan-300" />
                   SORMAS failed syncs
                 </div>
-                <p className={`mt-3 text-3xl font-semibold ${(summary?.sormas?.failed || 0) > 0 ? 'text-red-300' : 'text-white'}`}>
+                <p className={`mt-3 text-3xl font-semibold ${(summary?.sormas?.failed || 0) > 0 ? 'text-red-300' : 'text-[#1E1B4B]'}`}>
                   {summary?.sormas?.failed ?? 0}
                 </p>
               </div>
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-                <div className="flex items-center gap-2 text-slate-300">
+              <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+                <div className="flex items-center gap-2 text-[#3F3F46]">
                   <ShieldAlert className="h-4 w-4 text-amber-300" />
                   IHR PHEIC-relevant
                 </div>
-                <p className="mt-3 text-3xl font-semibold text-white">{summary?.ihr?.pheicRelevant ?? 0}</p>
+                <p className="mt-3 text-3xl font-semibold text-[#1E1B4B]">{summary?.ihr?.pheicRelevant ?? 0}</p>
               </div>
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-                <div className="flex items-center gap-2 text-slate-300">
+              <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+                <div className="flex items-center gap-2 text-[#3F3F46]">
                   <Radar className="h-4 w-4 text-fuchsia-300" />
                   EBS unverified
                 </div>
-                <p className="mt-3 text-3xl font-semibold text-white">{summary?.ebs?.unverified ?? 0}</p>
+                <p className="mt-3 text-3xl font-semibold text-[#1E1B4B]">{summary?.ebs?.unverified ?? 0}</p>
               </div>
             </div>
 
             <div className="grid gap-4 md:grid-cols-3">
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-                <p className="text-sm text-slate-300">Total sync attempts</p>
-                <p className="mt-2 text-2xl font-semibold text-white">{summary?.sormas?.total ?? 0}</p>
+              <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+                <p className="text-sm text-[#3F3F46]">Total sync attempts</p>
+                <p className="mt-2 text-2xl font-semibold text-[#1E1B4B]">{summary?.sormas?.total ?? 0}</p>
               </div>
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-                <p className="text-sm text-slate-300">Total IHR notifications</p>
-                <p className="mt-2 text-2xl font-semibold text-white">{summary?.ihr?.total ?? 0}</p>
+              <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+                <p className="text-sm text-[#3F3F46]">Total IHR notifications</p>
+                <p className="mt-2 text-2xl font-semibold text-[#1E1B4B]">{summary?.ihr?.total ?? 0}</p>
               </div>
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-                <p className="text-sm text-slate-300">Total EBS signals</p>
-                <p className="mt-2 text-2xl font-semibold text-white">{summary?.ebs?.total ?? 0}</p>
+              <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+                <p className="text-sm text-[#3F3F46]">Total EBS signals</p>
+                <p className="mt-2 text-2xl font-semibold text-[#1E1B4B]">{summary?.ebs?.total ?? 0}</p>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-              <h2 className="text-lg font-semibold text-white">Operational Health</h2>
-              <div className="mt-4 space-y-3 text-sm text-slate-300">
+            <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+              <h2 className="text-lg font-semibold text-[#1E1B4B]">Operational Health</h2>
+              <div className="mt-4 space-y-3 text-sm text-[#3F3F46]">
                 <p className="flex items-center gap-2">
                   {(summary?.sormas?.failed || 0) === 0 ? <CheckCircle2 className="h-4 w-4 text-emerald-300" /> : <AlertTriangle className="h-4 w-4 text-red-300" />}
                   SORMAS bridge {(summary?.sormas?.failed || 0) === 0 ? 'looks healthy' : 'has failed syncs that need retry or configuration review'}.

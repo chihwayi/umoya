@@ -33,11 +33,11 @@ const GuestTelehealthPage: React.FC = () => {
 
   if (ended) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white">
-        <div className="text-center">
-          <Video className="w-16 h-16 text-purple-400 mx-auto mb-4" />
-          <h1 className="text-2xl font-bold mb-2">Call ended</h1>
-          <p className="text-white/60">You can close this window now.</p>
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="ug-card p-10 text-center">
+          <Video className="w-16 h-16 text-[#3730A3] mx-auto mb-4" />
+          <h1 className="ug-card-title text-2xl font-bold mb-2">Call ended</h1>
+          <p className="text-[#3F3F46]">You can close this window now.</p>
         </div>
       </div>
     );
@@ -68,13 +68,13 @@ const GuestTelehealthPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 px-4">
-      <div className="max-w-md w-full bg-white/5 backdrop-blur-sm rounded-2xl shadow-xl p-8 text-center border border-white/10">
-        <div className="w-16 h-16 rounded-full bg-purple-500/20 flex items-center justify-center mx-auto mb-4">
-          <Video className="w-8 h-8 text-purple-400" />
+    <div className="min-h-screen flex items-center justify-center px-4">
+      <div className="ug-modal max-w-md w-full rounded-2xl shadow-xl p-8 text-center">
+        <div className="w-16 h-16 rounded-full bg-[#E0E7FF] flex items-center justify-center mx-auto mb-4">
+          <Video className="w-8 h-8 text-[#3730A3]" />
         </div>
-        <h1 className="text-2xl font-bold text-white mb-2">Join Video Consultation</h1>
-        <p className="text-white/60 mb-6 text-sm">
+        <h1 className="ug-modal-title text-2xl font-bold mb-2">Join Video Consultation</h1>
+        <p className="text-[#3F3F46] mb-6 text-sm">
           You've been invited to a secure Umoya telehealth call. Enter your name to join.
         </p>
 
@@ -89,9 +89,9 @@ const GuestTelehealthPage: React.FC = () => {
         />
 
         {error && (
-          <div className="mb-4 p-3 rounded-lg bg-red-500/20 border border-red-500/30 flex items-start gap-2 text-left">
-            <AlertCircle className="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0" />
-            <p className="text-sm text-red-200">{error}</p>
+          <div className="mb-4 p-3 rounded-lg bg-[#FCE7F3] border border-[#F9A8D4] flex items-start gap-2 text-left">
+            <AlertCircle className="w-4 h-4 text-[#9D174D] mt-0.5 flex-shrink-0" />
+            <p className="text-sm text-[#9D174D]">{error}</p>
           </div>
         )}
 

@@ -259,7 +259,7 @@ export default function TraditionalMedicineDashboard({ patientId }: { patientId:
             key={item.key}
             type="button"
             onClick={() => setTab(item.key as TabKey)}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold ${tab === item.key ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold ${tab === item.key ? 'bg-[#065F46] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
           >
             <item.icon className="h-4 w-4" />
             {item.label}
@@ -403,7 +403,7 @@ export default function TraditionalMedicineDashboard({ patientId }: { patientId:
                       placeholder="Override reason / acknowledgement notes"
                       className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
                     />
-                    <button type="button" onClick={() => acknowledgeAlert(alert.id)} className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">
+                    <button type="button" onClick={() => acknowledgeAlert(alert.id)} className="rounded-xl bg-[#1E1B4B] px-4 py-2 text-sm font-semibold text-white hover:bg-[#312E81]">
                       Acknowledge alert
                     </button>
                   </div>
@@ -443,7 +443,7 @@ export default function TraditionalMedicineDashboard({ patientId }: { patientId:
             <textarea value={toxicityForm.presentation} onChange={(e) => setToxicityForm((c) => ({ ...c, presentation: e.target.value }))} rows={4} placeholder="Clinical presentation" className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
             <textarea value={toxicityForm.labMarkersJson} onChange={(e) => setToxicityForm((c) => ({ ...c, labMarkersJson: e.target.value }))} rows={3} placeholder='Lab markers JSON, e.g. {"ALT":320,"AST":280,"creatinine":2.1}' className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-mono" />
             <textarea value={toxicityForm.notes} onChange={(e) => setToxicityForm((c) => ({ ...c, notes: e.target.value }))} rows={3} placeholder="Notes" className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
-            <button type="button" onClick={submitToxicity} className="rounded-xl bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-700">
+            <button type="button" onClick={submitToxicity} className="rounded-xl bg-amber-600 px-4 py-2 text-sm font-semibold text-white hover:bg-[#78350F]">
               Save toxicity event
             </button>
           </div>
