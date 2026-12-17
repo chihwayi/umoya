@@ -189,7 +189,7 @@ const ChargeReviewModal: React.FC<ChargeReviewModalProps> = ({
     <>
       {Dialog}
       <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-xl max-w-6xl w-full max-h-[90vh] overflow-hidden flex flex-col">
+      <div className="ug-modal bg-white rounded-2xl shadow-xl max-w-6xl w-full max-h-[90vh] overflow-hidden flex flex-col">
         {/* Header */}
         <div className="p-6 border-b border-slate-200 bg-gradient-to-r from-emerald-50 to-teal-50">
           <div className="flex items-center justify-between">
@@ -355,7 +355,7 @@ const ChargeReviewModal: React.FC<ChargeReviewModalProps> = ({
         {/* Action Modal */}
         {selectedCharge && actionType && (
           <div className="fixed inset-0 bg-black/70 z-[60] flex items-center justify-center p-4">
-            <div className="bg-white rounded-xl shadow-xl max-w-md w-full p-6">
+            <div className="ug-modal bg-white rounded-xl shadow-xl max-w-md w-full p-6">
               <h3 className="text-xl font-bold text-slate-900 mb-4">
                 {actionType === 'approve' && 'Approve Charge'}
                 {actionType === 'reject' && 'Reject Charge'}

@@ -432,7 +432,7 @@ const HIVPatientDetailModal: React.FC<HIVPatientDetailModalProps> = ({
       {/* AI Guideline Search Modal */}
       {showGuidelineSearch && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[100001] flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[80vh] flex flex-col overflow-hidden animate-in fade-in zoom-in duration-200">
+          <div className="ug-modal bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[80vh] flex flex-col overflow-hidden animate-in fade-in zoom-in duration-200">
             <div className="p-4 border-b border-emerald-100 flex items-center justify-between bg-emerald-50">
               <div className="flex items-center space-x-2 text-emerald-700">
                 <BookOpen className="w-5 h-5" />
@@ -464,7 +464,7 @@ const HIVPatientDetailModal: React.FC<HIVPatientDetailModalProps> = ({
         </div>
       )}
 
-      <div className="w-full max-w-6xl bg-white rounded-2xl shadow-2xl my-8">
+      <div className="ug-modal w-full max-w-6xl bg-white rounded-2xl shadow-2xl my-8">
         {/* Header */}
         <div className="bg-gradient-to-r from-emerald-600 to-teal-700 px-6 py-4 flex items-center justify-between rounded-t-2xl">
           <div className="flex flex-col gap-1">
@@ -1580,7 +1580,7 @@ const HIVPatientDetailModal: React.FC<HIVPatientDetailModalProps> = ({
       {/* Care Visit Modal with Smart Forms */}
       {showCareVisitModal && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center z-[100001] p-4">
-          <div className="w-full max-w-5xl bg-white rounded-2xl shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="ug-modal w-full max-w-5xl bg-white rounded-2xl shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="sticky top-0 bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between rounded-t-2xl z-10">
               <h2 className="text-xl font-bold text-slate-900">Record Clinical Visit</h2>
               <button
@@ -1621,7 +1621,7 @@ const HIVPatientDetailModal: React.FC<HIVPatientDetailModalProps> = ({
       {/* Workflow Integration Modal */}
       {showWorkflowModal && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center z-[100001] p-4">
-          <div className="w-full max-w-6xl bg-white rounded-2xl shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="ug-modal w-full max-w-6xl bg-white rounded-2xl shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="sticky top-0 bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between rounded-t-2xl z-10">
               <h2 className="text-xl font-bold text-slate-900">WHO Smart Guidelines Workflow</h2>
               <button

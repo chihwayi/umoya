@@ -269,3 +269,31 @@ body.ehr-theme .ug-login-page .ug-login-label {
     animation: none;
   }
 }
+
+/* Modal scrims: consistent ink tint behind every portal modal. Cards
+   themselves get the .ug-modal glass shell via their own markup. */
+body.ehr-theme .ug-modal-host > div[class*='fixed'][class*='bg-black'],
+body.ehr-theme .ug-modal-host > div[class*='fixed'][class*='bg-slate-900'] {
+  background-color: rgba(30, 27, 75, 0.45) !important;
+}
+
+/* App chrome: sidebars and dark headers use the design-system solid ink
+   (#1E1B4B, "Header / dark button") instead of the old slate/navy
+   gradients. Sidebar content already uses white/light text, so these
+   pairings stay readable (white on #1E1B4B ≈ 16:1). */
+body.ehr-theme aside[class*='from-slate-800'][class*='via-slate-900'],
+body.ehr-theme [class*='bg-gradient-to-b'][class*='from-slate-800'][class*='via-slate-900'] {
+  background: #1E1B4B !important;
+  background-image: none !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+body.ehr-theme header[class*='sticky'][class*='top-0'][class*='bg-gradient-to-r'][class*='from-blue-600'],
+body.ehr-theme header[class*='bg-gradient-to-r'][class*='from-blue-600'][class*='via-indigo-600'] {
+  background: #1E1B4B !important;
+  background-image: none !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+body.ehr-theme footer {
+  background: #1E1B4B !important;
+  background-image: none !important;
+}

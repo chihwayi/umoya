@@ -14,8 +14,10 @@ const ModalPortal: React.FC<ModalPortalProps> = ({ children }) => {
     };
   }, []);
 
-  // Render directly to body so no parent stacking context can interfere
-  return createPortal(children, document.body);
+  // Render directly to body so no parent stacking context can interfere.
+  // The host class lets the shared glass system tint scrims consistently
+  // without touching any modal's own markup or behavior.
+  return createPortal(<div className="ug-modal-host">{children}</div>, document.body);
 };
 
 export default ModalPortal;

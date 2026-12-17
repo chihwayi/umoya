@@ -1249,7 +1249,7 @@ const HIVClinicalVisitModal: React.FC<HIVClinicalVisitModalProps> = ({
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center z-[100000] p-4 overflow-y-auto">
-      <div className="w-full max-w-6xl bg-white rounded-2xl shadow-2xl my-8 max-h-[90vh] overflow-y-auto">
+      <div className="ug-modal w-full max-w-6xl bg-white rounded-2xl shadow-2xl my-8 max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="bg-gradient-to-r from-emerald-600 to-teal-700 px-6 py-4 flex items-center justify-between rounded-t-2xl sticky top-0 z-10">
           <div>
@@ -2881,7 +2881,7 @@ const HIVClinicalVisitModal: React.FC<HIVClinicalVisitModalProps> = ({
                         <div className="flex flex-wrap gap-2">
                           <button
                             type="button"
-                            className="rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white disabled:opacity-40"
+                            className="rounded-full bg-[#1E1B4B] px-3 py-1 text-xs font-semibold text-white disabled:opacity-40"
                             onClick={() =>
                               addConceptToCollection(
                                 pendingFollowUpConcept,

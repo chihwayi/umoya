@@ -1127,7 +1127,7 @@ const HIVEnrollmentModal: React.FC<HIVEnrollmentModalProps> = ({
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center z-[100000] p-4">
-      <div className="w-full max-w-4xl bg-white rounded-2xl shadow-2xl max-h-[90vh] flex flex-col">
+      <div className="ug-modal w-full max-w-4xl bg-white rounded-2xl shadow-2xl max-h-[90vh] flex flex-col">
         <div className="bg-gradient-to-r from-emerald-600 to-teal-700 px-6 py-4 flex items-center justify-between rounded-t-2xl">
           <div>
             <h2 className="text-xl font-bold text-white">Enroll Patient in HIV Care</h2>

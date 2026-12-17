@@ -85,7 +85,7 @@ export default function StockRequestModal({
       display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000,
     }}>
       <div style={{
-        background: '#fff', borderRadius: 14, padding: 28, width: 540, maxHeight: '90vh',
+        background: 'rgba(255,255,255,0.82)', borderRadius: 14, border: '1px solid rgba(255,255,255,0.95)', backdropFilter: 'blur(20px) saturate(160%)', WebkitBackdropFilter: 'blur(20px) saturate(160%)', padding: 28, width: 540, maxHeight: '90vh',
         overflowY: 'auto', boxShadow: '0 20px 60px rgba(0,0,0,0.2)',
       }}>
         <h3 style={{ margin: '0 0 20px', fontSize: 17, fontWeight: 800 }}>Request Stock</h3>

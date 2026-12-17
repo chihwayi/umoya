@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Html5QrcodeScanner } from 'html5-qrcode';
 import { api } from '../services/api';
+import { useNotification } from '../components/GlobalNotification';
 
 interface QueueEntry {
   id: string;
@@ -16,6 +17,7 @@ interface QueueEntry {
 export default function NurseCheckinDashboard() {
   const [queue, setQueue] = useState<QueueEntry[]>([]);
   const [scannedPatient, setScannedPatient] = useState<any>(null);
+  const { showError } = useNotification();
   const scannerRef = useRef<Html5QrcodeScanner | null>(null);
 
   useEffect(() => {
@@ -43,7 +45,7 @@ export default function NurseCheckinDashboard() {
       loadQueue();
       window.location.href = `/patients/${data.patientId}`;
     } catch {
-      alert('Invalid or expired QR code');
+      showError('Check-in failed', 'Invalid or expired QR code');
     }
   }
 

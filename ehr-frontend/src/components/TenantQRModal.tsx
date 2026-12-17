@@ -321,18 +321,18 @@ export const TenantQRModal: React.FC<TenantQRModalProps> = ({ tenant, onClose })
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm" onClick={onClose}>
       <div
-        className="relative w-full max-w-sm overflow-hidden rounded-[32px] border border-white/10 bg-[#0E1829] shadow-[0_40px_120px_rgba(0,0,0,0.6)]"
+        className="ug-modal relative w-full max-w-sm overflow-hidden rounded-[32px] border shadow-[0_40px_120px_rgba(49,46,129,0.25)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
+        <div className="flex items-center justify-between border-b border-white/60 px-6 py-4">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.22em] text-[#7A92B8]">Clinic Access</p>
-            <h2 className="text-base font-semibold text-white">{tenant.clinicName}</h2>
+            <p className="text-[10px] uppercase tracking-[0.22em] text-[#3730A3]">Clinic Access</p>
+            <h2 className="ug-modal-title text-base font-semibold">{tenant.clinicName}</h2>
           </div>
           <button ref={noNativeButtonBackground}
             onClick={onClose}
-            className="appearance-none rounded-full border border-white/10 bg-white/5 p-2 text-[#8EA7CD] transition hover:bg-white/10 hover:text-white"
+            className="appearance-none rounded-full border border-slate-200 bg-white/60 p-2 text-[#3F3F46] transition hover:bg-white hover:text-[#1E1B4B]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -367,18 +367,18 @@ export const TenantQRModal: React.FC<TenantQRModalProps> = ({ tenant, onClose })
           </div>
 
           {/* Clinic info */}
-          <p className="text-center text-sm font-semibold text-[#E8F0FF]">{tenant.clinicName}</p>
-          <p className="mt-1 font-mono text-[11px] text-[#7DC8CA]">{tenant.subdomain}.umoya.health</p>
-          <p className="mt-3 text-center text-[11px] leading-relaxed text-[#8EA7CD]">
+          <p className="ug-modal-title text-center text-sm font-semibold">{tenant.clinicName}</p>
+          <p className="mt-1 font-mono text-[11px] text-[#3730A3]">{tenant.subdomain}.umoya.health</p>
+          <p className="mt-3 text-center text-[11px] leading-relaxed text-[#3F3F46]">
             Place this QR code where patients and staff can scan it with the Umoya app.
           </p>
         </div>
 
         {/* Actions */}
-        <div className="grid grid-cols-3 gap-2 border-t border-white/10 px-4 py-4">
+        <div className="grid grid-cols-3 gap-2 border-t border-white/60 px-4 py-4">
           <button ref={noNativeButtonBackground}
             onClick={handleCopy}
-            className="appearance-none flex flex-col items-center gap-1.5 rounded-2xl border border-white/10 bg-white/5 px-2 py-3 text-[11px] font-medium text-[#A8BEDD] transition hover:bg-white/10 hover:text-white"
+            className="appearance-none flex flex-col items-center gap-1.5 rounded-2xl border border-slate-200 bg-white/60 px-2 py-3 text-[11px] font-medium text-[#1E1B4B] transition hover:bg-white"
           >
             {copied ? <Check className="h-4 w-4 text-[#0AA98A]" /> : <Copy className="h-4 w-4" />}
             {copied ? 'Copied!' : 'Copy URL'}
@@ -386,14 +386,14 @@ export const TenantQRModal: React.FC<TenantQRModalProps> = ({ tenant, onClose })
           <button
             onClick={handlePDF}
             disabled={pdfLoading}
-            className="flex flex-col items-center gap-1.5 rounded-2xl border border-[#3B9EFF]/30 bg-[#3B9EFF]/10 px-2 py-3 text-[11px] font-medium text-[#93BCFF] transition hover:bg-[#3B9EFF]/20 disabled:opacity-50"
+            className="flex flex-col items-center gap-1.5 rounded-2xl border border-[#A5B4FC] bg-[#E0E7FF]/60 px-2 py-3 text-[11px] font-medium text-[#1E40AF] transition hover:bg-[#E0E7FF] disabled:opacity-50"
           >
             <Download className="h-4 w-4" />
             {pdfLoading ? 'Building…' : 'Download PDF'}
           </button>
           <button
             onClick={handlePrint}
-            className="flex flex-col items-center gap-1.5 rounded-2xl border border-[#0AA98A]/30 bg-[#0AA98A]/10 px-2 py-3 text-[11px] font-medium text-[#7DE8CA] transition hover:bg-[#0AA98A]/20"
+            className="flex flex-col items-center gap-1.5 rounded-2xl border border-[#A7F3D0] bg-[#D1FAE5]/60 px-2 py-3 text-[11px] font-medium text-[#065F46] transition hover:bg-[#D1FAE5] disabled:opacity-50"
           >
             <Printer className="h-4 w-4" />
             Print PDF

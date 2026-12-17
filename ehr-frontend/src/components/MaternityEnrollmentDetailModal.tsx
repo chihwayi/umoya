@@ -2792,7 +2792,7 @@ const MaternityEnrollmentDetailModal: React.FC<MaternityEnrollmentDetailModalPro
     <>
       {Dialog}
       <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-6xl max-h-[95vh] overflow-hidden flex flex-col border border-pink-100">
+      <div className="ug-modal bg-white rounded-2xl shadow-2xl w-full max-w-6xl max-h-[95vh] overflow-hidden flex flex-col border border-pink-100">
         {/* Header */}
         <div className="bg-gradient-to-r from-pink-600 to-rose-600 text-white">
           <div className="flex items-start justify-between px-6 py-5">

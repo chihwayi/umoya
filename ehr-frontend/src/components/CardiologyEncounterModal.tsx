@@ -326,7 +326,7 @@ const CardiologyEncounterModal: React.FC<CardiologyEncounterModalProps> = ({
       {Dialog}
       <ModalPortal>
         <div className="fixed inset-0 z-[5000] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="w-full max-w-4xl rounded-3xl bg-gradient-to-br from-white to-slate-50 shadow-2xl border border-slate-200/60">
+          <div className="ug-modal w-full max-w-4xl rounded-3xl bg-gradient-to-br from-white to-slate-50 shadow-2xl border border-slate-200/60">
           <div className="flex items-center justify-between border-b border-slate-200/60 bg-gradient-to-r from-red-50 via-rose-50 to-amber-50 px-6 py-5">
             <div className="flex items-center gap-3">
               <div className="rounded-2xl bg-gradient-to-r from-red-500 to-rose-600 p-2 shadow text-white">

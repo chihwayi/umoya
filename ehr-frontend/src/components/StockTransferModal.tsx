@@ -99,7 +99,7 @@ export default function StockTransferModal({ request, onClose, onDone }: Props) 
       display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1100,
     }}>
       <div style={{
-        background: '#fff', borderRadius: 14, padding: 28, width: 580, maxHeight: '90vh',
+        background: 'rgba(255,255,255,0.82)', borderRadius: 14, border: '1px solid rgba(255,255,255,0.95)', backdropFilter: 'blur(20px) saturate(160%)', WebkitBackdropFilter: 'blur(20px) saturate(160%)', padding: 28, width: 580, maxHeight: '90vh',
         overflowY: 'auto', boxShadow: '0 20px 60px rgba(0,0,0,0.25)',
       }}>
         <h3 style={{ margin: '0 0 6px', fontSize: 17, fontWeight: 800 }}>Dispatch Transfer</h3>

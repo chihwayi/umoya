@@ -324,7 +324,7 @@ const LabOrdersModal: React.FC<LabOrdersModalProps> = ({ open, onClose, onSaved,
   return (
     <ModalPortal>
       <div className="fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center z-[100000] p-4">
-        <div className="bg-white rounded-3xl shadow-2xl border border-slate-200/50 w-full max-w-5xl max-h-[90vh] overflow-hidden flex flex-col">
+        <div className="ug-modal bg-white rounded-3xl shadow-2xl border border-slate-200/50 w-full max-w-5xl max-h-[90vh] overflow-hidden flex flex-col">
           {/* Header */}
           <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between flex-shrink-0">
             <div className="flex items-center gap-3">

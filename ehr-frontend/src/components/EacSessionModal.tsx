@@ -432,7 +432,7 @@ const EacSessionModal: React.FC<EacSessionModalProps> = ({
   return (
     <ModalPortal>
       <div className="fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center z-[100001] p-4 animate-in fade-in duration-300">
-        <div className="bg-gradient-to-br from-white to-slate-50 rounded-3xl shadow-2xl border border-slate-200/50 w-full max-w-4xl max-h-[90vh] overflow-y-auto animate-in zoom-in-95 duration-300">
+        <div className="ug-modal bg-gradient-to-br from-white to-slate-50 rounded-3xl shadow-2xl border border-slate-200/50 w-full max-w-4xl max-h-[90vh] overflow-y-auto animate-in zoom-in-95 duration-300">
           {/* Header */}
           <div className="sticky top-0 bg-gradient-to-r from-emerald-600 to-teal-700 border-b border-emerald-200/50 px-6 py-5 rounded-t-3xl">
             <div className="flex items-center justify-between">
@@ -722,7 +722,7 @@ const EacSessionModal: React.FC<EacSessionModalProps> = ({
                   <div className="flex flex-wrap gap-2">
                     <button
                       type="button"
-                      className="rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white disabled:opacity-40"
+                      className="rounded-full bg-[#1E1B4B] px-3 py-1 text-xs font-semibold text-white disabled:opacity-40"
                       onClick={() =>
                         addConceptToCollection(
                           pendingFollowConcept,

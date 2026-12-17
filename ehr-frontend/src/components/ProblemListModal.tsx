@@ -120,7 +120,7 @@ const ProblemListModal: React.FC<ProblemListModalProps> = ({ open, onClose, onSa
   return (
     <ModalPortal>
       <div className="fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center z-[100000] p-4">
-        <div className="bg-white rounded-3xl shadow-2xl border border-slate-200/60 w-full max-w-2xl max-h-[85vh] overflow-hidden flex flex-col">
+        <div className="ug-modal bg-white rounded-3xl shadow-2xl border border-slate-200/60 w-full max-w-2xl max-h-[85vh] overflow-hidden flex flex-col">
           <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="p-2 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-xl"><ListTree className="w-5 h-5 text-white" /></div>

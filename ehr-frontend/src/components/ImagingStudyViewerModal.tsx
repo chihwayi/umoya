@@ -404,7 +404,7 @@ const ImagingStudyViewerModal: React.FC<ImagingStudyViewerModalProps> = ({
   if (isLoading) {
     return (
       <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4" role="dialog" aria-modal>
-        <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-10 text-center space-y-4">
+        <div className="ug-modal bg-white rounded-2xl shadow-2xl w-full max-w-lg p-10 text-center space-y-4">
           <div className="w-14 h-14 mx-auto rounded-full border-4 border-indigo-100 border-t-indigo-500 animate-spin" />
           <p className="text-sm text-slate-600">Loading imaging study…</p>
           <button
@@ -421,7 +421,7 @@ const ImagingStudyViewerModal: React.FC<ImagingStudyViewerModalProps> = ({
   if (!study) {
     return (
       <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4" role="dialog" aria-modal>
-        <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-10 text-center space-y-4">
+        <div className="ug-modal bg-white rounded-2xl shadow-2xl w-full max-w-lg p-10 text-center space-y-4">
           <ShieldAlert className="w-12 h-12 mx-auto text-red-400" />
           <p className="text-base font-semibold text-slate-800">Unable to load imaging study</p>
           <p className="text-sm text-slate-600">
@@ -452,7 +452,7 @@ const ImagingStudyViewerModal: React.FC<ImagingStudyViewerModalProps> = ({
       aria-modal
     >
       <div className="min-h-full flex items-start justify-center p-4 sm:py-10">
-        <div className="w-full lg:max-w-6xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col mt-6 sm:mt-0 sm:max-h-[95vh]">
+        <div className="ug-modal w-full lg:max-w-6xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col mt-6 sm:mt-0 sm:max-h-[95vh]">
           <div className="bg-gradient-to-br from-slate-900 via-indigo-800 to-sky-600 px-6 py-5 text-white relative">
             <button ref={noNativeButtonBackground}
               onClick={handleClose}
