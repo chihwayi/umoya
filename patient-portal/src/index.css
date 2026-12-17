@@ -16,6 +16,21 @@ code {
     monospace;
 }
 
+/* Umoya glass modal shell (shared pattern, Wave 1) */
+.ug-modal-glass {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 24px 70px rgba(49, 46, 129, 0.25);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border-radius: 24px;
+  color: #3F3F46;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ug-modal-glass { animation: none; }
+}
+
 /* Custom Animations */
 @keyframes shake {
   0%, 100% { transform: translateX(0); }

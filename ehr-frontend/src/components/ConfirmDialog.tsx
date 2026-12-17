@@ -27,19 +27,19 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
 
   const variantStyles = {
     danger: {
-      icon: 'text-red-600',
-      button: 'bg-red-600 hover:bg-red-700 text-white',
-      border: 'border-red-200',
+      icon: 'text-[#9D174D]',
+      button: 'bg-[#9D174D] hover:bg-[#831843] text-white',
+      border: 'border-[#F9A8D4]',
     },
     warning: {
-      icon: 'text-orange-600',
-      button: 'bg-orange-600 hover:bg-orange-700 text-white',
-      border: 'border-orange-200',
+      icon: 'text-[#92400E]',
+      button: 'bg-[#92400E] hover:bg-[#78350F] text-white',
+      border: 'border-[#FDE68A]',
     },
     info: {
-      icon: 'text-blue-600',
-      button: 'bg-blue-600 hover:bg-blue-700 text-white',
-      border: 'border-blue-200',
+      icon: 'text-[#3730A3]',
+      button: 'bg-[#3730A3] hover:bg-[#312E81] text-white',
+      border: 'border-[#C7D2FE]',
     },
   };
 
@@ -47,9 +47,9 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
 
   return (
     <ModalPortal>
-      <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={onCancel}>
+      <div className="ug-modal-backdrop fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={onCancel}>
         <div
-          className="bg-white rounded-xl shadow-2xl max-w-md w-full border-2 border-slate-200"
+          className="ug-modal shadow-2xl max-w-md w-full border-2 border-slate-200"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}

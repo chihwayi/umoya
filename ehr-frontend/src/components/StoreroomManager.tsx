@@ -6,6 +6,7 @@ import StockTransferModal from './StockTransferModal';
 import ReceiveStockModal from './ReceiveStockModal';
 import ApproveRequestModal from './ApproveRequestModal';
 import ReceiveTransferModal from './ReceiveTransferModal';
+import PromptDialog from './PromptDialog';
 
 const TABS = ['Overview', 'Inventory', 'Requests', 'Transfers', 'Catalog', 'Intelligence'] as const;
 type Tab = typeof TABS[number];
@@ -105,11 +106,25 @@ export default function StoreroomManager() {
 
   const alertMap = new Set(alerts.map((a: any) => a.catalog_id + ':' + a.location_id));
 
-  async function handleReject(request: any) {
-    const reason = window.prompt(`Reason for rejecting ${request.reference_number}?`);
-    if (!reason) return;
-    await storeroomApi.rejectRequest(request.id, reason, token!, tenantSlug!);
-    storeroomApi.listRequests({}, token!, tenantSlug!).then(setRequests);
+  const [rejectTarget, setRejectTarget] = useState<any>(null);
+  const [rejectReason, setRejectReason] = useState('');
+  const [rejecting, setRejecting] = useState(false);
+
+  function handleReject(request: any) {
+    setRejectTarget(request);
+    setRejectReason('');
+  }
+
+  async function confirmReject() {
+    if (!rejectTarget || !rejectReason.trim()) return;
+    setRejecting(true);
+    try {
+      await storeroomApi.rejectRequest(rejectTarget.id, rejectReason.trim(), token!, tenantSlug!);
+      setRejectTarget(null);
+      storeroomApi.listRequests({}, token!, tenantSlug!).then(setRequests);
+    } finally {
+      setRejecting(false);
+    }
   }
 
   function statusBadge(status: string) {
@@ -645,6 +660,18 @@ export default function StoreroomManager() {
           }}
         />
       )}
+
+      <PromptDialog
+        isOpen={rejectTarget !== null}
+        title="Reject request"
+        message={rejectTarget ? `Reason for rejecting ${rejectTarget.reference_number}?` : ''}
+        value={rejectReason}
+        onChange={setRejectReason}
+        onCancel={() => setRejectTarget(null)}
+        onConfirm={confirmReject}
+        confirmText="Reject"
+        isLoading={rejecting}
+      />
     </div>
   );
 }

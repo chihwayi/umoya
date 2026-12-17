@@ -38,29 +38,29 @@ const PromptDialog: React.FC<PromptDialogProps> = ({
   const styles =
     type === 'danger'
       ? {
-          iconBg: 'bg-red-100',
-          iconColor: 'text-red-600',
-          button: 'bg-red-600 hover:bg-red-700 focus:ring-red-500',
-          border: 'border-red-200',
+          iconBg: 'bg-[#FCE7F3]',
+          iconColor: 'text-[#9D174D]',
+          button: 'bg-[#9D174D] hover:bg-[#831843] focus:ring-[#9D174D]',
+          border: 'border-[#F9A8D4]',
         }
       : type === 'info'
         ? {
-            iconBg: 'bg-blue-100',
-            iconColor: 'text-blue-600',
-            button: 'bg-blue-600 hover:bg-blue-700 focus:ring-blue-500',
-            border: 'border-blue-200',
+            iconBg: 'bg-[#E0E7FF]',
+            iconColor: 'text-[#3730A3]',
+            button: 'bg-[#3730A3] hover:bg-[#312E81] focus:ring-[#3730A3]',
+            border: 'border-[#C7D2FE]',
           }
         : {
-            iconBg: 'bg-amber-100',
-            iconColor: 'text-amber-600',
-            button: 'bg-amber-600 hover:bg-amber-700 focus:ring-amber-500',
-            border: 'border-amber-200',
+            iconBg: 'bg-[#FEF3C7]',
+            iconColor: 'text-[#92400E]',
+            button: 'bg-[#92400E] hover:bg-[#78350F] focus:ring-[#92400E]',
+            border: 'border-[#FDE68A]',
           };
 
   return (
     <ModalPortal>
-      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-        <div className={`w-full max-w-lg rounded-2xl border bg-white shadow-2xl ${styles.border}`}>
+      <div className="ug-modal-backdrop fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+        <div className={`ug-modal w-full max-w-lg border shadow-2xl ${styles.border}`}>
           <div className="flex items-start gap-4 border-b border-slate-200 px-6 py-5">
             <div className={`rounded-xl p-3 ${styles.iconBg}`}>
               <div className={styles.iconColor}>
@@ -101,7 +101,7 @@ const PromptDialog: React.FC<PromptDialogProps> = ({
             )}
           </div>
 
-          <div className="flex items-center justify-end gap-3 rounded-b-2xl bg-slate-50 px-6 py-4">
+          <div className="flex items-center justify-end gap-3 rounded-b-2xl bg-white/40 px-6 py-4">
             <button
               type="button"
               onClick={onCancel}

@@ -81,14 +81,7 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
     }
   };
 
-  const getStyles = (type: NotificationType) => {
-    switch (type) {
-      case 'success': return 'bg-emerald-50 border-emerald-200 text-emerald-800';
-      case 'error': return 'bg-red-50 border-red-200 text-red-800';
-      case 'warning': return 'bg-amber-50 border-amber-200 text-amber-800';
-      case 'info': return 'bg-blue-50 border-blue-200 text-blue-800';
-    }
-  };
+
 
   return (
     <NotificationContext.Provider value={{ showNotification, showSuccess, showError, showWarning, showInfo }}>
@@ -99,20 +92,20 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
         {notifications.map((notification, index) => (
           <div
             key={notification.id}
-            className={`${getStyles(notification.type)} border-2 rounded-2xl p-5 shadow-2xl backdrop-blur-md pointer-events-auto transform transition-all duration-300 ease-out animate-in slide-in-from-right fade-in`}
+            className={`ug-modal-glass border-2 border-white p-5 shadow-2xl pointer-events-auto transform transition-all duration-300 ease-out animate-in slide-in-from-right fade-in`}
             style={{
               animationDelay: `${index * 50}ms`,
             }}
           >
             <div className="flex items-start gap-4">
               <div className="flex-shrink-0 p-2 rounded-xl bg-white/50 backdrop-blur-sm">
-                <div className={notification.type === 'success' ? 'text-emerald-600' : notification.type === 'error' ? 'text-red-600' : notification.type === 'warning' ? 'text-amber-600' : 'text-blue-600'}>
+                <div className={notification.type === 'success' ? 'text-[#065F46]' : notification.type === 'error' ? 'text-[#9D174D]' : notification.type === 'warning' ? 'text-[#92400E]' : 'text-[#3730A3]'}>
                   {getIcon(notification.type)}
                 </div>
               </div>
               <div className="flex-1 min-w-0">
-                <h4 className="font-bold text-base text-slate-900">{notification.title}</h4>
-                <p className="text-sm text-slate-700 mt-1.5 leading-relaxed">{notification.message}</p>
+                <h4 className="font-bold text-base text-[#1E1B4B]">{notification.title}</h4>
+                <p className="text-sm text-[#3F3F46] mt-1.5 leading-relaxed">{notification.message}</p>
               </div>
               <button
                 onClick={() => removeNotification(notification.id)}
@@ -127,12 +120,12 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
               <div
                 className={`h-full ${
                   notification.type === 'success'
-                    ? 'bg-emerald-600'
+                    ? 'bg-[#065F46]'
                     : notification.type === 'error'
-                    ? 'bg-red-600'
+                    ? 'bg-[#9D174D]'
                     : notification.type === 'warning'
-                    ? 'bg-amber-600'
-                    : 'bg-blue-600'
+                    ? 'bg-[#92400E]'
+                    : 'bg-[#3730A3]'
                 } animate-shrink`}
                 style={{
                   animation: `shrink ${notification.duration || 5000}ms linear forwards`,

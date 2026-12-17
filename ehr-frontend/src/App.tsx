@@ -438,8 +438,9 @@ const RoleProtectedRoute: React.FC<{ allowedRoles: string[]; moduleKey?: string;
 };
 
 const RouteLoader: React.FC = () => (
-  <div className="min-h-screen bg-slate-950 flex items-center justify-center">
-    <div className="rounded-2xl border border-slate-800 bg-slate-900/80 px-6 py-4 text-sm font-medium text-slate-200">
+  <div className="ug-route-loader" role="status" aria-label="Loading workspace">
+    <div className="ug-route-loader-card">
+      <span className="ug-spinner" aria-hidden="true" />
       Loading workspace...
     </div>
   </div>

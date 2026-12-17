@@ -1,0 +1,271 @@
+/* Umoya glass design system — shared pattern library (Wave 1).
+   Source of truth tokens extracted from LandingPage.css / TenantDirectory.css.
+   Applies under body.ehr-theme (every EHR route). Classnames are prefixed
+   `ug-` to avoid collisions. Button/color overrides are ancestor-qualified
+   (e.g. `.ug-card .ug-btn-primary`) so they beat page-wide `a { color }`
+   rules on specificity, not source order — see brief section 2. */
+
+body.ehr-theme {
+  --ug-page-bg: #F4F2FF;
+  --ug-ink: #1E1B4B;
+  --ug-body: #3F3F46;
+  --ug-muted: #6B7280;
+  --ug-btn-gradient: linear-gradient(135deg, #312E81, #4338CA);
+  --ug-header-bg: #1E1B4B;
+  --ug-amber-bg: #F59E0B;
+  --ug-glass-bg: rgba(255, 255, 255, 0.58);
+  --ug-glass-border: rgba(255, 255, 255, 0.9);
+  --ug-glass-shadow: 0 18px 50px rgba(49, 46, 129, 0.12);
+  --ug-accent-indigo: #3730A3;
+  --ug-accent-rose: #9D174D;
+  --ug-accent-amber: #92400E;
+  --ug-accent-green: #065F46;
+  --ug-accent-blue: #1E40AF;
+  background-color: var(--ug-page-bg);
+  background-image:
+    radial-gradient(circle at 8% -4%, rgba(196, 181, 253, 0.55), transparent 42%),
+    radial-gradient(circle at 96% 12%, rgba(251, 207, 232, 0.5), transparent 40%),
+    radial-gradient(circle at 50% 110%, rgba(165, 180, 252, 0.4), transparent 46%);
+  background-attachment: fixed;
+  color: var(--ug-body);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* Headings use the design-system ink + tracking (ancestor-qualified so
+   page-wide rules cannot silently override them). */
+body.ehr-theme .ug-h1,
+body.ehr-theme .ug-h2,
+body.ehr-theme .ug-h3,
+body.ehr-theme h1.ug-ink,
+body.ehr-theme h2.ug-ink,
+body.ehr-theme h3.ug-ink {
+  color: var(--ug-ink);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+/* Glass card shell */
+body.ehr-theme .ug-card {
+  background: var(--ug-glass-bg);
+  border: 1px solid var(--ug-glass-border);
+  box-shadow: var(--ug-glass-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border-radius: 20px;
+  color: var(--ug-body);
+}
+body.ehr-theme .ug-card .ug-card-title {
+  color: var(--ug-ink);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+/* Primary pill button — ancestor-qualified to beat `.landing a`-style
+   page-wide link color rules regardless of source order. */
+body.ehr-theme .ug-card .ug-btn-primary,
+body.ehr-theme .ug-modal .ug-btn-primary,
+body.ehr-theme .ug-btn-primary {
+  /* Tenant brand color wins when set (EHR login + tenant surfaces);
+     otherwise the design-system indigo gradient. */
+  background: linear-gradient(135deg, var(--ehr-accent, #312E81), var(--ehr-accent, #4338CA));
+  color: #FFFFFF;
+  border-radius: 999px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
+body.ehr-theme .ug-card a.ug-btn-primary,
+body.ehr-theme .ug-modal a.ug-btn-primary,
+body.ehr-theme a.ug-btn-primary {
+  color: #FFFFFF;
+}
+
+/* Dark header button variant */
+body.ehr-theme .ug-card .ug-btn-dark,
+body.ehr-theme .ug-modal .ug-btn-dark,
+body.ehr-theme .ug-btn-dark {
+  background: var(--ug-header-bg);
+  color: #FFFFFF;
+  border-radius: 8px;
+  font-weight: 600;
+}
+body.ehr-theme .ug-card a.ug-btn-dark,
+body.ehr-theme a.ug-btn-dark {
+  color: #FFFFFF;
+}
+
+/* Glass modal shell */
+body.ehr-theme .ug-modal-backdrop {
+  background: rgba(30, 27, 75, 0.45);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+body.ehr-theme .ug-modal {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 24px 70px rgba(49, 46, 129, 0.25);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border-radius: 24px;
+  color: var(--ug-body);
+}
+body.ehr-theme .ug-modal .ug-modal-title {
+  color: var(--ug-ink);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+/* Loading skeleton (shimmer rows, same recipe as TenantDirectory) */
+body.ehr-theme .ug-skeleton-row {
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.5) 25%, rgba(196,181,253,0.45) 50%, rgba(255,255,255,0.5) 75%);
+  background-size: 200% 100%;
+  animation: ug-shimmer 1.4s ease-in-out infinite;
+  min-height: 56px;
+}
+@keyframes ug-shimmer {
+  to { background-position: -200% 0; }
+}
+
+/* Empty state + error-with-retry blocks */
+body.ehr-theme .ug-empty,
+body.ehr-theme .ug-error {
+  border-radius: 20px;
+  background: var(--ug-glass-bg);
+  border: 1px solid var(--ug-glass-border);
+  box-shadow: var(--ug-glass-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  padding: 32px 24px;
+  text-align: center;
+  color: var(--ug-body);
+}
+body.ehr-theme .ug-empty .ug-empty-title,
+body.ehr-theme .ug-error .ug-error-title {
+  color: var(--ug-ink);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+/* Route-transition loading screen */
+body.ehr-theme .ug-route-loader {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ug-page-bg);
+}
+body.ehr-theme .ug-route-loader .ug-route-loader-card {
+  background: var(--ug-glass-bg);
+  border: 1px solid var(--ug-glass-border);
+  box-shadow: var(--ug-glass-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border-radius: 20px;
+  padding: 24px 28px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ug-ink);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+body.ehr-theme .ug-route-loader .ug-spinner {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid rgba(67, 56, 202, 0.25);
+  border-top-color: #4338CA;
+  animation: ug-spin 0.8s linear infinite;
+}
+@keyframes ug-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Toast severity accents use the family palette */
+body.ehr-theme .ug-toast-success { border-color: #6EE7B7; color: var(--ug-accent-green); }
+body.ehr-theme .ug-toast-error { border-color: #FCA5A5; color: var(--ug-accent-rose); }
+body.ehr-theme .ug-toast-warning { border-color: #FCD34D; color: var(--ug-accent-amber); }
+body.ehr-theme .ug-toast-info { border-color: #A5B4FC; color: var(--ug-accent-blue); }
+
+/* EHR login: centered glass card over two blobs */
+body.ehr-theme .ug-login-page {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  background: var(--ug-page-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+body.ehr-theme .ug-login-page .ug-blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: ug-drift 14s ease-in-out infinite alternate;
+}
+body.ehr-theme .ug-login-page .ug-blob-a {
+  width: 520px; height: 520px; top: -180px; left: -120px;
+  background: radial-gradient(circle, #C4B5FD 0%, transparent 68%);
+}
+body.ehr-theme .ug-login-page .ug-blob-b {
+  width: 520px; height: 520px; bottom: -200px; right: -140px;
+  background: radial-gradient(circle, #A7F3D0 0%, transparent 68%);
+  animation-delay: -6s;
+}
+body.ehr-theme .ug-login-page .ug-login-card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  border-radius: 28px;
+  padding: 36px 32px;
+}
+body.ehr-theme .ug-login-page .ug-login-card .ug-login-heading {
+  color: var(--ug-ink);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+body.ehr-theme .ug-login-page .ug-login-input {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid rgba(30, 27, 75, 0.16);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ug-ink);
+  padding: 14px 16px 14px 48px;
+  font-size: 14px;
+  outline: none;
+}
+body.ehr-theme .ug-login-page .ug-login-input::placeholder {
+  color: #9CA3AF;
+}
+body.ehr-theme .ug-login-page .ug-login-input:focus {
+  border-color: #4338CA;
+  box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.18);
+}
+body.ehr-theme .ug-login-page .ug-login-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ug-ink);
+}
+
+/* Narrow viewport: no horizontal scroll, card stays in flow */
+@media (max-width: 480px) {
+  body.ehr-theme .ug-login-page .ug-login-card {
+    padding: 28px 20px;
+    border-radius: 24px;
+  }
+  body.ehr-theme .ug-card {
+    border-radius: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.ehr-theme .ug-login-page .ug-blob,
+  body.ehr-theme .ug-skeleton-row,
+  body.ehr-theme .ug-route-loader .ug-spinner {
+    animation: none;
+  }
+}

@@ -35,31 +35,31 @@ const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({
     switch (type) {
       case 'danger':
         return {
-          iconBg: 'bg-red-100',
-          iconColor: 'text-red-600',
-          button: 'bg-red-600 hover:bg-red-700 focus:ring-red-500',
-          border: 'border-red-200',
+          iconBg: 'bg-[#FCE7F3]',
+          iconColor: 'text-[#9D174D]',
+          button: 'bg-[#9D174D] hover:bg-[#831843] focus:ring-[#9D174D]',
+          border: 'border-[#F9A8D4]',
         };
       case 'warning':
         return {
-          iconBg: 'bg-amber-100',
-          iconColor: 'text-amber-600',
-          button: 'bg-amber-600 hover:bg-amber-700 focus:ring-amber-500',
-          border: 'border-amber-200',
+          iconBg: 'bg-[#FEF3C7]',
+          iconColor: 'text-[#92400E]',
+          button: 'bg-[#92400E] hover:bg-[#78350F] focus:ring-[#92400E]',
+          border: 'border-[#FDE68A]',
         };
       case 'info':
         return {
-          iconBg: 'bg-blue-100',
-          iconColor: 'text-blue-600',
-          button: 'bg-blue-600 hover:bg-blue-700 focus:ring-blue-500',
-          border: 'border-blue-200',
+          iconBg: 'bg-[#E0E7FF]',
+          iconColor: 'text-[#3730A3]',
+          button: 'bg-[#3730A3] hover:bg-[#312E81] focus:ring-[#3730A3]',
+          border: 'border-[#C7D2FE]',
         };
       case 'success':
         return {
-          iconBg: 'bg-emerald-100',
-          iconColor: 'text-emerald-600',
-          button: 'bg-emerald-600 hover:bg-emerald-700 focus:ring-emerald-500',
-          border: 'border-emerald-200',
+          iconBg: 'bg-[#D1FAE5]',
+          iconColor: 'text-[#065F46]',
+          button: 'bg-[#065F46] hover:bg-[#064E3B] focus:ring-[#065F46]',
+          border: 'border-[#A7F3D0]',
         };
     }
   };
@@ -91,15 +91,15 @@ const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({
   return (
     <ModalPortal>
       <div
-        className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[9999] p-4 animate-in fade-in duration-200"
+        className="ug-modal-backdrop fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[9999] p-4 animate-in fade-in duration-200"
         onClick={handleBackdropClick}
       >
         <div
-          className={`bg-white rounded-2xl shadow-2xl border ${styles.border} w-full max-w-md animate-in zoom-in-95 duration-200`}
+          className={`ug-modal shadow-2xl border ${styles.border} w-full max-w-md animate-in zoom-in-95 duration-200`}
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="px-6 py-5 border-b border-slate-200">
+          <div className="px-6 py-5 border-b border-white/60">
             <div className="flex items-start gap-4">
               <div className={`flex-shrink-0 p-3 rounded-xl ${styles.iconBg}`}>
                 <div className={styles.iconColor}>{displayIcon}</div>
@@ -121,7 +121,7 @@ const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({
           </div>
 
           {/* Actions */}
-          <div className="px-6 py-4 bg-slate-50 rounded-b-2xl flex items-center justify-end gap-3">
+          <div className="px-6 py-4 bg-white/40 rounded-b-2xl flex items-center justify-end gap-3">
             <button
               onClick={onClose}
               disabled={isLoading}

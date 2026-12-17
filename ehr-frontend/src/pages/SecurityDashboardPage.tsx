@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { ehrApi as api } from '../services/api';
+import { useNotification } from '../components/GlobalNotification';
 
 interface Props {
   token: string;
@@ -35,6 +36,7 @@ export const SecurityDashboardPage: React.FC<Props> = ({ token, tenantSlug }) =>
   const [error, setError] = useState('');
 
   // Incident form
+  const { showInfo, showSuccess } = useNotification();
   const [newIncident, setNewIncident] = useState({ breachType: '', severity: 'medium', description: '', affectedRecordsCount: '' });
   const [drTestForm, setDrTestForm] = useState({ rtoMinutes: '', rpoHours: '', result: 'pass', notes: '' });
 
@@ -93,7 +95,8 @@ export const SecurityDashboardPage: React.FC<Props> = ({ token, tenantSlug }) =>
 
   const handleVerifyBackup = async (id: string) => {
     const result = await api.verifyBackupIntegrity(id, token, tenantSlug);
-    alert(result.valid ? `Valid: ${result.details}` : `INVALID: ${result.details}`);
+    if (result.valid) showInfo('Backup verified', `Valid: ${result.details}`);
+    else showInfo('Backup integrity', `INVALID: ${result.details}`);
   };
 
   const handleCreateIncident = async () => {
@@ -110,7 +113,7 @@ export const SecurityDashboardPage: React.FC<Props> = ({ token, tenantSlug }) =>
 
   const handleNotifyPotraz = async (id: string) => {
     const result = await api.notifyPotraz(id, token, tenantSlug);
-    alert(`POTRAZ notified. Reference: ${result.reference}`);
+    showSuccess('POTRAZ notified', `Reference: ${result.reference}`);
     loadIncidents();
   };
 
@@ -122,7 +125,7 @@ export const SecurityDashboardPage: React.FC<Props> = ({ token, tenantSlug }) =>
       notes: drTestForm.notes,
     }, token, tenantSlug);
     setDrTestForm({ rtoMinutes: '', rpoHours: '', result: 'pass', notes: '' });
-    alert('DR test recorded');
+    showSuccess('DR test recorded', 'The disaster-recovery test has been logged.');
   };
 
   const TABS: { id: Tab; label: string }[] = [

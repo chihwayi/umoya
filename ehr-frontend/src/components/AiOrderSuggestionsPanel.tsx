@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Sparkles, Check, X } from 'lucide-react';
 import { ehrAxios } from '../services/api';
+import PromptDialog from './PromptDialog';
 
 interface Suggestion {
   id: string;
@@ -26,6 +27,9 @@ export const AiOrderSuggestionsPanel: React.FC<{
 }> = ({ patientId, tenantSlug, onApproved }) => {
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
   const [loading, setLoading] = useState(true);
+  const [rejectTarget, setRejectTarget] = useState<string | null>(null);
+  const [rejectReason, setRejectReason] = useState('');
+  const [rejecting, setRejecting] = useState(false);
 
   const authHeaders = { 'X-Tenant-ID': tenantSlug };
 
@@ -54,14 +58,25 @@ export const AiOrderSuggestionsPanel: React.FC<{
     onApproved?.();
   };
 
-  const reject = async (id: string) => {
-    const reason = window.prompt('Reason for rejection (optional):') ?? '';
-    await ehrAxios.patch(
-      `/ai-order-suggestions/${id}/reject`,
-      { rejectionReason: reason },
-      { headers: authHeaders },
-    );
-    load();
+  const reject = (id: string) => {
+    setRejectTarget(id);
+    setRejectReason('');
+  };
+
+  const confirmReject = async () => {
+    if (!rejectTarget) return;
+    setRejecting(true);
+    try {
+      await ehrAxios.patch(
+        `/ai-order-suggestions/${rejectTarget}/reject`,
+        { rejectionReason: rejectReason },
+        { headers: authHeaders },
+      );
+      setRejectTarget(null);
+      load();
+    } finally {
+      setRejecting(false);
+    }
   };
 
   if (loading) return <div className="animate-pulse h-16 bg-gray-100 rounded-xl mb-4" />;
@@ -109,7 +124,7 @@ export const AiOrderSuggestionsPanel: React.FC<{
                 </button>
                 <button
                   onClick={() => reject(s.id)}
-                  className="w-8 h-8 flex items-center justify-center bg-red-100 text-red-700 rounded-full hover:bg-red-200"
+                  className="w-8 h-8 flex items-center justify-center bg-[#FCE7F3] text-[#9D174D] rounded-full hover:bg-[#FBCFE8]"
                   title="Reject"
                 >
                   <X className="w-4 h-4" />
@@ -119,6 +134,17 @@ export const AiOrderSuggestionsPanel: React.FC<{
           </div>
         ))}
       </div>
+      <PromptDialog
+        isOpen={rejectTarget !== null}
+        title="Reject suggestion"
+        message="Reason for rejection (optional):"
+        value={rejectReason}
+        onChange={setRejectReason}
+        onCancel={() => setRejectTarget(null)}
+        onConfirm={confirmReject}
+        confirmText="Reject"
+        isLoading={rejecting}
+      />
     </div>
   );
 };

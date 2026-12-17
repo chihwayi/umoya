@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../services/api';
+import { useNotification } from '../components/GlobalNotification';
 
 const RISK_COLORS: Record<string, string> = {
   critical: '#FF4444',
@@ -35,6 +36,7 @@ export default function PmhDashboard() {
   const [submitting, setSubmitting] = useState(false);
   const [safeguardingFlags, setSafeguardingFlags] = useState<any[]>([]);
   const [sfPatientId, setSfPatientId] = useState('');
+  const { showError, showInfo } = useNotification();
 
   useEffect(() => { loadCritical(); loadOverdue(); }, []);
 
@@ -46,7 +48,7 @@ export default function PmhDashboard() {
   }
 
   async function submitEpds() {
-    if (Object.keys(epdsScores).length < 10) return alert('Answer all 10 questions.');
+    if (Object.keys(epdsScores).length < 10) { showInfo('Incomplete', 'Answer all 10 questions.'); return; }
     setSubmitting(true);
     try {
       const payload = {
@@ -57,7 +59,7 @@ export default function PmhDashboard() {
       const r: any = await api.post('/pmh/epds', payload);
       setEpdsResult(r.data ?? r);
       if ((r.data ?? r).risk_level === 'critical') loadCritical();
-    } catch { alert('Submission failed.'); }
+    } catch { showError('Submission failed', 'Please try again.'); }
     finally { setSubmitting(false); }
   }
 

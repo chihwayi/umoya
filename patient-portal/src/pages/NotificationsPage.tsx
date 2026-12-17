@@ -15,6 +15,7 @@ import { usePatientAuth } from '../contexts/PatientAuthContext';
 import { useTenantSlug } from '../hooks/useTenantSlug';
 import { patientPortalApi } from '../services/api';
 import { useNotification } from '../components/GlobalNotification';
+import { ConfirmationDialog } from '../components/ConfirmationDialog';
 
 interface PatientNotification {
   id: string;
@@ -164,9 +165,17 @@ const NotificationsPage: React.FC = () => {
     }
   };
 
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
+
   const handleDelete = async (id: string) => {
     if (!token) return;
-    if (!window.confirm('Delete this notification?')) return;
+    setPendingDeleteId(id);
+  };
+
+  const confirmDelete = async () => {
+    const id = pendingDeleteId;
+    if (!token || !id) return;
+    setPendingDeleteId(null);
 
     const previous = notifications;
     const deleted = previous.find(notification => notification.id === id);
@@ -315,6 +324,15 @@ const NotificationsPage: React.FC = () => {
           Back to dashboard
         </Link>
       </div>
+      <ConfirmationDialog
+        isOpen={pendingDeleteId !== null}
+        title="Delete notification?"
+        message="This notification will be permanently removed."
+        confirmText="Delete"
+        onConfirm={confirmDelete}
+        onCancel={() => setPendingDeleteId(null)}
+        type="danger"
+      />
     </div>
   );
 };

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { usePatientAuth } from '../contexts/PatientAuthContext';
 import { useTenantSlug } from '../hooks/useTenantSlug';
 import { patientPortalApi } from '../services/api';
+import { ConfirmationDialog } from '../components/ConfirmationDialog';
 
 const NUDGE_TYPE_LABELS: Record<string, string> = {
   daily_reminder: 'Daily medication reminder',
@@ -40,8 +41,14 @@ const CommunicationPreferencesPage: React.FC = () => {
     loadPrefs();
   };
 
-  const handleOptOut = async () => {
-    if (!window.confirm(t('comms.optOutConfirm'))) return;
+  const [confirmingOptOut, setConfirmingOptOut] = useState(false);
+
+  const handleOptOut = () => {
+    setConfirmingOptOut(true);
+  };
+
+  const confirmOptOut = async () => {
+    setConfirmingOptOut(false);
     setOptingOut(true);
     await patientPortalApi.updateCommunicationPreferences({ smsOptOut: true, optOutReason: 'Patient request via portal' }, token!, tenantSlug);
     loadPrefs();
@@ -121,6 +128,15 @@ const CommunicationPreferencesPage: React.FC = () => {
           </div>
         </>
       )}
+      <ConfirmationDialog
+        isOpen={confirmingOptOut}
+        title={t('comms.stopAllSms')}
+        message={t('comms.optOutConfirm')}
+        confirmText={t('comms.optOutButton')}
+        onConfirm={confirmOptOut}
+        onCancel={() => setConfirmingOptOut(false)}
+        type="danger"
+      />
     </div>
   );
 };

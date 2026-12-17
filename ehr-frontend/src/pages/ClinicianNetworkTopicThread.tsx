@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { AlertTriangle, CheckCircle2, Loader, Reply } from 'lucide-react';
 import { useNotification } from '../components/GlobalNotification';
+import PromptDialog from '../components/PromptDialog';
 import { clinicianNetworkApi } from '../services/api';
 import { CnReply, CnTopic, PhiFieldError, cnErrorMessage, extractPhiError } from '../utils/clinicianNetwork';
 
@@ -21,19 +22,26 @@ const ClinicianNetworkTopicThread: React.FC = () => {
   const [reportingId, setReportingId] = useState<string | null>(null);
 
   // S288 — file a moderation report on this topic or a reply. Reason is
-  // collected with a plain prompt to keep the thread UI small; the report
-  // itself lands in the moderator queue via the new endpoint.
-  const fileReport = async (kind: 'topic' | 'reply', id: string) => {
+  // collected with a glass prompt dialog to keep the thread UI small; the
+  // report itself lands in the moderator queue via the new endpoint.
+  const [reportTarget, setReportTarget] = useState<{ kind: 'topic' | 'reply'; id: string } | null>(null);
+  const [reportReason, setReportReason] = useState('');
+  const fileReport = (kind: 'topic' | 'reply', id: string) => {
     if (!tenantSlug || !token) return;
-    const reason = window.prompt('Why are you reporting this? (e.g. suspected patient details, abuse, off-topic)');
-    if (!reason || !reason.trim()) return;
+    setReportTarget({ kind, id });
+    setReportReason('');
+  };
+  const confirmReport = async () => {
+    if (!tenantSlug || !token || !reportTarget || !reportReason.trim()) return;
+    const { kind, id } = reportTarget;
     setReportingId(id);
     try {
       if (kind === 'topic') {
-        await clinicianNetworkApi.reportTopic(id, { reason: reason.trim() }, token, tenantSlug);
+        await clinicianNetworkApi.reportTopic(id, { reason: reportReason.trim() }, token, tenantSlug);
       } else {
-        await clinicianNetworkApi.reportReply(id, { reason: reason.trim() }, token, tenantSlug);
+        await clinicianNetworkApi.reportReply(id, { reason: reportReason.trim() }, token, tenantSlug);
       }
+      setReportTarget(null);
       showSuccess('Report filed', 'A moderator will review it.');
     } catch (error: any) {
       showError('Could not file report', cnErrorMessage(error, 'Please try again.'));
@@ -279,6 +287,17 @@ const ClinicianNetworkTopicThread: React.FC = () => {
           </button>
         </div>
       </div>
+      <PromptDialog
+        isOpen={reportTarget !== null}
+        title="Report to moderators"
+        message="Why are you reporting this? (e.g. suspected patient details, abuse, off-topic)"
+        value={reportReason}
+        onChange={setReportReason}
+        onCancel={() => setReportTarget(null)}
+        onConfirm={confirmReport}
+        confirmText="File report"
+        isLoading={reportingId !== null}
+      />
     </div>
   );
 };

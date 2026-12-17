@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { nhifApi } from '../services/api';
+import { useNotification } from './GlobalNotification';
 
 interface NhifDashboardProps {
   patientId?: string;
@@ -21,6 +22,7 @@ const NhifDashboard: React.FC<NhifDashboardProps> = ({ patientId, token, tenantS
   });
 
   const authToken = token || localStorage.getItem('ehr_token') || '';
+  const { showError } = useNotification();
 
   useEffect(() => {
     if (patientId && authToken) {
@@ -55,7 +57,7 @@ const NhifDashboard: React.FC<NhifDashboardProps> = ({ patientId, token, tenantS
       setIsEnrolling(false);
       fetchData();
     } catch (err: any) {
-      alert('Enrollment failed: ' + err.message);
+      showError('Enrollment failed', err.message);
     }
   };
 

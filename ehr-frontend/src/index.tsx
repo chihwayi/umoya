@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './App.css';
+import './styles/umoya-glass.css';
 import './i18n';
 import App from './App';
 

@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { api } from '../services/api';
+import { useConfirmation } from '../hooks/useConfirmation';
+import { useNotification } from './GlobalNotification';
 
 interface Props {
   encounterId: string;
@@ -10,16 +12,23 @@ export function DischargeActions({ encounterId, alreadyFinalized }: Props) {
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(alreadyFinalized);
   const [count, setCount] = useState(0);
+  const { confirm, Dialog } = useConfirmation();
+  const { showError } = useNotification();
 
   async function handleFinalise() {
-    if (!window.confirm("This will send all discharge documents to the patient's app. Proceed?")) return;
+    const proceed = await confirm({
+      title: 'Send discharge documents?',
+      message: "This will send all discharge documents to the patient's app. Proceed?",
+      confirmText: 'Send',
+    });
+    if (!proceed) return;
     setLoading(true);
     try {
       const { data } = await api.post(`/encounters/${encounterId}/discharge/finalise`);
       setCount(data.documentsCreated);
       setDone(true);
     } catch {
-      alert('Failed to send discharge documents. Please try again.');
+      showError('Send failed', 'Failed to send discharge documents. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -27,7 +36,7 @@ export function DischargeActions({ encounterId, alreadyFinalized }: Props) {
 
   if (done) {
     return (
-      <div className="flex items-center gap-2 px-4 py-2 bg-green-50 border border-green-300 rounded-lg text-sm text-green-700">
+      <div className="flex items-center gap-2 px-4 py-2 bg-[#D1FAE5] border border-[#A7F3D0] rounded-lg text-sm text-[#065F46]">
         <span>✓</span>
         <span>
           {count > 0
@@ -39,12 +48,15 @@ export function DischargeActions({ encounterId, alreadyFinalized }: Props) {
   }
 
   return (
-    <button
-      onClick={handleFinalise}
-      disabled={loading}
-      className="px-5 py-2.5 bg-green-600 hover:bg-green-700 disabled:opacity-50 text-white font-semibold rounded-lg text-sm transition-colors"
-    >
-      {loading ? 'Sending…' : '✓ Finalise & Send to Patient'}
-    </button>
+    <>
+      {Dialog}
+      <button
+        onClick={handleFinalise}
+        disabled={loading}
+        className="px-5 py-2.5 bg-[#065F46] hover:bg-[#064E3B] disabled:opacity-50 text-white font-semibold rounded-lg text-sm transition-colors"
+      >
+        {loading ? 'Sending…' : '✓ Finalise & Send to Patient'}
+      </button>
+    </>
   );
 }

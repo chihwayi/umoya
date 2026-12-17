@@ -28,21 +28,21 @@ export const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({
     switch (type) {
       case 'danger':
         return {
-          icon: 'text-red-600',
-          iconBg: 'bg-red-100',
-          confirmButton: 'bg-red-600 hover:bg-red-700 text-white',
+          icon: 'text-[#9D174D]',
+          iconBg: 'bg-[#FCE7F3]',
+          confirmButton: 'bg-[#9D174D] hover:bg-[#831843] text-white',
         };
       case 'warning':
         return {
-          icon: 'text-amber-600',
-          iconBg: 'bg-amber-100',
-          confirmButton: 'bg-amber-600 hover:bg-amber-700 text-white',
+          icon: 'text-[#92400E]',
+          iconBg: 'bg-[#FEF3C7]',
+          confirmButton: 'bg-[#92400E] hover:bg-[#78350F] text-white',
         };
       default:
         return {
-          icon: 'text-blue-600',
-          iconBg: 'bg-blue-100',
-          confirmButton: 'bg-blue-600 hover:bg-blue-700 text-white',
+          icon: 'text-[#3730A3]',
+          iconBg: 'bg-[#E0E7FF]',
+          confirmButton: 'bg-[#3730A3] hover:bg-[#312E81] text-white',
         };
     }
   };
@@ -51,7 +51,7 @@ export const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({
 
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full transform transition-all animate-in fade-in zoom-in-95">
+      <div className="ug-modal-glass rounded-2xl shadow-2xl max-w-md w-full transform transition-all animate-in fade-in zoom-in-95">
         <div className="p-6">
           <div className="flex items-start gap-4 mb-4">
             <div className={`flex-shrink-0 p-3 rounded-xl ${styles.iconBg}`}>

@@ -4,6 +4,7 @@ import {
   RefreshCw, Database, Activity, BarChart3, Search, Filter,
   ChevronDown, ChevronUp, Loader2, BookOpen, Layers, AlertTriangle,
 } from 'lucide-react';
+import { useNotification } from '../components/GlobalNotification';
 
 const DOCUMENT_TYPES = ['guideline', 'protocol', 'formulary', 'policy', 'research'];
 const SPECIALTIES = ['general', 'cardiology', 'pharmacy', 'radiology', 'paediatrics', 'oncology', 'hiv', 'tb', 'mental_health'];
@@ -49,6 +50,7 @@ async function apiFetch(path: string, opts?: RequestInit): Promise<any> {
 }
 
 export const KnowledgeBasePage: React.FC = () => {
+  const { showError } = useNotification();
   const [tab, setTab] = useState<'coverage' | 'corpus' | 'upload' | 'jobs'>('coverage');
 
   // Coverage
@@ -142,7 +144,7 @@ export const KnowledgeBasePage: React.FC = () => {
       setSelectedFile(null);
       setForm({ title: '', documentType: 'guideline', specialty: '', sourceOrganization: '', version: '' });
       await loadDocuments();
-    } catch (e: any) { alert('Upload failed: ' + e.message); }
+    } catch (e: any) { showError('Upload failed', e.message); }
     finally { setUploading(false); }
   };
 

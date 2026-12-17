@@ -34,14 +34,14 @@ export const PromptDialog: React.FC<PromptDialogProps> = ({
 
   const styles =
     type === 'danger'
-      ? { iconBg: 'bg-red-100', iconColor: 'text-red-600', button: 'bg-red-600 hover:bg-red-700 text-white' }
+      ? { iconBg: 'bg-[#FCE7F3]', iconColor: 'text-[#9D174D]', button: 'bg-[#9D174D] hover:bg-[#831843] text-white' }
       : type === 'info'
-        ? { iconBg: 'bg-blue-100', iconColor: 'text-blue-600', button: 'bg-blue-600 hover:bg-blue-700 text-white' }
-        : { iconBg: 'bg-amber-100', iconColor: 'text-amber-600', button: 'bg-amber-600 hover:bg-amber-700 text-white' };
+        ? { iconBg: 'bg-[#E0E7FF]', iconColor: 'text-[#3730A3]', button: 'bg-[#3730A3] hover:bg-[#312E81] text-white' }
+        : { iconBg: 'bg-[#FEF3C7]', iconColor: 'text-[#92400E]', button: 'bg-[#92400E] hover:bg-[#78350F] text-white' };
 
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-      <div className="w-full max-w-lg rounded-2xl bg-white shadow-2xl">
+      <div className="ug-modal-glass w-full max-w-lg rounded-2xl shadow-2xl">
         <div className="p-6">
           <div className="mb-4 flex items-start gap-4">
             <div className={`rounded-xl p-3 ${styles.iconBg}`}>

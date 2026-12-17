@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
-import { Mail, Lock, Eye, EyeOff, Shield, Sparkles, Workflow, ArrowRight } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff, Shield, ArrowRight } from 'lucide-react';
 import { v4 as uuidv4 } from 'uuid';
 import { ehrApi, tenantApi } from '../services/api';
 import { useNotification } from '../components/GlobalNotification';
@@ -150,169 +150,129 @@ const EHRLogin: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen overflow-hidden bg-[#080E1A] px-4 py-8 text-[#E8F0FF] sm:px-6 lg:px-8">
-      <div className="pointer-events-none fixed inset-0">
-        <div className="absolute inset-x-0 top-[-10rem] mx-auto h-[30rem] w-[30rem] rounded-full bg-[#0AA98A]/18 blur-3xl" />
-        <div className="absolute right-[-8rem] top-[16rem] h-[22rem] w-[22rem] rounded-full bg-[#3B9EFF]/16 blur-3xl" />
-        <div className="absolute bottom-[-8rem] left-[-6rem] h-[20rem] w-[20rem] rounded-full bg-[#E8614D]/10 blur-3xl" />
-      </div>
+    <div className="ug-login-page">
+      <div className="ug-blob ug-blob-a" aria-hidden="true" />
+      <div className="ug-blob ug-blob-b" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto grid min-h-[calc(100vh-4rem)] max-w-6xl items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
-        <section className="rounded-[36px] border border-white/10 bg-[linear-gradient(180deg,rgba(14,24,41,0.94),rgba(8,14,26,0.98))] p-8 shadow-[0_35px_120px_rgba(0,0,0,0.45)]">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#0AA98A]/30 bg-[#0AA98A]/12 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#5DDBB8]">
-            <Sparkles className="h-4 w-4" />
-            Staff workspace
+      <section className="ug-card ug-login-card" aria-label="Clinic sign in">
+        <div className="text-center">
+          <div className="flex justify-center">
+            <img src={logoSrc} alt="Umoya" className="h-10 w-auto" />
           </div>
-
-          <div className="mt-6 flex items-center gap-4">
-            <img src={logoSrc} alt="Umoya logo" className="h-14 w-auto" style={{ mixBlendMode: 'screen' }} />
-            <div>
-              <div className="text-xs uppercase tracking-[0.28em] text-[#7A92B8]">Umoya</div>
-              <h1 style={{ fontFamily: '"Fraunces", serif' }} className="mt-1 text-4xl text-white">
-                Clinical intelligence for live care teams.
-              </h1>
-            </div>
-          </div>
-
-          <p className="mt-6 max-w-xl text-sm leading-7 text-[#AFC1DF]">
-            Sign into the real EHR workspace used for doctor-nurse coordination, CDSS-led execution, PostVisit AI workflows,
-            diagnostics, claims readiness, and specialty care operations.
-          </p>
-
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {[
-              { title: 'CDSS + AI', body: 'Visible clinical decision support, not hidden add-ons.', icon: Sparkles },
-              { title: 'Care coordination', body: 'Triage, abnormal vitals, critical results, and handoffs.', icon: Workflow },
-              { title: 'Protected access', body: 'Tenant-aware security, auditability, and controlled entry.', icon: Shield },
-            ].map((item) => {
-              const IconComponent = item.icon;
-              return (
-                <div key={item.title} className="rounded-[24px] border border-white/10 bg-white/5 p-4">
-                  <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-[#102139] text-[#5DDBB8]">
-                    <IconComponent className="h-5 w-5" />
-                  </div>
-                  <h2 className="text-sm font-semibold text-white">{item.title}</h2>
-                  <p className="mt-2 text-sm leading-6 text-[#97ADCF]">{item.body}</p>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        <section className="rounded-[36px] border border-[#253A58] bg-[linear-gradient(180deg,rgba(14,24,41,0.98),rgba(8,14,26,0.99))] p-8 shadow-[0_35px_120px_rgba(0,0,0,0.45)] backdrop-blur-xl">
-          <div className="text-center">
-            <div className="text-xs uppercase tracking-[0.24em] text-[#7A92B8]">Clinic access</div>
-            <div className="mt-5 flex justify-center">
-              <div className="h-28 w-28 rounded-[30px] border border-white/10 bg-[linear-gradient(135deg,rgba(10,169,138,0.14),rgba(43,127,255,0.14))] p-[1px] shadow-[0_0_50px_rgba(10,169,138,0.14)]">
-                <div className="h-full w-full overflow-hidden rounded-[29px] bg-[#08111E]">
-                  {!tenantInfoResolved || (tenantInfo?.logoUrl && !tenantLogoReady) ? (
-                    <div className="h-full w-full animate-pulse bg-[linear-gradient(135deg,rgba(14,24,41,0.98),rgba(16,33,57,0.98))]" />
-                  ) : tenantInfo?.logoUrl && !imgError ? (
-                    <img
-                      src={tenantInfo.logoUrl}
-                      alt={`${tenantInfo.name} Logo`}
-                      className="h-full w-full object-contain p-2"
-                    />
-                  ) : (
-                    <div
-                      className="flex h-full w-full items-center justify-center"
-                      style={{ background: 'linear-gradient(135deg, var(--ehr-accent, #0AA98A), color-mix(in srgb, var(--ehr-accent, #0AA98A) 55%, #08111E))' }}
-                    >
-                      <span style={{ fontFamily: '"Fraunces", serif' }} className="text-4xl font-bold tracking-wide text-white">
-                        {getBrandInitials(tenantInfo?.name || tenantSlug)}
-                      </span>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-            <h2 style={{ fontFamily: '"Fraunces", serif' }} className="mt-5 text-3xl text-white">
-              {tenantInfo?.name || location.state?.tenantName || tenantSlug?.replace('-', ' ') || 'EHR Login'}
-            </h2>
-            <p className="mt-3 text-sm leading-6 text-[#AFC1DF]">
-              Access your clinic workspace with the same security and workflow depth shown on the public Umoya site.
-            </p>
-          </div>
-
-          <div className="mt-6 flex flex-wrap gap-2">
-            {['CDSS', 'PostVisit AI', 'FHIR-ready', 'SNOMED CT', 'Secure clinic routing'].map((tag) => (
-              <span
-                key={tag}
-                className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B6C9E6]"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-
-          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-            <div>
-              <label className="mb-2 block text-sm font-semibold text-[#D8E5F8]">Email Address</label>
-              <div className="relative">
-                <Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#5D789B]" />
-                <input
-                  type="email"
-                  required
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full rounded-2xl border border-[#253A58] bg-[#091320] py-3.5 pl-12 pr-4 text-sm text-white outline-none transition placeholder:text-[#4A6080] focus:border-[#3B9EFF] focus:ring-2 focus:ring-[#3B9EFF]/20"
-                  placeholder="name@example.com"
+          <div className="mt-5 flex justify-center">
+            <div className="h-24 w-24 overflow-hidden rounded-[28px] border border-white bg-white/70 shadow-[0_18px_50px_rgba(49,46,129,0.12)]">
+              {!tenantInfoResolved || (tenantInfo?.logoUrl && !tenantLogoReady) ? (
+                <div className="ug-skeleton-row h-full w-full" aria-label="Loading clinic branding" />
+              ) : tenantInfo?.logoUrl && !imgError ? (
+                <img
+                  src={tenantInfo.logoUrl}
+                  alt={`${tenantInfo.name} logo`}
+                  className="h-full w-full object-contain p-2"
                 />
-              </div>
-            </div>
-
-            <div>
-              <label className="mb-2 block text-sm font-semibold text-[#D8E5F8]">Password</label>
-              <div className="relative">
-                <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#5D789B]" />
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  required
-                  value={formData.password}
-                  onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                  className="w-full rounded-2xl border border-[#253A58] bg-[#091320] py-3.5 pl-12 pr-12 text-sm text-white outline-none transition placeholder:text-[#4A6080] focus:border-[#3B9EFF] focus:ring-2 focus:ring-[#3B9EFF]/20"
-                  placeholder="Enter your password"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#7A92B8] transition hover:text-white"
-                >
-                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
-                </button>
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0AA98A] px-6 py-3.5 text-sm font-semibold text-[#040A10] shadow-[0_20px_80px_rgba(10,169,138,0.22)] transition hover:bg-[#12BFAB] disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {loading ? (
-                <>
-                  <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#040A10]/30 border-t-[#040A10]"></div>
-                  <span>Signing in...</span>
-                </>
               ) : (
-                <>
-                  <span>Sign In</span>
-                  <ArrowRight className="h-4 w-4" />
-                </>
+                <div
+                  className="flex h-full w-full items-center justify-center"
+                  style={{ background: 'linear-gradient(135deg, var(--ehr-accent, #312E81), var(--ehr-accent, #4338CA))' }}
+                >
+                  <span className="text-3xl font-extrabold tracking-wide text-white">
+                    {getBrandInitials(tenantInfo?.name || tenantSlug)}
+                  </span>
+                </div>
               )}
-            </button>
-          </form>
-
-          <div className="mt-6 rounded-[24px] border border-white/10 bg-white/5 p-4">
-            <div className="flex items-center gap-2 text-[#5DDBB8]">
-              <Shield className="h-4 w-4" />
-              <span className="text-sm font-medium">Secure healthcare login</span>
             </div>
-            <p className="mt-2 text-xs leading-6 text-[#8EA7CD]">
-              Tenant-aware authentication, session tracking, and protected access into your live Umoya environment.
-            </p>
           </div>
-        </section>
-      </div>
+          <p className="mt-4 text-xs font-semibold uppercase tracking-[0.24em] text-[#3730A3]">
+            {tenantInfoResolved ? 'Clinic access' : 'Connecting to your clinic...'}
+          </p>
+          <h1 className="ug-login-heading mt-2 text-3xl">
+            Welcome back to {tenantInfo?.name || location.state?.tenantName || tenantSlug?.replace('-', ' ') || 'your clinic'}
+          </h1>
+          <p className="mt-2 text-sm leading-6 text-[#3F3F46]">
+            Sign in to your clinic workspace.
+          </p>
+        </div>
+
+        <div className="mt-5 flex flex-wrap justify-center gap-2">
+          {['CDSS', 'PostVisit AI', 'FHIR-ready', 'SNOMED CT'].map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full border border-white bg-white/70 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#3730A3]"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+          <div>
+            <label className="ug-login-label" htmlFor="ehr-login-email">Email address</label>
+            <div className="relative">
+              <Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#6B7280]" />
+              <input
+                id="ehr-login-email"
+                type="email"
+                required
+                autoComplete="username"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                className="ug-login-input"
+                placeholder="name@example.com"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="ug-login-label" htmlFor="ehr-login-password">Password</label>
+            <div className="relative">
+              <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#6B7280]" />
+              <input
+                id="ehr-login-password"
+                type={showPassword ? 'text' : 'password'}
+                required
+                autoComplete="current-password"
+                value={formData.password}
+                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                className="ug-login-input pr-12"
+                placeholder="Enter your password"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-[#6B7280] transition hover:text-[#1E1B4B]"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="ug-btn-primary inline-flex w-full items-center justify-center gap-2 px-6 py-3.5 text-sm shadow-[0_14px_30px_rgba(67,56,202,0.35)] transition disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {loading ? (
+              <>
+                <span className="ug-spinner" aria-hidden="true" style={{ borderColor: 'rgba(255,255,255,0.35)', borderTopColor: '#fff' }}></span>
+                <span>Signing in...</span>
+              </>
+            ) : (
+              <>
+                <span>Sign in</span>
+                <ArrowRight className="h-4 w-4" />
+              </>
+            )}
+          </button>
+        </form>
+
+        <div className="mt-6 flex items-start gap-3 rounded-2xl border border-white bg-white/60 p-4">
+          <Shield className="mt-0.5 h-4 w-4 shrink-0 text-[#065F46]" />
+          <p className="text-xs leading-6 text-[#3F3F46]">
+            <span className="font-semibold text-[#1E1B4B]">Secure clinic login.</span>{' '}
+            Tenant-aware authentication with session tracking and protected access.
+          </p>
+        </div>
+      </section>
     </div>
   );
 };
