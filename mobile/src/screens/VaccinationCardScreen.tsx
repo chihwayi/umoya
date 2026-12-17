@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, FlatList, StyleSheet, ActivityIndicator, Alert } from 'react-native';
+import {View, Text, FlatList, StyleSheet, ActivityIndicator} from 'react-native';
+import { dialogAlert } from '../components/UmoyaDialog';
 import { CheckCircle, Clock, AlertTriangle } from 'lucide-react-native';
 import { api } from '../services/api';
 import { C, FONT, RADIUS, SHADOW } from '../design/tokens';
@@ -63,7 +64,7 @@ export default function VaccinationCardScreen({ route }: { route: any }) {
         }
         setSchedule(Array.from(byAntigen.values()));
       } catch {
-        Alert.alert('Error', 'Could not load vaccination schedule.');
+        void dialogAlert('Error', 'Could not load vaccination schedule.');
       } finally {
         setLoading(false);
       }

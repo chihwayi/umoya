@@ -63,7 +63,7 @@ export const PatientEducationScreen: React.FC = () => {
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
-      <LinearGradient colors={['#030B18', C.bg]} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={['#DDD8FF', C.bg]} style={StyleSheet.absoluteFill} />
       <ScreenHeader
         title={t('education.title', 'Health Education')}
         subtitle={t('education.subtitle', 'Learn at your own pace')}

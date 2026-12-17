@@ -1,15 +1,13 @@
 import React, { useState, useCallback, useRef } from 'react';
-import {
-  View,
+import {View,
   Text,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
   TextInput,
   ActivityIndicator,
-  Alert,
-  Animated,
-} from 'react-native';
+  Animated} from 'react-native';
+import { dialogAlert } from '../UmoyaDialog';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { C, FONT, RADIUS, SHADOW } from '../../design/tokens';
@@ -506,11 +504,11 @@ export const NurseNcdCrisisScreen: React.FC = () => {
 
   const handleSubmit = async () => {
     if (!crisisType) {
-      Alert.alert('Select crisis type', 'Please select an NCD crisis type first.');
+      void dialogAlert('Select crisis type', 'Please select an NCD crisis type first.');
       return;
     }
     if (!patientId.trim()) {
-      Alert.alert('Patient ID required', 'Enter the patient MRN or ID.');
+      void dialogAlert('Patient ID required', 'Enter the patient MRN or ID.');
       return;
     }
 
@@ -580,7 +578,7 @@ export const NurseNcdCrisisScreen: React.FC = () => {
         setNcd({ complicationType: '', severity: 'MODERATE', findings: '' });
       }, 3000);
     } catch {
-      Alert.alert('Submit failed', 'Unable to record crisis event. Please check connectivity and try again.');
+      void dialogAlert('Submit failed', 'Unable to record crisis event. Please check connectivity and try again.');
     } finally {
       setSubmitting(false);
     }
@@ -591,7 +589,7 @@ export const NurseNcdCrisisScreen: React.FC = () => {
   if (submitted) {
     return (
       <View style={[mainStyles.container, { paddingTop: insets.top }]}>
-        <LinearGradient colors={['#030B18', C.bg]} style={StyleSheet.absoluteFill} />
+        <LinearGradient colors={['#DDD8FF', C.bg]} style={StyleSheet.absoluteFill} />
         <Animated.View style={[mainStyles.successState, { opacity: successAnim }]}>
           <View style={[mainStyles.successIcon, { backgroundColor: C.teal + '22', borderColor: C.teal + '40' }]}>
             <Icon name="check" size={32} color={C.teal} />
@@ -607,7 +605,7 @@ export const NurseNcdCrisisScreen: React.FC = () => {
 
   return (
     <View style={[mainStyles.container, { paddingTop: insets.top }]}>
-      <LinearGradient colors={['#030B18', C.bg]} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={['#DDD8FF', C.bg]} style={StyleSheet.absoluteFill} />
 
       <ScreenHeader
         title="NCD Crisis"

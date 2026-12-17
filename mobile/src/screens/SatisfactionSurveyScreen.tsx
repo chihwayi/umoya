@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import {
-  View, Text, TouchableOpacity, TextInput,
-  ScrollView, StyleSheet, Alert, ActivityIndicator,
-} from 'react-native';
+import {View, Text, TouchableOpacity, TextInput,
+  ScrollView, StyleSheet, ActivityIndicator} from 'react-native';
+import { dialogAlert } from '../components/UmoyaDialog';
 import { api } from '../services/api';
 import { C, FONT, RADIUS } from '../design/tokens';
 
@@ -54,13 +53,13 @@ export default function SatisfactionSurveyScreen({ token, onDone }: Props) {
   useEffect(() => {
     api.get(`/csat/survey/${token}`)
       .then((r: any) => setSurvey(r.data ?? r))
-      .catch(() => Alert.alert('Error', 'Survey not found or has expired.'))
+      .catch(() => dialogAlert('Error', 'Survey not found or has expired.'))
       .finally(() => setLoading(false));
   }, [token]);
 
   async function submit() {
-    if (overallCsat === 0) { Alert.alert('Required', 'Please rate your overall experience.'); return; }
-    if (npsScore < 0) { Alert.alert('Required', 'Please complete the NPS question.'); return; }
+    if (overallCsat === 0) { void dialogAlert('Required', 'Please rate your overall experience.'); return; }
+    if (npsScore < 0) { void dialogAlert('Required', 'Please complete the NPS question.'); return; }
     setSubmitting(true);
     try {
       await api.post(`/csat/survey/${token}/submit`, {
@@ -72,7 +71,7 @@ export default function SatisfactionSurveyScreen({ token, onDone }: Props) {
       });
       setDone(true);
     } catch (e: any) {
-      Alert.alert('Error', e?.message ?? 'Could not submit. Please try again.');
+      void dialogAlert('Error', e?.message ?? 'Could not submit. Please try again.');
     } finally {
       setSubmitting(false);
     }

@@ -1,14 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import {
-  View,
+import {View,
   Text,
   FlatList,
   TouchableOpacity,
   TextInput,
   StyleSheet,
-  Alert,
-  ActivityIndicator,
-} from 'react-native';
+  ActivityIndicator} from 'react-native';
+import { dialogAlert } from '../components/UmoyaDialog';
 import { api } from '../services/api';
 import { C, FONT, RADIUS, SHADOW } from '../design/tokens';
 
@@ -56,11 +54,11 @@ export default function BillPaymentScreen() {
           clearInterval(interval);
           setInvoices((prev) => prev.filter((inv) => inv.id !== selected?.id));
           setSelected(null);
-          Alert.alert('Payment Confirmed', 'A receipt will be sent to your registered number.');
+          void dialogAlert('Payment Confirmed', 'A receipt will be sent to your registered number.');
         }
         if (data.status === 'failed') {
           clearInterval(interval);
-          Alert.alert('Payment Failed', 'Please try again or contact the clinic.');
+          void dialogAlert('Payment Failed', 'Please try again or contact the clinic.');
         }
       } catch { /* retry next tick */ }
     }, 5000);
@@ -71,7 +69,7 @@ export default function BillPaymentScreen() {
     if (!selected) return;
     const chosenMethod = METHODS.find((m) => m.key === method);
     if (chosenMethod?.requiresMobile && !mobile.trim()) {
-      Alert.alert('Required', `Enter your ${chosenMethod.label} mobile number.`);
+      void dialogAlert('Required', `Enter your ${chosenMethod.label} mobile number.`);
       return;
     }
     setPaying(true);
@@ -84,10 +82,10 @@ export default function BillPaymentScreen() {
       setTxId(data.transactionId);
       setTxStatus('pending');
       if (data.instructions) {
-        Alert.alert('Action Required', data.instructions);
+        void dialogAlert('Action Required', data.instructions);
       }
     } catch (e: any) {
-      Alert.alert('Error', e?.message ?? 'Payment could not be initiated. Please try again.');
+      void dialogAlert('Error', e?.message ?? 'Payment could not be initiated. Please try again.');
     } finally {
       setPaying(false);
     }

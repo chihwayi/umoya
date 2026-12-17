@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import {
-  View,
+import {View,
   Text,
   StyleSheet,
   TouchableOpacity,
-  ActivityIndicator,
-  Alert,
-} from 'react-native';
+  ActivityIndicator} from 'react-native';
+import { dialogAlert } from '../components/UmoyaDialog';
 import QRCode from 'react-native-qrcode-svg';
 import { api } from '../services/api';
 import { C, FONT, RADIUS, SHADOW } from '../design/tokens';
@@ -45,7 +43,7 @@ export default function CheckInScreen({ appointmentId, appointmentTime, doctorNa
       setExpiresAt(new Date(data.expiresAt));
       setSecondsLeft(600);
     } catch {
-      Alert.alert('Error', 'Could not generate check-in code. Please try again or see reception.');
+      void dialogAlert('Error', 'Could not generate check-in code. Please try again or see reception.');
     } finally {
       setLoading(false);
     }

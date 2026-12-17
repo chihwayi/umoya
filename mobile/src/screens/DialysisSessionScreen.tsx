@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { View, Text, FlatList, StyleSheet, ActivityIndicator, TextInput, TouchableOpacity, ScrollView, Alert } from 'react-native';
+import {View, Text, FlatList, StyleSheet, ActivityIndicator, TextInput, TouchableOpacity, ScrollView} from 'react-native';
+import { dialogAlert } from '../components/UmoyaDialog';
 import { Activity, CheckCircle, AlertTriangle } from 'lucide-react-native';
 import { api } from '../services/api';
 import { C, FONT, RADIUS, SHADOW } from '../design/tokens';
@@ -49,7 +50,7 @@ export default function DialysisSessionScreen({ route }: { route: any }) {
 
   async function startSession() {
     if (!preWeightKg || isNaN(parseFloat(preWeightKg))) {
-      Alert.alert('Pre-Weight Required', 'Please enter a valid pre-dialysis weight in kg.');
+      void dialogAlert('Pre-Weight Required', 'Please enter a valid pre-dialysis weight in kg.');
       return;
     }
     setSaving(true);
@@ -65,9 +66,9 @@ export default function DialysisSessionScreen({ route }: { route: any }) {
       resetStartForm();
       setMode('list');
       await loadSessions();
-      Alert.alert('Session Started', 'HD session has been started.');
+      void dialogAlert('Session Started', 'HD session has been started.');
     } catch (e: any) {
-      Alert.alert('Error', e?.response?.data?.message ?? e.message ?? 'Could not start session.');
+      void dialogAlert('Error', e?.response?.data?.message ?? e.message ?? 'Could not start session.');
     } finally {
       setSaving(false);
     }
@@ -83,7 +84,7 @@ export default function DialysisSessionScreen({ route }: { route: any }) {
   async function completeSession() {
     if (!activeSession) return;
     if (!postWeightKg || isNaN(parseFloat(postWeightKg))) {
-      Alert.alert('Post-Weight Required', 'Please enter a valid post-dialysis weight in kg.');
+      void dialogAlert('Post-Weight Required', 'Please enter a valid post-dialysis weight in kg.');
       return;
     }
     setSaving(true);
@@ -104,10 +105,10 @@ export default function DialysisSessionScreen({ route }: { route: any }) {
         setActiveSession(null);
         resetCompleteForm();
         setMode('list');
-        Alert.alert('Session Completed', 'HD session has been completed.');
+        void dialogAlert('Session Completed', 'HD session has been completed.');
       }
     } catch (e: any) {
-      Alert.alert('Error', e?.response?.data?.message ?? e.message ?? 'Could not complete session.');
+      void dialogAlert('Error', e?.response?.data?.message ?? e.message ?? 'Could not complete session.');
     } finally {
       setSaving(false);
     }

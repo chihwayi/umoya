@@ -1,8 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import {
-  View, Text, StyleSheet, ScrollView, TouchableOpacity,
-  ActivityIndicator, Linking, Alert,
-} from 'react-native';
+import {View, Text, StyleSheet, ScrollView, TouchableOpacity,
+  ActivityIndicator, Linking} from 'react-native';
+import { dialogAlert } from '../UmoyaDialog';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -55,7 +54,7 @@ export const EducationCourseScreen: React.FC<{ route: any; navigation: any }> = 
         setExpanded(new Set([res.data.modules[0].id]));
       }
     } catch {
-      Alert.alert('Error', 'Could not load course');
+      void dialogAlert('Error', 'Could not load course');
     } finally {
       setLoading(false);
     }
@@ -69,7 +68,7 @@ export const EducationCourseScreen: React.FC<{ route: any; navigation: any }> = 
       await educationApi.enroll(courseId);
       await load();
     } catch {
-      Alert.alert('Error', 'Could not enrol in course');
+      void dialogAlert('Error', 'Could not enrol in course');
     } finally {
       setEnrolling(false);
     }
@@ -81,14 +80,14 @@ export const EducationCourseScreen: React.FC<{ route: any; navigation: any }> = 
       await educationApi.markLessonComplete(lesson.id);
       await load();
     } catch {
-      Alert.alert('Error', 'Could not mark lesson complete');
+      void dialogAlert('Error', 'Could not mark lesson complete');
     } finally {
       setCompleting(null);
     }
   }
 
   function openExternal(url: string) {
-    Linking.openURL(url).catch(() => Alert.alert('Error', 'Could not open link'));
+    Linking.openURL(url).catch(() => void dialogAlert('Error', 'Could not open link'));
   }
 
   function toggleModule(moduleId: string) {
@@ -123,7 +122,7 @@ export const EducationCourseScreen: React.FC<{ route: any; navigation: any }> = 
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
 
         {/* Course header card */}
-        <LinearGradient colors={['#0EA5E9', '#6366F1']} style={styles.heroCard}>
+        <LinearGradient colors={['#3730A3', '#1E1B4B']} style={styles.heroCard}>
           {course.description ? (
             <Text style={styles.heroDesc}>{course.description}</Text>
           ) : null}

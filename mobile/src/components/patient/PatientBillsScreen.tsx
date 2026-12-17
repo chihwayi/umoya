@@ -627,7 +627,7 @@ export const PatientBillsScreen: React.FC = () => {
 
   return (
     <View style={[mainStyles.container, { paddingTop: insets.top }]}>
-      <LinearGradient colors={['#030B18', C.bg]} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={['#DDD8FF', C.bg]} style={StyleSheet.absoluteFill} />
       <ScreenHeader title="My Bills" subtitle="Payments & Invoices" accent={C.amber} />
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={mainStyles.content}>

@@ -1,6 +1,5 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
-import {
-  View,
+import {View,
   Text,
   StyleSheet,
   ScrollView,
@@ -9,9 +8,8 @@ import {
   Animated,
   ActivityIndicator,
   KeyboardAvoidingView,
-  Platform,
-  Alert,
-} from 'react-native';
+  Platform} from 'react-native';
+import { dialogAlert } from '../UmoyaDialog';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -318,19 +316,17 @@ export const NurseVitalsScreen: React.FC = () => {
       });
       const result = await VitalsService.record(dto as any);
       if (result.queued) {
-        Alert.alert(
+        void dialogAlert(
           'Saved Offline',
           'Vitals saved locally and will sync automatically when network returns.',
-          [{ text: 'OK' }],
         );
         setSaved(true);
       } else if (result.overflowed) {
         // R8 / O-006: nothing was stored — do NOT mark saved. The write is
         // in the overflow review queue (shift-screen badge) for re-entry.
-        Alert.alert(
+        void dialogAlert(
           'Storage full — not saved',
           'The offline backlog is full, so these vitals were NOT saved. Reconnect and re-enter them, or review the backlog badge on the shift screen.',
-          [{ text: 'OK' }],
         );
       } else {
         setSaved(true);
@@ -349,7 +345,7 @@ export const NurseVitalsScreen: React.FC = () => {
       style={[styles.container, { paddingTop: insets.top }]}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <LinearGradient colors={['#030B18', C.bg]} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={['#DDD8FF', C.bg]} style={StyleSheet.absoluteFill} />
 
       <ScreenHeader
         title="Record Vitals"

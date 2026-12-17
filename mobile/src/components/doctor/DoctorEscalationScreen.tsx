@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   View, Text, StyleSheet, FlatList, TouchableOpacity,
-  Animated, Modal, Pressable, ScrollView, Alert, ActivityIndicator,
+  Animated, Modal, Pressable, ScrollView, ActivityIndicator,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -450,7 +450,7 @@ export const DoctorEscalationScreen: React.FC = () => {
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
       {/* Header */}
-      <LinearGradient colors={['#030B18', C.bg]} style={styles.header}>
+      <LinearGradient colors={['#DDD8FF', C.bg]} style={styles.header}>
         <View style={styles.headerRow}>
           <View style={{ flex: 1 }}>
             <Text style={styles.headerTitle}>Escalation Inbox</Text>

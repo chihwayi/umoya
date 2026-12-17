@@ -1,9 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
-import {
-  View, Text, TextInput, TouchableOpacity, StyleSheet,
+import {View, Text, TextInput, TouchableOpacity, StyleSheet,
   ScrollView, ActivityIndicator, KeyboardAvoidingView,
-  Platform, Alert, Animated, Image,
-} from 'react-native';
+  Platform, Animated, Image} from 'react-native';
+import { dialogAlert } from '../UmoyaDialog';
 
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -127,7 +126,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
       onLoggedIn();
     } catch (err: any) {
       shake();
-      Alert.alert('Login failed', err?.response?.data?.message ?? 'Invalid credentials');
+      void dialogAlert('Login failed', err?.response?.data?.message ?? 'Invalid credentials');
     } finally {
       setLoading(false);
     }
@@ -159,7 +158,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
       });
       if (!res.data.success || !res.data.token || !res.data.patient) {
         shake();
-        Alert.alert(
+        void dialogAlert(
           res.data.requiresVerification ? 'Verify Email' : 'Login failed',
           res.data.message ?? 'Unable to sign in to the patient portal',
         );
@@ -186,7 +185,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
       onLoggedIn();
     } catch (err: any) {
       shake();
-      Alert.alert('Login failed', err?.response?.data?.message ?? 'Invalid patient portal credentials');
+      void dialogAlert('Login failed', err?.response?.data?.message ?? 'Invalid patient portal credentials');
     } finally {
       setLoading(false);
     }
@@ -196,7 +195,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   const biometricLogin = async () => {
     const { jwt } = useAuthStore.getState();
     if (!jwt) {
-      Alert.alert(
+      void dialogAlert(
         'Sign in first',
         'Use your credentials once to enable biometric unlock.',
       );
@@ -211,7 +210,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
     if (result.success) {
       onLoggedIn();
     } else if (result.error !== 'user_cancel' && result.error !== 'system_cancel') {
-      Alert.alert('Authentication failed', 'Please sign in with your password.');
+      void dialogAlert('Authentication failed', 'Please sign in with your password.');
     }
   };
 
@@ -238,7 +237,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <LinearGradient
-        colors={['#030B18', C.bg]}
+        colors={['#DDD8FF', C.bg]}
         style={[styles.flex, { paddingTop: insets.top }]}
       >
         <ScrollView

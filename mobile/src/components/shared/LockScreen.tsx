@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Alert } from 'react-native';
+import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
+import { dialogAlert } from '../UmoyaDialog';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as LocalAuthentication from 'expo-local-authentication';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -46,7 +47,7 @@ export const LockScreen: React.FC<LockScreenProps> = ({ onUnlocked, onSignOut })
     } else if (result.error === 'user_cancel' || result.error === 'system_cancel') {
       onSignOut();
     } else {
-      Alert.alert('Authentication failed', 'Tap the button to try again.');
+      void dialogAlert('Authentication failed', 'Tap the button to try again.');
     }
   };
 
@@ -55,7 +56,7 @@ export const LockScreen: React.FC<LockScreenProps> = ({ onUnlocked, onSignOut })
   }, []);
 
   return (
-    <LinearGradient colors={['#030B18', C.bg]} style={[styles.container, { paddingTop: insets.top }]}>
+    <LinearGradient colors={['#DDD8FF', C.bg]} style={[styles.container, { paddingTop: insets.top }]}>
       <View style={styles.inner}>
         <View style={styles.iconRing}>
           <Icon name="shield" size={40} color={C.teal} />

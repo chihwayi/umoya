@@ -1,8 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import {
-  View, Text, StyleSheet, ScrollView, TouchableOpacity,
-  Modal, ActivityIndicator, Alert,
-} from 'react-native';
+import {View, Text, StyleSheet, ScrollView, TouchableOpacity,
+  Modal, ActivityIndicator} from 'react-native';
+import { dialogAlert } from '../UmoyaDialog';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { C, FONT, RADIUS, SHADOW } from '../../design/tokens';
@@ -208,7 +207,7 @@ export const PatientTelemedicineScreen: React.FC<PatientTelemedicineScreenProps>
       setCallState('in_call');
     } catch {
       setCallState('idle');
-      Alert.alert(
+      void dialogAlert(
         'Cannot Join Call',
         'Unable to connect to your telehealth session. Please check your connection and try again.',
       );
@@ -278,7 +277,7 @@ export const PatientTelemedicineScreen: React.FC<PatientTelemedicineScreenProps>
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
       {/* Header */}
-      <LinearGradient colors={['#030B18', C.bg]} style={styles.header}>
+      <LinearGradient colors={['#DDD8FF', C.bg]} style={styles.header}>
         <View style={styles.headerRow}>
           <View style={{ flex: 1 }}>
             <Text style={styles.headerTitle}>Telehealth</Text>

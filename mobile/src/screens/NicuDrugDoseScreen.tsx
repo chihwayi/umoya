@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import {
-  View, Text, TextInput, FlatList, StyleSheet,
-  TouchableOpacity, ActivityIndicator, Alert, ScrollView,
-} from 'react-native';
+import {View, Text, TextInput, FlatList, StyleSheet,
+  TouchableOpacity, ActivityIndicator, ScrollView} from 'react-native';
+import { dialogAlert } from '../components/UmoyaDialog';
 import { Icon } from '../components/ui/Icon';
 import { api } from '../services/api';
 import { C, FONT, RADIUS, SHADOW } from '../design/tokens';
@@ -25,14 +24,14 @@ export default function NicuDrugDoseScreen({ route }: { route: any }) {
   useEffect(() => {
     api.get('/nicu/advanced/formulary')
       .then((r: any) => setFormulary(r.data ?? r))
-      .catch(() => Alert.alert('Error', 'Could not load NICU formulary.'))
+      .catch(() => dialogAlert('Error', 'Could not load NICU formulary.'))
       .finally(() => setFormularyLoading(false));
   }, []);
 
   const calculate = async () => {
-    if (!selectedDrug) { Alert.alert('Select Drug', 'Please select a drug from the list.'); return; }
-    if (!weight || isNaN(parseFloat(weight))) { Alert.alert('Enter Weight', 'Please enter valid weight in kg.'); return; }
-    if (!admissionId) { Alert.alert('Error', 'No admission ID provided.'); return; }
+    if (!selectedDrug) { void dialogAlert('Select Drug', 'Please select a drug from the list.'); return; }
+    if (!weight || isNaN(parseFloat(weight))) { void dialogAlert('Enter Weight', 'Please enter valid weight in kg.'); return; }
+    if (!admissionId) { void dialogAlert('Error', 'No admission ID provided.'); return; }
     setLoading(true);
     try {
       const r: any = await api.post('/nicu/advanced/drug-orders', {
@@ -40,7 +39,7 @@ export default function NicuDrugDoseScreen({ route }: { route: any }) {
       });
       setResult(r.data ?? r);
     } catch (e: any) {
-      Alert.alert('Error', e?.response?.data?.message ?? e.message ?? 'Failed to calculate dose.');
+      void dialogAlert('Error', e?.response?.data?.message ?? e.message ?? 'Failed to calculate dose.');
     } finally { setLoading(false); }
   };
 

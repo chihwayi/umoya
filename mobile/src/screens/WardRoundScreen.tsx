@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import {
-  View, Text, FlatList, TouchableOpacity, TextInput,
-  ScrollView, StyleSheet, ActivityIndicator, Alert,
-} from 'react-native';
+import {View, Text, FlatList, TouchableOpacity, TextInput,
+  ScrollView, StyleSheet, ActivityIndicator} from 'react-native';
+import { dialogAlert } from '../components/UmoyaDialog';
 import { api } from '../services/api';
 import { C, FONT, RADIUS, SHADOW } from '../design/tokens';
 
@@ -50,10 +49,10 @@ export default function WardRoundScreen() {
         encounterId: selected.admission_id,
         ...note,
       });
-      Alert.alert('Saved', 'Ward round note saved.');
+      void dialogAlert('Saved', 'Ward round note saved.');
       setSelected(null);
     } catch {
-      Alert.alert('Error', 'Could not save note. Please try again.');
+      void dialogAlert('Error', 'Could not save note. Please try again.');
     } finally {
       setSaving(false);
     }

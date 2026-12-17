@@ -1,8 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
-import {
-  View, Text, TextInput, TouchableOpacity, Pressable, StyleSheet,
-  FlatList, ActivityIndicator, KeyboardAvoidingView, Platform, Alert, Image, Keyboard,
-} from 'react-native';
+import {View, Text, TextInput, TouchableOpacity, Pressable, StyleSheet,
+  FlatList, ActivityIndicator, KeyboardAvoidingView, Platform, Image, Keyboard} from 'react-native';
+import { dialogAlert } from '../UmoyaDialog';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CameraView, Camera } from 'expo-camera';
@@ -124,7 +123,7 @@ export const TenantSelectScreen: React.FC<TenantSelectScreenProps> = ({ onSelect
       onSelected();
     } catch (error) {
       console.error('[TenantSelect] Failed to select clinic:', error);
-      Alert.alert(
+      void dialogAlert(
         'Failed to select clinic',
         error instanceof Error && error.message.includes('timed out')
           ? 'Your device took too long to save this — please try again.'
@@ -147,11 +146,11 @@ export const TenantSelectScreen: React.FC<TenantSelectScreenProps> = ({ onSelect
       if (parsed.slug && parsed.baseUrl) {
         await select(parsed);
       } else {
-        Alert.alert('Invalid QR', 'This QR code is not a valid Umoya clinic QR.');
+        void dialogAlert('Invalid QR', 'This QR code is not a valid Umoya clinic QR.');
         setScanned(false);
       }
     } catch {
-      Alert.alert('Invalid QR', 'Could not read this QR code.');
+      void dialogAlert('Invalid QR', 'Could not read this QR code.');
       setScanned(false);
     }
   };
@@ -193,7 +192,7 @@ export const TenantSelectScreen: React.FC<TenantSelectScreenProps> = ({ onSelect
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <LinearGradient
-        colors={['#030B18', C.bg, '#0A1528']}
+        colors={['#DDD8FF', C.bg, '#ECE9FF']}
         style={[styles.flex, { paddingTop: insets.top + 20 }]}
       >
         {/* Hero */}

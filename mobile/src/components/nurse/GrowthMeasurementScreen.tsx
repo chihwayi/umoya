@@ -1,16 +1,14 @@
 import React, { useState } from 'react';
-import {
-  View,
+import {View,
   Text,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
   TextInput,
-  Alert,
   ActivityIndicator,
   KeyboardAvoidingView,
-  Platform,
-} from 'react-native';
+  Platform} from 'react-native';
+import { dialogAlert } from '../UmoyaDialog';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { C, FONT, RADIUS, SHADOW } from '../../design/tokens';
@@ -38,7 +36,7 @@ export const GrowthMeasurementScreen: React.FC = () => {
 
   const submit = async () => {
     if (!weightKg || !heightCm) {
-      Alert.alert('Missing fields', 'Weight and height are required.');
+      void dialogAlert('Missing fields', 'Weight and height are required.');
       return;
     }
     setSaving(true);
@@ -52,7 +50,7 @@ export const GrowthMeasurementScreen: React.FC = () => {
       });
       setResult(data);
     } catch (e: any) {
-      Alert.alert('Error', e?.response?.data?.message ?? 'Failed to save measurement.');
+      void dialogAlert('Error', e?.response?.data?.message ?? 'Failed to save measurement.');
     } finally {
       setSaving(false);
     }

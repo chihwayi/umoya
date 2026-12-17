@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@expo-google-fonts/jetbrains-mono": "^0.4.1",
+    "@expo-google-fonts/plus-jakarta-sans": "^0.4.2",
     "@expo-google-fonts/sora": "^0.4.2",
     "@livekit/react-native": "^2.5.0",
     "@livekit/react-native-webrtc": "^125.0.12",

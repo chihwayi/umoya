@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Alert } from 'react-native';
+import {View, Text, ScrollView, StyleSheet, TouchableOpacity} from 'react-native';
+import { dialogAlert } from '../components/UmoyaDialog';
 import { api } from '../services/api';
 import { C, FONT, RADIUS, SHADOW } from '../design/tokens';
 
@@ -31,14 +32,14 @@ export default function EpdsScreen({ route }: { route: any }) {
   const allAnswered = Object.keys(scores).length === 10;
 
   const submit = async () => {
-    if (!allAnswered) { Alert.alert('Incomplete', 'Please answer all 10 questions.'); return; }
+    if (!allAnswered) { void dialogAlert('Incomplete', 'Please answer all 10 questions.'); return; }
     setSubmitting(true);
     try {
       const payload: any = { assessmentId, patientId };
       EPDS_QUESTIONS.forEach(q => { payload[q.key] = scores[q.key] ?? 0; });
       const r: any = await api.post('/pmh/epds', payload);
       setResult(r.data ?? r);
-    } catch { Alert.alert('Error', 'Submission failed.'); }
+    } catch { void dialogAlert('Error', 'Submission failed.'); }
     finally { setSubmitting(false); }
   };
 

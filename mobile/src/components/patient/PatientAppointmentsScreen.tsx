@@ -1,6 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import {
-  View,
+import {View,
   Text,
   StyleSheet,
   FlatList,
@@ -8,9 +7,8 @@ import {
   TextInput,
   Modal,
   ActivityIndicator,
-  Alert,
-  ScrollView,
-} from 'react-native';
+  ScrollView} from 'react-native';
+import { dialogAlert, dialogConfirm } from '../UmoyaDialog';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
@@ -98,21 +96,23 @@ export const PatientAppointmentsScreen: React.FC = () => {
   useEffect(() => { load(); }, [load]);
 
   const handleCancel = async (id: string) => {
-    Alert.alert('Cancel Appointment', 'Are you sure you want to cancel this appointment?', [
-      { text: 'Keep', style: 'cancel' },
-      {
-        text: 'Cancel Appointment', style: 'destructive',
-        onPress: async () => {
-          setAppointments(prev => prev.filter(a => a.id !== id));
-          try { await AppointmentsService.cancel(id); } catch { load(true); }
-        },
-      },
-    ]);
+    void (async () => {
+      const ok = await dialogConfirm({
+        title: 'Cancel Appointment',
+        message: 'Are you sure you want to cancel this appointment?',
+        confirmText: 'Cancel Appointment',
+        cancelText: 'Keep',
+        destructive: true,
+      });
+      if (!ok) return;
+      setAppointments(prev => prev.filter(a => a.id !== id));
+      try { await AppointmentsService.cancel(id); } catch { load(true); }
+    })();
   };
 
   const handleBook = async () => {
     if (!bookDate.trim()) {
-      Alert.alert('Missing Date', 'Please enter your preferred date.');
+      void dialogAlert('Missing Date', 'Please enter your preferred date.');
       return;
     }
     setBookLoading(true);
@@ -128,7 +128,7 @@ export const PatientAppointmentsScreen: React.FC = () => {
       setBookNotes('');
       load(true);
     } catch {
-      Alert.alert('Request Failed', 'Could not submit your appointment request. Please try again.');
+      void dialogAlert('Request Failed', 'Could not submit your appointment request. Please try again.');
     } finally {
       setBookLoading(false);
     }

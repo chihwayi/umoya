@@ -11,12 +11,12 @@ import * as SplashScreen from 'expo-splash-screen';
 import * as SystemUI from 'expo-system-ui';
 import {
   useFonts,
-  Sora_400Regular,
-  Sora_500Medium,
-  Sora_600SemiBold,
-  Sora_700Bold,
-  Sora_800ExtraBold,
-} from '@expo-google-fonts/sora';
+  PlusJakartaSans_400Regular,
+  PlusJakartaSans_500Medium,
+  PlusJakartaSans_600SemiBold,
+  PlusJakartaSans_700Bold,
+  PlusJakartaSans_800ExtraBold,
+} from '@expo-google-fonts/plus-jakarta-sans';
 import { DefaultTheme } from '@react-navigation/native';
 import {
   JetBrainsMono_400Regular,
@@ -33,13 +33,14 @@ import { useSessionLock } from './src/hooks/useSessionLock';
 import { ActivityTracker } from './src/components/shared/ActivityTracker';
 import { useOfflineSync } from './src/hooks/useOfflineSync';
 import { OfflineBanner } from './src/components/shared/OfflineBanner';
+import { DialogProvider } from './src/components/UmoyaDialog';
 
 // Keep splash visible until fonts + auth are ready
 SplashScreen.preventAutoHideAsync();
 
 const NAVIGATION_THEME = {
   ...DefaultTheme,
-  dark: true,
+  dark: false,
   colors: {
     ...DefaultTheme.colors,
     primary:      C.teal,
@@ -58,11 +59,11 @@ export default function App() {
   useOfflineSync();
 
   const [fontsLoaded] = useFonts({
-    Sora_400Regular,
-    Sora_500Medium,
-    Sora_600SemiBold,
-    Sora_700Bold,
-    Sora_800ExtraBold,
+    PlusJakartaSans_400Regular,
+    PlusJakartaSans_500Medium,
+    PlusJakartaSans_600SemiBold,
+    PlusJakartaSans_700Bold,
+    PlusJakartaSans_800ExtraBold,
     JetBrainsMono_400Regular,
     JetBrainsMono_700Bold,
   });
@@ -112,13 +113,15 @@ export default function App() {
   return (
     <GestureHandlerRootView style={styles.flex}>
       <SafeAreaProvider>
-        <StatusBar barStyle="light-content" backgroundColor={C.bg} />
+        <DialogProvider>
+        <StatusBar barStyle="dark-content" backgroundColor={C.bg} />
         <ActivityTracker onActivity={resetInactivityTimer}>
           <NavigationContainer theme={NAVIGATION_THEME}>
             <RootNavigator />
           </NavigationContainer>
         </ActivityTracker>
         <OfflineBanner />
+        </DialogProvider>
 
         {/* HIPAA screen privacy overlay — covers app-switcher snapshot & screen record */}
         {isPrivate && (

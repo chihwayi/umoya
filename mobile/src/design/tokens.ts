@@ -1,41 +1,42 @@
-// UMOYA Design System — Mobile Tokens
-// Brand: Breath · Intelligence · Continuity of Care
-// Primary: Breath Teal (#0AA98A) | Forest Green (#1B6B3A) | Deep Night (#080E1A)
+// UMOYA Design System — Mobile Tokens (Wave 8 revamp)
+// Light glass-morphism system, shared with web: page #F4F2FF, ink #1E1B4B,
+// family accents (indigo/rose/amber/green/blue). Key names are unchanged so
+// every screen updates without behavior changes.
 
 export const C = {
   // ── Backgrounds (deep night palette) ──────────────────────────────────
-  bg:       '#070C17',   // deepest — page background
-  surface:  '#0C1524',   // cards, panels
-  surface2: '#101D2E',   // elevated insets, secondary panels
-  card:     '#0F1B2B',   // card background
+  bg:       '#F4F2FF',   // page background
+  surface:  '#FFFFFF',   // cards, panels
+  surface2: '#ECE9FF',   // elevated insets, secondary panels
+  card:     '#FFFFFF',   // card background
   // ── Borders ────────────────────────────────────────────────────────────
-  border:      '#152236',
-  borderLight: '#1E3450',
+  border:      '#E3E0FF',
+  borderLight: '#FFFFFF',
   // ── UMOYA Brand Colors ──────────────────────────────────────────────────
-  teal:   '#0AA98A',   // Breath Teal — primary brand, AI, active states
-  green:  '#1B9E5A',   // Forest Green — success, stable, growth
-  blue:   '#3B9EFF',   // Sky Blue — info, links, secondary actions
-  violet: '#9B6BFF',   // Nurse Violet — nursing workflows accent
-  coral:  '#E8614D',   // Warm Coral — critical alerts, urgent CTAs
-  amber:  '#F0954A',   // Alert Amber — warnings, high severity
-  orange: '#D95F1A',   // Deep Orange — escalation
-  red:    '#C93B3B',   // Clinical Red — danger, blood bank, critical
+  teal:   '#4338CA',   // Primary Indigo — primary brand, AI, active states
+  green:  '#065F46',   // Deep Green — success, stable, growth
+  blue:   '#1E40AF',   // Deep Blue — info, links, secondary actions
+  violet: '#3730A3',   // Indigo — nursing workflows accent
+  coral:  '#9D174D',   // Deep Rose — critical alerts, urgent CTAs
+  amber:  '#92400E',   // Deep Amber — warnings, high severity
+  orange: '#92400E',   // Deep Amber — escalation
+  red:    '#9D174D',   // Deep Rose — danger, blood bank, critical
   // ── Semantic aliases (keep for backward compat) ────────────────────────
-  purple: '#9B6BFF',
+  purple: '#3730A3',
   // ── Text ────────────────────────────────────────────────────────────────
-  text:          '#E2EDF8',   // primary body text
-  textPrimary:   '#E2EDF8',
-  textSecondary: '#7A9CBC',
-  textMuted:     '#3D607F',
+  text:          '#1E1B4B',   // primary body text
+  textPrimary:   '#1E1B4B',
+  textSecondary: '#3F3F46',
+  textMuted:     '#6B7280',
 } as const;
 
 export const FONT = {
-  ui:   'Sora_400Regular',
-  uiMd: 'Sora_500Medium',
-  uiSb: 'Sora_600SemiBold',
-  uiBd: 'Sora_700Bold',
-  uiXb: 'Sora_800ExtraBold',
-  uiBk: 'Sora_800ExtraBold',
+  ui:   'PlusJakartaSans_400Regular',
+  uiMd: 'PlusJakartaSans_500Medium',
+  uiSb: 'PlusJakartaSans_600SemiBold',
+  uiBd: 'PlusJakartaSans_700Bold',
+  uiXb: 'PlusJakartaSans_800ExtraBold',
+  uiBk: 'PlusJakartaSans_800ExtraBold',
   mono:   'JetBrainsMono_400Regular',
   monoBd: 'JetBrainsMono_700Bold',
 } as const;
@@ -53,7 +54,7 @@ export const RADIUS = {
 
 export const SHADOW = {
   sm: {
-    shadowColor: '#0AA98A',
+    shadowColor: '#4338CA',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.12,
     shadowRadius: 8,
@@ -81,7 +82,7 @@ export const SHADOW = {
     elevation: 20,
   },
   teal: {
-    shadowColor: '#0AA98A',
+    shadowColor: '#4338CA',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.25,
     shadowRadius: 16,
@@ -89,24 +90,24 @@ export const SHADOW = {
   },
 } as const;
 
-// Semantic severity — unchanged names, updated to UMOYA palette
+// Semantic severity — unchanged names, updated to the family-accent palette
 export const SEVERITY = {
-  critical: '#C93B3B',
-  high:     '#E8614D',
-  warning:  '#F0954A',
-  medium:   '#3B9EFF',
-  stable:   '#1B9E5A',
-  info:     '#3B9EFF',
-  normal:   '#1B9E5A',
-  low:      '#F0954A',
-  elevated: '#F0954A',
+  critical: '#9D174D',
+  high:     '#9D174D',
+  warning:  '#92400E',
+  medium:   '#1E40AF',
+  stable:   '#065F46',
+  info:     '#1E40AF',
+  normal:   '#065F46',
+  low:      '#92400E',
+  elevated: '#92400E',
 } as const;
 
 // UMOYA gradient pairs (for LinearGradient usage)
 export const GRADIENTS = {
-  brand:    ['#0AA98A', '#1B6B3A'],   // teal → forest
-  night:    ['#070C17', '#0C1524'],   // page bg
-  coral:    ['#E8614D', '#C93B3B'],   // alert
-  info:     ['#3B9EFF', '#1B6B8A'],
-  surface:  ['#0C1524', '#101D2E'],
+  brand:    ['#312E81', '#4338CA'],   // indigo → indigo
+  night:    ['#F4F2FF', '#FFFFFF'],   // page bg
+  coral:    ['#9D174D', '#831843'],   // alert
+  info:     ['#3730A3', '#1E40AF'],
+  surface:  ['#FFFFFF', '#ECE9FF'],
 } as const;

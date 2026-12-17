@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import {
-  View,
+import {View,
   Text,
   StyleSheet,
   ScrollView,
@@ -8,9 +7,8 @@ import {
   TextInput,
   Animated,
   ActivityIndicator,
-  FlatList,
-  Alert,
-} from 'react-native';
+  FlatList} from 'react-native';
+import { dialogAlert } from '../UmoyaDialog';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -1241,7 +1239,7 @@ const DictateScreen: React.FC = () => {
       } else {
         // CDSS abstained — show empty state, go back to idle
         setRecordingState('idle');
-        Alert.alert('AI Unavailable', 'Voice dictation AI is not available at this time. Please type your notes manually.');
+        void dialogAlert('AI Unavailable', 'Voice dictation AI is not available at this time. Please type your notes manually.');
       }
     }
   };
@@ -1598,7 +1596,7 @@ export const DoctorAIScreen: React.FC = () => {
 
   return (
     <View style={[rootStyles.container, { paddingTop: insets.top }]}>
-      <LinearGradient colors={['#030B18', C.bg]} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={['#DDD8FF', C.bg]} style={StyleSheet.absoluteFill} />
 
       <ScreenHeader
         title={t('nav.ai')}

@@ -1,15 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import {
-  View,
+import {View,
   Text,
   TextInput,
   ScrollView,
   TouchableOpacity,
   StyleSheet,
   Switch,
-  Alert,
-  ActivityIndicator,
-} from 'react-native';
+  ActivityIndicator} from 'react-native';
+import { dialogAlert } from '../components/UmoyaDialog';
 import { api } from '../services/api';
 import { C, FONT, RADIUS } from '../design/tokens';
 
@@ -35,11 +33,11 @@ export default function PreVisitIntakeScreen({ token, onDone }: Props) {
 
   async function submit() {
     if (!chiefComplaint.trim()) {
-      Alert.alert('Required', 'Please describe your main reason for visiting.');
+      void dialogAlert('Required', 'Please describe your main reason for visiting.');
       return;
     }
     if (!treatmentConsent) {
-      Alert.alert('Consent Required', 'You must consent to treatment to proceed.');
+      void dialogAlert('Consent Required', 'You must consent to treatment to proceed.');
       return;
     }
     setSubmitting(true);
@@ -55,7 +53,7 @@ export default function PreVisitIntakeScreen({ token, onDone }: Props) {
       });
       setDone(true);
     } catch {
-      Alert.alert('Error', 'Could not submit. Please try again.');
+      void dialogAlert('Error', 'Could not submit. Please try again.');
     } finally {
       setSubmitting(false);
     }

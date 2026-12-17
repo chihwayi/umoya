@@ -1,8 +1,9 @@
 import React, { useState } from "react";
-import { View, Text, TouchableOpacity, TextInput, Alert, StyleSheet, ScrollView, ActivityIndicator } from "react-native";
+import { View, Text, TouchableOpacity, TextInput, StyleSheet, ScrollView, ActivityIndicator } from "react-native";
 import { ScreenHeader } from "../ui";
 import { C, FONT, RADIUS } from "../../design/tokens";
 import { useApiQuery } from "../../hooks/useApiQuery";
+import { dialogAlert } from "../UmoyaDialog";
 import { QuestionnairesService, Questionnaire, SubmitResponseBody } from "../../services/questionnaires";
 
 interface RouteParams {
@@ -28,7 +29,7 @@ export function PatientQuestionnaireDetailScreen({ navigation, route }: Props) {
     // Validate
     for (const q of data.questions) {
       if (q.required && responses[q.questionNumber] === undefined) {
-        Alert.alert("Required", `Please answer question ${q.questionNumber}.`);
+        void dialogAlert("Required", `Please answer question ${q.questionNumber}.`);
         return;
       }
     }
@@ -46,12 +47,12 @@ export function PatientQuestionnaireDetailScreen({ navigation, route }: Props) {
 
       const res = await QuestionnairesService.submit(questionnaireId, body);
       if (res.queued) {
-        Alert.alert("Saved Offline", "Your answers will be submitted when you reconnect.");
+        void dialogAlert("Saved Offline", "Your answers will be submitted when you reconnect.");
         navigation.goBack();
       } else if (res.overflowed) {
         // R8 / O-006: nothing was stored — stay on-screen so the answers
         // are not lost; the attempt is in the overflow review queue.
-        Alert.alert(
+        void dialogAlert(
           "Storage full — not saved",
           "The offline backlog is full, so your answers were NOT saved. Reconnect and submit again — your answers are still on this screen.",
         );
@@ -59,7 +60,7 @@ export function PatientQuestionnaireDetailScreen({ navigation, route }: Props) {
         setResult(res.result);
       }
     } catch (err: any) {
-      Alert.alert("Error", err.message);
+      void dialogAlert("Error", err.message);
     } finally {
       setSubmitting(false);
     }

@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Alert, ScrollView } from 'react-native';
+import {View, Text, TouchableOpacity, StyleSheet, ScrollView} from 'react-native';
+import { dialogAlert, dialogConfirm } from '../UmoyaDialog';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { C, FONT, RADIUS, SHADOW } from '../../design/tokens';
 import { Icon } from '../ui/Icon';
@@ -22,14 +23,16 @@ export const AccountSettingsScreen: React.FC<AccountSettingsScreenProps> = ({ na
   const name = user?.name || [user?.firstName, user?.lastName].filter(Boolean).join(' ') || 'Account';
 
   const confirmSignOut = () => {
-    Alert.alert(
-      'Sign out',
-      'You will need to sign in again to access your account.',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Sign Out', style: 'destructive', onPress: () => logout() },
-      ],
-    );
+    void (async () => {
+      const ok = await dialogConfirm({
+        title: 'Sign out',
+        message: 'You will need to sign in again to access your account.',
+        confirmText: 'Sign Out',
+        cancelText: 'Cancel',
+        destructive: true,
+      });
+      if (ok) logout();
+    })();
   };
 
   return (

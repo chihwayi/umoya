@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import {
-  View,
+import {View,
   Text,
   StyleSheet,
   ScrollView,
@@ -11,9 +10,8 @@ import {
   FlatList,
   Modal,
   Pressable,
-  ActivityIndicator,
-  Alert,
-} from 'react-native';
+  ActivityIndicator} from 'react-native';
+import { dialogAlert, dialogChoose } from '../UmoyaDialog';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
@@ -317,23 +315,26 @@ const PatientDetail: React.FC<PatientDetailProps> = ({ patient, onClose, onOpenI
       priority,
       sourceType: 'rounds',
     }).then(() => {
-      Alert.alert('Referred to nurse', 'The nursing team has been notified.');
+      void dialogAlert('Referred to nurse', 'The nursing team has been notified.');
     }).catch(() => {
-      Alert.alert('Referral failed', 'Could not reach the server. Please try again.');
+      void dialogAlert('Referral failed', 'Could not reach the server. Please try again.');
     });
   };
 
   const handleReferToNurse = () => {
     if (!patient) return;
-    Alert.alert(
-      'Refer to Nurse',
-      `Create a follow-up task for the nursing team for ${patientName(patient)}?`,
-      [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Routine', onPress: () => referToNurse('routine') },
-        { text: 'Urgent', style: 'destructive', onPress: () => referToNurse('urgent') },
-      ],
-    );
+    void (async () => {
+      const urgency = await dialogChoose<'routine' | 'urgent'>({
+        title: 'Refer to Nurse',
+        message: `Create a follow-up task for the nursing team for ${patientName(patient)}?`,
+        cancelText: 'Cancel',
+        options: [
+          { label: 'Routine', value: 'routine' },
+          { label: 'Urgent', value: 'urgent', destructive: true },
+        ],
+      });
+      if (urgency) referToNurse(urgency);
+    })();
   };
 
   useEffect(() => {
@@ -850,7 +851,7 @@ export const DoctorRoundsScreen: React.FC = () => {
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
-      <LinearGradient colors={['#030B18', C.bg]} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={['#DDD8FF', C.bg]} style={StyleSheet.absoluteFill} />
 
       {loading && (
         <View style={{ alignItems: 'center', paddingVertical: 24 }}>

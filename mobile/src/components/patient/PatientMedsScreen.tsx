@@ -1,6 +1,5 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
-import {
-  View,
+import {View,
   Text,
   StyleSheet,
   ScrollView,
@@ -8,10 +7,9 @@ import {
   Animated,
   Modal,
   Pressable,
-  Alert,
   TextInput,
-  ActivityIndicator,
-} from 'react-native';
+  ActivityIndicator} from 'react-native';
+import { dialogAlert } from '../UmoyaDialog';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -180,7 +178,7 @@ const MedDetailSheet: React.FC<MedDetailProps> = ({ med, onClose, onAskAI, onRef
     try {
       await PrescriptionsService.downloadAndShare(med.id, `${med.name} ${med.dose}`);
     } catch {
-      Alert.alert('Download failed', 'Could not download the prescription. Please try again.');
+      void dialogAlert('Download failed', 'Could not download the prescription. Please try again.');
     } finally {
       setDownloading(false);
     }
@@ -194,10 +192,10 @@ const MedDetailSheet: React.FC<MedDetailProps> = ({ med, onClose, onAskAI, onRef
       setSending(false);
       setEmailModal(false);
       setEmailInput('');
-      Alert.alert('Sent', `Prescription sent to ${emailInput.trim()}`);
+      void dialogAlert('Sent', `Prescription sent to ${emailInput.trim()}`);
     } catch {
       setSending(false);
-      Alert.alert('Send failed', 'Could not send the prescription by email. Please try again.');
+      void dialogAlert('Send failed', 'Could not send the prescription by email. Please try again.');
     }
   };
 
@@ -252,9 +250,9 @@ const MedDetailSheet: React.FC<MedDetailProps> = ({ med, onClose, onAskAI, onRef
                     try {
                       await PrescriptionsService.cancelRefillRequest(med.pendingRefillId!);
                       onRefillCancelled(med.id);
-                      Alert.alert(t('meds.refillCancelled'));
+                      void dialogAlert(t('meds.refillCancelled'));
                     } catch {
-                      Alert.alert(t('common.error'));
+                      void dialogAlert(t('common.error'));
                     } finally {
                       setCancellingRefill(false);
                     }
@@ -276,9 +274,9 @@ const MedDetailSheet: React.FC<MedDetailProps> = ({ med, onClose, onAskAI, onRef
                   try {
                     const req = await PrescriptionsService.requestRefill(med.id, { urgency: 'routine' });
                     onRefillRequested(med.id, req.id);
-                    Alert.alert(t('meds.refillRequested'));
+                    void dialogAlert(t('meds.refillRequested'));
                   } catch {
-                    Alert.alert(t('common.error'));
+                    void dialogAlert(t('common.error'));
                   } finally {
                     setRequestingRefill(false);
                   }
@@ -566,7 +564,7 @@ export const PatientMedsScreen: React.FC = () => {
     } catch {
       // Roll back optimistic update on failure
       setMeds((prev) => prev.map((m) => m.id === id ? previousMed ?? { ...m, takenToday: false } : m));
-      Alert.alert(t('common.error'), t('adherence.markFailed'));
+      void dialogAlert(t('common.error'), t('adherence.markFailed'));
     }
   }, [t]);
 
@@ -582,7 +580,7 @@ export const PatientMedsScreen: React.FC = () => {
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
-      <LinearGradient colors={['#030B18', C.bg]} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={['#DDD8FF', C.bg]} style={StyleSheet.absoluteFill} />
       <ScreenHeader title={t('nav.meds')} subtitle="Adherence Tracker" accent={C.blue} />
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>

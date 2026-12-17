@@ -1,8 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import {
-  View, Text, StyleSheet, ScrollView, TouchableOpacity,
-  Modal, Pressable, TextInput, ActivityIndicator, Alert,
-} from 'react-native';
+import {View, Text, StyleSheet, ScrollView, TouchableOpacity,
+  Modal, Pressable, TextInput, ActivityIndicator} from 'react-native';
+import { dialogAlert, dialogConfirm } from '../UmoyaDialog';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -53,33 +52,30 @@ export const PatientFamilyAccessScreen: React.FC = () => {
   useEffect(() => { loadGrants(); }, []);
 
   const handleRevoke = useCallback((id: string, name: string) => {
-    Alert.alert(
-      t('family.revokeTitle'),
-      t('family.revokeConfirm', { name }),
-      [
-        { text: t('common.cancel'), style: 'cancel' },
-        {
-          text: t('family.revoke'),
-          style: 'destructive',
-          onPress: async () => {
-            setRevoking(id);
-            try {
-              await PatientPortalService.revokeFamilyAccess(id);
-              setGrants(prev => prev.filter(g => g.id !== id));
-            } catch {
-              Alert.alert(t('common.error'));
-            } finally {
-              setRevoking(null);
-            }
-          },
-        },
-      ]
-    );
+    void (async () => {
+      const ok = await dialogConfirm({
+        title: t('family.revokeTitle'),
+        message: t('family.revokeConfirm', { name }),
+        confirmText: t('family.revoke'),
+        cancelText: t('common.cancel'),
+        destructive: true,
+      });
+      if (!ok) return;
+      setRevoking(id);
+      try {
+        await PatientPortalService.revokeFamilyAccess(id);
+        setGrants(prev => prev.filter(g => g.id !== id));
+      } catch {
+        void dialogAlert(t('common.error'));
+      } finally {
+        setRevoking(null);
+      }
+    })();
   }, [t]);
 
   const handleAdd = useCallback(async () => {
     if (!form.proxyName.trim() || !form.proxyEmail.trim()) {
-      Alert.alert(t('family.requiredFields'));
+      void dialogAlert(t('family.requiredFields'));
       return;
     }
     setSubmitting(true);
@@ -97,7 +93,7 @@ export const PatientFamilyAccessScreen: React.FC = () => {
       setShowAddModal(false);
       setForm({ proxyName: '', proxyEmail: '', proxyPhone: '', relationship: '', accessLevel: 'view_only', expiresAt: '' });
     } catch {
-      Alert.alert(t('common.error'));
+      void dialogAlert(t('common.error'));
     } finally {
       setSubmitting(false);
     }
@@ -114,7 +110,7 @@ export const PatientFamilyAccessScreen: React.FC = () => {
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
-      <LinearGradient colors={['#030B18', C.bg]} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={['#DDD8FF', C.bg]} style={StyleSheet.absoluteFill} />
       <ScreenHeader
         title={t('family.title')}
         subtitle={t('family.subtitle')}

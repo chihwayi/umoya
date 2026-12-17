@@ -659,7 +659,7 @@ export const PatientPostVisitScreen: React.FC<PatientPostVisitScreenProps> = ({ 
 
   return (
     <View style={[rootStyles.container, { paddingTop: insets.top }]}>
-      <LinearGradient colors={['#030B18', C.bg]} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={['#DDD8FF', C.bg]} style={StyleSheet.absoluteFill} />
 
       {/* Header */}
       <View style={[rootStyles.header, { paddingTop: 12 }]}>

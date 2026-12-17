@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import {
-  View, Text, FlatList, TouchableOpacity,
-  StyleSheet, ActivityIndicator, Alert,
-} from 'react-native';
+import {View, Text, FlatList, TouchableOpacity,
+  StyleSheet, ActivityIndicator} from 'react-native';
+import { dialogAlert } from '../components/UmoyaDialog';
 import { useNavigation } from '@react-navigation/native';
 import { api } from '../services/api';
 import { C, FONT, RADIUS, SHADOW } from '../design/tokens';
@@ -30,7 +29,7 @@ export default function CathLabScreen() {
   useEffect(() => {
     api.get('/cathlab/cases')
       .then((r: any) => setCases(r.data ?? r))
-      .catch(() => Alert.alert('Error', 'Could not load cath lab cases.'))
+      .catch(() => dialogAlert('Error', 'Could not load cath lab cases.'))
       .finally(() => setLoading(false));
   }, []);
 

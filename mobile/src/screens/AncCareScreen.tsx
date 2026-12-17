@@ -1,8 +1,7 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import {
-  View, Text, ScrollView, TextInput, TouchableOpacity,
-  StyleSheet, ActivityIndicator, Alert, Switch,
-} from 'react-native';
+import {View, Text, ScrollView, TextInput, TouchableOpacity,
+  StyleSheet, ActivityIndicator, Switch} from 'react-native';
+import { dialogAlert } from '../components/UmoyaDialog';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { C, FONT, RADIUS, SHADOW } from '../design/tokens';
 import { Icon } from '../components/ui/Icon';
@@ -65,7 +64,7 @@ export default function AncCareScreen() {
   useEffect(() => { load(); }, [load]);
 
   const register = async () => {
-    if (!lmpDate) { Alert.alert('Required', 'Enter the LMP date (YYYY-MM-DD).'); return; }
+    if (!lmpDate) { void dialogAlert('Required', 'Enter the LMP date (YYYY-MM-DD).'); return; }
     setEnrolling(true);
     try {
       await api.post('/maternity/enrollments', {
@@ -77,7 +76,7 @@ export default function AncCareScreen() {
       });
       await load();
     } catch (e: any) {
-      Alert.alert('Enrollment failed', e?.response?.data?.message ?? 'Could not enroll patient.');
+      void dialogAlert('Enrollment failed', e?.response?.data?.message ?? 'Could not enroll patient.');
     } finally {
       setEnrolling(false);
     }
@@ -115,7 +114,7 @@ export default function AncCareScreen() {
           requiredActions.length ? `\n\nRequired: ${requiredActions.join('; ')}` : '',
           suggestedOrders.length ? `\nSuggested orders: ${suggestedOrders.join('; ')}` : '',
         ].join('');
-        Alert.alert('Visit blocked — urgent action required', detail);
+        void dialogAlert('Visit blocked — urgent action required', detail);
         setSaving(false);
         return;
       }
@@ -126,12 +125,12 @@ export default function AncCareScreen() {
       }
 
       await api.post('/maternity/anc-visits', { ...payload, safety_warnings_acknowledged: ackWarnings });
-      Alert.alert('Saved', 'ANC visit recorded.');
+      void dialogAlert('Saved', 'ANC visit recorded.');
       setWeight(''); setBpSys(''); setBpDia(''); setFundalHeight(''); setFhr('');
       setHemoglobin(''); setDangerSigns(false); setNotes(''); setWarnings(null); setAckWarnings(false);
       await load();
     } catch (e: any) {
-      Alert.alert('Error', e?.response?.data?.message ?? 'Could not save ANC visit.');
+      void dialogAlert('Error', e?.response?.data?.message ?? 'Could not save ANC visit.');
     } finally {
       setSaving(false);
     }

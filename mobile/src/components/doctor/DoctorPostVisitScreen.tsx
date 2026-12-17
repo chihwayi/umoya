@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import {
-  View,
+import {View,
   Text,
   StyleSheet,
   ScrollView,
@@ -10,9 +9,8 @@ import {
   FlatList,
   Modal,
   Pressable,
-  Alert,
-  ActivityIndicator,
-} from 'react-native';
+  ActivityIndicator} from 'react-native';
+import { dialogAlert, dialogConfirm } from '../UmoyaDialog';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { C, FONT, RADIUS, SHADOW } from '../../design/tokens';
@@ -289,17 +287,16 @@ const NoteReview: React.FC<NoteReviewProps> = ({ note, onClose, onSign }) => {
   const hasEdits = sections.some((s) => s.edited);
 
   const handleSign = () => {
-    Alert.alert(
-      hasEdits ? 'Sign Amended Note' : 'Sign Note',
-      hasEdits
-        ? 'You have made edits. The note will be signed with your amendments and the AI draft will be archived.'
-        : 'Sign this AI-drafted note as accurate? Your digital signature will be applied.',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Sign & Publish',
-          style: 'default',
-          onPress: () => {
+    void (async () => {
+      const ok = await dialogConfirm({
+        title: hasEdits ? 'Sign Amended Note' : 'Sign Note',
+        message: hasEdits
+          ? 'You have made edits. The note will be signed with your amendments and the AI draft will be archived.'
+          : 'Sign this AI-drafted note as accurate? Your digital signature will be applied.',
+        confirmText: 'Sign & Publish',
+        cancelText: 'Cancel',
+      });
+      if (ok) {
             setSigning(true);
             PostVisitService.publish(note.id, {
               note: hasEdits ? 'Doctor amended AI-drafted note' : undefined,
@@ -314,12 +311,10 @@ const NoteReview: React.FC<NoteReviewProps> = ({ note, onClose, onSign }) => {
               })
               .catch(() => {
                 setSigning(false);
-                Alert.alert('Sign failed', 'Unable to publish note. Please try again.');
+                void dialogAlert('Sign failed', 'Unable to publish note. Please try again.');
               });
-          },
-        },
-      ]
-    );
+          }
+    })();
   };
 
   const handleClose = () => {
@@ -634,7 +629,7 @@ export const DoctorPostVisitScreen: React.FC = () => {
 
   return (
     <View style={[mainStyles.container, { paddingTop: insets.top }]}>
-      <LinearGradient colors={['#030B18', C.bg]} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={['#DDD8FF', C.bg]} style={StyleSheet.absoluteFill} />
 
       <ScreenHeader
         title="PostVisit AI"

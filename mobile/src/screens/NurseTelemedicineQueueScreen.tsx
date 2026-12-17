@@ -1,7 +1,6 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import {
-  View, Text, ScrollView, TouchableOpacity, StyleSheet, ActivityIndicator, Alert,
-} from 'react-native';
+import {View, Text, ScrollView, TouchableOpacity, StyleSheet, ActivityIndicator} from 'react-native';
+import { dialogAlert } from '../components/UmoyaDialog';
 import { useNavigation } from '@react-navigation/native';
 import { C, FONT, RADIUS, SHADOW } from '../design/tokens';
 import { Icon } from '../components/ui/Icon';
@@ -60,9 +59,9 @@ export default function NurseTelemedicineQueueScreen() {
         body: `${c.patient_name ?? 'Patient'} (${c.patient_number ?? '—'}) is in the telehealth waiting room for their scheduled call.`,
         priority: 'urgent',
       });
-      Alert.alert('Sent', 'Doctor has been notified.');
+      void dialogAlert('Sent', 'Doctor has been notified.');
     } catch {
-      Alert.alert('Error', 'Could not send notification.');
+      void dialogAlert('Error', 'Could not send notification.');
     } finally {
       setNotifying(null);
     }

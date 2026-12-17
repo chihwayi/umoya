@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { View, Text, ScrollView, StyleSheet, ActivityIndicator, TextInput, TouchableOpacity, Alert } from 'react-native';
+import {View, Text, ScrollView, StyleSheet, ActivityIndicator, TextInput, TouchableOpacity} from 'react-native';
+import { dialogAlert } from '../components/UmoyaDialog';
 import { AlertTriangle } from 'lucide-react-native';
 import { api } from '../services/api';
 import { C, FONT, RADIUS, SHADOW } from '../design/tokens';
@@ -65,7 +66,7 @@ export default function CultureSensitivityScreen({ route }: { route: any }) {
 
   async function submit() {
     if (!noGrowth && !organismIsolated.trim()) {
-      Alert.alert('Organism Required', 'Enter the isolated organism, or mark this specimen as No Growth.');
+      void dialogAlert('Organism Required', 'Enter the isolated organism, or mark this specimen as No Growth.');
       return;
     }
     setSaving(true);
@@ -88,7 +89,7 @@ export default function CultureSensitivityScreen({ route }: { route: any }) {
       setShowForm(false);
       await load();
     } catch (e: any) {
-      Alert.alert('Error', e?.response?.data?.message ?? e.message ?? 'Could not save culture result.');
+      void dialogAlert('Error', e?.response?.data?.message ?? e.message ?? 'Could not save culture result.');
     } finally {
       setSaving(false);
     }

@@ -1,8 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import {
-  View, Text, StyleSheet, ScrollView, TouchableOpacity,
-  ActivityIndicator, Alert, TextInput,
-} from 'react-native';
+import {View, Text, StyleSheet, ScrollView, TouchableOpacity,
+  ActivityIndicator, TextInput} from 'react-native';
+import { dialogAlert } from '../components/UmoyaDialog';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { C, FONT, RADIUS, SHADOW } from '../design/tokens';
 import { Icon } from '../components/ui/Icon';
@@ -69,7 +68,7 @@ export default function DoctorTelemedicineScreen() {
       if (!serverUrl || !token) throw new Error('missing meeting access');
       setInCall({ serverUrl, token, consultationId: c.id, patientName: c.patient_name });
     } catch {
-      Alert.alert('Cannot Join Call', 'Unable to connect to this telehealth session.');
+      void dialogAlert('Cannot Join Call', 'Unable to connect to this telehealth session.');
     } finally {
       setConnecting(null);
     }
@@ -84,7 +83,7 @@ export default function DoctorTelemedicineScreen() {
 
   const scheduleConsultation = async () => {
     if (!pickedPatient?.patientId || !scheduleDate) {
-      Alert.alert('Required', 'Pick a patient and enter a date/time (YYYY-MM-DD HH:mm).');
+      void dialogAlert('Required', 'Pick a patient and enter a date/time (YYYY-MM-DD HH:mm).');
       return;
     }
     setSavingSchedule(true);
@@ -100,7 +99,7 @@ export default function DoctorTelemedicineScreen() {
       setScheduleDate('');
       load();
     } catch (e: any) {
-      Alert.alert('Error', e?.response?.data?.message ?? 'Could not schedule consultation.');
+      void dialogAlert('Error', e?.response?.data?.message ?? 'Could not schedule consultation.');
     } finally {
       setSavingSchedule(false);
     }

@@ -1124,7 +1124,7 @@ export const PatientHealthScreen: React.FC = () => {
 
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
-      <LinearGradient colors={["#030B18", C.bg]} style={styles.header}>
+      <LinearGradient colors={["#DDD8FF", C.bg]} style={styles.header}>
         <View style={styles.headerRow}>
           <View>
             <Text style={styles.headerTitle}>{t("nav.health")}</Text>

@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import {
-  View,
+import {View,
   Text,
   StyleSheet,
   ScrollView,
@@ -11,9 +10,8 @@ import {
   Pressable,
   FlatList,
   ActivityIndicator,
-  Alert,
-  Share,
-} from 'react-native';
+  Share} from 'react-native';
+import { dialogAlert, dialogConfirm } from '../UmoyaDialog';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
@@ -187,11 +185,11 @@ export const EscalateModal: React.FC<EscalateModalProps> = ({
 
   const handleSend = async () => {
     if (!finding.trim()) {
-      Alert.alert('Required', 'Enter the clinical finding before escalating.');
+      void dialogAlert('Required', 'Enter the clinical finding before escalating.');
       return;
     }
     if (!doctor) {
-      Alert.alert('No Doctor', 'No available doctors to escalate to.');
+      void dialogAlert('No Doctor', 'No available doctors to escalate to.');
       return;
     }
     setSending(true);
@@ -210,7 +208,7 @@ export const EscalateModal: React.FC<EscalateModalProps> = ({
       }, 1600);
     } catch {
       setSending(false);
-      Alert.alert('Escalation failed', 'Unable to send escalation. Please try again.');
+      void dialogAlert('Escalation failed', 'Unable to send escalation. Please try again.');
     }
   };
 
@@ -904,14 +902,16 @@ export const NurseShiftScreen: React.FC = () => {
       (o) => `• ${o.label} (${o.endpoint})\n  ${o.bodySummary}`,
     );
     if (overflowCount > 5) lines.push(`…and ${overflowCount - 5} more`);
-    Alert.alert(
-      'Sync storage full — review needed',
-      `The offline backlog is full. These ${overflowCount} write(s) were NOT saved — reconnect and re-enter them, then clear this list:\n\n${lines.join('\n\n')}`,
-      [
-        { text: 'Review later', style: 'cancel' },
-        { text: 'Clear reviewed', style: 'destructive', onPress: () => { void clearOverflowReview(); } },
-      ],
-    );
+    void (async () => {
+      const cleared = await dialogConfirm({
+        title: 'Sync storage full — review needed',
+        message: `The offline backlog is full. These ${overflowCount} write(s) were NOT saved — reconnect and re-enter them, then clear this list:\n\n${lines.join('\n\n')}`,
+        confirmText: 'Clear reviewed',
+        cancelText: 'Review later',
+        destructive: true,
+      });
+      if (cleared) { void clearOverflowReview(); }
+    })();
   }, [overflowCount, overflowItems, clearOverflowReview]);
   const [activeTab,  setActiveTab]  = useState<ShiftTab>('worklist');
   const [tasks,      setTasks]      = useState<ShiftTask[]>([]);
@@ -981,14 +981,14 @@ export const NurseShiftScreen: React.FC = () => {
         // revert the checkmark and say so (the attempt is in the review queue).
         if (r && r.overflowed) {
           setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, done: false } : t)));
-          Alert.alert('Sync storage full — not saved', 'The offline backlog is full, so this completion was NOT saved. Reconnect and retry, or review the backlog badge above.');
+          void dialogAlert('Sync storage full — not saved', 'The offline backlog is full, so this completion was NOT saved. Reconnect and retry, or review the backlog badge above.');
         }
       }).catch(() => {
         // Revert the optimistic checkmark — the backend never recorded this
         // as complete, so leaving it checked would lie to the nurse about
         // the task's real state.
         setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, done: false } : t)));
-        Alert.alert('Task not saved', 'Could not mark this task complete. Please try again.');
+        void dialogAlert('Task not saved', 'Could not mark this task complete. Please try again.');
       });
     }
   }, []);
@@ -1044,7 +1044,7 @@ export const NurseShiftScreen: React.FC = () => {
 
   return (
     <View style={[mainStyles.container, { paddingTop: insets.top }]}>
-      <LinearGradient colors={['#030B18', C.bg]} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={['#DDD8FF', C.bg]} style={StyleSheet.absoluteFill} />
 
       <ScreenHeader
         title={activeTab === 'worklist' ? t('nav.shift') : 'Triage'}

@@ -1,8 +1,7 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import {
-  View, Text, ScrollView, TextInput, TouchableOpacity,
-  StyleSheet, ActivityIndicator, Alert,
-} from 'react-native';
+import {View, Text, ScrollView, TextInput, TouchableOpacity,
+  StyleSheet, ActivityIndicator} from 'react-native';
+import { dialogAlert } from '../components/UmoyaDialog';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { C, FONT, RADIUS, SHADOW } from '../design/tokens';
 import { Icon } from '../components/ui/Icon';
@@ -65,7 +64,7 @@ export default function HivCareScreen() {
       await api.post('/hiv/enrollments', { patientId });
       await load();
     } catch (e: any) {
-      Alert.alert('Enrollment failed', e?.response?.data?.message ?? 'Could not enroll patient in HIV care.');
+      void dialogAlert('Enrollment failed', e?.response?.data?.message ?? 'Could not enroll patient in HIV care.');
     } finally {
       setEnrolling(false);
     }
@@ -93,10 +92,10 @@ export default function HivCareScreen() {
         viralLoadTestDate: viralLoad ? visitDate : undefined,
         visitNotes: notes || undefined,
       });
-      Alert.alert('Saved', 'HIV clinical visit recorded.');
+      void dialogAlert('Saved', 'HIV clinical visit recorded.');
       setRegimenName(''); setAdherence(''); setCd4Count(''); setViralLoad(''); setNotes('');
     } catch (e: any) {
-      Alert.alert('Error', e?.response?.data?.message ?? 'Could not save HIV visit.');
+      void dialogAlert('Error', e?.response?.data?.message ?? 'Could not save HIV visit.');
     } finally {
       setSaving(false);
     }

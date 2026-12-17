@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Alert, ActivityIndicator } from 'react-native';
+import {View, Text, TouchableOpacity, StyleSheet, ActivityIndicator} from 'react-native';
+import { dialogAlert } from '../components/UmoyaDialog';
 import { Icon } from '../components/ui/Icon';
 import { api } from '../services/api';
 import { C, FONT, RADIUS, SHADOW } from '../design/tokens';
@@ -16,9 +17,9 @@ export default function NicuKmcScreen({ route }: { route: any }) {
       const r: any = await api.post(`/nicu/admissions/${admissionId}/kmc/start`, {});
       setSessionId(r.data?.id ?? r.id);
       setStartedAt(new Date());
-      Alert.alert('KMC Started', 'Session timer started. Tap "End KMC" when done.');
+      void dialogAlert('KMC Started', 'Session timer started. Tap "End KMC" when done.');
     } catch {
-      Alert.alert('Error', 'Could not start KMC session.');
+      void dialogAlert('Error', 'Could not start KMC session.');
     } finally { setSaving(false); }
   }
 
@@ -28,11 +29,11 @@ export default function NicuKmcScreen({ route }: { route: any }) {
     try {
       await api.patch(`/nicu/kmc/${sessionId}/stop`, { fedDuringKmc: false });
       const mins = startedAt ? Math.round((Date.now() - startedAt.getTime()) / 60000) : 0;
-      Alert.alert('KMC Ended', `Session recorded: ${mins} minutes.`);
+      void dialogAlert('KMC Ended', `Session recorded: ${mins} minutes.`);
       setSessionId(null);
       setStartedAt(null);
     } catch {
-      Alert.alert('Error', 'Could not stop KMC session.');
+      void dialogAlert('Error', 'Could not stop KMC session.');
     } finally { setSaving(false); }
   }
 

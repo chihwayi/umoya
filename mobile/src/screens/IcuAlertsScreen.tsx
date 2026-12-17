@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, FlatList, StyleSheet, ActivityIndicator, TouchableOpacity, Alert } from 'react-native';
+import {View, Text, FlatList, StyleSheet, ActivityIndicator, TouchableOpacity} from 'react-native';
+import { dialogAlert } from '../components/UmoyaDialog';
 import { api } from '../services/api';
 import { C, FONT, RADIUS, SHADOW } from '../design/tokens';
 import { Icon } from '../components/ui/Icon';
@@ -29,7 +30,7 @@ export default function IcuAlertsScreen() {
       await api.patch(`/icu/ai/sofa-alerts/${id}/acknowledge`, {});
       setAlerts(prev => prev.filter(a => a.id !== id));
     } catch {
-      Alert.alert('Error', 'Could not acknowledge alert.');
+      void dialogAlert('Error', 'Could not acknowledge alert.');
     }
   };
 
