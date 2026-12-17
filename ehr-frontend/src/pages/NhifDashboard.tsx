@@ -109,11 +109,11 @@ const StatCard: React.FC<{ label: string; value: string | number; icon: React.Re
   icon,
   tone,
 }) => (
-  <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
+  <div className="rounded-2xl border border-slate-200 bg-white/70 p-4">
     <div className="flex items-center justify-between gap-3">
       <div>
-        <p className="text-xs uppercase tracking-wide text-slate-400">{label}</p>
-        <p className="mt-2 text-2xl font-semibold text-white">{value}</p>
+        <p className="text-xs uppercase tracking-wide text-[#6B7280]">{label}</p>
+        <p className="mt-2 text-2xl font-semibold text-[#1E1B4B]">{value}</p>
       </div>
       <div className={`rounded-xl p-3 ${tone}`}>{icon}</div>
     </div>
@@ -132,7 +132,7 @@ const TabButton: React.FC<{
     className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium transition ${
       active
         ? 'border-cyan-600 bg-cyan-500/10 text-cyan-200'
-        : 'border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-700 hover:text-white'
+        : 'border-slate-200 bg-white/70 text-[#3F3F46] hover:border-slate-200 hover:text-[#1E1B4B]'
     }`}
   >
     {icon}
@@ -145,13 +145,13 @@ const ModalPanel: React.FC<{ title: string; onClose: () => void; children: React
   onClose,
   children,
 }) => (
-  <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4">
+  <div className="rounded-2xl border border-slate-200 bg-white/80 p-4">
     <div className="mb-3 flex items-center justify-between">
-      <h3 className="text-sm font-semibold text-white">{title}</h3>
+      <h3 className="text-sm font-semibold text-[#1E1B4B]">{title}</h3>
       <button
         type="button"
         onClick={onClose}
-        className="rounded-lg border border-slate-800 px-2.5 py-1 text-xs text-slate-300 hover:text-white"
+        className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs text-[#3F3F46] hover:text-[#1E1B4B]"
       >
         Dismiss
       </button>
@@ -522,23 +522,23 @@ const NhifDashboard: React.FC<NhifDashboardProps> = ({ tenantSlug: tenantSlugPro
   const capitationTotal = capitation.reduce((sum, row) => sum + Number(row.total_amount ?? row.totalAmount ?? 0), 0);
 
   return (
-    <div className="min-h-screen bg-slate-950 px-4 py-6 text-slate-100 md:px-6">
+    <div className="border border-slate-300 min-h-screen bg-white/80 px-4 py-6 text-[#1E1B4B] md:px-6">
       <div className="mx-auto max-w-7xl space-y-6">
-        <div className="rounded-3xl border border-slate-800 bg-gradient-to-r from-slate-900 via-slate-900 to-cyan-950/60 p-6">
+        <div className="rounded-3xl border border-slate-200 bg-gradient-to-r from-slate-900 via-slate-900 to-cyan-950/60 p-6">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="space-y-3">
               <button
                 type="button"
                 onClick={() => navigate(`/ehr/${tenantSlug}/dashboard`)}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-slate-300 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#3F3F46] hover:text-[#1E1B4B]"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Back to dashboard
               </button>
               <div>
                 <p className="text-sm uppercase tracking-[0.28em] text-cyan-300">S134 NHIF / CBHI</p>
-                <h1 className="mt-2 text-3xl font-semibold text-white">Capitation Billing Model</h1>
-                <p className="mt-2 max-w-3xl text-sm text-slate-300">
+                <h1 className="mt-2 text-3xl font-semibold text-[#1E1B4B]">Capitation Billing Model</h1>
+                <p className="mt-2 max-w-3xl text-sm text-[#3F3F46]">
                   Manage NHIF/CBHI schemes, enroll members, submit claims, track capitation payments,
                   and run live eligibility checks with real scheme endpoints or real API errors.
                 </p>
@@ -548,7 +548,7 @@ const NhifDashboard: React.FC<NhifDashboardProps> = ({ tenantSlug: tenantSlugPro
               type="button"
               onClick={refreshCurrentTab}
               disabled={refreshing}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/80 px-4 py-2 text-sm font-medium text-slate-200 hover:border-slate-700 hover:text-white disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/70 px-4 py-2 text-sm font-medium text-[#1E1B4B] hover:border-slate-200 hover:text-[#1E1B4B] disabled:opacity-60"
             >
               <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
               Refresh
@@ -557,10 +557,10 @@ const NhifDashboard: React.FC<NhifDashboardProps> = ({ tenantSlug: tenantSlugPro
         </div>
 
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          <StatCard label="Active Schemes" value={activeSchemeCount} icon={<ShieldCheck className="h-5 w-5 text-white" />} tone="bg-cyan-500/20 text-cyan-200" />
-          <StatCard label="Active Members" value={activeMembersCount} icon={<Users className="h-5 w-5 text-white" />} tone="bg-emerald-500/20 text-emerald-200" />
-          <StatCard label="Submitted Claims" value={submittedClaimsCount} icon={<FileCheck2 className="h-5 w-5 text-white" />} tone="bg-amber-500/20 text-amber-200" />
-          <StatCard label="Capitation Total" value={capitationTotal.toFixed(2)} icon={<BadgeDollarSign className="h-5 w-5 text-white" />} tone="bg-violet-500/20 text-violet-200" />
+          <StatCard label="Active Schemes" value={activeSchemeCount} icon={<ShieldCheck className="h-5 w-5 text-[#1E1B4B]" />} tone="bg-cyan-500/20 text-cyan-200" />
+          <StatCard label="Active Members" value={activeMembersCount} icon={<Users className="h-5 w-5 text-[#1E1B4B]" />} tone="bg-emerald-500/20 text-emerald-200" />
+          <StatCard label="Submitted Claims" value={submittedClaimsCount} icon={<FileCheck2 className="h-5 w-5 text-[#1E1B4B]" />} tone="bg-amber-500/20 text-amber-200" />
+          <StatCard label="Capitation Total" value={capitationTotal.toFixed(2)} icon={<BadgeDollarSign className="h-5 w-5 text-[#1E1B4B]" />} tone="bg-violet-500/20 text-violet-200" />
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -572,24 +572,24 @@ const NhifDashboard: React.FC<NhifDashboardProps> = ({ tenantSlug: tenantSlugPro
 
         {tab === 'schemes' && (
           <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
-            <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-              <h2 className="mb-4 text-lg font-semibold text-white">Active Schemes</h2>
+            <section className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+              <h2 className="mb-4 text-lg font-semibold text-[#1E1B4B]">Active Schemes</h2>
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-slate-800 text-sm">
+                <table className="min-w-full divide-y divide-slate-200 text-sm">
                   <thead>
-                    <tr className="text-left text-slate-400">
+                    <tr className="text-left text-[#6B7280]">
                       <th className="px-3 py-2 font-medium">Scheme</th>
                       <th className="px-3 py-2 font-medium">Country</th>
                       <th className="px-3 py-2 font-medium">Model</th>
                       <th className="px-3 py-2 font-medium">Capitation</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800">
+                  <tbody className="divide-y divide-slate-200">
                     {schemes.map((scheme) => (
-                      <tr key={scheme.id} className="text-slate-200">
+                      <tr key={scheme.id} className="text-[#1E1B4B]">
                         <td className="px-3 py-3">
-                          <div className="font-medium text-white">{scheme.schemeName}</div>
-                          <div className="text-xs text-slate-400">{scheme.schemeCode}</div>
+                          <div className="font-medium text-[#1E1B4B]">{scheme.schemeName}</div>
+                          <div className="text-xs text-[#6B7280]">{scheme.schemeCode}</div>
                         </td>
                         <td className="px-3 py-3">{scheme.countryCode}</td>
                         <td className="px-3 py-3">{scheme.paymentModel}</td>
@@ -600,7 +600,7 @@ const NhifDashboard: React.FC<NhifDashboardProps> = ({ tenantSlug: tenantSlugPro
                     ))}
                     {schemes.length === 0 && (
                       <tr>
-                        <td colSpan={4} className="px-3 py-6 text-center text-slate-400">No schemes found.</td>
+                        <td colSpan={4} className="px-3 py-6 text-center text-[#6B7280]">No schemes found.</td>
                       </tr>
                     )}
                   </tbody>
@@ -608,23 +608,23 @@ const NhifDashboard: React.FC<NhifDashboardProps> = ({ tenantSlug: tenantSlugPro
               </div>
             </section>
 
-            <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-              <h2 className="mb-4 text-lg font-semibold text-white">Add Scheme</h2>
+            <section className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+              <h2 className="mb-4 text-lg font-semibold text-[#1E1B4B]">Add Scheme</h2>
               <form className="space-y-4" onSubmit={handleCreateScheme}>
                 <div className="grid gap-4 md:grid-cols-2">
-                  <input value={schemeForm.schemeCode} onChange={(event) => setSchemeForm((prev) => ({ ...prev, schemeCode: event.target.value }))} placeholder="Scheme code" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                  <input value={schemeForm.schemeName} onChange={(event) => setSchemeForm((prev) => ({ ...prev, schemeName: event.target.value }))} placeholder="Scheme name" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                  <select value={schemeForm.countryCode} onChange={(event) => setSchemeForm((prev) => ({ ...prev, countryCode: event.target.value }))} className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white">
+                  <input value={schemeForm.schemeCode} onChange={(event) => setSchemeForm((prev) => ({ ...prev, schemeCode: event.target.value }))} placeholder="Scheme code" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                  <input value={schemeForm.schemeName} onChange={(event) => setSchemeForm((prev) => ({ ...prev, schemeName: event.target.value }))} placeholder="Scheme name" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                  <select value={schemeForm.countryCode} onChange={(event) => setSchemeForm((prev) => ({ ...prev, countryCode: event.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]">
                     {['KEN', 'TZA', 'ZMB', 'ZWE', 'MOZ', 'BWA', 'NAM'].map((code) => <option key={code} value={code}>{code}</option>)}
                   </select>
-                  <select value={schemeForm.paymentModel} onChange={(event) => setSchemeForm((prev) => ({ ...prev, paymentModel: event.target.value }))} className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white">
+                  <select value={schemeForm.paymentModel} onChange={(event) => setSchemeForm((prev) => ({ ...prev, paymentModel: event.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]">
                     {['capitation', 'fee_for_service', 'mixed'].map((item) => <option key={item} value={item}>{item}</option>)}
                   </select>
-                  <input value={schemeForm.capitationRate} onChange={(event) => setSchemeForm((prev) => ({ ...prev, capitationRate: event.target.value }))} placeholder="Capitation rate" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                  <input value={schemeForm.capitationCurrency} onChange={(event) => setSchemeForm((prev) => ({ ...prev, capitationCurrency: event.target.value }))} placeholder="Currency" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
+                  <input value={schemeForm.capitationRate} onChange={(event) => setSchemeForm((prev) => ({ ...prev, capitationRate: event.target.value }))} placeholder="Capitation rate" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                  <input value={schemeForm.capitationCurrency} onChange={(event) => setSchemeForm((prev) => ({ ...prev, capitationCurrency: event.target.value }))} placeholder="Currency" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
                 </div>
-                <input value={schemeForm.apiBaseUrl} onChange={(event) => setSchemeForm((prev) => ({ ...prev, apiBaseUrl: event.target.value }))} placeholder="API base URL" className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                <input value={schemeForm.apiKeyEnvVar} onChange={(event) => setSchemeForm((prev) => ({ ...prev, apiKeyEnvVar: event.target.value }))} placeholder="API key env var" className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
+                <input value={schemeForm.apiBaseUrl} onChange={(event) => setSchemeForm((prev) => ({ ...prev, apiBaseUrl: event.target.value }))} placeholder="API base URL" className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                <input value={schemeForm.apiKeyEnvVar} onChange={(event) => setSchemeForm((prev) => ({ ...prev, apiKeyEnvVar: event.target.value }))} placeholder="API key env var" className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
                 <div className="flex justify-end">
                   <button type="submit" disabled={loading} className="rounded-xl bg-cyan-500 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-cyan-400 disabled:opacity-60">
                     Save Scheme
@@ -638,17 +638,17 @@ const NhifDashboard: React.FC<NhifDashboardProps> = ({ tenantSlug: tenantSlugPro
         {tab === 'members' && (
           <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
             <section className="space-y-6">
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+              <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
                 <div className="mb-4 flex flex-col gap-3 md:flex-row">
-                  <input value={patientSearchId} onChange={(event) => setPatientSearchId(event.target.value)} placeholder="Search patient ID" className="flex-1 rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                  <button type="button" onClick={handleLoadMembers} className="rounded-xl border border-slate-800 bg-slate-950 px-4 py-2 text-sm text-slate-200 hover:text-white">
+                  <input value={patientSearchId} onChange={(event) => setPatientSearchId(event.target.value)} placeholder="Search patient ID" className="flex-1 rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                  <button type="button" onClick={handleLoadMembers} className="rounded-xl border border-slate-200 bg-white/80 px-4 py-2 text-sm text-[#1E1B4B] hover:text-[#1E1B4B]">
                     Load Memberships
                   </button>
                 </div>
                 <div className="overflow-x-auto">
-                  <table className="min-w-full divide-y divide-slate-800 text-sm">
+                  <table className="min-w-full divide-y divide-slate-200 text-sm">
                     <thead>
-                      <tr className="text-left text-slate-400">
+                      <tr className="text-left text-[#6B7280]">
                         <th className="px-3 py-2 font-medium">Scheme ID</th>
                         <th className="px-3 py-2 font-medium">Member</th>
                         <th className="px-3 py-2 font-medium">Relationship</th>
@@ -659,13 +659,13 @@ const NhifDashboard: React.FC<NhifDashboardProps> = ({ tenantSlug: tenantSlugPro
                         <th className="px-3 py-2 font-medium">Action</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800">
+                    <tbody className="divide-y divide-slate-200">
                       {members.map((member) => (
-                        <tr key={member.id} className="text-slate-200">
+                        <tr key={member.id} className="text-[#1E1B4B]">
                           <td className="px-3 py-3">{member.nhifSchemeId || 'n/a'}</td>
                           <td className="px-3 py-3">
                             <div>{member.memberNumber}</div>
-                            <div className="text-xs text-slate-400">{member.principalMemberNumber || 'principal n/a'}</div>
+                            <div className="text-xs text-[#6B7280]">{member.principalMemberNumber || 'principal n/a'}</div>
                           </td>
                           <td className="px-3 py-3">{member.relationship || 'n/a'}</td>
                           <td className="px-3 py-3">{member.enrollmentDate}</td>
@@ -675,7 +675,7 @@ const NhifDashboard: React.FC<NhifDashboardProps> = ({ tenantSlug: tenantSlugPro
                             {member.contributionAmount != null ? `${member.contributionAmount} ${member.contributionFrequency || ''}` : 'n/a'}
                           </td>
                           <td className="px-3 py-3">
-                            <button type="button" onClick={() => handleCheckEligibility(member.id)} className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-xs text-slate-200 hover:text-white">
+                            <button type="button" onClick={() => handleCheckEligibility(member.id)} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-xs text-[#1E1B4B] hover:text-[#1E1B4B]">
                               Check Eligibility
                             </button>
                           </td>
@@ -683,7 +683,7 @@ const NhifDashboard: React.FC<NhifDashboardProps> = ({ tenantSlug: tenantSlugPro
                       ))}
                       {members.length === 0 && (
                         <tr>
-                          <td colSpan={8} className="px-3 py-6 text-center text-slate-400">No memberships loaded yet.</td>
+                          <td colSpan={8} className="px-3 py-6 text-center text-[#6B7280]">No memberships loaded yet.</td>
                         </tr>
                       )}
                     </tbody>
@@ -693,32 +693,32 @@ const NhifDashboard: React.FC<NhifDashboardProps> = ({ tenantSlug: tenantSlugPro
 
               {eligibilityResult && (
                 <ModalPanel title="Eligibility Result" onClose={() => setEligibilityResult(null)}>
-                  <pre className="overflow-x-auto whitespace-pre-wrap text-xs text-slate-300">
+                  <pre className="overflow-x-auto whitespace-pre-wrap text-xs text-[#3F3F46]">
                     {JSON.stringify(eligibilityResult, null, 2)}
                   </pre>
                 </ModalPanel>
               )}
             </section>
 
-            <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-              <h2 className="mb-4 text-lg font-semibold text-white">Enroll Member</h2>
+            <section className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+              <h2 className="mb-4 text-lg font-semibold text-[#1E1B4B]">Enroll Member</h2>
               <form className="space-y-4" onSubmit={handleEnrollMember}>
                 <div className="grid gap-4 md:grid-cols-2">
-                  <input value={memberForm.patientId} onChange={(event) => setMemberForm((prev) => ({ ...prev, patientId: event.target.value }))} placeholder="Patient ID" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                  <select value={memberForm.nhifSchemeId} onChange={(event) => setMemberForm((prev) => ({ ...prev, nhifSchemeId: event.target.value }))} className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white">
+                  <input value={memberForm.patientId} onChange={(event) => setMemberForm((prev) => ({ ...prev, patientId: event.target.value }))} placeholder="Patient ID" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                  <select value={memberForm.nhifSchemeId} onChange={(event) => setMemberForm((prev) => ({ ...prev, nhifSchemeId: event.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]">
                     <option value="">Select scheme</option>
                     {schemes.map((scheme) => <option key={scheme.id} value={scheme.id}>{scheme.schemeName}</option>)}
                   </select>
-                  <input value={memberForm.memberNumber} onChange={(event) => setMemberForm((prev) => ({ ...prev, memberNumber: event.target.value }))} placeholder="Member number" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                  <input value={memberForm.principalMemberNumber} onChange={(event) => setMemberForm((prev) => ({ ...prev, principalMemberNumber: event.target.value }))} placeholder="Principal member number" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                  <input value={memberForm.relationship} onChange={(event) => setMemberForm((prev) => ({ ...prev, relationship: event.target.value }))} placeholder="Relationship" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                  <input type="date" value={memberForm.enrollmentDate} onChange={(event) => setMemberForm((prev) => ({ ...prev, enrollmentDate: event.target.value }))} className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                  <input type="date" value={memberForm.expiryDate} onChange={(event) => setMemberForm((prev) => ({ ...prev, expiryDate: event.target.value }))} className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                  <select value={memberForm.status} onChange={(event) => setMemberForm((prev) => ({ ...prev, status: event.target.value }))} className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white">
+                  <input value={memberForm.memberNumber} onChange={(event) => setMemberForm((prev) => ({ ...prev, memberNumber: event.target.value }))} placeholder="Member number" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                  <input value={memberForm.principalMemberNumber} onChange={(event) => setMemberForm((prev) => ({ ...prev, principalMemberNumber: event.target.value }))} placeholder="Principal member number" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                  <input value={memberForm.relationship} onChange={(event) => setMemberForm((prev) => ({ ...prev, relationship: event.target.value }))} placeholder="Relationship" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                  <input type="date" value={memberForm.enrollmentDate} onChange={(event) => setMemberForm((prev) => ({ ...prev, enrollmentDate: event.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                  <input type="date" value={memberForm.expiryDate} onChange={(event) => setMemberForm((prev) => ({ ...prev, expiryDate: event.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                  <select value={memberForm.status} onChange={(event) => setMemberForm((prev) => ({ ...prev, status: event.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]">
                     {['active', 'inactive', 'suspended', 'expired'].map((item) => <option key={item} value={item}>{item}</option>)}
                   </select>
-                  <input value={memberForm.contributionAmount} onChange={(event) => setMemberForm((prev) => ({ ...prev, contributionAmount: event.target.value }))} placeholder="Contribution amount" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                  <select value={memberForm.contributionFrequency} onChange={(event) => setMemberForm((prev) => ({ ...prev, contributionFrequency: event.target.value }))} className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white">
+                  <input value={memberForm.contributionAmount} onChange={(event) => setMemberForm((prev) => ({ ...prev, contributionAmount: event.target.value }))} placeholder="Contribution amount" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                  <select value={memberForm.contributionFrequency} onChange={(event) => setMemberForm((prev) => ({ ...prev, contributionFrequency: event.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]">
                     {['monthly', 'quarterly', 'annual'].map((item) => <option key={item} value={item}>{item}</option>)}
                   </select>
                 </div>
@@ -734,31 +734,31 @@ const NhifDashboard: React.FC<NhifDashboardProps> = ({ tenantSlug: tenantSlugPro
 
         {tab === 'claims' && (
           <div className="space-y-6">
-            <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+            <section className="rounded-2xl border border-slate-200 bg-white/70 p-5">
               <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-6">
-                <select value={claimFilters.status} onChange={(event) => setClaimFilters((prev) => ({ ...prev, status: event.target.value, page: 1 }))} className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white">
+                <select value={claimFilters.status} onChange={(event) => setClaimFilters((prev) => ({ ...prev, status: event.target.value, page: 1 }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]">
                   <option value="">all</option>
                   {['submitted', 'approved', 'rejected', 'pending'].map((item) => <option key={item} value={item}>{item}</option>)}
                 </select>
-                <select value={claimFilters.schemeId} onChange={(event) => setClaimFilters((prev) => ({ ...prev, schemeId: event.target.value, page: 1 }))} className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white">
+                <select value={claimFilters.schemeId} onChange={(event) => setClaimFilters((prev) => ({ ...prev, schemeId: event.target.value, page: 1 }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]">
                   <option value="">all schemes</option>
                   {schemes.map((scheme) => <option key={scheme.id} value={scheme.id}>{scheme.schemeName}</option>)}
                 </select>
-                <input type="date" value={claimFilters.from} onChange={(event) => setClaimFilters((prev) => ({ ...prev, from: event.target.value, page: 1 }))} className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                <input type="date" value={claimFilters.to} onChange={(event) => setClaimFilters((prev) => ({ ...prev, to: event.target.value, page: 1 }))} className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                <input type="number" min="1" value={claimFilters.page} onChange={(event) => setClaimFilters((prev) => ({ ...prev, page: Number(event.target.value) || 1 }))} className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                <input type="number" min="1" max="100" value={claimFilters.limit} onChange={(event) => setClaimFilters((prev) => ({ ...prev, limit: Number(event.target.value) || 20, page: 1 }))} className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
+                <input type="date" value={claimFilters.from} onChange={(event) => setClaimFilters((prev) => ({ ...prev, from: event.target.value, page: 1 }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                <input type="date" value={claimFilters.to} onChange={(event) => setClaimFilters((prev) => ({ ...prev, to: event.target.value, page: 1 }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                <input type="number" min="1" value={claimFilters.page} onChange={(event) => setClaimFilters((prev) => ({ ...prev, page: Number(event.target.value) || 1 }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                <input type="number" min="1" max="100" value={claimFilters.limit} onChange={(event) => setClaimFilters((prev) => ({ ...prev, limit: Number(event.target.value) || 20, page: 1 }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
               </div>
-              <p className="mt-3 text-sm text-slate-400">Total claims: {claimsTotal}</p>
+              <p className="mt-3 text-sm text-[#6B7280]">Total claims: {claimsTotal}</p>
             </section>
 
             <div className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
-              <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-                <h2 className="mb-4 text-lg font-semibold text-white">Claims List</h2>
+              <section className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+                <h2 className="mb-4 text-lg font-semibold text-[#1E1B4B]">Claims List</h2>
                 <div className="overflow-x-auto">
-                  <table className="min-w-full divide-y divide-slate-800 text-sm">
+                  <table className="min-w-full divide-y divide-slate-200 text-sm">
                     <thead>
-                      <tr className="text-left text-slate-400">
+                      <tr className="text-left text-[#6B7280]">
                         <th className="px-3 py-2 font-medium">Date</th>
                         <th className="px-3 py-2 font-medium">Invoice</th>
                         <th className="px-3 py-2 font-medium">Patient</th>
@@ -771,9 +771,9 @@ const NhifDashboard: React.FC<NhifDashboardProps> = ({ tenantSlug: tenantSlugPro
                         <th className="px-3 py-2 font-medium">Update</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800">
+                    <tbody className="divide-y divide-slate-200">
                       {claims.map((claim) => (
-                        <tr key={claim.id} className="text-slate-200">
+                        <tr key={claim.id} className="text-[#1E1B4B]">
                           <td className="px-3 py-3">{claim.claimDate}</td>
                           <td className="px-3 py-3">{claim.invoiceId}</td>
                           <td className="px-3 py-3">{claim.patientId}</td>
@@ -785,11 +785,11 @@ const NhifDashboard: React.FC<NhifDashboardProps> = ({ tenantSlug: tenantSlugPro
                           <td className="px-3 py-3">{claim.schemeReference || 'n/a'}</td>
                           <td className="px-3 py-3">
                             <div className="flex gap-2">
-                              <select value={claimUpdateState[claim.id] || ''} onChange={(event) => setClaimUpdateState((prev) => ({ ...prev, [claim.id]: event.target.value }))} className="rounded-lg border border-slate-800 bg-slate-950 px-2 py-1 text-xs text-white">
+                              <select value={claimUpdateState[claim.id] || ''} onChange={(event) => setClaimUpdateState((prev) => ({ ...prev, [claim.id]: event.target.value }))} className="rounded-lg border border-slate-200 bg-white/80 px-2 py-1 text-xs text-[#1E1B4B]">
                                 <option value="">status</option>
                                 {['submitted', 'approved', 'rejected', 'pending', 'settled'].map((item) => <option key={item} value={item}>{item}</option>)}
                               </select>
-                              <button type="button" onClick={() => handleUpdateClaimStatus(claim.id)} className="rounded-lg border border-slate-800 bg-slate-950 px-2 py-1 text-xs text-slate-200 hover:text-white">
+                              <button type="button" onClick={() => handleUpdateClaimStatus(claim.id)} className="rounded-lg border border-slate-200 bg-white/80 px-2 py-1 text-xs text-[#1E1B4B] hover:text-[#1E1B4B]">
                                 Save
                               </button>
                             </div>
@@ -798,7 +798,7 @@ const NhifDashboard: React.FC<NhifDashboardProps> = ({ tenantSlug: tenantSlugPro
                       ))}
                       {claims.length === 0 && (
                         <tr>
-                          <td colSpan={10} className="px-3 py-6 text-center text-slate-400">No claims found.</td>
+                          <td colSpan={10} className="px-3 py-6 text-center text-[#6B7280]">No claims found.</td>
                         </tr>
                       )}
                     </tbody>
@@ -806,26 +806,26 @@ const NhifDashboard: React.FC<NhifDashboardProps> = ({ tenantSlug: tenantSlugPro
                 </div>
               </section>
 
-              <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-                <h2 className="mb-4 text-lg font-semibold text-white">Submit Claim</h2>
+              <section className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+                <h2 className="mb-4 text-lg font-semibold text-[#1E1B4B]">Submit Claim</h2>
                 <form className="space-y-4" onSubmit={handleSubmitClaim}>
                   <div className="grid gap-4 md:grid-cols-2">
-                    <input value={claimForm.invoiceId} onChange={(event) => setClaimForm((prev) => ({ ...prev, invoiceId: event.target.value }))} placeholder="Invoice ID" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                    <input value={claimForm.patientId} onChange={(event) => setClaimForm((prev) => ({ ...prev, patientId: event.target.value }))} placeholder="Patient ID" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                    <input value={claimForm.schemeMemberId} onChange={(event) => setClaimForm((prev) => ({ ...prev, schemeMemberId: event.target.value }))} placeholder="Scheme member ID" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                    <select value={claimForm.nhifSchemeId} onChange={(event) => setClaimForm((prev) => ({ ...prev, nhifSchemeId: event.target.value }))} className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white">
+                    <input value={claimForm.invoiceId} onChange={(event) => setClaimForm((prev) => ({ ...prev, invoiceId: event.target.value }))} placeholder="Invoice ID" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                    <input value={claimForm.patientId} onChange={(event) => setClaimForm((prev) => ({ ...prev, patientId: event.target.value }))} placeholder="Patient ID" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                    <input value={claimForm.schemeMemberId} onChange={(event) => setClaimForm((prev) => ({ ...prev, schemeMemberId: event.target.value }))} placeholder="Scheme member ID" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                    <select value={claimForm.nhifSchemeId} onChange={(event) => setClaimForm((prev) => ({ ...prev, nhifSchemeId: event.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]">
                       <option value="">Select scheme</option>
                       {schemes.map((scheme) => <option key={scheme.id} value={scheme.id}>{scheme.schemeName}</option>)}
                     </select>
-                    <input value={claimForm.claimNumber} onChange={(event) => setClaimForm((prev) => ({ ...prev, claimNumber: event.target.value }))} placeholder="Claim number" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                    <input type="date" value={claimForm.claimDate} onChange={(event) => setClaimForm((prev) => ({ ...prev, claimDate: event.target.value }))} className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                    <input value={claimForm.visitType} onChange={(event) => setClaimForm((prev) => ({ ...prev, visitType: event.target.value }))} placeholder="Visit type" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                    <input value={claimForm.diagnosisIcd10} onChange={(event) => setClaimForm((prev) => ({ ...prev, diagnosisIcd10: event.target.value }))} placeholder="Diagnosis ICD-10" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                    <input value={claimForm.procedureCodes} onChange={(event) => setClaimForm((prev) => ({ ...prev, procedureCodes: event.target.value }))} placeholder="Procedure codes comma-separated" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white md:col-span-2" />
-                    <input value={claimForm.claimedAmount} onChange={(event) => setClaimForm((prev) => ({ ...prev, claimedAmount: event.target.value }))} placeholder="Claimed amount" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                    <input value={claimForm.copayAmount} onChange={(event) => setClaimForm((prev) => ({ ...prev, copayAmount: event.target.value }))} placeholder="Copay amount" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                    <input value={claimForm.approvedAmount} onChange={(event) => setClaimForm((prev) => ({ ...prev, approvedAmount: event.target.value }))} placeholder="Approved amount" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                    <input value={claimForm.schemeReference} onChange={(event) => setClaimForm((prev) => ({ ...prev, schemeReference: event.target.value }))} placeholder="Scheme reference" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
+                    <input value={claimForm.claimNumber} onChange={(event) => setClaimForm((prev) => ({ ...prev, claimNumber: event.target.value }))} placeholder="Claim number" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                    <input type="date" value={claimForm.claimDate} onChange={(event) => setClaimForm((prev) => ({ ...prev, claimDate: event.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                    <input value={claimForm.visitType} onChange={(event) => setClaimForm((prev) => ({ ...prev, visitType: event.target.value }))} placeholder="Visit type" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                    <input value={claimForm.diagnosisIcd10} onChange={(event) => setClaimForm((prev) => ({ ...prev, diagnosisIcd10: event.target.value }))} placeholder="Diagnosis ICD-10" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                    <input value={claimForm.procedureCodes} onChange={(event) => setClaimForm((prev) => ({ ...prev, procedureCodes: event.target.value }))} placeholder="Procedure codes comma-separated" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] md:col-span-2" />
+                    <input value={claimForm.claimedAmount} onChange={(event) => setClaimForm((prev) => ({ ...prev, claimedAmount: event.target.value }))} placeholder="Claimed amount" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                    <input value={claimForm.copayAmount} onChange={(event) => setClaimForm((prev) => ({ ...prev, copayAmount: event.target.value }))} placeholder="Copay amount" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                    <input value={claimForm.approvedAmount} onChange={(event) => setClaimForm((prev) => ({ ...prev, approvedAmount: event.target.value }))} placeholder="Approved amount" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                    <input value={claimForm.schemeReference} onChange={(event) => setClaimForm((prev) => ({ ...prev, schemeReference: event.target.value }))} placeholder="Scheme reference" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
                   </div>
                   <div className="flex justify-end">
                     <button type="submit" disabled={loading} className="rounded-xl bg-cyan-500 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-cyan-400 disabled:opacity-60">
@@ -840,23 +840,23 @@ const NhifDashboard: React.FC<NhifDashboardProps> = ({ tenantSlug: tenantSlugPro
 
         {tab === 'capitation' && (
           <div className="grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
-            <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-              <h2 className="mb-4 text-lg font-semibold text-white">Record Payment</h2>
+            <section className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+              <h2 className="mb-4 text-lg font-semibold text-[#1E1B4B]">Record Payment</h2>
               <form className="space-y-4" onSubmit={handleRecordCapitation}>
                 <div className="grid gap-4 md:grid-cols-2">
-                  <select value={capitationForm.nhifSchemeId} onChange={(event) => setCapitationForm((prev) => ({ ...prev, nhifSchemeId: event.target.value }))} className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white">
+                  <select value={capitationForm.nhifSchemeId} onChange={(event) => setCapitationForm((prev) => ({ ...prev, nhifSchemeId: event.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]">
                     <option value="">Select scheme</option>
                     {schemes.map((scheme) => <option key={scheme.id} value={scheme.id}>{scheme.schemeName}</option>)}
                   </select>
-                  <input type="date" value={capitationForm.paymentMonth} onChange={(event) => setCapitationForm((prev) => ({ ...prev, paymentMonth: event.target.value }))} className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                  <input value={capitationForm.memberCount} onChange={(event) => setCapitationForm((prev) => ({ ...prev, memberCount: event.target.value }))} placeholder="Member count" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                  <input value={capitationForm.ratePerMember} onChange={(event) => setCapitationForm((prev) => ({ ...prev, ratePerMember: event.target.value }))} placeholder="Rate per member" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                  <input value={capitationForm.totalAmount} readOnly placeholder="Total amount" className="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-sm text-slate-200" />
-                  <input value={capitationForm.currency} onChange={(event) => setCapitationForm((prev) => ({ ...prev, currency: event.target.value }))} placeholder="Currency" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                  <input type="date" value={capitationForm.receivedDate} onChange={(event) => setCapitationForm((prev) => ({ ...prev, receivedDate: event.target.value }))} className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
-                  <input value={capitationForm.reference} onChange={(event) => setCapitationForm((prev) => ({ ...prev, reference: event.target.value }))} placeholder="Reference" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
+                  <input type="date" value={capitationForm.paymentMonth} onChange={(event) => setCapitationForm((prev) => ({ ...prev, paymentMonth: event.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                  <input value={capitationForm.memberCount} onChange={(event) => setCapitationForm((prev) => ({ ...prev, memberCount: event.target.value }))} placeholder="Member count" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                  <input value={capitationForm.ratePerMember} onChange={(event) => setCapitationForm((prev) => ({ ...prev, ratePerMember: event.target.value }))} placeholder="Rate per member" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                  <input value={capitationForm.totalAmount} readOnly placeholder="Total amount" className="rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2 text-sm text-slate-200" />
+                  <input value={capitationForm.currency} onChange={(event) => setCapitationForm((prev) => ({ ...prev, currency: event.target.value }))} placeholder="Currency" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                  <input type="date" value={capitationForm.receivedDate} onChange={(event) => setCapitationForm((prev) => ({ ...prev, receivedDate: event.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
+                  <input value={capitationForm.reference} onChange={(event) => setCapitationForm((prev) => ({ ...prev, reference: event.target.value }))} placeholder="Reference" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
                 </div>
-                <textarea value={capitationForm.notes} onChange={(event) => setCapitationForm((prev) => ({ ...prev, notes: event.target.value }))} placeholder="Notes" rows={4} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white" />
+                <textarea value={capitationForm.notes} onChange={(event) => setCapitationForm((prev) => ({ ...prev, notes: event.target.value }))} placeholder="Notes" rows={4} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]" />
                 <div className="flex justify-end">
                   <button type="submit" disabled={loading} className="rounded-xl bg-cyan-500 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-cyan-400 disabled:opacity-60">
                     Save Payment
@@ -866,8 +866,8 @@ const NhifDashboard: React.FC<NhifDashboardProps> = ({ tenantSlug: tenantSlugPro
             </section>
 
             <section className="space-y-6">
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-                <h2 className="mb-4 text-lg font-semibold text-white">Monthly Total Received</h2>
+              <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+                <h2 className="mb-4 text-lg font-semibold text-[#1E1B4B]">Monthly Total Received</h2>
                 <div className="h-72">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={capitationChartData}>
@@ -881,12 +881,12 @@ const NhifDashboard: React.FC<NhifDashboardProps> = ({ tenantSlug: tenantSlugPro
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-                <h2 className="mb-4 text-lg font-semibold text-white">Capitation Log</h2>
+              <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+                <h2 className="mb-4 text-lg font-semibold text-[#1E1B4B]">Capitation Log</h2>
                 <div className="overflow-x-auto">
-                  <table className="min-w-full divide-y divide-slate-800 text-sm">
+                  <table className="min-w-full divide-y divide-slate-200 text-sm">
                     <thead>
-                      <tr className="text-left text-slate-400">
+                      <tr className="text-left text-[#6B7280]">
                         <th className="px-3 py-2 font-medium">Month</th>
                         <th className="px-3 py-2 font-medium">Members</th>
                         <th className="px-3 py-2 font-medium">Rate</th>
@@ -895,9 +895,9 @@ const NhifDashboard: React.FC<NhifDashboardProps> = ({ tenantSlug: tenantSlugPro
                         <th className="px-3 py-2 font-medium">Reference</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800">
+                    <tbody className="divide-y divide-slate-200">
                       {capitation.map((row, index) => (
-                        <tr key={`${row.nhif_scheme_id || row.nhifSchemeId || 'scheme'}-${row.payment_month || row.paymentMonth || index}`} className="text-slate-200">
+                        <tr key={`${row.nhif_scheme_id || row.nhifSchemeId || 'scheme'}-${row.payment_month || row.paymentMonth || index}`} className="text-[#1E1B4B]">
                           <td className="px-3 py-3">{row.payment_month || row.paymentMonth}</td>
                           <td className="px-3 py-3">{row.member_count ?? row.memberCount ?? 0}</td>
                           <td className="px-3 py-3">{row.rate_per_member ?? row.ratePerMember ?? 0}</td>
@@ -908,7 +908,7 @@ const NhifDashboard: React.FC<NhifDashboardProps> = ({ tenantSlug: tenantSlugPro
                       ))}
                       {capitation.length === 0 && (
                         <tr>
-                          <td colSpan={6} className="px-3 py-6 text-center text-slate-400">No capitation payments recorded yet.</td>
+                          <td colSpan={6} className="px-3 py-6 text-center text-[#6B7280]">No capitation payments recorded yet.</td>
                         </tr>
                       )}
                     </tbody>

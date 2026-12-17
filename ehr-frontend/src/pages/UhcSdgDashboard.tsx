@@ -189,13 +189,13 @@ const UhcSdgDashboard: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
-      <div className="border-b border-slate-800 bg-slate-900/80 backdrop-blur">
+    <div className="min-h-screen ">
+      <div className="border-b border-slate-200 bg-white/70 backdrop-blur">
         <div className="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center gap-4 justify-between">
           <div className="flex items-center gap-3">
             <Link
               to={`/ehr/${tenantSlug}/dashboard`}
-              className="inline-flex items-center gap-2 text-slate-400 hover:text-white text-sm"
+              className="inline-flex items-center gap-2 text-[#6B7280] hover:text-[#1E1B4B] text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
               Dashboard
@@ -204,14 +204,14 @@ const UhcSdgDashboard: React.FC = () => {
             <Activity className="w-6 h-6 text-emerald-400" />
             <div>
               <h1 className="text-xl font-semibold tracking-tight">UHC &amp; SDG health indicators</h1>
-              <p className="text-xs text-slate-400">Sprint 160 — facility tracer coverage and gap analysis</p>
+              <p className="text-xs text-[#6B7280]">Sprint 160 — facility tracer coverage and gap analysis</p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <select
               value={year}
               onChange={(e) => setYear(parseInt(e.target.value, 10))}
-              className="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm"
+              className="bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm"
             >
               {[0, 1, 2, 3].map((i) => {
                 const y = new Date().getFullYear() - i;
@@ -236,7 +236,7 @@ const UhcSdgDashboard: React.FC = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 py-6 space-y-6">
-        <div className="flex gap-2 border-b border-slate-800">
+        <div className="flex gap-2 border-b border-slate-200">
           {(
             [
               ['scorecard', 'Scorecard', LineIcon],
@@ -249,7 +249,7 @@ const UhcSdgDashboard: React.FC = () => {
               type="button"
               onClick={() => setTab(id)}
               className={`flex items-center gap-2 px-4 py-3 text-sm border-b-2 -mb-px ${
-                tab === id ? 'border-emerald-500 text-white' : 'border-transparent text-slate-400 hover:text-slate-200'
+                tab === id ? 'border-emerald-500 text-[#1E1B4B]' : 'border-transparent text-[#6B7280] hover:text-[#1E1B4B]'
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -261,10 +261,10 @@ const UhcSdgDashboard: React.FC = () => {
         {tab === 'scorecard' && (
           <div className="space-y-6">
             <div className="grid md:grid-cols-3 gap-6">
-              <div className="md:col-span-1 rounded-2xl border border-slate-800 bg-slate-900/60 p-6 flex flex-col items-center justify-center">
+              <div className="md:col-span-1 rounded-2xl border border-slate-200 bg-white/70 p-6 flex flex-col items-center justify-center">
                 <p className="text-xs uppercase tracking-wider text-slate-500 mb-3">UHC SCI (CDSS)</p>
                 <div
-                  className={`w-36 h-36 rounded-full flex items-center justify-center text-4xl font-bold text-white shadow-lg ${dialColor(score)}`}
+                  className={`w-36 h-36 rounded-full flex items-center justify-center text-4xl font-bold text-[#1E1B4B] shadow-lg ${dialColor(score)}`}
                 >
                   {score != null ? score : '—'}
                 </div>
@@ -272,18 +272,18 @@ const UhcSdgDashboard: React.FC = () => {
                   Composite from tracer indicators vs national targets; refreshed on compute.
                 </p>
               </div>
-              <div className="md:col-span-2 rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
-                <h3 className="text-sm font-medium text-slate-300 mb-3">CDSS gap analysis</h3>
+              <div className="md:col-span-2 rounded-2xl border border-slate-200 bg-white/60 p-6">
+                <h3 className="text-sm font-medium text-[#3F3F46] mb-3">CDSS gap analysis</h3>
                 <div className="grid sm:grid-cols-2 gap-4 text-sm">
                   <div>
                     <p className="text-xs text-slate-500 mb-1">Gap flags</p>
-                    <ul className="list-disc list-inside text-slate-300 space-y-1">
+                    <ul className="list-disc list-inside text-[#3F3F46] space-y-1">
                       {gapFlags.length ? gapFlags.map((g) => <li key={g}>{g}</li>) : <li className="text-slate-500">None recorded</li>}
                     </ul>
                   </div>
                   <div>
                     <p className="text-xs text-slate-500 mb-1">Priority actions</p>
-                    <ul className="list-decimal list-inside text-slate-300 space-y-1">
+                    <ul className="list-decimal list-inside text-[#3F3F46] space-y-1">
                       {priorityActions.length ? (
                         priorityActions.map((p, i) => <li key={i}>{p}</li>)
                       ) : (
@@ -300,14 +300,14 @@ const UhcSdgDashboard: React.FC = () => {
                 <div
                   key={c.code}
                   className={`rounded-xl border p-4 ${
-                    c.severe ? 'border-rose-900/80 bg-rose-950/30' : 'border-slate-800 bg-slate-900/50'
+                    c.severe ? 'border-rose-900/80 bg-rose-950/30' : 'border-slate-200 bg-white/70'
                   }`}
                 >
                   <p className="text-xs text-slate-500 uppercase">{c.label}</p>
                   <p className="text-2xl font-semibold mt-1">
                     {c.current != null ? `${c.current.toFixed(1)}%` : '—'}
                   </p>
-                  <p className="text-xs text-slate-400 mt-2">
+                  <p className="text-xs text-[#6B7280] mt-2">
                     Target (national){' '}
                     {c.tgt != null ? `${c.tgt.toFixed(1)}%` : '—'}
                   </p>
@@ -323,14 +323,14 @@ const UhcSdgDashboard: React.FC = () => {
         )}
 
         {tab === 'trends' && (
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 space-y-6">
+          <div className="rounded-2xl border border-slate-200 bg-white/60 p-6 space-y-6">
             <div className="flex flex-wrap justify-between gap-4 items-center">
               <h3 className="text-lg font-medium">SCI &amp; tracers over snapshots</h3>
               <button
                 type="button"
                 onClick={() => void pushDhis2()}
                 disabled={loading || !latest?.id}
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-600 px-4 py-2 text-sm hover:bg-slate-800 disabled:opacity-40"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-600 px-4 py-2 text-sm hover:bg-[#1E1B4B] disabled:opacity-40"
               >
                 <CloudUpload className="w-4 h-4" />
                 Push latest to DHIS2
@@ -359,9 +359,9 @@ const UhcSdgDashboard: React.FC = () => {
         )}
 
         {tab === 'targets' && (
-          <div className="rounded-2xl border border-slate-800 overflow-hidden">
+          <div className="rounded-2xl border border-slate-200 overflow-hidden">
             <table className="w-full text-sm">
-              <thead className="bg-slate-900 text-left text-xs uppercase text-slate-500">
+              <thead className="bg-[#1E1B4B] text-left text-xs uppercase text-slate-500">
                 <tr>
                   <th className="px-4 py-3">Indicator</th>
                   <th className="px-4 py-3">SDG</th>
@@ -371,26 +371,26 @@ const UhcSdgDashboard: React.FC = () => {
                   {canEditTargets && <th className="px-4 py-3">Actions</th>}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800">
+              <tbody className="divide-y divide-slate-200">
                 {targets.map((t) => (
-                  <tr key={t.id} className="hover:bg-slate-900/50">
-                    <td className="px-4 py-3 font-medium text-slate-200">{t.indicatorName}</td>
-                    <td className="px-4 py-3 text-slate-400">{t.sdgGoal}</td>
+                  <tr key={t.id} className="hover:bg-white/70">
+                    <td className="px-4 py-3 font-medium text-[#1E1B4B]">{t.indicatorName}</td>
+                    <td className="px-4 py-3 text-[#6B7280]">{t.sdgGoal}</td>
                     <td className="px-4 py-3">{t.targetValue}</td>
                     <td className="px-4 py-3">{t.nationalTarget ?? '—'}</td>
-                    <td className="px-4 py-3 text-slate-400">{t.unit}</td>
+                    <td className="px-4 py-3 text-[#6B7280]">{t.unit}</td>
                     {canEditTargets && (
                       <td className="px-4 py-3">
                         {editCode === t.indicatorCode ? (
                           <div className="flex flex-wrap gap-2 items-center">
                             <input
-                              className="bg-slate-800 border border-slate-700 rounded px-2 py-1 w-24"
+                              className="bg-[#1E1B4B] border border-slate-200 rounded px-2 py-1 w-24"
                               placeholder="National"
                               value={editNational}
                               onChange={(e) => setEditNational(e.target.value)}
                             />
                             <input
-                              className="bg-slate-800 border border-slate-700 rounded px-2 py-1 w-24"
+                              className="bg-[#1E1B4B] border border-slate-200 rounded px-2 py-1 w-24"
                               placeholder="Global"
                               value={editGlobal}
                               onChange={(e) => setEditGlobal(e.target.value)}
@@ -402,7 +402,7 @@ const UhcSdgDashboard: React.FC = () => {
                             >
                               Save
                             </button>
-                            <button type="button" className="text-slate-400 text-xs" onClick={() => setEditCode(null)}>
+                            <button type="button" className="text-[#6B7280] text-xs" onClick={() => setEditCode(null)}>
                               Cancel
                             </button>
                           </div>

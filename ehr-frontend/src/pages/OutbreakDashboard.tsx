@@ -47,10 +47,10 @@ const StatusBadge: React.FC<{ status: string }> = ({ status }) => {
     suspected: 'bg-yellow-900/40 text-yellow-300 border border-yellow-700/50',
     probable: 'bg-orange-900/40 text-orange-300 border border-orange-700/50',
     confirmed: 'bg-red-900/40 text-red-300 border border-red-700/50',
-    discarded: 'bg-slate-800 text-slate-400 border border-slate-700',
+    discarded: 'bg-[#1E1B4B] text-[#6B7280] border border-slate-200',
   };
   return (
-    <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${map[status] ?? 'bg-slate-800 text-slate-300 border border-slate-700'}`}>
+    <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${map[status] ?? 'bg-[#1E1B4B] text-[#3F3F46] border border-slate-200'}`}>
       {status}
     </span>
   );
@@ -61,10 +61,10 @@ const FollowUpBadge: React.FC<{ status: string }> = ({ status }) => {
     pending: 'bg-yellow-900/40 text-yellow-300',
     in_progress: 'bg-blue-900/40 text-blue-300',
     completed: 'bg-green-900/40 text-green-300',
-    lost: 'bg-slate-800 text-slate-400',
+    lost: 'bg-[#1E1B4B] text-[#6B7280]',
   };
   return (
-    <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${map[status] ?? 'bg-slate-800 text-slate-300'}`}>
+    <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${map[status] ?? 'bg-[#1E1B4B] text-[#3F3F46]'}`}>
       {status.replace('_', ' ')}
     </span>
   );
@@ -73,11 +73,11 @@ const FollowUpBadge: React.FC<{ status: string }> = ({ status }) => {
 const Stat: React.FC<{ label: string; value: string | number; icon: React.ReactNode; color: string }> = ({
   label, value, icon, color,
 }) => (
-  <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-4 flex items-center gap-4">
+  <div className="bg-white/70 border border-slate-200 rounded-xl p-4 flex items-center gap-4">
     <div className={`p-2 rounded-lg ${color}`}>{icon}</div>
     <div>
-      <p className="text-xs text-slate-400">{label}</p>
-      <p className="text-xl font-bold text-white">{value}</p>
+      <p className="text-xs text-[#6B7280]">{label}</p>
+      <p className="text-xl font-bold text-[#1E1B4B]">{value}</p>
     </div>
   </div>
 );
@@ -354,29 +354,29 @@ const OutbreakDashboard: React.FC = () => {
   const activeAlerts = dashboard?.activeAlerts?.length ?? 0;
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen ">
       {/* Header */}
-      <div className="bg-slate-900/80 border-b border-slate-800 px-6 py-4 flex items-center justify-between">
+      <div className="bg-white/70 border-b border-slate-200 px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate(`/ehr/${tenantSlug}/dashboard`)}
-            className="p-2 hover:bg-slate-800 rounded-lg transition-colors"
+            className="p-2 hover:bg-[#1E1B4B] rounded-lg transition-colors"
           >
-            <ArrowLeft className="w-4 h-4 text-slate-400" />
+            <ArrowLeft className="w-4 h-4 text-[#6B7280]" />
           </button>
           <div className="flex items-center gap-2">
             <div className="p-1.5 bg-red-500/10 rounded-lg">
               <Activity className="w-5 h-5 text-red-400" />
             </div>
             <div>
-              <h1 className="text-lg font-bold text-white">Outbreak Surveillance</h1>
-              <p className="text-xs text-slate-400">Notifiable Disease Monitoring & SORMAS Integration</p>
+              <h1 className="text-lg font-bold text-[#1E1B4B]">Outbreak Surveillance</h1>
+              <p className="text-xs text-[#6B7280]">Notifiable Disease Monitoring & SORMAS Integration</p>
             </div>
           </div>
         </div>
         <button
           onClick={() => { fetchDashboard(); fetchDiseases(); }}
-          className="flex items-center gap-2 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-sm text-slate-300 transition-colors"
+          className="flex items-center gap-2 px-3 py-1.5 bg-[#1E1B4B] hover:bg-slate-700 rounded-lg text-sm text-slate-300 transition-colors"
         >
           <RefreshCw className="w-4 h-4" />
           Refresh
@@ -385,13 +385,13 @@ const OutbreakDashboard: React.FC = () => {
 
       {/* Tabs */}
       <div className="px-6 pt-4">
-        <div className="flex gap-1 bg-slate-900/60 border border-slate-800 rounded-xl p-1 w-fit">
+        <div className="flex gap-1 bg-white/70 border border-slate-200 rounded-xl p-1 w-fit">
           {(['dashboard', 'cases', 'contacts', 'diseases', 'protocols'] as const).map((t) => (
             <button
               key={t}
               onClick={() => setTab(t)}
               className={`px-4 py-1.5 rounded-lg text-sm font-medium capitalize transition-colors ${
-                tab === t ? 'bg-red-500/20 text-red-300 border border-red-700/40' : 'text-slate-400 hover:text-slate-200'
+                tab === t ? 'bg-red-500/20 text-red-300 border border-red-700/40' : 'text-[#6B7280] hover:text-[#1E1B4B]'
               }`}
             >
               {t === 'diseases' ? 'Notifiable Diseases' : (t === 'protocols' ? 'Protocols (S151)' : t.charAt(0).toUpperCase() + t.slice(1))}
@@ -414,8 +414,8 @@ const OutbreakDashboard: React.FC = () => {
             </div>
 
             {/* Epidemic Curve */}
-            <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-5">
-              <h2 className="text-sm font-semibold text-slate-200 mb-4 flex items-center gap-2">
+            <div className="bg-white/70 border border-slate-200 rounded-xl p-5">
+              <h2 className="text-sm font-semibold text-[#1E1B4B] mb-4 flex items-center gap-2">
                 <BarChart3 className="w-4 h-4 text-red-400" />
                 Epidemic Curve — Last 30 Days
               </h2>
@@ -443,8 +443,8 @@ const OutbreakDashboard: React.FC = () => {
             </div>
 
             {/* Active Alerts */}
-            <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-5">
-              <h2 className="text-sm font-semibold text-slate-200 mb-4 flex items-center gap-2">
+            <div className="bg-white/70 border border-slate-200 rounded-xl p-5">
+              <h2 className="text-sm font-semibold text-[#1E1B4B] mb-4 flex items-center gap-2">
                 <Bell className="w-4 h-4 text-orange-400" />
                 Active MOH Alerts
               </h2>
@@ -457,13 +457,13 @@ const OutbreakDashboard: React.FC = () => {
                           {alert.alertType === 'threshold' ? 'Threshold Exceeded' : alert.alertType}
                           {alert.caseCount ? ` — ${alert.caseCount} cases` : ''}
                         </p>
-                        <p className="text-xs text-slate-400 mt-0.5">
+                        <p className="text-xs text-[#6B7280] mt-0.5">
                           Window: {alert.windowStart} → {alert.windowEnd}
                         </p>
                       </div>
                       <button
                         onClick={() => handleAcknowledge(alert.id)}
-                        className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-300 transition-colors"
+                        className="flex items-center gap-1.5 px-3 py-1.5 bg-[#1E1B4B] hover:bg-slate-700 rounded-lg text-xs text-slate-300 transition-colors"
                       >
                         <CheckCircle className="w-3.5 h-3.5 text-green-400" />
                         Acknowledge
@@ -480,9 +480,9 @@ const OutbreakDashboard: React.FC = () => {
             {dashboard && (
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 {(['suspected', 'probable', 'confirmed', 'discarded'] as const).map((s) => (
-                  <div key={s} className="bg-slate-900/60 border border-slate-800 rounded-lg px-4 py-3 text-center">
-                    <p className="text-2xl font-bold text-white">{dashboard.casesByStatus[s] ?? 0}</p>
-                    <p className="text-xs text-slate-400 capitalize mt-1">{s}</p>
+                  <div key={s} className="bg-white/70 border border-slate-200 rounded-lg px-4 py-3 text-center">
+                    <p className="text-2xl font-bold text-[#1E1B4B]">{dashboard.casesByStatus[s] ?? 0}</p>
+                    <p className="text-xs text-[#6B7280] capitalize mt-1">{s}</p>
                   </div>
                 ))}
               </div>
@@ -498,7 +498,7 @@ const OutbreakDashboard: React.FC = () => {
                 <select
                   value={caseFilter.status}
                   onChange={(e) => setCaseFilter({ ...caseFilter, status: e.target.value })}
-                  className="bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-slate-200"
+                  className="bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-slate-200"
                 >
                   <option value="">All statuses</option>
                   <option value="suspected">Suspected</option>
@@ -509,7 +509,7 @@ const OutbreakDashboard: React.FC = () => {
                 <select
                   value={caseFilter.diseaseId}
                   onChange={(e) => setCaseFilter({ ...caseFilter, diseaseId: e.target.value })}
-                  className="bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-slate-200"
+                  className="bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-slate-200"
                 >
                   <option value="">All diseases</option>
                   {diseases.map((d) => (
@@ -518,7 +518,7 @@ const OutbreakDashboard: React.FC = () => {
                 </select>
                 <button
                   onClick={fetchCases}
-                  className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-sm text-slate-300 flex items-center gap-1.5 transition-colors"
+                  className="px-3 py-1.5 bg-[#1E1B4B] hover:bg-slate-700 rounded-lg text-sm text-slate-300 flex items-center gap-1.5 transition-colors"
                 >
                   <Search className="w-3.5 h-3.5" /> Filter
                 </button>
@@ -533,13 +533,13 @@ const OutbreakDashboard: React.FC = () => {
 
             {/* Register case form */}
             {showCaseForm && (
-              <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-5 space-y-4">
-                <h3 className="text-sm font-semibold text-slate-200">Register Outbreak Case</h3>
+              <div className="bg-white/70 border border-slate-200 rounded-xl p-5 space-y-4">
+                <h3 className="text-sm font-semibold text-[#1E1B4B]">Register Outbreak Case</h3>
                 <div className="grid grid-cols-2 gap-3">
                   <select
                     value={caseForm.notifiableDiseaseId}
                     onChange={(e) => setCaseForm({ ...caseForm, notifiableDiseaseId: e.target.value })}
-                    className="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 col-span-2"
+                    className="bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-200 col-span-2"
                   >
                     <option value="">Select notifiable disease *</option>
                     {diseases.map((d) => <option key={d.id} value={d.id}>{d.diseaseName}</option>)}
@@ -548,42 +548,42 @@ const OutbreakDashboard: React.FC = () => {
                     placeholder="Patient ID *"
                     value={caseForm.patientId}
                     onChange={(e) => setCaseForm({ ...caseForm, patientId: e.target.value })}
-                    className="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"
+                    className="bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-200"
                   />
                   <input
                     placeholder="Patient First Name"
                     value={caseForm.patientFirstName}
                     onChange={(e) => setCaseForm({ ...caseForm, patientFirstName: e.target.value })}
-                    className="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"
+                    className="bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-200"
                   />
                   <input
                     placeholder="Patient Last Name"
                     value={caseForm.patientLastName}
                     onChange={(e) => setCaseForm({ ...caseForm, patientLastName: e.target.value })}
-                    className="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"
+                    className="bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-200"
                   />
                   <div>
-                    <label className="text-xs text-slate-400 mb-1 block">Diagnosis Date *</label>
+                    <label className="text-xs text-[#6B7280] mb-1 block">Diagnosis Date *</label>
                     <input
                       type="date"
                       value={caseForm.diagnosisDate}
                       onChange={(e) => setCaseForm({ ...caseForm, diagnosisDate: e.target.value })}
-                      className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"
+                      className="w-full bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-200"
                     />
                   </div>
                   <div>
-                    <label className="text-xs text-slate-400 mb-1 block">Onset Date</label>
+                    <label className="text-xs text-[#6B7280] mb-1 block">Onset Date</label>
                     <input
                       type="date"
                       value={caseForm.onsetDate}
                       onChange={(e) => setCaseForm({ ...caseForm, onsetDate: e.target.value })}
-                      className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"
+                      className="w-full bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-200"
                     />
                   </div>
                   <select
                     value={caseForm.status}
                     onChange={(e) => setCaseForm({ ...caseForm, status: e.target.value })}
-                    className="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"
+                    className="bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-200"
                   >
                     <option value="suspected">Suspected</option>
                     <option value="probable">Probable</option>
@@ -594,14 +594,14 @@ const OutbreakDashboard: React.FC = () => {
                     placeholder="Exposure location"
                     value={caseForm.exposureLocation}
                     onChange={(e) => setCaseForm({ ...caseForm, exposureLocation: e.target.value })}
-                    className="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"
+                    className="bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-200"
                   />
                 </div>
                 <div className="flex gap-2">
                   <button onClick={handleRegisterCase} className="px-4 py-2 bg-red-500/20 hover:bg-red-500/30 border border-red-700/40 rounded-lg text-sm text-red-300 transition-colors">
                     Register
                   </button>
-                  <button onClick={() => setShowCaseForm(false)} className="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-sm text-slate-300 transition-colors">
+                  <button onClick={() => setShowCaseForm(false)} className="px-4 py-2 bg-[#1E1B4B] hover:bg-slate-700 rounded-lg text-sm text-slate-300 transition-colors">
                     Cancel
                   </button>
                 </div>
@@ -609,16 +609,16 @@ const OutbreakDashboard: React.FC = () => {
             )}
 
             {/* Case list */}
-            <div className="bg-slate-900/80 border border-slate-800 rounded-xl overflow-hidden">
+            <div className="bg-white/70 border border-slate-200 rounded-xl overflow-hidden">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-slate-800">
-                    <th className="text-left px-4 py-3 text-xs font-medium text-slate-400">Patient ID</th>
-                    <th className="text-left px-4 py-3 text-xs font-medium text-slate-400">Diagnosis Date</th>
-                    <th className="text-left px-4 py-3 text-xs font-medium text-slate-400">Status</th>
-                    <th className="text-left px-4 py-3 text-xs font-medium text-slate-400">Reported to MOH</th>
-                    <th className="text-left px-4 py-3 text-xs font-medium text-slate-400">SORMAS UUID</th>
-                    <th className="text-left px-4 py-3 text-xs font-medium text-slate-400">Contacts</th>
+                  <tr className="border-b border-slate-200">
+                    <th className="text-left px-4 py-3 text-xs font-medium text-[#6B7280]">Patient ID</th>
+                    <th className="text-left px-4 py-3 text-xs font-medium text-[#6B7280]">Diagnosis Date</th>
+                    <th className="text-left px-4 py-3 text-xs font-medium text-[#6B7280]">Status</th>
+                    <th className="text-left px-4 py-3 text-xs font-medium text-[#6B7280]">Reported to MOH</th>
+                    <th className="text-left px-4 py-3 text-xs font-medium text-[#6B7280]">SORMAS UUID</th>
+                    <th className="text-left px-4 py-3 text-xs font-medium text-[#6B7280]">Contacts</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -633,16 +633,16 @@ const OutbreakDashboard: React.FC = () => {
                       <td colSpan={6} className="text-center py-10 text-slate-500">No cases found</td>
                     </tr>
                   ) : cases.map((c) => (
-                    <tr key={c.id} className="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                      <td className="px-4 py-3 text-slate-200 font-mono text-xs">{c.patientId}</td>
-                      <td className="px-4 py-3 text-slate-300">{c.diagnosisDate}</td>
+                    <tr key={c.id} className="border-b border-slate-200/50 hover:bg-[#1E1B4B]/30 transition-colors">
+                      <td className="px-4 py-3 text-[#1E1B4B] font-mono text-xs">{c.patientId}</td>
+                      <td className="px-4 py-3 text-[#3F3F46]">{c.diagnosisDate}</td>
                       <td className="px-4 py-3"><StatusBadge status={c.status} /></td>
                       <td className="px-4 py-3">
                         {c.reportedToMoh
                           ? <CheckCircle className="w-4 h-4 text-green-400" />
                           : <Clock className="w-4 h-4 text-slate-600" />}
                       </td>
-                      <td className="px-4 py-3 text-slate-400 font-mono text-xs truncate max-w-[120px]">
+                      <td className="px-4 py-3 text-[#6B7280] font-mono text-xs truncate max-w-[120px]">
                         {c.sormasCaseUuid ?? '—'}
                       </td>
                       <td className="px-4 py-3">
@@ -666,11 +666,11 @@ const OutbreakDashboard: React.FC = () => {
           <>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <label className="text-xs text-slate-400">Index Case ID:</label>
+                <label className="text-xs text-[#6B7280]">Index Case ID:</label>
                 <select
                   value={selectedCaseId}
                   onChange={(e) => setSelectedCaseId(e.target.value)}
-                  className="bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-slate-200"
+                  className="bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-slate-200"
                 >
                   <option value="">Select a case</option>
                   {cases.map((c) => (
@@ -678,7 +678,7 @@ const OutbreakDashboard: React.FC = () => {
                   ))}
                 </select>
                 {selectedCaseId && (
-                  <button onClick={fetchContacts} className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-sm text-slate-300 transition-colors">
+                  <button onClick={fetchContacts} className="px-3 py-1.5 bg-[#1E1B4B] hover:bg-slate-700 rounded-lg text-sm text-slate-300 transition-colors">
                     Load
                   </button>
                 )}
@@ -695,40 +695,40 @@ const OutbreakDashboard: React.FC = () => {
 
             {/* Add contact form */}
             {showContactForm && (
-              <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-5 space-y-4">
-                <h3 className="text-sm font-semibold text-slate-200">Add Contact</h3>
+              <div className="bg-white/70 border border-slate-200 rounded-xl p-5 space-y-4">
+                <h3 className="text-sm font-semibold text-[#1E1B4B]">Add Contact</h3>
                 <div className="grid grid-cols-2 gap-3">
                   <input
                     placeholder="Contact Name *"
                     value={contactForm.contactName}
                     onChange={(e) => setContactForm({ ...contactForm, contactName: e.target.value })}
-                    className="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"
+                    className="bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-200"
                   />
                   <input
                     placeholder="Phone"
                     value={contactForm.contactPhone}
                     onChange={(e) => setContactForm({ ...contactForm, contactPhone: e.target.value })}
-                    className="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"
+                    className="bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-200"
                   />
                   <input
                     placeholder="Relationship"
                     value={contactForm.contactRelationship}
                     onChange={(e) => setContactForm({ ...contactForm, contactRelationship: e.target.value })}
-                    className="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"
+                    className="bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-200"
                   />
                   <div>
-                    <label className="text-xs text-slate-400 mb-1 block">Exposure Date</label>
+                    <label className="text-xs text-[#6B7280] mb-1 block">Exposure Date</label>
                     <input
                       type="date"
                       value={contactForm.exposureDate}
                       onChange={(e) => setContactForm({ ...contactForm, exposureDate: e.target.value })}
-                      className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"
+                      className="w-full bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-200"
                     />
                   </div>
                   <select
                     value={contactForm.exposureType}
                     onChange={(e) => setContactForm({ ...contactForm, exposureType: e.target.value })}
-                    className="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"
+                    className="bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-200"
                   >
                     <option value="direct">Direct contact</option>
                     <option value="indirect">Indirect contact</option>
@@ -739,7 +739,7 @@ const OutbreakDashboard: React.FC = () => {
                   <button onClick={handleAddContact} className="px-4 py-2 bg-blue-500/20 hover:bg-blue-500/30 border border-blue-700/40 rounded-lg text-sm text-blue-300 transition-colors">
                     Add
                   </button>
-                  <button onClick={() => setShowContactForm(false)} className="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-sm text-slate-300 transition-colors">
+                  <button onClick={() => setShowContactForm(false)} className="px-4 py-2 bg-[#1E1B4B] hover:bg-slate-700 rounded-lg text-sm text-slate-300 transition-colors">
                     Cancel
                   </button>
                 </div>
@@ -748,16 +748,16 @@ const OutbreakDashboard: React.FC = () => {
 
             {/* Contact list */}
             {selectedCaseId ? (
-              <div className="bg-slate-900/80 border border-slate-800 rounded-xl overflow-hidden">
+              <div className="bg-white/70 border border-slate-200 rounded-xl overflow-hidden">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-slate-800">
-                      <th className="text-left px-4 py-3 text-xs font-medium text-slate-400">Name</th>
-                      <th className="text-left px-4 py-3 text-xs font-medium text-slate-400">Phone</th>
-                      <th className="text-left px-4 py-3 text-xs font-medium text-slate-400">Relationship</th>
-                      <th className="text-left px-4 py-3 text-xs font-medium text-slate-400">Exposure Date</th>
-                      <th className="text-left px-4 py-3 text-xs font-medium text-slate-400">Follow-up</th>
-                      <th className="text-left px-4 py-3 text-xs font-medium text-slate-400">Action</th>
+                    <tr className="border-b border-slate-200">
+                      <th className="text-left px-4 py-3 text-xs font-medium text-[#6B7280]">Name</th>
+                      <th className="text-left px-4 py-3 text-xs font-medium text-[#6B7280]">Phone</th>
+                      <th className="text-left px-4 py-3 text-xs font-medium text-[#6B7280]">Relationship</th>
+                      <th className="text-left px-4 py-3 text-xs font-medium text-[#6B7280]">Exposure Date</th>
+                      <th className="text-left px-4 py-3 text-xs font-medium text-[#6B7280]">Follow-up</th>
+                      <th className="text-left px-4 py-3 text-xs font-medium text-[#6B7280]">Action</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -766,17 +766,17 @@ const OutbreakDashboard: React.FC = () => {
                         <td colSpan={6} className="text-center py-10 text-slate-500">No contacts traced yet</td>
                       </tr>
                     ) : contacts.map((ct) => (
-                      <tr key={ct.id} className="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                        <td className="px-4 py-3 text-slate-200">{ct.contactName}</td>
-                        <td className="px-4 py-3 text-slate-400">{ct.contactPhone ?? '—'}</td>
-                        <td className="px-4 py-3 text-slate-400">{ct.contactRelationship ?? '—'}</td>
-                        <td className="px-4 py-3 text-slate-400">{ct.exposureDate ?? '—'}</td>
+                      <tr key={ct.id} className="border-b border-slate-200/50 hover:bg-[#1E1B4B]/30 transition-colors">
+                        <td className="px-4 py-3 text-[#1E1B4B]">{ct.contactName}</td>
+                        <td className="px-4 py-3 text-[#6B7280]">{ct.contactPhone ?? '—'}</td>
+                        <td className="px-4 py-3 text-[#6B7280]">{ct.contactRelationship ?? '—'}</td>
+                        <td className="px-4 py-3 text-[#6B7280]">{ct.exposureDate ?? '—'}</td>
                         <td className="px-4 py-3"><FollowUpBadge status={ct.followUpStatus} /></td>
                         <td className="px-4 py-3">
                           <select
                             value={ct.followUpStatus}
                             onChange={(e) => handleFollowUpUpdate(ct.id, e.target.value)}
-                            className="bg-slate-800 border border-slate-700 rounded px-2 py-1 text-xs text-slate-300"
+                            className="bg-[#1E1B4B] border border-slate-200 rounded px-2 py-1 text-xs text-slate-300"
                           >
                             <option value="pending">Pending</option>
                             <option value="in_progress">In Progress</option>
@@ -808,50 +808,50 @@ const OutbreakDashboard: React.FC = () => {
             </div>
 
             {showDiseaseForm && (
-              <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-5 space-y-4">
-                <h3 className="text-sm font-semibold text-slate-200">Add Notifiable Disease</h3>
+              <div className="bg-white/70 border border-slate-200 rounded-xl p-5 space-y-4">
+                <h3 className="text-sm font-semibold text-[#1E1B4B]">Add Notifiable Disease</h3>
                 <div className="grid grid-cols-2 gap-3">
                   <input
                     placeholder="Disease name *"
                     value={diseaseForm.diseaseName}
                     onChange={(e) => setDiseaseForm({ ...diseaseForm, diseaseName: e.target.value })}
-                    className="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"
+                    className="bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-200"
                   />
                   <input
                     placeholder="Country code (e.g. KE) *"
                     maxLength={3}
                     value={diseaseForm.countryCode}
                     onChange={(e) => setDiseaseForm({ ...diseaseForm, countryCode: e.target.value.toUpperCase() })}
-                    className="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"
+                    className="bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-200"
                   />
                   <div>
-                    <label className="text-xs text-slate-400 mb-1 block">Alert threshold (cases)</label>
+                    <label className="text-xs text-[#6B7280] mb-1 block">Alert threshold (cases)</label>
                     <input
                       type="number"
                       min={1}
                       value={diseaseForm.alertThreshold}
                       onChange={(e) => setDiseaseForm({ ...diseaseForm, alertThreshold: Number(e.target.value) })}
-                      className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"
+                      className="w-full bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-200"
                     />
                   </div>
                   <div>
-                    <label className="text-xs text-slate-400 mb-1 block">Alert window (days)</label>
+                    <label className="text-xs text-[#6B7280] mb-1 block">Alert window (days)</label>
                     <input
                       type="number"
                       min={1}
                       value={diseaseForm.alertWindowDays}
                       onChange={(e) => setDiseaseForm({ ...diseaseForm, alertWindowDays: Number(e.target.value) })}
-                      className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"
+                      className="w-full bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-200"
                     />
                   </div>
                   <div>
-                    <label className="text-xs text-slate-400 mb-1 block">Report within (hours)</label>
+                    <label className="text-xs text-[#6B7280] mb-1 block">Report within (hours)</label>
                     <input
                       type="number"
                       min={1}
                       value={diseaseForm.reportWithinHours}
                       onChange={(e) => setDiseaseForm({ ...diseaseForm, reportWithinHours: Number(e.target.value) })}
-                      className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200"
+                      className="w-full bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-200"
                     />
                   </div>
                 </div>
@@ -859,22 +859,22 @@ const OutbreakDashboard: React.FC = () => {
                   <button onClick={handleSaveDisease} className="px-4 py-2 bg-green-500/20 hover:bg-green-500/30 border border-green-700/40 rounded-lg text-sm text-green-300 transition-colors">
                     Save
                   </button>
-                  <button onClick={() => setShowDiseaseForm(false)} className="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-sm text-slate-300 transition-colors">
+                  <button onClick={() => setShowDiseaseForm(false)} className="px-4 py-2 bg-[#1E1B4B] hover:bg-slate-700 rounded-lg text-sm text-slate-300 transition-colors">
                     Cancel
                   </button>
                 </div>
               </div>
             )}
 
-            <div className="bg-slate-900/80 border border-slate-800 rounded-xl overflow-hidden">
+            <div className="bg-white/70 border border-slate-200 rounded-xl overflow-hidden">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-slate-800">
-                    <th className="text-left px-4 py-3 text-xs font-medium text-slate-400">Disease</th>
-                    <th className="text-left px-4 py-3 text-xs font-medium text-slate-400">Country</th>
-                    <th className="text-left px-4 py-3 text-xs font-medium text-slate-400">Threshold</th>
-                    <th className="text-left px-4 py-3 text-xs font-medium text-slate-400">Window (days)</th>
-                    <th className="text-left px-4 py-3 text-xs font-medium text-slate-400">Report within</th>
+                  <tr className="border-b border-slate-200">
+                    <th className="text-left px-4 py-3 text-xs font-medium text-[#6B7280]">Disease</th>
+                    <th className="text-left px-4 py-3 text-xs font-medium text-[#6B7280]">Country</th>
+                    <th className="text-left px-4 py-3 text-xs font-medium text-[#6B7280]">Threshold</th>
+                    <th className="text-left px-4 py-3 text-xs font-medium text-[#6B7280]">Window (days)</th>
+                    <th className="text-left px-4 py-3 text-xs font-medium text-[#6B7280]">Report within</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -883,14 +883,14 @@ const OutbreakDashboard: React.FC = () => {
                       <td colSpan={5} className="text-center py-10 text-slate-500">No notifiable diseases configured</td>
                     </tr>
                   ) : diseases.map((d) => (
-                    <tr key={d.id} className="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors">
-                      <td className="px-4 py-3 text-slate-200 font-medium">{d.diseaseName}</td>
+                    <tr key={d.id} className="border-b border-slate-200/50 hover:bg-[#1E1B4B]/30 transition-colors">
+                      <td className="px-4 py-3 text-[#1E1B4B] font-medium">{d.diseaseName}</td>
                       <td className="px-4 py-3">
-                        <span className="text-xs bg-slate-800 border border-slate-700 rounded px-2 py-0.5 text-slate-300">{d.countryCode}</span>
+                        <span className="text-xs bg-[#1E1B4B] border border-slate-200 rounded px-2 py-0.5 text-slate-300">{d.countryCode}</span>
                       </td>
-                      <td className="px-4 py-3 text-slate-300">{d.alertThreshold} cases</td>
-                      <td className="px-4 py-3 text-slate-300">{d.alertWindowDays}d</td>
-                      <td className="px-4 py-3 text-slate-300">{d.reportWithinHours}h</td>
+                      <td className="px-4 py-3 text-[#3F3F46]">{d.alertThreshold} cases</td>
+                      <td className="px-4 py-3 text-[#3F3F46]">{d.alertWindowDays}d</td>
+                      <td className="px-4 py-3 text-[#3F3F46]">{d.reportWithinHours}h</td>
                     </tr>
                   ))}
                 </tbody>

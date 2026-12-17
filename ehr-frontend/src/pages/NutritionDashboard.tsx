@@ -120,7 +120,7 @@ const statusBadgeClass = (value?: string | null) => {
   if (normalized === 'recovered') return 'border-emerald-600/40 bg-emerald-500/10 text-emerald-200';
   if (normalized === 'defaulted') return 'border-amber-600/40 bg-amber-500/10 text-amber-200';
   if (normalized === 'died') return 'border-red-600/40 bg-red-500/10 text-red-200';
-  return 'border-slate-700 bg-slate-800 text-slate-200';
+  return 'border-slate-200 bg-[#1E1B4B] text-[#1E1B4B]';
 };
 
 const StatCard: React.FC<{ label: string; value: string | number; icon: React.ReactNode; tone: string }> = ({
@@ -129,11 +129,11 @@ const StatCard: React.FC<{ label: string; value: string | number; icon: React.Re
   icon,
   tone,
 }) => (
-  <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
+  <div className="rounded-2xl border border-slate-200 bg-white/70 p-4">
     <div className="flex items-center justify-between gap-3">
       <div>
-        <p className="text-xs uppercase tracking-wide text-slate-400">{label}</p>
-        <p className="mt-2 text-2xl font-semibold text-white">{value}</p>
+        <p className="text-xs uppercase tracking-wide text-[#6B7280]">{label}</p>
+        <p className="mt-2 text-2xl font-semibold text-[#1E1B4B]">{value}</p>
       </div>
       <div className={`rounded-xl p-3 ${tone}`}>{icon}</div>
     </div>
@@ -152,7 +152,7 @@ const TabButton: React.FC<{
     className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium transition ${
       active
         ? 'border-cyan-600 bg-cyan-500/10 text-cyan-200'
-        : 'border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-700 hover:text-white'
+        : 'border-slate-200 bg-white/70 text-[#3F3F46] hover:border-slate-200 hover:text-[#1E1B4B]'
     }`}
   >
     {icon}
@@ -165,14 +165,14 @@ const ModalShell: React.FC<{ title: string; onClose: () => void; children: React
   onClose,
   children,
 }) => (
-  <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4">
-    <div className="w-full max-w-2xl rounded-2xl border border-slate-800 bg-slate-900/95 shadow-2xl">
-      <div className="flex items-center justify-between border-b border-slate-800 px-5 py-4">
-        <h3 className="text-lg font-semibold text-white">{title}</h3>
+  <div className="border border-slate-300 fixed inset-0 z-50 flex items-center justify-center bg-white/80/80 p-4">
+    <div className="w-full max-w-2xl rounded-2xl border border-slate-200 ug-modal shadow-2xl">
+      <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+        <h3 className="text-lg font-semibold text-[#1E1B4B]">{title}</h3>
         <button
           type="button"
           onClick={onClose}
-          className="rounded-lg border border-slate-800 bg-slate-950 px-3 py-1.5 text-sm text-slate-300 hover:text-white"
+          className="rounded-lg border border-slate-200 bg-white/80 px-3 py-1.5 text-sm text-[#3F3F46] hover:text-[#1E1B4B]"
         >
           Close
         </button>
@@ -509,23 +509,23 @@ const NutritionDashboard: React.FC = () => {
   const muacPreview = muacClassification(assessForm.muacMm);
 
   return (
-    <div className="min-h-screen bg-slate-950 px-4 py-6 text-slate-100 md:px-6">
+    <div className="border border-slate-300 min-h-screen bg-white/80 px-4 py-6 text-[#1E1B4B] md:px-6">
       <div className="mx-auto max-w-7xl space-y-6">
-        <div className="rounded-3xl border border-slate-800 bg-gradient-to-r from-slate-900 via-slate-900 to-cyan-950/60 p-6">
+        <div className="rounded-3xl border border-slate-200 bg-gradient-to-r from-slate-900 via-slate-900 to-cyan-950/60 p-6">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="space-y-3">
               <button
                 type="button"
                 onClick={() => navigate(`/ehr/${tenantSlug}/dashboard`)}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-slate-300 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#3F3F46] hover:text-[#1E1B4B]"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Back to dashboard
               </button>
               <div>
                 <p className="text-sm uppercase tracking-[0.28em] text-cyan-300">S133 Nutrition</p>
-                <h1 className="mt-2 text-3xl font-semibold text-white">SAM / CMAM Nutrition Programs</h1>
-                <p className="mt-2 max-w-3xl text-sm text-slate-300">
+                <h1 className="mt-2 text-3xl font-semibold text-[#1E1B4B]">SAM / CMAM Nutrition Programs</h1>
+                <p className="mt-2 max-w-3xl text-sm text-[#3F3F46]">
                   Assess acute malnutrition, manage OTP/SC/TSFP registers, document RUTF dispensing,
                   and generate rule-based CMAM protocol recommendations in one workflow.
                 </p>
@@ -536,7 +536,7 @@ const NutritionDashboard: React.FC = () => {
               type="button"
               onClick={refreshActiveTab}
               disabled={refreshing}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/80 px-4 py-2 text-sm font-medium text-slate-200 hover:border-slate-700 hover:text-white disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/70 px-4 py-2 text-sm font-medium text-[#1E1B4B] hover:border-slate-200 hover:text-[#1E1B4B] disabled:opacity-60"
             >
               <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
               Refresh
@@ -554,52 +554,52 @@ const NutritionDashboard: React.FC = () => {
 
         {tab === 'assess' && (
           <div className="grid gap-6 xl:grid-cols-[1.3fr_0.9fr]">
-            <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+            <section className="rounded-2xl border border-slate-200 bg-white/70 p-5">
               <div className="mb-4 flex items-center gap-3">
                 <div className="rounded-xl bg-cyan-500/10 p-3 text-cyan-200">
                   <Scale className="h-5 w-5" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-semibold text-white">Assessment</h2>
-                  <p className="text-sm text-slate-400">Capture MUAC, WHZ inputs, oedema, and program admission details.</p>
+                  <h2 className="text-lg font-semibold text-[#1E1B4B]">Assessment</h2>
+                  <p className="text-sm text-[#6B7280]">Capture MUAC, WHZ inputs, oedema, and program admission details.</p>
                 </div>
               </div>
 
               <form className="space-y-4" onSubmit={submitAssessment}>
                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                  <label className="space-y-2 text-sm text-slate-300">
+                  <label className="space-y-2 text-sm text-[#3F3F46]">
                     <span>Patient ID</span>
                     <input
                       value={assessForm.patientId}
                       onChange={(event) => setAssessForm((prev) => ({ ...prev, patientId: event.target.value }))}
-                      className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-white outline-none focus:border-cyan-600"
+                      className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B] outline-none focus:border-[#4338CA]"
                     />
                   </label>
-                  <label className="space-y-2 text-sm text-slate-300">
+                  <label className="space-y-2 text-sm text-[#3F3F46]">
                     <span>Assessment Date</span>
                     <input
                       type="date"
                       value={assessForm.assessmentDate}
                       onChange={(event) => setAssessForm((prev) => ({ ...prev, assessmentDate: event.target.value }))}
-                      className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-white outline-none focus:border-cyan-600"
+                      className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B] outline-none focus:border-[#4338CA]"
                     />
                   </label>
-                  <label className="space-y-2 text-sm text-slate-300">
+                  <label className="space-y-2 text-sm text-[#3F3F46]">
                     <span>Assessed By</span>
                     <input
                       value={assessForm.assessedBy}
                       onChange={(event) => setAssessForm((prev) => ({ ...prev, assessedBy: event.target.value }))}
-                      className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-white outline-none focus:border-cyan-600"
+                      className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B] outline-none focus:border-[#4338CA]"
                     />
                   </label>
-                  <label className="space-y-2 text-sm text-slate-300">
+                  <label className="space-y-2 text-sm text-[#3F3F46]">
                     <span>MUAC (mm)</span>
                     <input
                       type="number"
                       value={assessForm.muacMm}
                       onBlur={() => setMuacPreviewVisible(true)}
                       onChange={(event) => setAssessForm((prev) => ({ ...prev, muacMm: event.target.value }))}
-                      className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-white outline-none focus:border-cyan-600"
+                      className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B] outline-none focus:border-[#4338CA]"
                     />
                     {muacPreviewVisible && muacPreview && (
                       <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-medium ${classificationBadgeClass(muacPreview)}`}>
@@ -607,32 +607,32 @@ const NutritionDashboard: React.FC = () => {
                       </span>
                     )}
                   </label>
-                  <label className="space-y-2 text-sm text-slate-300">
+                  <label className="space-y-2 text-sm text-[#3F3F46]">
                     <span>Weight (kg)</span>
                     <input
                       type="number"
                       step="0.1"
                       value={assessForm.weightKg}
                       onChange={(event) => setAssessForm((prev) => ({ ...prev, weightKg: event.target.value }))}
-                      className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-white outline-none focus:border-cyan-600"
+                      className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B] outline-none focus:border-[#4338CA]"
                     />
                   </label>
-                  <label className="space-y-2 text-sm text-slate-300">
+                  <label className="space-y-2 text-sm text-[#3F3F46]">
                     <span>Height (cm)</span>
                     <input
                       type="number"
                       step="0.1"
                       value={assessForm.heightCm}
                       onChange={(event) => setAssessForm((prev) => ({ ...prev, heightCm: event.target.value }))}
-                      className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-white outline-none focus:border-cyan-600"
+                      className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B] outline-none focus:border-[#4338CA]"
                     />
                   </label>
-                  <label className="space-y-2 text-sm text-slate-300">
+                  <label className="space-y-2 text-sm text-[#3F3F46]">
                     <span>Oedema Grade</span>
                     <select
                       value={assessForm.oedemaGrade}
                       onChange={(event) => setAssessForm((prev) => ({ ...prev, oedemaGrade: event.target.value }))}
-                      className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-white outline-none focus:border-cyan-600"
+                      className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B] outline-none focus:border-[#4338CA]"
                     >
                       <option value="none">none</option>
                       <option value="+">+</option>
@@ -640,24 +640,24 @@ const NutritionDashboard: React.FC = () => {
                       <option value="+++">+++</option>
                     </select>
                   </label>
-                  <label className="space-y-2 text-sm text-slate-300">
+                  <label className="space-y-2 text-sm text-[#3F3F46]">
                     <span>Program Type</span>
                     <select
                       value={assessForm.programType}
                       onChange={(event) => setAssessForm((prev) => ({ ...prev, programType: event.target.value }))}
-                      className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-white outline-none focus:border-cyan-600"
+                      className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B] outline-none focus:border-[#4338CA]"
                     >
                       <option value="OTP">OTP</option>
                       <option value="SC">SC</option>
                       <option value="TSFP">TSFP</option>
                     </select>
                   </label>
-                  <label className="space-y-2 text-sm text-slate-300">
+                  <label className="space-y-2 text-sm text-[#3F3F46]">
                     <span>Admission Type</span>
                     <select
                       value={assessForm.admissionType}
                       onChange={(event) => setAssessForm((prev) => ({ ...prev, admissionType: event.target.value }))}
-                      className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-white outline-none focus:border-cyan-600"
+                      className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B] outline-none focus:border-[#4338CA]"
                     >
                       <option value="new">new</option>
                       <option value="readmission">readmission</option>
@@ -667,7 +667,7 @@ const NutritionDashboard: React.FC = () => {
                   </label>
                 </div>
 
-                <label className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-950 px-3 py-3 text-sm text-slate-300">
+                <label className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white/80 px-3 py-3 text-sm text-[#3F3F46]">
                   <input
                     type="checkbox"
                     checked={assessForm.bilateralPittingOedema}
@@ -678,13 +678,13 @@ const NutritionDashboard: React.FC = () => {
                   Bilateral pitting oedema present
                 </label>
 
-                <label className="space-y-2 text-sm text-slate-300">
+                <label className="space-y-2 text-sm text-[#3F3F46]">
                   <span>Notes</span>
                   <textarea
                     rows={4}
                     value={assessForm.notes}
                     onChange={(event) => setAssessForm((prev) => ({ ...prev, notes: event.target.value }))}
-                    className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-white outline-none focus:border-cyan-600"
+                    className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B] outline-none focus:border-[#4338CA]"
                   />
                 </label>
 
@@ -702,14 +702,14 @@ const NutritionDashboard: React.FC = () => {
             </section>
 
             <div className="space-y-6">
-              <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+              <section className="rounded-2xl border border-slate-200 bg-white/70 p-5">
                 <div className="mb-4 flex items-center gap-3">
                   <div className="rounded-xl bg-emerald-500/10 p-3 text-emerald-200">
                     <ClipboardList className="h-5 w-5" />
                   </div>
                   <div>
-                    <h2 className="text-lg font-semibold text-white">Assessment Result</h2>
-                    <p className="text-sm text-slate-400">Classification and program outcome from the saved assessment.</p>
+                    <h2 className="text-lg font-semibold text-[#1E1B4B]">Assessment Result</h2>
+                    <p className="text-sm text-[#6B7280]">Classification and program outcome from the saved assessment.</p>
                   </div>
                 </div>
 
@@ -719,71 +719,71 @@ const NutritionDashboard: React.FC = () => {
                       <StatCard
                         label="Classification"
                         value={assessmentResult.classification}
-                        icon={<AlertTriangle className="h-5 w-5 text-white" />}
+                        icon={<AlertTriangle className="h-5 w-5 text-[#1E1B4B]" />}
                         tone="bg-red-500/20 text-red-200"
                       />
                       <StatCard
                         label="Program"
                         value={assessmentResult.programType || 'community'}
-                        icon={<Activity className="h-5 w-5 text-white" />}
+                        icon={<Activity className="h-5 w-5 text-[#1E1B4B]" />}
                         tone="bg-cyan-500/20 text-cyan-200"
                       />
                     </div>
-                    <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4 text-sm text-slate-300">
+                    <div className="rounded-2xl border border-slate-200 bg-white/80 p-4 text-sm text-[#3F3F46]">
                       <div className="grid gap-2 md:grid-cols-2">
-                        <p>Patient: <span className="text-white">{assessmentResult.patientId}</span></p>
-                        <p>Date: <span className="text-white">{assessmentResult.assessmentDate}</span></p>
-                        <p>MUAC: <span className="text-white">{assessmentResult.muacMm ?? 'n/a'}</span></p>
-                        <p>WHZ: <span className="text-white">{assessmentResult.whzScore ?? 'n/a'}</span></p>
-                        <p>Oedema: <span className="text-white">{assessmentResult.oedemaGrade || 'none'}</span></p>
-                        <p>Outcome: <span className="text-white">{assessmentResult.outcome || 'active'}</span></p>
+                        <p>Patient: <span className="text-[#1E1B4B]">{assessmentResult.patientId}</span></p>
+                        <p>Date: <span className="text-[#1E1B4B]">{assessmentResult.assessmentDate}</span></p>
+                        <p>MUAC: <span className="text-[#1E1B4B]">{assessmentResult.muacMm ?? 'n/a'}</span></p>
+                        <p>WHZ: <span className="text-[#1E1B4B]">{assessmentResult.whzScore ?? 'n/a'}</span></p>
+                        <p>Oedema: <span className="text-[#1E1B4B]">{assessmentResult.oedemaGrade || 'none'}</span></p>
+                        <p>Outcome: <span className="text-[#1E1B4B]">{assessmentResult.outcome || 'active'}</span></p>
                       </div>
                     </div>
                   </div>
                 ) : (
-                  <p className="text-sm text-slate-400">No assessment saved yet in this session.</p>
+                  <p className="text-sm text-[#6B7280]">No assessment saved yet in this session.</p>
                 )}
               </section>
 
-              <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+              <section className="rounded-2xl border border-slate-200 bg-white/70 p-5">
                 <div className="mb-4 flex items-center gap-3">
                   <div className="rounded-xl bg-amber-500/10 p-3 text-amber-200">
                     <AlertTriangle className="h-5 w-5" />
                   </div>
                   <div>
-                    <h2 className="text-lg font-semibold text-white">CMAM CDSS Recommendation</h2>
-                    <p className="text-sm text-slate-400">Rule-based IMAM pathway guidance from the CDSS service.</p>
+                    <h2 className="text-lg font-semibold text-[#1E1B4B]">CMAM CDSS Recommendation</h2>
+                    <p className="text-sm text-[#6B7280]">Rule-based IMAM pathway guidance from the CDSS service.</p>
                   </div>
                 </div>
 
                 {protocolRecommendation ? (
-                  <div className="space-y-4 text-sm text-slate-300">
+                  <div className="space-y-4 text-sm text-[#3F3F46]">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="rounded-full border border-cyan-600/40 bg-cyan-500/10 px-2.5 py-1 text-xs font-medium text-cyan-200">
                         Program: {protocolRecommendation.program}
                       </span>
-                      <span className="rounded-full border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-200">
+                      <span className="rounded-full border border-slate-200 bg-[#1E1B4B] px-2.5 py-1 text-xs font-medium text-slate-200">
                         Next visit: {protocolRecommendation.next_visit_days} day(s)
                       </span>
                     </div>
-                    <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4">
-                      <p>RUTF product: <span className="text-white">{protocolRecommendation.rutf_product}</span></p>
-                      <p>Sachets/day: <span className="text-white">{protocolRecommendation.rutf_sachets_per_day ?? 'n/a'}</span></p>
-                      <p>8-week total: <span className="text-white">{protocolRecommendation.rutf_sachets_total ?? 'n/a'}</span></p>
-                      <p>Therapeutic formula: <span className="text-white">{protocolRecommendation.therapeutic_formula ?? 'n/a'}</span></p>
+                    <div className="rounded-2xl border border-slate-200 bg-white/80 p-4">
+                      <p>RUTF product: <span className="text-[#1E1B4B]">{protocolRecommendation.rutf_product}</span></p>
+                      <p>Sachets/day: <span className="text-[#1E1B4B]">{protocolRecommendation.rutf_sachets_per_day ?? 'n/a'}</span></p>
+                      <p>8-week total: <span className="text-[#1E1B4B]">{protocolRecommendation.rutf_sachets_total ?? 'n/a'}</span></p>
+                      <p>Therapeutic formula: <span className="text-[#1E1B4B]">{protocolRecommendation.therapeutic_formula ?? 'n/a'}</span></p>
                     </div>
                     <div>
-                      <h3 className="mb-2 font-medium text-white">Admission criteria</h3>
+                      <h3 className="mb-2 font-medium text-[#1E1B4B]">Admission criteria</h3>
                       <ul className="space-y-2">
                         {protocolRecommendation.admission_criteria.map((item) => (
-                          <li key={item} className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2">
+                          <li key={item} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2">
                             {item}
                           </li>
                         ))}
                       </ul>
                     </div>
                     <div>
-                      <h3 className="mb-2 font-medium text-white">Danger signs</h3>
+                      <h3 className="mb-2 font-medium text-[#1E1B4B]">Danger signs</h3>
                       <ul className="space-y-2">
                         {protocolRecommendation.danger_signs.map((item) => (
                           <li key={item} className="rounded-xl border border-red-700/40 bg-red-500/5 px-3 py-2 text-red-100">
@@ -792,12 +792,12 @@ const NutritionDashboard: React.FC = () => {
                         ))}
                       </ul>
                     </div>
-                    <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4 text-slate-300">
+                    <div className="rounded-2xl border border-slate-200 bg-white/80 p-4 text-[#3F3F46]">
                       {protocolRecommendation.notes}
                     </div>
                   </div>
                 ) : (
-                  <p className="text-sm text-slate-400">
+                  <p className="text-sm text-[#6B7280]">
                     Save an assessment, then complete the age prompt to load the CMAM protocol recommendation.
                   </p>
                 )}
@@ -808,7 +808,7 @@ const NutritionDashboard: React.FC = () => {
 
         {tab === 'registers' && (
           <div className="space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white/70 p-5">
               <div className="flex flex-wrap gap-2">
                 {(['OTP', 'SC', 'TSFP'] as RegisterTab[]).map((item) => (
                   <button
@@ -818,7 +818,7 @@ const NutritionDashboard: React.FC = () => {
                     className={`rounded-xl border px-3 py-2 text-sm font-medium ${
                       registerTab === item
                         ? 'border-cyan-600 bg-cyan-500/10 text-cyan-200'
-                        : 'border-slate-800 bg-slate-950 text-slate-300 hover:text-white'
+                        : 'border-slate-200  hover:text-[#1E1B4B]'
                     }`}
                   >
                     {item}
@@ -831,20 +831,20 @@ const NutritionDashboard: React.FC = () => {
                   type="date"
                   value={registerFilters.from}
                   onChange={(event) => setRegisterFilters((prev) => ({ ...prev, from: event.target.value, page: 1 }))}
-                  className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white"
+                  className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]"
                 />
                 <input
                   type="date"
                   value={registerFilters.to}
                   onChange={(event) => setRegisterFilters((prev) => ({ ...prev, to: event.target.value, page: 1 }))}
-                  className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white"
+                  className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]"
                 />
                 <input
                   type="number"
                   min="1"
                   value={registerFilters.page}
                   onChange={(event) => setRegisterFilters((prev) => ({ ...prev, page: Number(event.target.value) || 1 }))}
-                  className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white"
+                  className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]"
                 />
                 <input
                   type="number"
@@ -852,23 +852,23 @@ const NutritionDashboard: React.FC = () => {
                   max="100"
                   value={registerFilters.limit}
                   onChange={(event) => setRegisterFilters((prev) => ({ ...prev, limit: Number(event.target.value) || 20, page: 1 }))}
-                  className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white"
+                  className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]"
                 />
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+            <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
               <div className="mb-4 flex items-center justify-between">
                 <div>
-                  <h2 className="text-lg font-semibold text-white">{registerTab} Register</h2>
-                  <p className="text-sm text-slate-400">Active cases only. Total loaded: {registerRows.length} / {registerTotal}</p>
+                  <h2 className="text-lg font-semibold text-[#1E1B4B]">{registerTab} Register</h2>
+                  <p className="text-sm text-[#6B7280]">Active cases only. Total loaded: {registerRows.length} / {registerTotal}</p>
                 </div>
               </div>
 
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-slate-800 text-sm">
+                <table className="min-w-full divide-y divide-slate-200 text-sm">
                   <thead>
-                    <tr className="text-left text-slate-400">
+                    <tr className="text-left text-[#6B7280]">
                       <th className="px-3 py-2 font-medium">Patient</th>
                       <th className="px-3 py-2 font-medium">Assessment Date</th>
                       <th className="px-3 py-2 font-medium">Classification</th>
@@ -880,9 +880,9 @@ const NutritionDashboard: React.FC = () => {
                       <th className="px-3 py-2 font-medium">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800">
+                  <tbody className="divide-y divide-slate-200">
                     {registerRows.map((row) => (
-                      <tr key={row.id} className="text-slate-200">
+                      <tr key={row.id} className="text-[#1E1B4B]">
                         <td className="px-3 py-3">{row.patientId}</td>
                         <td className="px-3 py-3">{row.assessmentDate}</td>
                         <td className="px-3 py-3">
@@ -907,7 +907,7 @@ const NutritionDashboard: React.FC = () => {
                               setDischargeForm({ dischargeReason: 'recovered', outcome: 'recovered' });
                               setDischargeModalOpen(true);
                             }}
-                            className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-xs font-medium text-slate-200 hover:text-white"
+                            className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-xs font-medium text-[#1E1B4B] hover:text-[#1E1B4B]"
                           >
                             Discharge
                           </button>
@@ -916,7 +916,7 @@ const NutritionDashboard: React.FC = () => {
                     ))}
                     {registerRows.length === 0 && (
                       <tr>
-                        <td colSpan={9} className="px-3 py-6 text-center text-slate-400">
+                        <td colSpan={9} className="px-3 py-6 text-center text-[#6B7280]">
                           No active cases found for this register and date range.
                         </td>
                       </tr>
@@ -930,52 +930,52 @@ const NutritionDashboard: React.FC = () => {
 
         {tab === 'dispensing' && (
           <div className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
-            <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+            <section className="rounded-2xl border border-slate-200 bg-white/70 p-5">
               <div className="mb-4 flex items-center gap-3">
                 <div className="rounded-xl bg-cyan-500/10 p-3 text-cyan-200">
                   <Package className="h-5 w-5" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-semibold text-white">RUTF Dispensing</h2>
-                  <p className="text-sm text-slate-400">Capture sachets dispensed, lot tracking, and next visit scheduling.</p>
+                  <h2 className="text-lg font-semibold text-[#1E1B4B]">RUTF Dispensing</h2>
+                  <p className="text-sm text-[#6B7280]">Capture sachets dispensed, lot tracking, and next visit scheduling.</p>
                 </div>
               </div>
 
               <form className="space-y-4" onSubmit={submitDispensing}>
                 <div className="grid gap-4 md:grid-cols-2">
-                  <label className="space-y-2 text-sm text-slate-300">
+                  <label className="space-y-2 text-sm text-[#3F3F46]">
                     <span>Patient ID</span>
                     <input
                       value={dispensingForm.patientId}
                       onChange={(event) => setDispensingForm((prev) => ({ ...prev, patientId: event.target.value }))}
-                      className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-white"
+                      className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B]"
                     />
                   </label>
-                  <label className="space-y-2 text-sm text-slate-300">
+                  <label className="space-y-2 text-sm text-[#3F3F46]">
                     <span>Nutrition Assessment ID</span>
                     <input
                       value={dispensingForm.nutritionAssessmentId}
                       onChange={(event) =>
                         setDispensingForm((prev) => ({ ...prev, nutritionAssessmentId: event.target.value }))
                       }
-                      className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-white"
+                      className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B]"
                     />
                   </label>
-                  <label className="space-y-2 text-sm text-slate-300">
+                  <label className="space-y-2 text-sm text-[#3F3F46]">
                     <span>Dispensed Date</span>
                     <input
                       type="date"
                       value={dispensingForm.dispensedDate}
                       onChange={(event) => setDispensingForm((prev) => ({ ...prev, dispensedDate: event.target.value }))}
-                      className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-white"
+                      className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B]"
                     />
                   </label>
-                  <label className="space-y-2 text-sm text-slate-300">
+                  <label className="space-y-2 text-sm text-[#3F3F46]">
                     <span>Product Name</span>
                     <select
                       value={dispensingForm.productName}
                       onChange={(event) => setDispensingForm((prev) => ({ ...prev, productName: event.target.value }))}
-                      className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-white"
+                      className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B]"
                     >
                       <option value="Plumpy'Nut">Plumpy'Nut</option>
                       <option value="BP-100">BP-100</option>
@@ -984,26 +984,26 @@ const NutritionDashboard: React.FC = () => {
                       <option value="RUSF">RUSF</option>
                     </select>
                   </label>
-                  <label className="space-y-2 text-sm text-slate-300">
+                  <label className="space-y-2 text-sm text-[#3F3F46]">
                     <span>Sachets Dispensed</span>
                     <input
                       type="number"
                       value={dispensingForm.sachetsDispensed}
                       onChange={(event) => setDispensingForm((prev) => ({ ...prev, sachetsDispensed: event.target.value }))}
-                      className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-white"
+                      className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B]"
                     />
                   </label>
-                  <label className="space-y-2 text-sm text-slate-300">
+                  <label className="space-y-2 text-sm text-[#3F3F46]">
                     <span>Weight (kg)</span>
                     <input
                       type="number"
                       step="0.1"
                       value={dispensingForm.weightKg}
                       onChange={(event) => setDispensingForm((prev) => ({ ...prev, weightKg: event.target.value }))}
-                      className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-white"
+                      className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B]"
                     />
                   </label>
-                  <label className="space-y-2 text-sm text-slate-300">
+                  <label className="space-y-2 text-sm text-[#3F3F46]">
                     <span>Dose Sachets / Day</span>
                     <input
                       type="number"
@@ -1011,33 +1011,33 @@ const NutritionDashboard: React.FC = () => {
                       onChange={(event) =>
                         setDispensingForm((prev) => ({ ...prev, doseSachetsPerDay: event.target.value }))
                       }
-                      className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-white"
+                      className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B]"
                     />
                   </label>
-                  <label className="space-y-2 text-sm text-slate-300">
+                  <label className="space-y-2 text-sm text-[#3F3F46]">
                     <span>Lot Number</span>
                     <input
                       value={dispensingForm.lotNumber}
                       onChange={(event) => setDispensingForm((prev) => ({ ...prev, lotNumber: event.target.value }))}
-                      className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-white"
+                      className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B]"
                     />
                   </label>
-                  <label className="space-y-2 text-sm text-slate-300">
+                  <label className="space-y-2 text-sm text-[#3F3F46]">
                     <span>Expiry Date</span>
                     <input
                       type="date"
                       value={dispensingForm.expiryDate}
                       onChange={(event) => setDispensingForm((prev) => ({ ...prev, expiryDate: event.target.value }))}
-                      className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-white"
+                      className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B]"
                     />
                   </label>
-                  <label className="space-y-2 text-sm text-slate-300">
+                  <label className="space-y-2 text-sm text-[#3F3F46]">
                     <span>Next Visit Date</span>
                     <input
                       type="date"
                       value={dispensingForm.nextVisitDate}
                       onChange={(event) => setDispensingForm((prev) => ({ ...prev, nextVisitDate: event.target.value }))}
-                      className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-white"
+                      className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B]"
                     />
                   </label>
                 </div>
@@ -1055,11 +1055,11 @@ const NutritionDashboard: React.FC = () => {
               </form>
             </section>
 
-            <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+            <section className="rounded-2xl border border-slate-200 bg-white/70 p-5">
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-lg font-semibold text-white">Dispensing History</h2>
-                  <p className="text-sm text-slate-400">Load a patient’s prior dispensing records below.</p>
+                  <h2 className="text-lg font-semibold text-[#1E1B4B]">Dispensing History</h2>
+                  <p className="text-sm text-[#6B7280]">Load a patient’s prior dispensing records below.</p>
                 </div>
               </div>
 
@@ -1068,7 +1068,7 @@ const NutritionDashboard: React.FC = () => {
                   value={historyPatientId}
                   onChange={(event) => setHistoryPatientId(event.target.value)}
                   placeholder="Patient ID"
-                  className="flex-1 rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white"
+                  className="flex-1 rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]"
                 />
                 <button
                   type="button"
@@ -1081,7 +1081,7 @@ const NutritionDashboard: React.FC = () => {
                       showError('History', apiError(error, 'Failed to load dispensing history'));
                     });
                   }}
-                  className="rounded-xl border border-slate-800 bg-slate-950 px-4 py-2 text-sm text-slate-200 hover:text-white"
+                  className="rounded-xl border border-slate-200 bg-white/80 px-4 py-2 text-sm text-[#1E1B4B] hover:text-[#1E1B4B]"
                 >
                   Load History
                 </button>
@@ -1089,21 +1089,21 @@ const NutritionDashboard: React.FC = () => {
 
               <div className="space-y-3">
                 {rutfHistory.map((row) => (
-                  <div key={row.id} className="rounded-2xl border border-slate-800 bg-slate-950 p-4 text-sm text-slate-300">
+                  <div key={row.id} className="rounded-2xl border border-slate-200 bg-white/80 p-4 text-sm text-[#3F3F46]">
                     <div className="grid gap-2 md:grid-cols-2">
-                      <p>Patient: <span className="text-white">{row.patientId}</span></p>
-                      <p>Date: <span className="text-white">{row.dispensedDate}</span></p>
-                      <p>Product: <span className="text-white">{row.productName}</span></p>
-                      <p>Sachets: <span className="text-white">{row.sachetsDispensed ?? 'n/a'}</span></p>
-                      <p>Lot: <span className="text-white">{row.lotNumber || 'n/a'}</span></p>
-                      <p>Expiry: <span className="text-white">{row.expiryDate || 'n/a'}</span></p>
-                      <p>Next visit: <span className="text-white">{row.nextVisitDate || 'n/a'}</span></p>
-                      <p>Dose/day: <span className="text-white">{row.doseSachetsPerDay ?? 'n/a'}</span></p>
+                      <p>Patient: <span className="text-[#1E1B4B]">{row.patientId}</span></p>
+                      <p>Date: <span className="text-[#1E1B4B]">{row.dispensedDate}</span></p>
+                      <p>Product: <span className="text-[#1E1B4B]">{row.productName}</span></p>
+                      <p>Sachets: <span className="text-[#1E1B4B]">{row.sachetsDispensed ?? 'n/a'}</span></p>
+                      <p>Lot: <span className="text-[#1E1B4B]">{row.lotNumber || 'n/a'}</span></p>
+                      <p>Expiry: <span className="text-[#1E1B4B]">{row.expiryDate || 'n/a'}</span></p>
+                      <p>Next visit: <span className="text-[#1E1B4B]">{row.nextVisitDate || 'n/a'}</span></p>
+                      <p>Dose/day: <span className="text-[#1E1B4B]">{row.doseSachetsPerDay ?? 'n/a'}</span></p>
                     </div>
                   </div>
                 ))}
                 {rutfHistory.length === 0 && (
-                  <p className="text-sm text-slate-400">No dispensing history loaded yet.</p>
+                  <p className="text-sm text-[#6B7280]">No dispensing history loaded yet.</p>
                 )}
               </div>
             </section>
@@ -1112,35 +1112,35 @@ const NutritionDashboard: React.FC = () => {
 
         {tab === 'reporting' && (
           <div className="space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white/70 p-5">
               <div>
-                <h2 className="text-lg font-semibold text-white">CMAM Reporting</h2>
-                <p className="text-sm text-slate-400">Monthly admissions, outcomes, and active case summary.</p>
+                <h2 className="text-lg font-semibold text-[#1E1B4B]">CMAM Reporting</h2>
+                <p className="text-sm text-[#6B7280]">Monthly admissions, outcomes, and active case summary.</p>
               </div>
               <input
                 type="month"
                 value={reportPeriod}
                 onChange={(event) => setReportPeriod(event.target.value)}
-                className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white"
+                className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B]"
               />
             </div>
 
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-              <StatCard label="Total Admissions" value={reportData?.totalAdmissions ?? 0} icon={<ClipboardList className="h-5 w-5 text-white" />} tone="bg-cyan-500/20 text-cyan-200" />
-              <StatCard label="SAM" value={reportData?.samCount ?? 0} icon={<AlertTriangle className="h-5 w-5 text-white" />} tone="bg-red-500/20 text-red-200" />
-              <StatCard label="MAM" value={reportData?.mamCount ?? 0} icon={<Scale className="h-5 w-5 text-white" />} tone="bg-amber-500/20 text-amber-200" />
-              <StatCard label="Active Cases" value={reportData?.activeCases ?? 0} icon={<Activity className="h-5 w-5 text-white" />} tone="bg-emerald-500/20 text-emerald-200" />
+              <StatCard label="Total Admissions" value={reportData?.totalAdmissions ?? 0} icon={<ClipboardList className="h-5 w-5 text-[#1E1B4B]" />} tone="bg-cyan-500/20 text-cyan-200" />
+              <StatCard label="SAM" value={reportData?.samCount ?? 0} icon={<AlertTriangle className="h-5 w-5 text-[#1E1B4B]" />} tone="bg-red-500/20 text-red-200" />
+              <StatCard label="MAM" value={reportData?.mamCount ?? 0} icon={<Scale className="h-5 w-5 text-[#1E1B4B]" />} tone="bg-amber-500/20 text-amber-200" />
+              <StatCard label="Active Cases" value={reportData?.activeCases ?? 0} icon={<Activity className="h-5 w-5 text-[#1E1B4B]" />} tone="bg-emerald-500/20 text-emerald-200" />
             </div>
 
             <div className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
-              <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+              <section className="rounded-2xl border border-slate-200 bg-white/70 p-5">
                 <div className="mb-4 flex items-center gap-3">
                   <div className="rounded-xl bg-cyan-500/10 p-3 text-cyan-200">
                     <BarChart3 className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-white">Outcomes Breakdown</h3>
-                    <p className="text-sm text-slate-400">Recovered, defaulted, died, and active cases for the selected month.</p>
+                    <h3 className="text-lg font-semibold text-[#1E1B4B]">Outcomes Breakdown</h3>
+                    <p className="text-sm text-[#6B7280]">Recovered, defaulted, died, and active cases for the selected month.</p>
                   </div>
                 </div>
 
@@ -1157,36 +1157,36 @@ const NutritionDashboard: React.FC = () => {
                 </div>
               </section>
 
-              <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+              <section className="rounded-2xl border border-slate-200 bg-white/70 p-5">
                 <div className="mb-4 flex items-center gap-3">
                   <div className="rounded-xl bg-amber-500/10 p-3 text-amber-200">
                     <AlertTriangle className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-white">Summary</h3>
-                    <p className="text-sm text-slate-400">High-level monthly CMAM indicators.</p>
+                    <h3 className="text-lg font-semibold text-[#1E1B4B]">Summary</h3>
+                    <p className="text-sm text-[#6B7280]">High-level monthly CMAM indicators.</p>
                   </div>
                 </div>
 
-                <div className="space-y-3 text-sm text-slate-300">
-                  <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4">
-                    <p>Recovered: <span className="text-white">{reportData?.recovered ?? 0}</span></p>
-                    <p>Defaulted: <span className="text-white">{reportData?.defaulted ?? 0}</span></p>
-                    <p>Died: <span className="text-white">{reportData?.died ?? 0}</span></p>
-                    <p>Coverage: <span className="text-white">{reportData?.coverage ?? 0}</span></p>
+                <div className="space-y-3 text-sm text-[#3F3F46]">
+                  <div className="rounded-2xl border border-slate-200 bg-white/80 p-4">
+                    <p>Recovered: <span className="text-[#1E1B4B]">{reportData?.recovered ?? 0}</span></p>
+                    <p>Defaulted: <span className="text-[#1E1B4B]">{reportData?.defaulted ?? 0}</span></p>
+                    <p>Died: <span className="text-[#1E1B4B]">{reportData?.died ?? 0}</span></p>
+                    <p>Coverage: <span className="text-[#1E1B4B]">{reportData?.coverage ?? 0}</span></p>
                   </div>
 
                   {reportData?.outcomes && Object.keys(reportData.outcomes).length > 0 ? (
                     <div className="space-y-2">
                       {Object.entries(reportData.outcomes).map(([key, value]) => (
-                        <div key={key} className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950 px-3 py-2">
-                          <span className="capitalize text-slate-300">{key.replace(/_/g, ' ')}</span>
-                          <span className="font-medium text-white">{value}</span>
+                        <div key={key} className="flex items-center justify-between rounded-xl border border-slate-200 bg-white/80 px-3 py-2">
+                          <span className="capitalize text-[#3F3F46]">{key.replace(/_/g, ' ')}</span>
+                          <span className="font-medium text-[#1E1B4B]">{value}</span>
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-slate-400">No reporting data loaded for this period yet.</p>
+                    <p className="text-[#6B7280]">No reporting data loaded for this period yet.</p>
                   )}
                 </div>
               </section>
@@ -1200,17 +1200,17 @@ const NutritionDashboard: React.FC = () => {
         <div className="space-y-6">
           {/* Period selector */}
           <div className="flex flex-wrap items-center gap-3">
-            <label className="text-sm text-slate-400">Period</label>
+            <label className="text-sm text-[#6B7280]">Period</label>
             <input
               type="month"
               value={pdPeriod.slice(0, 4) + '-' + pdPeriod.slice(4, 6)}
               onChange={(e) => setPdPeriod(e.target.value.replace('-', ''))}
-              className="rounded-xl border border-slate-800 bg-slate-900 px-3 py-1.5 text-sm text-white"
+              className="rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-1.5 text-sm text-white"
             />
             <button
               onClick={loadPostDischarge}
               disabled={pdLoading}
-              className="rounded-xl border border-slate-800 bg-slate-900 px-4 py-1.5 text-sm text-slate-200 hover:border-slate-700 disabled:opacity-60"
+              className="rounded-xl border border-slate-200 bg-[#1E1B4B] px-4 py-1.5 text-sm text-slate-200 hover:border-slate-200 disabled:opacity-60"
             >
               {pdLoading ? 'Loading…' : 'Load'}
             </button>
@@ -1226,20 +1226,20 @@ const NutritionDashboard: React.FC = () => {
                   { label: 'Defaulted', value: pdSummary.discharged_defaulted, colour: '#F0954A' },
                   { label: 'Non-responsive', value: pdSummary.discharged_non_responsive, colour: '#F0954A' },
                 ] as { label: string; value: number; colour: string }[]).map((c) => (
-                  <div key={c.label} className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
-                    <div className="text-xs text-slate-400 mb-1">{c.label}</div>
+                  <div key={c.label} className="rounded-2xl border border-slate-200 bg-[#1E1B4B] p-4">
+                    <div className="text-xs text-[#6B7280] mb-1">{c.label}</div>
                     <div className="text-2xl font-bold" style={{ color: c.colour }}>{c.value}</div>
                   </div>
                 ))}
               </div>
 
               {/* Weight gain velocity */}
-              <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+              <div className="rounded-2xl border border-slate-200 bg-[#1E1B4B] p-5">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="rounded-xl bg-teal-500/10 p-3 text-teal-300"><TrendingUp className="h-5 w-5" /></div>
                   <div>
-                    <h2 className="text-base font-semibold text-white">Weight Gain Velocity</h2>
-                    <p className="text-xs text-slate-400">WHO target ≥8 g/kg/day for SAM recovery</p>
+                    <h2 className="text-base font-semibold text-[#1E1B4B]">Weight Gain Velocity</h2>
+                    <p className="text-xs text-[#6B7280]">WHO target ≥8 g/kg/day for SAM recovery</p>
                   </div>
                   <div className="ml-auto text-right">
                     <span className={`text-2xl font-bold ${(pdSummary.avg_weight_gain_velocity ?? 0) >= 8 ? 'text-teal-400' : 'text-red-400'}`}>
@@ -1249,20 +1249,20 @@ const NutritionDashboard: React.FC = () => {
                 </div>
 
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 text-sm">
-                  <div className="rounded-xl border border-slate-800 bg-slate-950 p-3">
-                    <div className="text-slate-400 mb-1">Follow-up due (30d)</div>
-                    <div className="text-white font-semibold">{pdSummary.followup_due_30d}</div>
+                  <div className="rounded-xl border border-slate-200 bg-white/80 p-3">
+                    <div className="text-[#6B7280] mb-1">Follow-up due (30d)</div>
+                    <div className="text-[#1E1B4B] font-semibold">{pdSummary.followup_due_30d}</div>
                   </div>
-                  <div className="rounded-xl border border-slate-800 bg-slate-950 p-3">
-                    <div className="text-slate-400 mb-1">Completed</div>
+                  <div className="rounded-xl border border-slate-200 bg-white/80 p-3">
+                    <div className="text-[#6B7280] mb-1">Completed</div>
                     <div className="text-teal-400 font-semibold">{pdSummary.followup_completed_30d}</div>
                   </div>
-                  <div className="rounded-xl border border-slate-800 bg-slate-950 p-3">
-                    <div className="text-slate-400 mb-1">Relapsed ≤6 months</div>
+                  <div className="rounded-xl border border-slate-200 bg-white/80 p-3">
+                    <div className="text-[#6B7280] mb-1">Relapsed ≤6 months</div>
                     <div className="text-red-400 font-semibold">{pdSummary.relapsed_within_6mo}</div>
                   </div>
-                  <div className="rounded-xl border border-slate-800 bg-slate-950 p-3">
-                    <div className="text-slate-400 mb-1">MUAC recovery rate</div>
+                  <div className="rounded-xl border border-slate-200 bg-white/80 p-3">
+                    <div className="text-[#6B7280] mb-1">MUAC recovery rate</div>
                     <div className={`font-semibold ${(pdSummary.muac_recovery_rate ?? 0) >= 80 ? 'text-teal-400' : 'text-amber-400'}`}>
                       {pdSummary.muac_recovery_rate}%
                     </div>
@@ -1273,19 +1273,19 @@ const NutritionDashboard: React.FC = () => {
           )}
 
           {/* Follow-ups due table */}
-          <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+          <div className="rounded-2xl border border-slate-200 bg-[#1E1B4B] p-5">
             <div className="flex items-center gap-3 mb-4">
               <div className="rounded-xl bg-amber-500/10 p-3 text-amber-300"><UserCheck className="h-5 w-5" /></div>
-              <h2 className="text-base font-semibold text-white">Follow-Ups Due — Next 7 Days</h2>
+              <h2 className="text-base font-semibold text-[#1E1B4B]">Follow-Ups Due — Next 7 Days</h2>
               <span className="ml-auto rounded-full bg-amber-500/20 px-3 py-0.5 text-xs font-medium text-amber-300">{pdDue.length}</span>
             </div>
             {pdDue.length === 0 ? (
-              <p className="text-sm text-slate-400">No follow-ups due in the next 7 days.</p>
+              <p className="text-sm text-[#6B7280]">No follow-ups due in the next 7 days.</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-slate-800 text-xs text-slate-500">
+                    <tr className="border-b border-slate-200 text-xs text-slate-500">
                       <th className="pb-2 text-left">Patient ID</th>
                       <th className="pb-2 text-left">Due Date</th>
                       <th className="pb-2 text-left">Last MUAC (cm)</th>
@@ -1295,9 +1295,9 @@ const NutritionDashboard: React.FC = () => {
                   </thead>
                   <tbody>
                     {pdDue.map((row) => (
-                      <tr key={row.id} className="border-b border-slate-800/50 hover:bg-slate-800/30">
-                        <td className="py-2 font-mono text-xs text-slate-300">{row.patient_id?.slice(0, 8)}…</td>
-                        <td className="py-2 text-slate-200">{row.due_date?.slice(0, 10)}</td>
+                      <tr key={row.id} className="border-b border-slate-200/50 hover:bg-[#1E1B4B]/30">
+                        <td className="py-2 font-mono text-xs text-[#3F3F46]">{row.patient_id?.slice(0, 8)}…</td>
+                        <td className="py-2 text-[#1E1B4B]">{row.due_date?.slice(0, 10)}</td>
                         <td className="py-2">
                           {row.last_muac != null ? (
                             <span className={row.last_muac < 11.5 ? 'text-red-400' : row.last_muac < 12.5 ? 'text-amber-400' : 'text-teal-400'}>
@@ -1305,8 +1305,8 @@ const NutritionDashboard: React.FC = () => {
                             </span>
                           ) : <span className="text-slate-500">—</span>}
                         </td>
-                        <td className="py-2 text-slate-200">{row.last_weight_kg ?? '—'}</td>
-                        <td className="py-2 text-slate-400">{row.last_visit_date?.slice(0, 10) ?? '—'}</td>
+                        <td className="py-2 text-[#1E1B4B]">{row.last_weight_kg ?? '—'}</td>
+                        <td className="py-2 text-[#6B7280]">{row.last_visit_date?.slice(0, 10) ?? '—'}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -1320,24 +1320,24 @@ const NutritionDashboard: React.FC = () => {
       {ageModalOpen && (
         <ModalShell title="Age In Months" onClose={() => setAgeModalOpen(false)}>
           <form className="space-y-4" onSubmit={submitAgePrompt}>
-            <p className="text-sm text-slate-300">
+            <p className="text-sm text-[#3F3F46]">
               Enter age in months to complete the CMAM protocol recommendation. Leave blank if the age is not currently known.
             </p>
-            <label className="space-y-2 text-sm text-slate-300">
+            <label className="space-y-2 text-sm text-[#3F3F46]">
               <span>Age (months)</span>
               <input
                 type="number"
                 min="0"
                 value={ageMonthsInput}
                 onChange={(event) => setAgeMonthsInput(event.target.value)}
-                className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-white"
+                className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B]"
               />
             </label>
             <div className="flex justify-end gap-3">
               <button
                 type="button"
                 onClick={() => setAgeModalOpen(false)}
-                className="rounded-xl border border-slate-800 bg-slate-950 px-4 py-2 text-sm text-slate-200 hover:text-white"
+                className="rounded-xl border border-slate-200 bg-white/80 px-4 py-2 text-sm text-[#1E1B4B] hover:text-[#1E1B4B]"
               >
                 Skip
               </button>
@@ -1355,12 +1355,12 @@ const NutritionDashboard: React.FC = () => {
       {dischargeModalOpen && (
         <ModalShell title="Discharge Register Case" onClose={() => setDischargeModalOpen(false)}>
           <form className="space-y-4" onSubmit={submitDischarge}>
-            <label className="space-y-2 text-sm text-slate-300">
+            <label className="space-y-2 text-sm text-[#3F3F46]">
               <span>Discharge Reason</span>
               <select
                 value={dischargeForm.dischargeReason}
                 onChange={(event) => setDischargeForm((prev) => ({ ...prev, dischargeReason: event.target.value }))}
-                className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-white"
+                className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B]"
               >
                 <option value="recovered">recovered</option>
                 <option value="defaulted">defaulted</option>
@@ -1369,12 +1369,12 @@ const NutritionDashboard: React.FC = () => {
                 <option value="died">died</option>
               </select>
             </label>
-            <label className="space-y-2 text-sm text-slate-300">
+            <label className="space-y-2 text-sm text-[#3F3F46]">
               <span>Outcome</span>
               <select
                 value={dischargeForm.outcome}
                 onChange={(event) => setDischargeForm((prev) => ({ ...prev, outcome: event.target.value }))}
-                className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-white"
+                className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-[#1E1B4B]"
               >
                 <option value="recovered">recovered</option>
                 <option value="defaulted">defaulted</option>

@@ -65,15 +65,15 @@ export default function DialysisDashboard() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-6">
+    <div className="min-h-screen  p-6">
       <div className="max-w-6xl mx-auto space-y-6">
 
         <div>
-          <h1 className="text-2xl font-bold text-white">Dialysis Unit</h1>
-          <p className="text-slate-400 text-sm mt-1">HD · CRRT · Peritoneal Dialysis · Kt/V Adequacy</p>
+          <h1 className="text-2xl font-bold text-[#1E1B4B]">Dialysis Unit</h1>
+          <p className="text-[#6B7280] text-sm mt-1">HD · CRRT · Peritoneal Dialysis · Kt/V Adequacy</p>
         </div>
 
-        {loading && <div className="text-slate-400 text-sm">Loading…</div>}
+        {loading && <div className="text-[#6B7280] text-sm">Loading…</div>}
 
         {/* Stat Cards */}
         {!loading && stats && (
@@ -90,15 +90,15 @@ export default function DialysisDashboard() {
 
         {/* HD Session Log */}
         {!loading && (
-          <section className="rounded-xl border border-slate-800 bg-slate-900/80 p-5">
-            <h2 className="font-semibold text-slate-200 mb-4">Recent HD Sessions</h2>
+          <section className="rounded-xl border border-slate-200 bg-white/70 p-5">
+            <h2 className="font-semibold text-[#1E1B4B] mb-4">Recent HD Sessions</h2>
             {sessions.length === 0 ? (
               <p className="text-slate-500 text-sm">No sessions recorded yet.</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="text-left text-slate-400 border-b border-slate-800">
+                    <tr className="text-left text-[#6B7280] border-b border-slate-200">
                       <th className="pb-2 pr-4">Date</th>
                       <th className="pb-2 pr-4">Kt/V</th>
                       <th className="pb-2 pr-4">UF Volume</th>
@@ -108,8 +108,8 @@ export default function DialysisDashboard() {
                   </thead>
                   <tbody>
                     {sessions.map(s => (
-                      <tr key={s.id} className="border-b border-slate-800/50 hover:bg-slate-800/30">
-                        <td className="py-2 pr-4 text-slate-300">{s.session_date}</td>
+                      <tr key={s.id} className="border-b border-slate-200/50 hover:bg-[#1E1B4B]/30">
+                        <td className="py-2 pr-4 text-[#3F3F46]">{s.session_date}</td>
                         <td className="py-2 pr-4">
                           {s.kt_v_measured != null ? (
                             <span className={`rounded px-2 py-0.5 text-xs font-semibold ${s.kt_v_adequate ? 'bg-emerald-500/20 text-emerald-300' : 'bg-red-500/20 text-red-300'}`}>
@@ -119,10 +119,10 @@ export default function DialysisDashboard() {
                             <span className="text-slate-500">—</span>
                           )}
                         </td>
-                        <td className="py-2 pr-4 text-slate-300">
+                        <td className="py-2 pr-4 text-[#3F3F46]">
                           {s.uf_volume_ml != null ? `${s.uf_volume_ml} ml` : '—'}
                         </td>
-                        <td className="py-2 pr-4 text-slate-300">
+                        <td className="py-2 pr-4 text-[#3F3F46]">
                           {s.duration_hours != null ? `${Number(s.duration_hours).toFixed(1)}h` : '—'}
                         </td>
                         <td className="py-2">
@@ -141,25 +141,25 @@ export default function DialysisDashboard() {
 
         {/* Vascular Access Panel */}
         {!loading && (
-          <section className="rounded-xl border border-slate-800 bg-slate-900/80 p-5">
-            <h2 className="font-semibold text-slate-200 mb-4">Active Vascular Access</h2>
+          <section className="rounded-xl border border-slate-200 bg-white/70 p-5">
+            <h2 className="font-semibold text-[#1E1B4B] mb-4">Active Vascular Access</h2>
             {access.length === 0 ? (
               <p className="text-slate-500 text-sm">No access records found.</p>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {access.map(a => (
-                  <div key={a.id} className="flex items-start gap-3 rounded-lg bg-slate-800/60 px-4 py-3">
-                    <span className={`mt-0.5 inline-flex rounded px-2 py-0.5 text-xs font-medium ${ACCESS_CHIP[a.access_type] ?? 'bg-slate-700 text-slate-300'}`}>
+                  <div key={a.id} className="flex items-start gap-3 rounded-lg bg-[#1E1B4B]/60 px-4 py-3">
+                    <span className={`mt-0.5 inline-flex rounded px-2 py-0.5 text-xs font-medium ${ACCESS_CHIP[a.access_type] ?? 'bg-slate-700 text-[#3F3F46]'}`}>
                       {a.access_type.replace(/_/g, ' ').toUpperCase()}
                     </span>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm text-white font-medium truncate">{a.site}</p>
-                      <p className="text-xs text-slate-400">
+                      <p className="text-sm text-[#1E1B4B] font-medium truncate">{a.site}</p>
+                      <p className="text-xs text-[#6B7280]">
                         {a.flow_ml_min ? `${a.flow_ml_min} ml/min · ` : ''}
                         Created: {a.creation_date}
                       </p>
                     </div>
-                    <span className="flex items-center gap-1.5 text-xs text-slate-300">
+                    <span className="flex items-center gap-1.5 text-xs text-[#3F3F46]">
                       <span className={`w-2 h-2 rounded-full ${STATUS_DOT[a.status] ?? 'bg-slate-500'}`} />
                       {a.status.replace(/_/g, ' ')}
                     </span>
@@ -171,7 +171,7 @@ export default function DialysisDashboard() {
         )}
 
         {!loading && !stats && sessions.length === 0 && access.length === 0 && (
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-10 text-center text-slate-500">
+          <div className="rounded-xl border border-slate-200 bg-white/70 p-10 text-center text-slate-500">
             No dialysis records yet. Register patients and begin HD session logging.
           </div>
         )}
@@ -182,8 +182,8 @@ export default function DialysisDashboard() {
 
 function StatCard({ label, value, color }: { label: string; value: string; color: string }) {
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
-      <p className="text-xs text-slate-400 mb-1">{label}</p>
+    <div className="rounded-xl border border-slate-200 bg-white/70 p-4">
+      <p className="text-xs text-[#6B7280] mb-1">{label}</p>
       <p className={`text-2xl font-bold ${color}`}>{value}</p>
     </div>
   );

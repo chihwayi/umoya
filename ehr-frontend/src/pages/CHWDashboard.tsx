@@ -149,11 +149,11 @@ const StatCard: React.FC<{ label: string; value: string | number; icon: React.Re
   icon,
   tone,
 }) => (
-  <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
+  <div className="rounded-2xl border border-slate-200 bg-white/70 p-4">
     <div className="flex items-center justify-between">
       <div>
-        <p className="text-xs uppercase tracking-wide text-slate-400">{label}</p>
-        <p className="mt-2 text-2xl font-semibold text-white">{value}</p>
+        <p className="text-xs uppercase tracking-wide text-[#6B7280]">{label}</p>
+        <p className="mt-2 text-2xl font-semibold text-[#1E1B4B]">{value}</p>
       </div>
       <div className={`rounded-xl p-3 ${tone}`}>{icon}</div>
     </div>
@@ -172,7 +172,7 @@ const TabButton: React.FC<{
     className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium transition ${
       active
         ? 'border-cyan-600 bg-cyan-500/10 text-cyan-200'
-        : 'border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-700 hover:text-white'
+        : 'border-slate-200 bg-white/70 text-[#3F3F46] hover:border-slate-200 hover:text-[#1E1B4B]'
     }`}
   >
     {icon}
@@ -185,14 +185,14 @@ const ModalShell: React.FC<{ title: string; onClose: () => void; children: React
   onClose,
   children,
 }) => (
-  <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4">
-    <div className="w-full max-w-3xl rounded-2xl border border-slate-800 bg-slate-900/95 shadow-2xl">
-      <div className="flex items-center justify-between border-b border-slate-800 px-5 py-4">
-        <h3 className="text-lg font-semibold text-white">{title}</h3>
+  <div className="border border-slate-300 fixed inset-0 z-50 flex items-center justify-center bg-white/80/80 p-4">
+    <div className="w-full max-w-3xl rounded-2xl border border-slate-200 ug-modal shadow-2xl">
+      <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+        <h3 className="text-lg font-semibold text-[#1E1B4B]">{title}</h3>
         <button
           type="button"
           onClick={onClose}
-          className="rounded-lg border border-slate-800 bg-slate-950 px-3 py-1.5 text-sm text-slate-300 hover:text-white"
+          className="rounded-lg border border-slate-200 bg-white/80 px-3 py-1.5 text-sm text-[#3F3F46] hover:text-[#1E1B4B]"
         >
           Close
         </button>
@@ -680,27 +680,27 @@ const CHWDashboard: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="min-h-screen ">
       <div className="mx-auto max-w-7xl px-6 py-6">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => navigate(`/ehr/${tenantSlug}/dashboard`)}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-sm text-slate-300 hover:text-white"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm text-[#3F3F46] hover:text-[#1E1B4B]"
             >
               <ArrowLeft className="h-4 w-4" />
               Back
             </button>
             <div>
-              <h1 className="text-2xl font-semibold text-white">Community Health Worker Dashboard</h1>
-              <p className="text-sm text-slate-400">Households, visits, tasks, tallies, and supervision in one workspace.</p>
+              <h1 className="text-2xl font-semibold text-[#1E1B4B]">Community Health Worker Dashboard</h1>
+              <p className="text-sm text-[#6B7280]">Households, visits, tasks, tallies, and supervision in one workspace.</p>
             </div>
           </div>
           <button
             type="button"
             onClick={loadOverview}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-sm text-slate-200 hover:text-white"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm text-[#1E1B4B] hover:text-[#1E1B4B]"
           >
             {refreshing ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
             Refresh
@@ -732,11 +732,11 @@ const CHWDashboard: React.FC = () => {
                 </div>
 
                 <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
-                  <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+                  <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
                     <div className="mb-4 flex items-center justify-between">
                       <div>
-                        <h2 className="text-lg font-semibold text-white">Visits Last 14 Days</h2>
-                        <p className="text-sm text-slate-400">Daily visit count from recorded CHW visits.</p>
+                        <h2 className="text-lg font-semibold text-[#1E1B4B]">Visits Last 14 Days</h2>
+                        <p className="text-sm text-[#6B7280]">Daily visit count from recorded CHW visits.</p>
                       </div>
                     </div>
                     <div className="h-72">
@@ -752,21 +752,21 @@ const CHWDashboard: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-                    <h2 className="text-lg font-semibold text-white">Quick Actions</h2>
-                    <p className="mt-1 text-sm text-slate-400">Jump into the most common CHW workflows.</p>
+                  <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+                    <h2 className="text-lg font-semibold text-[#1E1B4B]">Quick Actions</h2>
+                    <p className="mt-1 text-sm text-[#6B7280]">Jump into the most common CHW workflows.</p>
                     <div className="mt-4 space-y-3">
-                      <button type="button" onClick={() => { setTab('visits'); setShowVisitModal(true); }} className="flex w-full items-center justify-between rounded-xl border border-slate-800 bg-slate-950 px-4 py-3 text-left hover:border-slate-700">
-                        <span className="text-sm font-medium text-white">Record Visit</span>
-                        <Plus className="h-4 w-4 text-slate-400" />
+                      <button type="button" onClick={() => { setTab('visits'); setShowVisitModal(true); }} className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white/80 px-4 py-3 text-left hover:border-slate-200">
+                        <span className="text-sm font-medium text-[#1E1B4B]">Record Visit</span>
+                        <Plus className="h-4 w-4 text-[#6B7280]" />
                       </button>
-                      <button type="button" onClick={() => { setTab('households'); setShowHouseholdModal(true); }} className="flex w-full items-center justify-between rounded-xl border border-slate-800 bg-slate-950 px-4 py-3 text-left hover:border-slate-700">
-                        <span className="text-sm font-medium text-white">Register Household</span>
-                        <Plus className="h-4 w-4 text-slate-400" />
+                      <button type="button" onClick={() => { setTab('households'); setShowHouseholdModal(true); }} className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white/80 px-4 py-3 text-left hover:border-slate-200">
+                        <span className="text-sm font-medium text-[#1E1B4B]">Register Household</span>
+                        <Plus className="h-4 w-4 text-[#6B7280]" />
                       </button>
-                      <button type="button" onClick={() => setTab('tally')} className="flex w-full items-center justify-between rounded-xl border border-slate-800 bg-slate-950 px-4 py-3 text-left hover:border-slate-700">
-                        <span className="text-sm font-medium text-white">Submit Tally</span>
-                        <Plus className="h-4 w-4 text-slate-400" />
+                      <button type="button" onClick={() => setTab('tally')} className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white/80 px-4 py-3 text-left hover:border-slate-200">
+                        <span className="text-sm font-medium text-[#1E1B4B]">Submit Tally</span>
+                        <Plus className="h-4 w-4 text-[#6B7280]" />
                       </button>
                     </div>
                   </div>
@@ -776,17 +776,17 @@ const CHWDashboard: React.FC = () => {
 
             {tab === 'households' && (
               <div className="space-y-4">
-                <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
+                <div className="rounded-2xl border border-slate-200 bg-white/70 p-4">
                   <div className="grid gap-3 md:grid-cols-4">
                     <div className="relative">
                       <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-500" />
-                      <input value={householdFilters.village} onChange={(e) => setHouseholdFilters((prev) => ({ ...prev, village: e.target.value }))} placeholder="Search village" className="w-full rounded-xl border border-slate-800 bg-slate-950 py-2 pl-9 pr-3 text-sm text-white outline-none" />
+                      <input value={householdFilters.village} onChange={(e) => setHouseholdFilters((prev) => ({ ...prev, village: e.target.value }))} placeholder="Search village" className="w-full rounded-xl border border-slate-200 bg-white/80 py-2 pl-9 pr-3 text-sm text-[#1E1B4B] outline-none" />
                     </div>
                     <div className="relative">
                       <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-500" />
-                      <input value={householdFilters.ward} onChange={(e) => setHouseholdFilters((prev) => ({ ...prev, ward: e.target.value }))} placeholder="Search ward" className="w-full rounded-xl border border-slate-800 bg-slate-950 py-2 pl-9 pr-3 text-sm text-white outline-none" />
+                      <input value={householdFilters.ward} onChange={(e) => setHouseholdFilters((prev) => ({ ...prev, ward: e.target.value }))} placeholder="Search ward" className="w-full rounded-xl border border-slate-200 bg-white/80 py-2 pl-9 pr-3 text-sm text-[#1E1B4B] outline-none" />
                     </div>
-                    <input value={householdFilters.district} onChange={(e) => setHouseholdFilters((prev) => ({ ...prev, district: e.target.value }))} placeholder="Filter district" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+                    <input value={householdFilters.district} onChange={(e) => setHouseholdFilters((prev) => ({ ...prev, district: e.target.value }))} placeholder="Filter district" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
                     <button type="button" onClick={() => setShowHouseholdModal(true)} className="inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-700 bg-cyan-500/10 px-4 py-2 text-sm font-medium text-cyan-200">
                       <Plus className="h-4 w-4" />
                       Register Household
@@ -794,10 +794,10 @@ const CHWDashboard: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/80">
+                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white/70">
                   <div className="overflow-x-auto">
                     <table className="min-w-full text-sm">
-                      <thead className="bg-slate-950/70 text-left text-slate-400">
+                      <thead className="border border-slate-300 bg-white/80/70 text-left text-[#6B7280]">
                         <tr>
                           <th className="px-4 py-3">Household Code</th>
                           <th className="px-4 py-3">Head</th>
@@ -814,57 +814,57 @@ const CHWDashboard: React.FC = () => {
                           const expanded = expandedHouseholdId === household.id;
                           return (
                             <React.Fragment key={household.id}>
-                              <tr className="border-t border-slate-800 text-slate-200 hover:bg-slate-950/40">
-                                <td className="px-4 py-3 font-medium text-white">{household.householdCode}</td>
+                              <tr className="border-t border-slate-200 text-[#1E1B4B] hover:bg-white/80/40">
+                                <td className="px-4 py-3 font-medium text-[#1E1B4B]">{household.householdCode}</td>
                                 <td className="px-4 py-3">{household.headOfHousehold || '—'}</td>
                                 <td className="px-4 py-3">{household.village || '—'}</td>
                                 <td className="px-4 py-3">{household.ward || '—'}</td>
                                 <td className="px-4 py-3">{household.memberCount ?? detail?.members.length ?? 0}</td>
                                 <td className="px-4 py-3">{household.assignedChwId || '—'}</td>
                                 <td className="px-4 py-3">
-                                  <button type="button" onClick={() => openHouseholdDetail(household.id)} className="rounded-lg border border-slate-800 bg-slate-950 px-3 py-1.5 text-xs text-slate-200">
+                                  <button type="button" onClick={() => openHouseholdDetail(household.id)} className="rounded-lg border border-slate-200 bg-white/80 px-3 py-1.5 text-xs text-[#1E1B4B]">
                                     {expanded ? 'Hide' : 'View'}
                                   </button>
                                 </td>
                               </tr>
                               {expanded && detail && (
-                                <tr className="border-t border-slate-800 bg-slate-950/40">
+                                <tr className="border-t border-slate-200 bg-white/80/40">
                                   <td colSpan={7} className="px-4 py-4">
                                     <div className="grid gap-4 lg:grid-cols-3">
-                                      <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+                                      <div className="rounded-xl border border-slate-200 bg-white/70 p-4">
                                         <div className="mb-3 flex items-center justify-between">
-                                          <h3 className="font-medium text-white">Members</h3>
+                                          <h3 className="font-medium text-[#1E1B4B]">Members</h3>
                                           <button type="button" onClick={() => setAddingMemberFor(household.id)} className="text-xs text-cyan-300">
                                             Add Member
                                           </button>
                                         </div>
-                                        <div className="space-y-2 text-sm text-slate-300">
+                                        <div className="space-y-2 text-sm text-[#3F3F46]">
                                           {detail.members.length === 0 ? <p className="text-slate-500">No members added yet.</p> : detail.members.map((member) => (
-                                            <div key={member.id} className="rounded-lg border border-slate-800 bg-slate-950 px-3 py-2">
-                                              <p className="font-medium text-white">{member.memberName}</p>
-                                              <p className="text-xs text-slate-400">{member.relationship || 'Relationship not set'} • {member.sex || 'Sex not set'}</p>
+                                            <div key={member.id} className="rounded-lg border border-slate-200 bg-white/80 px-3 py-2">
+                                              <p className="font-medium text-[#1E1B4B]">{member.memberName}</p>
+                                              <p className="text-xs text-[#6B7280]">{member.relationship || 'Relationship not set'} • {member.sex || 'Sex not set'}</p>
                                             </div>
                                           ))}
                                         </div>
                                       </div>
-                                      <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-                                        <h3 className="mb-3 font-medium text-white">Recent Visits</h3>
-                                        <div className="space-y-2 text-sm text-slate-300">
+                                      <div className="rounded-xl border border-slate-200 bg-white/70 p-4">
+                                        <h3 className="mb-3 font-medium text-[#1E1B4B]">Recent Visits</h3>
+                                        <div className="space-y-2 text-sm text-[#3F3F46]">
                                           {detail.recentVisits.length === 0 ? <p className="text-slate-500">No visits recorded.</p> : detail.recentVisits.map((visit) => (
-                                            <div key={visit.id} className="rounded-lg border border-slate-800 bg-slate-950 px-3 py-2">
-                                              <p className="font-medium text-white">{visit.visitType.replace(/_/g, ' ')}</p>
-                                              <p className="text-xs text-slate-400">{visit.visitDate} • MUAC {visit.muacMm ?? '—'} • {visit.muacClassification || 'No classification'}</p>
+                                            <div key={visit.id} className="rounded-lg border border-slate-200 bg-white/80 px-3 py-2">
+                                              <p className="font-medium text-[#1E1B4B]">{visit.visitType.replace(/_/g, ' ')}</p>
+                                              <p className="text-xs text-[#6B7280]">{visit.visitDate} • MUAC {visit.muacMm ?? '—'} • {visit.muacClassification || 'No classification'}</p>
                                             </div>
                                           ))}
                                         </div>
                                       </div>
-                                      <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-                                        <h3 className="mb-3 font-medium text-white">Open Tasks</h3>
-                                        <div className="space-y-2 text-sm text-slate-300">
+                                      <div className="rounded-xl border border-slate-200 bg-white/70 p-4">
+                                        <h3 className="mb-3 font-medium text-[#1E1B4B]">Open Tasks</h3>
+                                        <div className="space-y-2 text-sm text-[#3F3F46]">
                                           {detail.openTasks.length === 0 ? <p className="text-slate-500">No open tasks.</p> : detail.openTasks.map((task) => (
-                                            <div key={task.id} className="rounded-lg border border-slate-800 bg-slate-950 px-3 py-2">
-                                              <p className="font-medium text-white">{task.taskType.replace(/_/g, ' ')}</p>
-                                              <p className="text-xs text-slate-400">Due {task.dueDate} • {task.priority}</p>
+                                            <div key={task.id} className="rounded-lg border border-slate-200 bg-white/80 px-3 py-2">
+                                              <p className="font-medium text-[#1E1B4B]">{task.taskType.replace(/_/g, ' ')}</p>
+                                              <p className="text-xs text-[#6B7280]">Due {task.dueDate} • {task.priority}</p>
                                             </div>
                                           ))}
                                         </div>
@@ -885,12 +885,12 @@ const CHWDashboard: React.FC = () => {
 
             {tab === 'visits' && (
               <div className="space-y-4">
-                <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
+                <div className="rounded-2xl border border-slate-200 bg-white/70 p-4">
                   <div className="grid gap-3 md:grid-cols-5">
-                    <input value={visitFilters.chwId} onChange={(e) => setVisitFilters((prev) => ({ ...prev, chwId: e.target.value }))} placeholder="CHW ID" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
-                    <input value={visitFilters.householdId} onChange={(e) => setVisitFilters((prev) => ({ ...prev, householdId: e.target.value }))} placeholder="Household ID" className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
-                    <input type="date" value={visitFilters.from} onChange={(e) => setVisitFilters((prev) => ({ ...prev, from: e.target.value }))} className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
-                    <input type="date" value={visitFilters.to} onChange={(e) => setVisitFilters((prev) => ({ ...prev, to: e.target.value }))} className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+                    <input value={visitFilters.chwId} onChange={(e) => setVisitFilters((prev) => ({ ...prev, chwId: e.target.value }))} placeholder="CHW ID" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
+                    <input value={visitFilters.householdId} onChange={(e) => setVisitFilters((prev) => ({ ...prev, householdId: e.target.value }))} placeholder="Household ID" className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
+                    <input type="date" value={visitFilters.from} onChange={(e) => setVisitFilters((prev) => ({ ...prev, from: e.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
+                    <input type="date" value={visitFilters.to} onChange={(e) => setVisitFilters((prev) => ({ ...prev, to: e.target.value }))} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
                     <button type="button" onClick={() => setShowVisitModal(true)} className="inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-700 bg-cyan-500/10 px-4 py-2 text-sm font-medium text-cyan-200">
                       <Plus className="h-4 w-4" />
                       Record Visit
@@ -899,10 +899,10 @@ const CHWDashboard: React.FC = () => {
                   <p className="mt-3 text-xs text-slate-500">MUAC preview: {muacPreview}</p>
                 </div>
 
-                <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/80">
+                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white/70">
                   <div className="overflow-x-auto">
                     <table className="min-w-full text-sm">
-                      <thead className="bg-slate-950/70 text-left text-slate-400">
+                      <thead className="border border-slate-300 bg-white/80/70 text-left text-[#6B7280]">
                         <tr>
                           <th className="px-4 py-3">Date</th>
                           <th className="px-4 py-3">Visit Type</th>
@@ -916,7 +916,7 @@ const CHWDashboard: React.FC = () => {
                       </thead>
                       <tbody>
                         {visits.map((visit) => (
-                          <tr key={visit.id} className="border-t border-slate-800 text-slate-200">
+                          <tr key={visit.id} className="border-t border-slate-200 text-[#1E1B4B]">
                             <td className="px-4 py-3">{visit.visitDate}</td>
                             <td className="px-4 py-3">{visit.visitType.replace(/_/g, ' ')}</td>
                             <td className="px-4 py-3">{visit.patientId || '—'}</td>
@@ -934,12 +934,12 @@ const CHWDashboard: React.FC = () => {
                               </span>
                             </td>
                             <td className="px-4 py-3">
-                              <span className={`rounded-full px-2 py-1 text-xs ${visit.referredToFacility ? 'bg-amber-500/15 text-amber-300' : 'bg-slate-800 text-slate-300'}`}>
+                              <span className={`rounded-full px-2 py-1 text-xs ${visit.referredToFacility ? 'bg-amber-500/15 text-amber-300' : 'bg-[#1E1B4B] text-[#3F3F46]'}`}>
                                 {visit.referredToFacility ? 'Yes' : 'No'}
                               </span>
                             </td>
                             <td className="px-4 py-3">
-                              <span className={`rounded-full px-2 py-1 text-xs ${visit.synced ? 'bg-emerald-500/15 text-emerald-300' : 'bg-slate-800 text-slate-300'}`}>
+                              <span className={`rounded-full px-2 py-1 text-xs ${visit.synced ? 'bg-emerald-500/15 text-emerald-300' : 'bg-[#1E1B4B] text-[#3F3F46]'}`}>
                                 {visit.synced ? 'Synced' : 'Pending'}
                               </span>
                             </td>
@@ -954,9 +954,9 @@ const CHWDashboard: React.FC = () => {
 
             {tab === 'tasks' && (
               <div className="space-y-4">
-                <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
+                <div className="rounded-2xl border border-slate-200 bg-white/70 p-4">
                   <div className="grid gap-3 md:grid-cols-[1fr_auto]">
-                    <select value={taskStatus} onChange={(e) => setTaskStatus(e.target.value)} className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none">
+                    <select value={taskStatus} onChange={(e) => setTaskStatus(e.target.value)} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none">
                       <option value="pending">Pending</option>
                       <option value="completed">Completed</option>
                       <option value="all">All</option>
@@ -968,10 +968,10 @@ const CHWDashboard: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/80">
+                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white/70">
                   <div className="overflow-x-auto">
                     <table className="min-w-full text-sm">
-                      <thead className="bg-slate-950/70 text-left text-slate-400">
+                      <thead className="border border-slate-300 bg-white/80/70 text-left text-[#6B7280]">
                         <tr>
                           <th className="px-4 py-3">Task Type</th>
                           <th className="px-4 py-3">Patient</th>
@@ -985,14 +985,14 @@ const CHWDashboard: React.FC = () => {
                       </thead>
                       <tbody>
                         {tasks.map((task) => (
-                          <tr key={task.id} className={`border-t border-slate-800 text-slate-200 ${task.overdue ? 'bg-rose-950/20' : ''}`}>
+                          <tr key={task.id} className={`border-t border-slate-200 text-[#1E1B4B] ${task.overdue ? 'bg-rose-950/20' : ''}`}>
                             <td className="px-4 py-3">{task.taskType.replace(/_/g, ' ')}</td>
                             <td className="px-4 py-3">{task.patientName || task.patientId || '—'}</td>
                             <td className="px-4 py-3">{task.householdCode || task.householdId || '—'}</td>
                             <td className="px-4 py-3">{task.dueDate}</td>
                             <td className="px-4 py-3">
                               <span className={`rounded-full px-2 py-1 text-xs ${
-                                task.priority === 'high' ? 'bg-rose-500/15 text-rose-300' : 'bg-slate-800 text-slate-300'
+                                task.priority === 'high' ? 'bg-rose-500/15 text-rose-300' : 'bg-[#1E1B4B] text-[#3F3F46]'
                               }`}>
                                 {task.priority}
                               </span>
@@ -1004,10 +1004,10 @@ const CHWDashboard: React.FC = () => {
                                 {task.status}
                               </span>
                             </td>
-                            <td className="max-w-xs px-4 py-3 text-slate-400">{task.instructions || '—'}</td>
+                            <td className="max-w-xs px-4 py-3 text-[#6B7280]">{task.instructions || '—'}</td>
                             <td className="px-4 py-3">
                               {task.status !== 'completed' && (
-                                <button type="button" onClick={() => setCompletingTask(task)} className="rounded-lg border border-slate-800 bg-slate-950 px-3 py-1.5 text-xs text-slate-200">
+                                <button type="button" onClick={() => setCompletingTask(task)} className="rounded-lg border border-slate-200 bg-white/80 px-3 py-1.5 text-xs text-[#1E1B4B]">
                                   Complete
                                 </button>
                               )}
@@ -1022,15 +1022,15 @@ const CHWDashboard: React.FC = () => {
             )}
 
             {tab === 'tally' && (
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+              <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-lg font-semibold text-white">Daily Tally</h2>
-                    <p className="text-sm text-slate-400">Capture and resubmit CHW field tallies by date.</p>
+                    <h2 className="text-lg font-semibold text-[#1E1B4B]">Daily Tally</h2>
+                    <p className="text-sm text-[#6B7280]">Capture and resubmit CHW field tallies by date.</p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <input type="date" value={tallyDate} onChange={(e) => setTallyDate(e.target.value)} className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
-                    <span className={`rounded-full px-3 py-1 text-xs font-medium ${tally.dhis2Synced ? 'bg-emerald-500/15 text-emerald-300' : 'bg-slate-800 text-slate-300'}`}>
+                    <input type="date" value={tallyDate} onChange={(e) => setTallyDate(e.target.value)} className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
+                    <span className={`rounded-full px-3 py-1 text-xs font-medium ${tally.dhis2Synced ? 'bg-emerald-500/15 text-emerald-300' : 'bg-[#1E1B4B] text-[#3F3F46]'}`}>
                       {tally.dhis2Synced ? 'Synced' : 'Pending'}
                     </span>
                   </div>
@@ -1048,8 +1048,8 @@ const CHWDashboard: React.FC = () => {
                     ['immunizationsGiven', 'Immunizations Given'],
                   ].map(([name, label]) => (
                     <label key={name} className="block">
-                      <span className="mb-1 block text-sm text-slate-300">{label}</span>
-                      <input type="number" min={0} name={name} value={String((tally as any)[name] ?? 0)} onChange={handleTallyChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+                      <span className="mb-1 block text-sm text-[#3F3F46]">{label}</span>
+                      <input type="number" min={0} name={name} value={String((tally as any)[name] ?? 0)} onChange={handleTallyChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
                     </label>
                   ))}
                   <div className="md:col-span-2 xl:col-span-3">
@@ -1063,13 +1063,13 @@ const CHWDashboard: React.FC = () => {
 
             {tab === 'supervision' && (
               <div className="space-y-6">
-                <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/80">
-                  <div className="border-b border-slate-800 px-4 py-3">
-                    <h2 className="text-lg font-semibold text-white">CHW Supervision Dashboard</h2>
+                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white/70">
+                  <div className="border-b border-slate-200 px-4 py-3">
+                    <h2 className="text-lg font-semibold text-[#1E1B4B]">CHW Supervision Dashboard</h2>
                   </div>
                   <div className="overflow-x-auto">
                     <table className="min-w-full text-sm">
-                      <thead className="bg-slate-950/70 text-left text-slate-400">
+                      <thead className="border border-slate-300 bg-white/80/70 text-left text-[#6B7280]">
                         <tr>
                           <th className="px-4 py-3">CHW ID</th>
                           <th className="px-4 py-3">Visits (30d)</th>
@@ -1080,7 +1080,7 @@ const CHWDashboard: React.FC = () => {
                       </thead>
                       <tbody>
                         {supervision.map((row) => (
-                          <tr key={row.chwId} className="border-t border-slate-800 text-slate-200">
+                          <tr key={row.chwId} className="border-t border-slate-200 text-[#1E1B4B]">
                             <td className="px-4 py-3">{row.chwId}</td>
                             <td className="px-4 py-3">{row.visits}</td>
                             <td className="px-4 py-3">{row.samCases}</td>
@@ -1093,18 +1093,18 @@ const CHWDashboard: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-                  <h2 className="text-lg font-semibold text-white">Defaulters</h2>
+                <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+                  <h2 className="text-lg font-semibold text-[#1E1B4B]">Defaulters</h2>
                   <div className="mt-4 space-y-3">
                     {defaulters.length === 0 ? (
                       <p className="text-sm text-slate-500">No overdue CHW tasks found.</p>
                     ) : (
                       defaulters.map((defaulter) => (
-                        <div key={defaulter.id} className="rounded-xl border border-slate-800 bg-slate-950 px-4 py-3">
+                        <div key={defaulter.id} className="rounded-xl border border-slate-200 bg-white/80 px-4 py-3">
                           <div className="flex flex-wrap items-center justify-between gap-3">
                             <div>
-                              <p className="font-medium text-white">{defaulter.patientName || defaulter.patientId || 'Unknown patient'}</p>
-                              <p className="text-sm text-slate-400">
+                              <p className="font-medium text-[#1E1B4B]">{defaulter.patientName || defaulter.patientId || 'Unknown patient'}</p>
+                              <p className="text-sm text-[#6B7280]">
                                 {defaulter.taskType.replace(/_/g, ' ')} • Due {defaulter.dueDate} • Household {defaulter.householdCode || '—'}
                               </p>
                             </div>
@@ -1127,36 +1127,36 @@ const CHWDashboard: React.FC = () => {
         <ModalShell title="Register Household" onClose={() => setShowHouseholdModal(false)}>
           <form onSubmit={submitHousehold} className="grid gap-4 md:grid-cols-2">
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Household Code</span>
-              <input required name="householdCode" value={householdForm.householdCode} onChange={handleHouseholdChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">Household Code</span>
+              <input required name="householdCode" value={householdForm.householdCode} onChange={handleHouseholdChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Head of Household</span>
-              <input name="headOfHousehold" value={householdForm.headOfHousehold} onChange={handleHouseholdChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">Head of Household</span>
+              <input name="headOfHousehold" value={householdForm.headOfHousehold} onChange={handleHouseholdChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <label className="block md:col-span-2">
-              <span className="mb-1 block text-sm text-slate-300">Address</span>
-              <textarea name="address" value={householdForm.address} onChange={handleHouseholdChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">Address</span>
+              <textarea name="address" value={householdForm.address} onChange={handleHouseholdChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Village</span>
-              <input name="village" value={householdForm.village} onChange={handleHouseholdChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">Village</span>
+              <input name="village" value={householdForm.village} onChange={handleHouseholdChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Ward</span>
-              <input name="ward" value={householdForm.ward} onChange={handleHouseholdChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">Ward</span>
+              <input name="ward" value={householdForm.ward} onChange={handleHouseholdChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">District</span>
-              <input name="district" value={householdForm.district} onChange={handleHouseholdChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">District</span>
+              <input name="district" value={householdForm.district} onChange={handleHouseholdChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Water Source</span>
-              <input name="waterSource" value={householdForm.waterSource} onChange={handleHouseholdChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">Water Source</span>
+              <input name="waterSource" value={householdForm.waterSource} onChange={handleHouseholdChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Sanitation Type</span>
-              <input name="sanitationType" value={householdForm.sanitationType} onChange={handleHouseholdChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">Sanitation Type</span>
+              <input name="sanitationType" value={householdForm.sanitationType} onChange={handleHouseholdChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <div className="md:col-span-2">
               <button type="submit" className="rounded-xl border border-cyan-700 bg-cyan-500/10 px-4 py-2 text-sm font-medium text-cyan-200">
@@ -1171,24 +1171,24 @@ const CHWDashboard: React.FC = () => {
         <ModalShell title="Add Household Member" onClose={() => setAddingMemberFor(null)}>
           <form onSubmit={submitMember} className="grid gap-4 md:grid-cols-2">
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Member Name</span>
-              <input required name="memberName" value={memberForm.memberName} onChange={handleMemberChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">Member Name</span>
+              <input required name="memberName" value={memberForm.memberName} onChange={handleMemberChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Date of Birth</span>
-              <input type="date" name="dateOfBirth" value={memberForm.dateOfBirth} onChange={handleMemberChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">Date of Birth</span>
+              <input type="date" name="dateOfBirth" value={memberForm.dateOfBirth} onChange={handleMemberChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Sex</span>
-              <select name="sex" value={memberForm.sex} onChange={handleMemberChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none">
+              <span className="mb-1 block text-sm text-[#3F3F46]">Sex</span>
+              <select name="sex" value={memberForm.sex} onChange={handleMemberChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none">
                 <option value="">Select</option>
                 <option value="female">Female</option>
                 <option value="male">Male</option>
               </select>
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Relationship</span>
-              <input name="relationship" value={memberForm.relationship} onChange={handleMemberChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">Relationship</span>
+              <input name="relationship" value={memberForm.relationship} onChange={handleMemberChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <div className="md:col-span-2">
               <button type="submit" className="rounded-xl border border-cyan-700 bg-cyan-500/10 px-4 py-2 text-sm font-medium text-cyan-200">
@@ -1203,20 +1203,20 @@ const CHWDashboard: React.FC = () => {
         <ModalShell title="Record Visit" onClose={() => setShowVisitModal(false)}>
           <form onSubmit={submitVisit} className="grid gap-4 md:grid-cols-2">
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Household ID</span>
-              <input name="householdId" value={visitForm.householdId} onChange={handleVisitChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">Household ID</span>
+              <input name="householdId" value={visitForm.householdId} onChange={handleVisitChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Patient ID</span>
-              <input name="patientId" value={visitForm.patientId} onChange={handleVisitChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">Patient ID</span>
+              <input name="patientId" value={visitForm.patientId} onChange={handleVisitChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Visit Date</span>
-              <input type="date" name="visitDate" value={visitForm.visitDate} onChange={handleVisitChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">Visit Date</span>
+              <input type="date" name="visitDate" value={visitForm.visitDate} onChange={handleVisitChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Visit Type</span>
-              <select name="visitType" value={visitForm.visitType} onChange={handleVisitChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none">
+              <span className="mb-1 block text-sm text-[#3F3F46]">Visit Type</span>
+              <select name="visitType" value={visitForm.visitType} onChange={handleVisitChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none">
                 <option value="antenatal">antenatal</option>
                 <option value="postnatal">postnatal</option>
                 <option value="sick_child">sick_child</option>
@@ -1226,54 +1226,54 @@ const CHWDashboard: React.FC = () => {
               </select>
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">MUAC (mm)</span>
-              <input name="muacMm" value={visitForm.muacMm} onChange={handleVisitChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">MUAC (mm)</span>
+              <input name="muacMm" value={visitForm.muacMm} onChange={handleVisitChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
               <span className="mt-1 block text-xs text-slate-500">{muacPreview}</span>
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Weight (kg)</span>
-              <input name="weightKg" value={visitForm.weightKg} onChange={handleVisitChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">Weight (kg)</span>
+              <input name="weightKg" value={visitForm.weightKg} onChange={handleVisitChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Height (cm)</span>
-              <input name="heightCm" value={visitForm.heightCm} onChange={handleVisitChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">Height (cm)</span>
+              <input name="heightCm" value={visitForm.heightCm} onChange={handleVisitChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Temperature (°C)</span>
-              <input name="temperatureCelsius" value={visitForm.temperatureCelsius} onChange={handleVisitChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">Temperature (°C)</span>
+              <input name="temperatureCelsius" value={visitForm.temperatureCelsius} onChange={handleVisitChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <div className="md:col-span-2">
-              <span className="mb-2 block text-sm text-slate-300">Services Provided</span>
+              <span className="mb-2 block text-sm text-[#3F3F46]">Services Provided</span>
               <div className="grid gap-2 md:grid-cols-3">
                 {SERVICE_OPTIONS.map((service) => (
-                  <label key={service} className="flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-slate-300">
+                  <label key={service} className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#3F3F46]">
                     <input type="checkbox" checked={visitForm.servicesProvided.includes(service)} onChange={() => toggleService(service)} />
                     {service.replace(/_/g, ' ')}
                   </label>
                 ))}
               </div>
             </div>
-            <label className="md:col-span-2 flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-slate-300">
+            <label className="md:col-span-2 flex items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#3F3F46]">
               <input type="checkbox" name="referredToFacility" checked={visitForm.referredToFacility} onChange={handleVisitChange} />
               Referred to facility
             </label>
             {visitForm.referredToFacility && (
               <label className="block md:col-span-2">
-                <span className="mb-1 block text-sm text-slate-300">Referral Reason</span>
-                <textarea name="referralReason" value={visitForm.referralReason} onChange={handleVisitChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+                <span className="mb-1 block text-sm text-[#3F3F46]">Referral Reason</span>
+                <textarea name="referralReason" value={visitForm.referralReason} onChange={handleVisitChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
               </label>
             )}
             <label className="block md:col-span-2">
-              <span className="mb-1 block text-sm text-slate-300">Notes</span>
-              <textarea name="notes" value={visitForm.notes} onChange={handleVisitChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">Notes</span>
+              <textarea name="notes" value={visitForm.notes} onChange={handleVisitChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">GPS Lat</span>
-              <input name="gpsLat" value={visitForm.gpsLat} onChange={handleVisitChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">GPS Lat</span>
+              <input name="gpsLat" value={visitForm.gpsLat} onChange={handleVisitChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">GPS Lng</span>
-              <input name="gpsLng" value={visitForm.gpsLng} onChange={handleVisitChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">GPS Lng</span>
+              <input name="gpsLng" value={visitForm.gpsLng} onChange={handleVisitChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <div className="md:col-span-2">
               <button type="submit" className="rounded-xl border border-cyan-700 bg-cyan-500/10 px-4 py-2 text-sm font-medium text-cyan-200">
@@ -1288,35 +1288,35 @@ const CHWDashboard: React.FC = () => {
         <ModalShell title="Assign Task" onClose={() => setShowTaskModal(false)}>
           <form onSubmit={submitTask} className="grid gap-4 md:grid-cols-2">
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Assigned To CHW ID</span>
-              <input required name="assignedToChwId" value={taskForm.assignedToChwId} onChange={handleTaskChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">Assigned To CHW ID</span>
+              <input required name="assignedToChwId" value={taskForm.assignedToChwId} onChange={handleTaskChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Task Type</span>
-              <input required name="taskType" value={taskForm.taskType} onChange={handleTaskChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">Task Type</span>
+              <input required name="taskType" value={taskForm.taskType} onChange={handleTaskChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Due Date</span>
-              <input type="date" required name="dueDate" value={taskForm.dueDate} onChange={handleTaskChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">Due Date</span>
+              <input type="date" required name="dueDate" value={taskForm.dueDate} onChange={handleTaskChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Priority</span>
-              <select name="priority" value={taskForm.priority} onChange={handleTaskChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none">
+              <span className="mb-1 block text-sm text-[#3F3F46]">Priority</span>
+              <select name="priority" value={taskForm.priority} onChange={handleTaskChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none">
                 <option value="normal">normal</option>
                 <option value="high">high</option>
               </select>
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Patient ID</span>
-              <input name="patientId" value={taskForm.patientId} onChange={handleTaskChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">Patient ID</span>
+              <input name="patientId" value={taskForm.patientId} onChange={handleTaskChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Household ID</span>
-              <input name="householdId" value={taskForm.householdId} onChange={handleTaskChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">Household ID</span>
+              <input name="householdId" value={taskForm.householdId} onChange={handleTaskChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <label className="block md:col-span-2">
-              <span className="mb-1 block text-sm text-slate-300">Instructions</span>
-              <textarea name="instructions" value={taskForm.instructions} onChange={handleTaskChange} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" />
+              <span className="mb-1 block text-sm text-[#3F3F46]">Instructions</span>
+              <textarea name="instructions" value={taskForm.instructions} onChange={handleTaskChange} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" />
             </label>
             <div className="md:col-span-2">
               <button type="submit" className="rounded-xl border border-cyan-700 bg-cyan-500/10 px-4 py-2 text-sm font-medium text-cyan-200">
@@ -1330,14 +1330,14 @@ const CHWDashboard: React.FC = () => {
       {completingTask && (
         <ModalShell title="Complete Task" onClose={() => setCompletingTask(null)}>
           <form onSubmit={submitCompletion} className="space-y-4">
-            <div className="rounded-xl border border-slate-800 bg-slate-950 p-4">
-              <p className="text-sm text-slate-300">
-                Completing <span className="font-medium text-white">{completingTask.taskType.replace(/_/g, ' ')}</span>
+            <div className="rounded-xl border border-slate-200 bg-white/80 p-4">
+              <p className="text-sm text-[#3F3F46]">
+                Completing <span className="font-medium text-[#1E1B4B]">{completingTask.taskType.replace(/_/g, ' ')}</span>
               </p>
             </div>
             <label className="block">
-              <span className="mb-1 block text-sm text-slate-300">Completion Notes</span>
-              <textarea value={completionNotes} onChange={(e) => setCompletionNotes(e.target.value)} className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none" rows={4} />
+              <span className="mb-1 block text-sm text-[#3F3F46]">Completion Notes</span>
+              <textarea value={completionNotes} onChange={(e) => setCompletionNotes(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none" rows={4} />
             </label>
             <button type="submit" className="rounded-xl border border-emerald-700 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-200">
               Mark Completed
