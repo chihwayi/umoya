@@ -50,24 +50,24 @@ const StatCard: React.FC<{
   accent: string;
   trend?: { value: number; label: string };
 }> = ({ title, value, icon: Icon, subtitle, accent, trend }) => (
-  <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur">
+  <div className="relative overflow-hidden rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur">
     <div className={`absolute inset-0 bg-gradient-to-br ${accent}`} />
     <div className="relative flex items-center gap-4 p-6">
-      <div className="p-3 rounded-2xl bg-black/10 text-white">
+      <div className="p-3 rounded-2xl bg-black/10 text-[#1E1B4B]">
         <Icon className="w-6 h-6" />
       </div>
       <div className="flex-1">
-        <p className="text-xs uppercase tracking-[0.3em] text-white/60">{title}</p>
-        <p className="text-3xl font-bold text-white mt-1">{value}</p>
-        {subtitle && <p className="text-xs text-white/70 mt-1">{subtitle}</p>}
+        <p className="text-xs uppercase tracking-[0.3em] text-[#3F3F46]">{title}</p>
+        <p className="text-3xl font-bold text-[#1E1B4B] mt-1">{value}</p>
+        {subtitle && <p className="text-xs text-[#3F3F46] mt-1">{subtitle}</p>}
         {trend && (
           <div className="flex items-center gap-1 mt-2">
             {trend.value > 0 ? (
-              <TrendingUp className="w-3 h-3 text-white/80" />
+              <TrendingUp className="w-3 h-3 text-[#3F3F46]" />
             ) : (
-              <TrendingDown className="w-3 h-3 text-white/80" />
+              <TrendingDown className="w-3 h-3 text-[#3F3F46]" />
             )}
-            <span className="text-xs text-white/80">{trend.label}</span>
+            <span className="text-xs text-[#3F3F46]">{trend.label}</span>
           </div>
         )}
       </div>
@@ -222,48 +222,48 @@ const BillingDashboard: React.FC = () => {
 
   if (loading && !summary) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center">
-        <div className="text-white text-xl">Loading...</div>
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-[#1E1B4B] text-xl">Loading...</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+    <div className="min-h-screen">
       {/* Header */}
-      <div className="border-b border-white/10 bg-white/5 backdrop-blur">
+      <div className="border-b border-slate-200/70 bg-white/60 backdrop-blur">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <button ref={noNativeButtonBackground}
                 onClick={() => navigate(`/ehr/${tenantSlug}/dashboard`)}
-                className="appearance-none p-2 rounded-lg hover:bg-white/10 transition-colors"
+                className="appearance-none p-2 rounded-lg hover:bg-white/70 transition-colors"
               >
-                <ArrowLeft className="w-5 h-5 text-white" />
+                <ArrowLeft className="w-5 h-5 text-[#1E1B4B]" />
               </button>
               <div>
-                <h1 className="text-3xl font-bold text-white">Billing & Finance</h1>
-                <p className="text-white/60 mt-1">Manage bills, payments, and financial reports</p>
+                <h1 className="text-3xl font-bold text-[#1E1B4B]">Billing & Finance</h1>
+                <p className="text-[#3F3F46] mt-1">Manage bills, payments, and financial reports</p>
               </div>
             </div>
             <div className="flex items-center gap-3">
               <button ref={noNativeButtonBackground}
                 onClick={loadDashboardData}
-                className="appearance-none px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors flex items-center gap-2"
+                className="appearance-none px-4 py-2 rounded-lg bg-white/70 hover:bg-white/80 text-[#1E1B4B] transition-colors flex items-center gap-2"
               >
                 <RefreshCw className="w-4 h-4" />
                 Refresh
               </button>
               <button ref={noNativeButtonBackground}
                 onClick={() => navigate(`/ehr/${tenantSlug}/claims`)}
-                className="appearance-none px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors flex items-center gap-2"
+                className="appearance-none px-4 py-2 rounded-lg bg-white/70 hover:bg-white/80 text-[#1E1B4B] transition-colors flex items-center gap-2"
               >
                 <FileText className="w-4 h-4" />
                 Claims
               </button>
               <button
                 onClick={() => setShowCreateBillModal(true)}
-                className="px-4 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white transition-all flex items-center gap-2"
+                className="px-4 py-2 rounded-lg bg-gradient-to-r from-[#312E81] to-[#4338CA] hover:from-[#312E81] hover:to-[#1E1B4B] text-white transition-all flex items-center gap-2"
               >
                 <Plus className="w-4 h-4" />
                 New Bill
@@ -275,15 +275,15 @@ const BillingDashboard: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Tabs */}
-        <div className="flex gap-2 mb-6 border-b border-white/10">
+        <div className="flex gap-2 mb-6 border-b border-slate-200/70">
           {(['overview', 'transactions', 'bills', 'reports'] as const).map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={`px-6 py-3 font-medium transition-colors capitalize ${
                 activeTab === tab
-                  ? 'text-white border-b-2 border-purple-500'
-                  : 'text-white/60 hover:text-white'
+                  ? 'text-[#1E1B4B] border-b-2 border-purple-500'
+                  : 'text-[#3F3F46] hover:text-[#1E1B4B]'
               }`}
             >
               {tab}
@@ -325,8 +325,8 @@ const BillingDashboard: React.FC = () => {
 
             {/* Aging Analysis */}
             {summary.aging && (
-              <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
-                <h3 className="text-xl font-bold text-white mb-4">Accounts Receivable Aging</h3>
+              <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
+                <h3 className="text-xl font-bold text-[#1E1B4B] mb-4">Accounts Receivable Aging</h3>
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
                   {[
                     { label: 'Current', value: summary.aging.current || 0 },
@@ -336,8 +336,8 @@ const BillingDashboard: React.FC = () => {
                     { label: 'Over 90 Days', value: summary.aging.bucket_over_90 || 0 },
                   ].map((bucket) => (
                     <div key={bucket.label} className="text-center">
-                      <p className="text-white/60 text-sm mb-1">{bucket.label}</p>
-                      <p className="text-2xl font-bold text-white">{formatCurrency(bucket.value)}</p>
+                      <p className="text-[#3F3F46] text-sm mb-1">{bucket.label}</p>
+                      <p className="text-2xl font-bold text-[#1E1B4B]">{formatCurrency(bucket.value)}</p>
                     </div>
                   ))}
                 </div>
@@ -345,12 +345,12 @@ const BillingDashboard: React.FC = () => {
             )}
 
             {/* Recent Transactions */}
-            <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
+            <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-xl font-bold text-white">Recent Transactions</h3>
+                <h3 className="text-xl font-bold text-[#1E1B4B]">Recent Transactions</h3>
                 <button
                   onClick={() => setActiveTab('transactions')}
-                  className="text-purple-400 hover:text-purple-300 text-sm"
+                  className="text-purple-400 hover:text-[#3730A3] text-sm"
                 >
                   View All
                 </button>
@@ -359,34 +359,34 @@ const BillingDashboard: React.FC = () => {
                 {transactions.slice(0, 10).map((transaction: any) => (
                   <div
                     key={transaction.id}
-                    className="flex items-center justify-between p-4 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
+                    className="flex items-center justify-between p-4 rounded-lg bg-white/60 hover:bg-white/70 transition-colors"
                   >
                     <div className="flex items-center gap-4">
                       <div className="p-2 rounded-lg bg-purple-500/20">
                         <Receipt className="w-5 h-5 text-purple-400" />
                       </div>
                       <div>
-                        <p className="text-white font-medium">
+                        <p className="text-[#1E1B4B] font-medium">
                           {transaction.first_name} {transaction.last_name}
                         </p>
-                        <p className="text-white/60 text-sm">
+                        <p className="text-[#3F3F46] text-sm">
                           {transaction.source_module} • {transaction.payer_type}
                         </p>
                       </div>
                     </div>
                     <div className="flex items-center gap-4">
                       <div className="text-right">
-                        <p className="text-white font-bold">{formatCurrency(transaction.amount)}</p>
-                        <p className="text-white/60 text-sm">
+                        <p className="text-[#1E1B4B] font-bold">{formatCurrency(transaction.amount)}</p>
+                        <p className="text-[#3F3F46] text-sm">
                           Balance: {formatCurrency(transaction.balance)}
                         </p>
                       </div>
                       {getStatusBadge(transaction.payment_status)}
                       <button ref={noNativeButtonBackground}
                         onClick={() => handleDownloadInvoice(transaction.id)}
-                        className="appearance-none p-2 rounded-lg hover:bg-white/10 transition-colors"
+                        className="appearance-none p-2 rounded-lg hover:bg-white/70 transition-colors"
                       >
-                        <Download className="w-4 h-4 text-white/60" />
+                        <Download className="w-4 h-4 text-[#3F3F46]" />
                       </button>
                     </div>
                   </div>
@@ -400,14 +400,14 @@ const BillingDashboard: React.FC = () => {
         {activeTab === 'transactions' && (
           <div className="space-y-6">
             {/* Filters */}
-            <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
+            <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div>
-                  <label className="block text-white/60 text-sm mb-2">Status</label>
+                  <label className="block text-[#3F3F46] text-sm mb-2">Status</label>
                   <select
                     value={filters.status}
                     onChange={(e) => setFilters({ ...filters, status: e.target.value })}
-                    className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                    className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
                   >
                     <option value="">All Status</option>
                     <option value="paid">Paid</option>
@@ -416,29 +416,29 @@ const BillingDashboard: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-white/60 text-sm mb-2">From Date</label>
+                  <label className="block text-[#3F3F46] text-sm mb-2">From Date</label>
                   <input
                     type="date"
                     value={filters.dateFrom}
                     onChange={(e) => setFilters({ ...filters, dateFrom: e.target.value })}
-                    className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                    className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
                   />
                 </div>
                 <div>
-                  <label className="block text-white/60 text-sm mb-2">To Date</label>
+                  <label className="block text-[#3F3F46] text-sm mb-2">To Date</label>
                   <input
                     type="date"
                     value={filters.dateTo}
                     onChange={(e) => setFilters({ ...filters, dateTo: e.target.value })}
-                    className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                    className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
                   />
                 </div>
                 <div>
-                  <label className="block text-white/60 text-sm mb-2">Payer Type</label>
+                  <label className="block text-[#3F3F46] text-sm mb-2">Payer Type</label>
                   <select
                     value={filters.payerType}
                     onChange={(e) => setFilters({ ...filters, payerType: e.target.value })}
-                    className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                    className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
                   >
                     <option value="">All Types</option>
                     <option value="self">Self Pay</option>
@@ -450,30 +450,30 @@ const BillingDashboard: React.FC = () => {
             </div>
 
             {/* Transactions List */}
-            <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
+            <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
               <div className="space-y-2">
                 {transactions.map((transaction: any) => (
                   <div
                     key={transaction.id}
-                    className="flex items-center justify-between p-4 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
+                    className="flex items-center justify-between p-4 rounded-lg bg-white/60 hover:bg-white/70 transition-colors"
                   >
                     <div className="flex items-center gap-4">
                       <div className="p-2 rounded-lg bg-purple-500/20">
                         <Receipt className="w-5 h-5 text-purple-400" />
                       </div>
                       <div>
-                        <p className="text-white font-medium">
+                        <p className="text-[#1E1B4B] font-medium">
                           {transaction.first_name} {transaction.last_name}
                         </p>
-                        <p className="text-white/60 text-sm">
+                        <p className="text-[#3F3F46] text-sm">
                           {transaction.source_module} • {new Date(transaction.created_at).toLocaleDateString()}
                         </p>
                       </div>
                     </div>
                     <div className="flex items-center gap-4">
                       <div className="text-right">
-                        <p className="text-white font-bold">{formatCurrency(transaction.amount)}</p>
-                        <p className="text-white/60 text-sm">
+                        <p className="text-[#1E1B4B] font-bold">{formatCurrency(transaction.amount)}</p>
+                        <p className="text-[#3F3F46] text-sm">
                           Balance: {formatCurrency(transaction.balance)}
                         </p>
                       </div>
@@ -492,9 +492,9 @@ const BillingDashboard: React.FC = () => {
                         )}
                         <button ref={noNativeButtonBackground}
                           onClick={() => handleDownloadInvoice(transaction.id)}
-                          className="appearance-none p-2 rounded-lg hover:bg-white/10 transition-colors"
+                          className="appearance-none p-2 rounded-lg hover:bg-white/70 transition-colors"
                         >
-                          <Download className="w-4 h-4 text-white/60" />
+                          <Download className="w-4 h-4 text-[#3F3F46]" />
                         </button>
                       </div>
                     </div>
@@ -508,28 +508,28 @@ const BillingDashboard: React.FC = () => {
         {/* Bills Tab */}
         {activeTab === 'bills' && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
+            <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
               <div className="space-y-2">
                 {bills.map((bill: any) => (
                   <div
                     key={bill.id}
-                    className="flex items-center justify-between p-4 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
+                    className="flex items-center justify-between p-4 rounded-lg bg-white/60 hover:bg-white/70 transition-colors"
                   >
                     <div className="flex items-center gap-4">
                       <div className="p-2 rounded-lg bg-blue-500/20">
                         <FileText className="w-5 h-5 text-blue-400" />
                       </div>
                       <div>
-                        <p className="text-white font-medium">{bill.billNumber}</p>
-                        <p className="text-white/60 text-sm">
+                        <p className="text-[#1E1B4B] font-medium">{bill.billNumber}</p>
+                        <p className="text-[#3F3F46] text-sm">
                           {bill.patient?.firstName} {bill.patient?.lastName} • {new Date(bill.billDate).toLocaleDateString()}
                         </p>
                       </div>
                     </div>
                     <div className="flex items-center gap-4">
                       <div className="text-right">
-                        <p className="text-white font-bold">{formatCurrency(bill.totalAmount)}</p>
-                        <p className="text-white/60 text-sm">
+                        <p className="text-[#1E1B4B] font-bold">{formatCurrency(bill.totalAmount)}</p>
+                        <p className="text-[#3F3F46] text-sm">
                           Balance: {formatCurrency(bill.balanceAmount)}
                         </p>
                       </div>
@@ -681,15 +681,15 @@ const PaymentModal: React.FC<{
 
   return (
     <div className="bg-slate-800 rounded-2xl p-6 max-w-md w-full">
-      <h2 className="text-2xl font-bold text-white mb-4">Record Payment</h2>
+      <h2 className="text-2xl font-bold text-[#1E1B4B] mb-4">Record Payment</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-white/60 text-sm mb-2">Amount</label>
+          <label className="block text-[#3F3F46] text-sm mb-2">Amount</label>
           <input
             type="number"
             value={formData.amount}
             onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
-            className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+            className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             max={amount}
             step="0.01"
             required
@@ -697,11 +697,11 @@ const PaymentModal: React.FC<{
           />
         </div>
         <div>
-          <label className="block text-white/60 text-sm mb-2">Payment Method</label>
+          <label className="block text-[#3F3F46] text-sm mb-2">Payment Method</label>
           <select
             value={formData.paymentMethod}
             onChange={(e) => { setFormData({ ...formData, paymentMethod: e.target.value }); setMmState('idle'); }}
-            className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+            className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             required
             disabled={mmState === 'pending'}
           >
@@ -716,11 +716,11 @@ const PaymentModal: React.FC<{
         {isMM && mmState === 'idle' && (
           <>
             <div>
-              <label className="block text-white/60 text-sm mb-2">Provider</label>
+              <label className="block text-[#3F3F46] text-sm mb-2">Provider</label>
               <select
                 value={mmProvider}
                 onChange={(e) => setMmProvider(e.target.value)}
-                className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
               >
                 <option value="">Select provider...</option>
                 {mmProviders.map((p) => (
@@ -739,13 +739,13 @@ const PaymentModal: React.FC<{
               </select>
             </div>
             <div>
-              <label className="block text-white/60 text-sm mb-2">Phone Number</label>
+              <label className="block text-[#3F3F46] text-sm mb-2">Phone Number</label>
               <input
                 type="tel"
                 value={mmPhone}
                 onChange={(e) => setMmPhone(e.target.value)}
                 placeholder="e.g. 254712345678"
-                className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
               />
             </div>
           </>
@@ -754,10 +754,10 @@ const PaymentModal: React.FC<{
         {isMM && mmState === 'pending' && (
           <div className="flex flex-col items-center gap-3 py-4">
             <div className="w-10 h-10 border-4 border-purple-500 border-t-transparent rounded-full animate-spin" />
-            <p className="text-white/80 text-sm text-center">
+            <p className="text-[#3F3F46] text-sm text-center">
               Awaiting confirmation on your phone…
             </p>
-            <p className="text-white/40 text-xs text-center">
+            <p className="text-[#6B7280] text-xs text-center">
               Check your phone for a {mmProvider === 'mpesa' ? 'M-Pesa' : mmProvider.toUpperCase()} prompt
             </p>
           </div>
@@ -767,14 +767,14 @@ const PaymentModal: React.FC<{
           <div className="bg-green-900/30 border border-green-700/40 rounded-xl px-4 py-4 text-center space-y-1">
             <CheckCircle className="w-8 h-8 text-green-400 mx-auto" />
             <p className="text-green-300 font-semibold">Payment Confirmed</p>
-            <p className="text-white/60 text-xs">Receipt: <span className="text-white font-mono">{mmReceipt}</span></p>
+            <p className="text-[#3F3F46] text-xs">Receipt: <span className="text-[#1E1B4B] font-mono">{mmReceipt}</span></p>
           </div>
         )}
 
         {isMM && mmState === 'failed' && (
           <div className="bg-red-900/30 border border-red-700/40 rounded-xl px-4 py-3 space-y-2">
             <p className="text-red-300 text-sm font-medium">Payment Failed</p>
-            <p className="text-white/60 text-xs">{mmFailReason}</p>
+            <p className="text-[#3F3F46] text-xs">{mmFailReason}</p>
             <button
               type="button"
               onClick={() => setMmState('idle')}
@@ -788,21 +788,21 @@ const PaymentModal: React.FC<{
         {!isMM && (
           <>
             <div>
-              <label className="block text-white/60 text-sm mb-2">Reference Number</label>
+              <label className="block text-[#3F3F46] text-sm mb-2">Reference Number</label>
               <input
                 type="text"
                 value={formData.paymentReference}
                 onChange={(e) => setFormData({ ...formData, paymentReference: e.target.value })}
-                className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
                 placeholder="Optional"
               />
             </div>
             <div>
-              <label className="block text-white/60 text-sm mb-2">Notes</label>
+              <label className="block text-[#3F3F46] text-sm mb-2">Notes</label>
               <textarea
                 value={formData.note}
                 onChange={(e) => setFormData({ ...formData, note: e.target.value })}
-                className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
                 rows={3}
                 placeholder="Optional notes"
               />
@@ -814,7 +814,7 @@ const PaymentModal: React.FC<{
           <button ref={noNativeButtonBackground}
             type="button"
             onClick={onClose}
-            className="appearance-none flex-1 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"
+            className="appearance-none flex-1 px-4 py-2 rounded-lg bg-white/70 hover:bg-white/80 text-[#1E1B4B] transition-colors"
             disabled={mmState === 'pending'}
           >
             {mmState === 'success' ? 'Close' : 'Cancel'}
@@ -823,7 +823,7 @@ const PaymentModal: React.FC<{
             <button
               type="button"
               onClick={handleMobileMoneyPay}
-              className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white transition-all"
+              className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-[#312E81] to-[#4338CA] hover:from-[#312E81] hover:to-[#1E1B4B] text-white transition-all"
             >
               Pay Now
             </button>
@@ -831,7 +831,7 @@ const PaymentModal: React.FC<{
           {!isMM && (
             <button
               type="submit"
-              className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white transition-all"
+              className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-[#312E81] to-[#4338CA] hover:from-[#312E81] hover:to-[#1E1B4B] text-white transition-all"
             >
               Record Payment
             </button>
@@ -916,15 +916,15 @@ const ReportsTab: React.FC<{ tenantSlug: string; token: string }> = ({ tenantSlu
   return (
     <div className="space-y-6">
       {/* Sub-tabs */}
-      <div className="flex gap-2 border-b border-white/10">
+      <div className="flex gap-2 border-b border-slate-200/70">
         {(['reports', 'tax', 'reconciliation'] as const).map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveSubTab(tab)}
             className={`px-6 py-3 font-medium transition-colors capitalize ${
               activeSubTab === tab
-                ? 'text-white border-b-2 border-purple-500'
-                : 'text-white/60 hover:text-white'
+                ? 'text-[#1E1B4B] border-b-2 border-purple-500'
+                : 'text-[#3F3F46] hover:text-[#1E1B4B]'
             }`}
           >
             {tab === 'reconciliation' ? 'Payment Reconciliation' : tab === 'tax' ? 'Tax Management' : 'Financial Reports'}
@@ -936,14 +936,14 @@ const ReportsTab: React.FC<{ tenantSlug: string; token: string }> = ({ tenantSlu
       {activeSubTab === 'reports' && (
         <div className="space-y-6">
           {/* Filters */}
-          <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
+          <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
               <div>
-                <label className="block text-white/60 text-sm mb-2">Report Type</label>
+                <label className="block text-[#3F3F46] text-sm mb-2">Report Type</label>
                 <select
                   value={reportType}
                   onChange={(e) => setReportType(e.target.value as any)}
-                  className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                  className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
                 >
                   <option value="revenue">Revenue Report</option>
                   <option value="profit_loss">Profit & Loss</option>
@@ -952,29 +952,29 @@ const ReportsTab: React.FC<{ tenantSlug: string; token: string }> = ({ tenantSlu
                 </select>
               </div>
               <div>
-                <label className="block text-white/60 text-sm mb-2">From Date</label>
+                <label className="block text-[#3F3F46] text-sm mb-2">From Date</label>
                 <input
                   type="date"
                   value={dateFrom}
                   onChange={(e) => setDateFrom(e.target.value)}
-                  className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                  className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
                 />
               </div>
               <div>
-                <label className="block text-white/60 text-sm mb-2">To Date</label>
+                <label className="block text-[#3F3F46] text-sm mb-2">To Date</label>
                 <input
                   type="date"
                   value={dateTo}
                   onChange={(e) => setDateTo(e.target.value)}
-                  className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                  className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
                 />
               </div>
               <div>
-                <label className="block text-white/60 text-sm mb-2">Group By</label>
+                <label className="block text-[#3F3F46] text-sm mb-2">Group By</label>
                 <select
                   value={groupBy}
                   onChange={(e) => setGroupBy(e.target.value as any)}
-                  className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                  className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
                 >
                   <option value="day">Day</option>
                   <option value="week">Week</option>
@@ -986,7 +986,7 @@ const ReportsTab: React.FC<{ tenantSlug: string; token: string }> = ({ tenantSlu
             <div className="flex gap-3">
               <button
                 onClick={loadReport}
-                className="px-4 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white flex items-center gap-2"
+                className="px-4 py-2 rounded-lg bg-gradient-to-r from-[#312E81] to-[#4338CA] hover:from-[#312E81] hover:to-[#1E1B4B] text-white flex items-center gap-2"
               >
                 <RefreshCw className="w-4 h-4" />
                 Generate Report
@@ -998,7 +998,7 @@ const ReportsTab: React.FC<{ tenantSlug: string; token: string }> = ({ tenantSlu
                       // Export as PDF
                       window.print();
                     }}
-                    className="appearance-none px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center gap-2"
+                    className="appearance-none px-4 py-2 rounded-lg bg-white/70 hover:bg-white/80 text-[#1E1B4B] border border-slate-200 flex items-center gap-2"
                   >
                     <Download className="w-4 h-4" />
                     Export PDF
@@ -1023,7 +1023,7 @@ const ReportsTab: React.FC<{ tenantSlug: string; token: string }> = ({ tenantSlu
                         window.URL.revokeObjectURL(url);
                       }
                     }}
-                    className="appearance-none px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center gap-2"
+                    className="appearance-none px-4 py-2 rounded-lg bg-white/70 hover:bg-white/80 text-[#1E1B4B] border border-slate-200 flex items-center gap-2"
                   >
                     <Download className="w-4 h-4" />
                     Export CSV
@@ -1034,10 +1034,10 @@ const ReportsTab: React.FC<{ tenantSlug: string; token: string }> = ({ tenantSlu
           </div>
 
           {/* Report Results */}
-          {loading && <div className="text-white text-center py-8">Loading...</div>}
+          {loading && <div className="text-[#1E1B4B] text-center py-8">Loading...</div>}
           {reportData && !loading && (
-            <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
-              <h3 className="text-xl font-bold text-white mb-4">
+            <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
+              <h3 className="text-xl font-bold text-[#1E1B4B] mb-4">
                 {reportType === 'revenue' && 'Revenue Report'}
                 {reportType === 'profit_loss' && 'Profit & Loss Report'}
                 {reportType === 'cash_flow' && 'Cash Flow Report'}
@@ -1047,24 +1047,24 @@ const ReportsTab: React.FC<{ tenantSlug: string; token: string }> = ({ tenantSlu
               {reportType === 'revenue' && reportData.summary && (
                 <>
                   <div className="grid grid-cols-3 gap-4 mb-6">
-                    <div className="p-4 rounded-lg bg-white/5">
-                      <p className="text-white/60 text-sm">Total Revenue</p>
-                      <p className="text-2xl font-bold text-white">{formatCurrency(reportData.summary.totalRevenue)}</p>
+                    <div className="p-4 rounded-lg bg-white/60">
+                      <p className="text-[#3F3F46] text-sm">Total Revenue</p>
+                      <p className="text-2xl font-bold text-[#1E1B4B]">{formatCurrency(reportData.summary.totalRevenue)}</p>
                     </div>
-                    <div className="p-4 rounded-lg bg-white/5">
-                      <p className="text-white/60 text-sm">Transactions</p>
-                      <p className="text-2xl font-bold text-white">{reportData.summary.totalTransactions}</p>
+                    <div className="p-4 rounded-lg bg-white/60">
+                      <p className="text-[#3F3F46] text-sm">Transactions</p>
+                      <p className="text-2xl font-bold text-[#1E1B4B]">{reportData.summary.totalTransactions}</p>
                     </div>
-                    <div className="p-4 rounded-lg bg-white/5">
-                      <p className="text-white/60 text-sm">Patients</p>
-                      <p className="text-2xl font-bold text-white">{reportData.summary.totalPatients}</p>
+                    <div className="p-4 rounded-lg bg-white/60">
+                      <p className="text-[#3F3F46] text-sm">Patients</p>
+                      <p className="text-2xl font-bold text-[#1E1B4B]">{reportData.summary.totalPatients}</p>
                     </div>
                   </div>
                   
                   {/* Revenue Chart */}
                   {reportData.byPeriod && reportData.byPeriod.length > 0 && (
-                    <div className="mb-6 p-4 rounded-lg bg-white/5">
-                      <h4 className="text-white font-bold mb-4">Revenue Trend</h4>
+                    <div className="mb-6 p-4 rounded-lg bg-white/60">
+                      <h4 className="text-[#1E1B4B] font-bold mb-4">Revenue Trend</h4>
                       <ResponsiveContainer width="100%" height={300}>
                         <AreaChart data={reportData.byPeriod.map((item: any) => ({
                           period: new Date(item.period).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
@@ -1086,8 +1086,8 @@ const ReportsTab: React.FC<{ tenantSlug: string; token: string }> = ({ tenantSlu
 
                   {/* Revenue by Module */}
                   {reportData.byModule && reportData.byModule.length > 0 && (
-                    <div className="mb-6 p-4 rounded-lg bg-white/5">
-                      <h4 className="text-white font-bold mb-4">Revenue by Service Module</h4>
+                    <div className="mb-6 p-4 rounded-lg bg-white/60">
+                      <h4 className="text-[#1E1B4B] font-bold mb-4">Revenue by Service Module</h4>
                       <ResponsiveContainer width="100%" height={300}>
                         <BarChart data={reportData.byModule.map((item: any) => ({
                           module: item.source_module || 'Other',
@@ -1113,29 +1113,29 @@ const ReportsTab: React.FC<{ tenantSlug: string; token: string }> = ({ tenantSlu
                 <>
                   <div className="grid grid-cols-3 gap-4 mb-6">
                     <div className="p-4 rounded-lg bg-green-500/20 border border-green-500/30">
-                      <p className="text-white/60 text-sm">Total Revenue</p>
-                      <p className="text-2xl font-bold text-white">{formatCurrency(reportData.revenue?.total || 0)}</p>
+                      <p className="text-[#3F3F46] text-sm">Total Revenue</p>
+                      <p className="text-2xl font-bold text-[#1E1B4B]">{formatCurrency(reportData.revenue?.total || 0)}</p>
                     </div>
                     <div className="p-4 rounded-lg bg-red-500/20 border border-red-500/30">
-                      <p className="text-white/60 text-sm">Total Expenses</p>
-                      <p className="text-2xl font-bold text-white">{formatCurrency(reportData.expenses?.total || 0)}</p>
+                      <p className="text-[#3F3F46] text-sm">Total Expenses</p>
+                      <p className="text-2xl font-bold text-[#1E1B4B]">{formatCurrency(reportData.expenses?.total || 0)}</p>
                       {reportData.expenses?.note && (
-                        <p className="text-white/60 text-xs mt-1">{reportData.expenses.note}</p>
+                        <p className="text-[#3F3F46] text-xs mt-1">{reportData.expenses.note}</p>
                       )}
                     </div>
                     <div className="p-4 rounded-lg bg-blue-500/20 border border-blue-500/30">
-                      <p className="text-white/60 text-sm">Net Profit</p>
-                      <p className="text-2xl font-bold text-white">{formatCurrency(reportData.profit?.total || 0)}</p>
+                      <p className="text-[#3F3F46] text-sm">Net Profit</p>
+                      <p className="text-2xl font-bold text-[#1E1B4B]">{formatCurrency(reportData.profit?.total || 0)}</p>
                       {reportData.profit?.margin && (
-                        <p className="text-white/60 text-xs mt-1">Margin: {reportData.profit.margin}%</p>
+                        <p className="text-[#3F3F46] text-xs mt-1">Margin: {reportData.profit.margin}%</p>
                       )}
                     </div>
                   </div>
 
                   {/* P&L Breakdown Chart */}
                   {reportData.revenue?.breakdown && reportData.revenue.breakdown.length > 0 && (
-                    <div className="mb-6 p-4 rounded-lg bg-white/5">
-                      <h4 className="text-white font-bold mb-4">Revenue Breakdown by Module</h4>
+                    <div className="mb-6 p-4 rounded-lg bg-white/60">
+                      <h4 className="text-[#1E1B4B] font-bold mb-4">Revenue Breakdown by Module</h4>
                       <ResponsiveContainer width="100%" height={300}>
                         <BarChart data={reportData.revenue.breakdown.map((item: any) => ({
                           module: item.source_module || 'Other',
@@ -1156,8 +1156,8 @@ const ReportsTab: React.FC<{ tenantSlug: string; token: string }> = ({ tenantSlu
                   )}
 
                   {/* Profit Visualization */}
-                  <div className="p-4 rounded-lg bg-white/5">
-                    <h4 className="text-white font-bold mb-4">Profit Visualization</h4>
+                  <div className="p-4 rounded-lg bg-white/60">
+                    <h4 className="text-[#1E1B4B] font-bold mb-4">Profit Visualization</h4>
                     <ResponsiveContainer width="100%" height={200}>
                       <BarChart data={[
                         { name: 'Revenue', value: Number(reportData.revenue?.total || 0), fill: '#10b981' },
@@ -1182,20 +1182,20 @@ const ReportsTab: React.FC<{ tenantSlug: string; token: string }> = ({ tenantSlu
               {reportType === 'cash_flow' && reportData.cashFlow && (
                 <>
                   <div className="grid grid-cols-2 gap-4 mb-6">
-                    <div className="p-4 rounded-lg bg-white/5">
-                      <p className="text-white/60 text-sm">Total Cash Inflow</p>
-                      <p className="text-2xl font-bold text-white">{formatCurrency(reportData.summary?.totalInflow || 0)}</p>
+                    <div className="p-4 rounded-lg bg-white/60">
+                      <p className="text-[#3F3F46] text-sm">Total Cash Inflow</p>
+                      <p className="text-2xl font-bold text-[#1E1B4B]">{formatCurrency(reportData.summary?.totalInflow || 0)}</p>
                     </div>
-                    <div className="p-4 rounded-lg bg-white/5">
-                      <p className="text-white/60 text-sm">Average Daily Inflow</p>
-                      <p className="text-2xl font-bold text-white">{formatCurrency(reportData.summary?.averageDailyInflow || 0)}</p>
+                    <div className="p-4 rounded-lg bg-white/60">
+                      <p className="text-[#3F3F46] text-sm">Average Daily Inflow</p>
+                      <p className="text-2xl font-bold text-[#1E1B4B]">{formatCurrency(reportData.summary?.averageDailyInflow || 0)}</p>
                     </div>
                   </div>
 
                   {/* Cash Flow Chart */}
                   {reportData.cashFlow && reportData.cashFlow.length > 0 && (
-                    <div className="mb-6 p-4 rounded-lg bg-white/5">
-                      <h4 className="text-white font-bold mb-4">Cash Flow Trend</h4>
+                    <div className="mb-6 p-4 rounded-lg bg-white/60">
+                      <h4 className="text-[#1E1B4B] font-bold mb-4">Cash Flow Trend</h4>
                       <ResponsiveContainer width="100%" height={300}>
                         <LineChart data={reportData.cashFlow.map((item: any) => ({
                           period: new Date(item.period).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
@@ -1227,16 +1227,16 @@ const ReportsTab: React.FC<{ tenantSlug: string; token: string }> = ({ tenantSlu
                       { label: '61-90 Days', value: reportData.summary.bucket_61_90, color: '#ef4444' },
                       { label: 'Over 90 Days', value: reportData.summary.bucket_over_90, color: '#dc2626' },
                     ].map((bucket) => (
-                      <div key={bucket.label} className="p-4 rounded-lg bg-white/5 border" style={{ borderColor: `${bucket.color}40` }}>
-                        <p className="text-white/60 text-sm">{bucket.label}</p>
-                        <p className="text-xl font-bold text-white">{formatCurrency(bucket.value)}</p>
+                      <div key={bucket.label} className="p-4 rounded-lg bg-white/60 border" style={{ borderColor: `${bucket.color}40` }}>
+                        <p className="text-[#3F3F46] text-sm">{bucket.label}</p>
+                        <p className="text-xl font-bold text-[#1E1B4B]">{formatCurrency(bucket.value)}</p>
                       </div>
                     ))}
                   </div>
 
                   {/* Aging Chart */}
-                  <div className="mb-6 p-4 rounded-lg bg-white/5">
-                    <h4 className="text-white font-bold mb-4">Aging Breakdown</h4>
+                  <div className="mb-6 p-4 rounded-lg bg-white/60">
+                    <h4 className="text-[#1E1B4B] font-bold mb-4">Aging Breakdown</h4>
                     <ResponsiveContainer width="100%" height={300}>
                       <BarChart data={[
                         { bucket: 'Current', amount: Number(reportData.summary.current || 0) },
@@ -1259,19 +1259,19 @@ const ReportsTab: React.FC<{ tenantSlug: string; token: string }> = ({ tenantSlu
                   </div>
                   {reportData.byPatient && reportData.byPatient.length > 0 && (
                     <div className="mt-6">
-                      <h4 className="text-white font-bold mb-2">Top Outstanding Patients</h4>
+                      <h4 className="text-[#1E1B4B] font-bold mb-2">Top Outstanding Patients</h4>
                       <div className="space-y-2">
                         {reportData.byPatient.slice(0, 10).map((patient: any) => (
-                          <div key={patient.patient_id} className="flex justify-between p-3 rounded-lg bg-white/5">
+                          <div key={patient.patient_id} className="flex justify-between p-3 rounded-lg bg-white/60">
                             <div>
-                              <p className="text-white font-medium">
+                              <p className="text-[#1E1B4B] font-medium">
                                 {patient.first_name} {patient.last_name}
                               </p>
-                              <p className="text-white/60 text-sm">{patient.patient_number}</p>
+                              <p className="text-[#3F3F46] text-sm">{patient.patient_number}</p>
                             </div>
                             <div className="text-right">
-                              <p className="text-white font-bold">{formatCurrency(patient.total_balance)}</p>
-                              <p className="text-white/60 text-sm">{patient.transaction_count} transactions</p>
+                              <p className="text-[#1E1B4B] font-bold">{formatCurrency(patient.total_balance)}</p>
+                              <p className="text-[#3F3F46] text-sm">{patient.transaction_count} transactions</p>
                             </div>
                           </div>
                         ))}
@@ -1288,40 +1288,40 @@ const ReportsTab: React.FC<{ tenantSlug: string; token: string }> = ({ tenantSlu
       {/* Tax Management Sub-tab */}
       {activeSubTab === 'tax' && (
         <div className="space-y-6">
-            <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
+            <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
               <div className="grid grid-cols-2 gap-4 mb-4">
               <div>
-                <label className="block text-white/60 text-sm mb-2">From Date</label>
+                <label className="block text-[#3F3F46] text-sm mb-2">From Date</label>
                 <input
                   type="date"
                   value={dateFrom}
                   onChange={(e) => setDateFrom(e.target.value)}
-                  className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                  className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
                 />
               </div>
               <div>
-                <label className="block text-white/60 text-sm mb-2">To Date</label>
+                <label className="block text-[#3F3F46] text-sm mb-2">To Date</label>
                 <input
                   type="date"
                   value={dateTo}
                   onChange={(e) => setDateTo(e.target.value)}
-                  className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                  className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
                 />
               </div>
             </div>
             <button
               onClick={loadTaxSummary}
-              className="px-4 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white"
+              className="px-4 py-2 rounded-lg bg-gradient-to-r from-[#312E81] to-[#4338CA] hover:from-[#312E81] hover:to-[#1E1B4B] text-white"
             >
               Load Tax Summary
             </button>
           </div>
 
-          {loading && <div className="text-white text-center py-8">Loading...</div>}
+          {loading && <div className="text-[#1E1B4B] text-center py-8">Loading...</div>}
           {taxSummary && !loading && (
-            <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
+            <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
               <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-                <h3 className="text-xl font-bold text-white">Tax Summary</h3>
+                <h3 className="text-xl font-bold text-[#1E1B4B]">Tax Summary</h3>
                 <div className="flex gap-2">
                   <button ref={noNativeButtonBackground}
                     onClick={() => {
@@ -1335,7 +1335,7 @@ const ReportsTab: React.FC<{ tenantSlug: string; token: string }> = ({ tenantSlu
                       ];
                       exportReportToCSV('Tax Summary', rows, [{ key: 'metric', label: 'Metric' }, { key: 'value', label: 'Value' }], `tax-summary-${dateFrom || ''}-${dateTo || ''}.csv`);
                     }}
-                    className="appearance-none px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center gap-2"
+                    className="appearance-none px-4 py-2 rounded-lg bg-white/70 hover:bg-white/80 text-[#1E1B4B] border border-slate-200 flex items-center gap-2"
                   >
                     <Download className="w-4 h-4" />
                     Export CSV
@@ -1352,7 +1352,7 @@ const ReportsTab: React.FC<{ tenantSlug: string; token: string }> = ({ tenantSlu
                       ];
                       exportReportToPDF('Tax Summary', dateFrom && dateTo ? `Period: ${dateFrom} – ${dateTo}` : undefined, rows, [{ key: 'metric', label: 'Metric' }, { key: 'value', label: 'Value' }], `tax-summary-${dateFrom || ''}-${dateTo || ''}.pdf`);
                     }}
-                    className="appearance-none px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center gap-2"
+                    className="appearance-none px-4 py-2 rounded-lg bg-white/70 hover:bg-white/80 text-[#1E1B4B] border border-slate-200 flex items-center gap-2"
                   >
                     <Download className="w-4 h-4" />
                     Export PDF
@@ -1360,27 +1360,27 @@ const ReportsTab: React.FC<{ tenantSlug: string; token: string }> = ({ tenantSlu
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4 mb-6">
-                <div className="p-4 rounded-lg bg-white/5">
-                  <p className="text-white/60 text-sm">Total Revenue</p>
-                  <p className="text-2xl font-bold text-white">{formatCurrency(taxSummary.totalRevenue)}</p>
+                <div className="p-4 rounded-lg bg-white/60">
+                  <p className="text-[#3F3F46] text-sm">Total Revenue</p>
+                  <p className="text-2xl font-bold text-[#1E1B4B]">{formatCurrency(taxSummary.totalRevenue)}</p>
                 </div>
-                <div className="p-4 rounded-lg bg-white/5">
-                  <p className="text-white/60 text-sm">Total Tax (VAT)</p>
-                  <p className="text-2xl font-bold text-white">{formatCurrency(taxSummary.totalTax)}</p>
+                <div className="p-4 rounded-lg bg-white/60">
+                  <p className="text-[#3F3F46] text-sm">Total Tax (VAT)</p>
+                  <p className="text-2xl font-bold text-[#1E1B4B]">{formatCurrency(taxSummary.totalTax)}</p>
                 </div>
               </div>
               {taxSummary.taxBreakdown && taxSummary.taxBreakdown.length > 0 && (
                 <div>
-                  <h4 className="text-white font-bold mb-2">Monthly Tax Breakdown</h4>
+                  <h4 className="text-[#1E1B4B] font-bold mb-2">Monthly Tax Breakdown</h4>
                   <div className="space-y-2">
                     {taxSummary.taxBreakdown.map((item: any, index: number) => (
-                      <div key={index} className="flex justify-between p-3 rounded-lg bg-white/5">
-                        <p className="text-white">
+                      <div key={index} className="flex justify-between p-3 rounded-lg bg-white/60">
+                        <p className="text-[#1E1B4B]">
                           {new Date(item.period).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
                         </p>
                         <div className="text-right">
-                          <p className="text-white font-bold">{formatCurrency(item.tax_amount)}</p>
-                          <p className="text-white/60 text-sm">Revenue: {formatCurrency(item.revenue_amount)}</p>
+                          <p className="text-[#1E1B4B] font-bold">{formatCurrency(item.tax_amount)}</p>
+                          <p className="text-[#3F3F46] text-sm">Revenue: {formatCurrency(item.revenue_amount)}</p>
                         </div>
                       </div>
                     ))}
@@ -1396,48 +1396,48 @@ const ReportsTab: React.FC<{ tenantSlug: string; token: string }> = ({ tenantSlu
       {activeSubTab === 'reconciliation' && (
         <div className="space-y-6">
           <div className="flex justify-between items-center">
-            <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6 flex-1 mr-4">
+            <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6 flex-1 mr-4">
               <div className="grid grid-cols-2 gap-4 mb-4">
                 <div>
-                  <label className="block text-white/60 text-sm mb-2">From Date</label>
+                  <label className="block text-[#3F3F46] text-sm mb-2">From Date</label>
                   <input
                     type="date"
                     value={dateFrom}
                     onChange={(e) => setDateFrom(e.target.value)}
-                    className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                    className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
                   />
                 </div>
                 <div>
-                  <label className="block text-white/60 text-sm mb-2">To Date</label>
+                  <label className="block text-[#3F3F46] text-sm mb-2">To Date</label>
                   <input
                     type="date"
                     value={dateTo}
                     onChange={(e) => setDateTo(e.target.value)}
-                    className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                    className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
                   />
                 </div>
               </div>
               <button
                 onClick={loadReconciliationReport}
-                className="px-4 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white"
+                className="px-4 py-2 rounded-lg bg-gradient-to-r from-[#312E81] to-[#4338CA] hover:from-[#312E81] hover:to-[#1E1B4B] text-white"
               >
                 Load Reconciliation Report
               </button>
             </div>
             <button
               onClick={() => setShowReconcileModal(true)}
-              className="px-4 py-2 rounded-lg bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white h-fit"
+              className="px-4 py-2 rounded-lg bg-gradient-to-r from-[#065F46] to-[#064E3B] hover:from-[#064E3B] hover:to-[#04382B] text-white h-fit"
             >
               <Plus className="w-4 h-4 inline mr-2" />
               Reconcile Payment
             </button>
           </div>
 
-          {loading && <div className="text-white text-center py-8">Loading...</div>}
+          {loading && <div className="text-[#1E1B4B] text-center py-8">Loading...</div>}
           {reconciliationReport && !loading && (
-            <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
+            <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
               <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-                <h3 className="text-xl font-bold text-white">Reconciliation Report</h3>
+                <h3 className="text-xl font-bold text-[#1E1B4B]">Reconciliation Report</h3>
                 <div className="flex gap-2">
                   <button ref={noNativeButtonBackground}
                     onClick={() => {
@@ -1459,7 +1459,7 @@ const ReportsTab: React.FC<{ tenantSlug: string; token: string }> = ({ tenantSlu
                         { key: 'bank_reference', label: 'Bank Ref' },
                       ], `reconciliation-${dateFrom || ''}-${dateTo || ''}.csv`);
                     }}
-                    className="appearance-none px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center gap-2"
+                    className="appearance-none px-4 py-2 rounded-lg bg-white/70 hover:bg-white/80 text-[#1E1B4B] border border-slate-200 flex items-center gap-2"
                   >
                     <Download className="w-4 h-4" />
                     Export CSV
@@ -1490,7 +1490,7 @@ const ReportsTab: React.FC<{ tenantSlug: string; token: string }> = ({ tenantSlu
                         `reconciliation-${dateFrom || ''}-${dateTo || ''}.pdf`,
                       );
                     }}
-                    className="appearance-none px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center gap-2"
+                    className="appearance-none px-4 py-2 rounded-lg bg-white/70 hover:bg-white/80 text-[#1E1B4B] border border-slate-200 flex items-center gap-2"
                   >
                     <Download className="w-4 h-4" />
                     Export PDF
@@ -1499,33 +1499,33 @@ const ReportsTab: React.FC<{ tenantSlug: string; token: string }> = ({ tenantSlu
               </div>
               {reconciliationReport.summary && (
                 <div className="grid grid-cols-2 gap-4 mb-6">
-                  <div className="p-4 rounded-lg bg-white/5">
-                    <p className="text-white/60 text-sm">Total Reconciled</p>
-                    <p className="text-2xl font-bold text-white">{reconciliationReport.summary.total_reconciled}</p>
+                  <div className="p-4 rounded-lg bg-white/60">
+                    <p className="text-[#3F3F46] text-sm">Total Reconciled</p>
+                    <p className="text-2xl font-bold text-[#1E1B4B]">{reconciliationReport.summary.total_reconciled}</p>
                   </div>
-                  <div className="p-4 rounded-lg bg-white/5">
-                    <p className="text-white/60 text-sm">Total Amount</p>
-                    <p className="text-2xl font-bold text-white">{formatCurrency(reconciliationReport.summary.total_amount)}</p>
+                  <div className="p-4 rounded-lg bg-white/60">
+                    <p className="text-[#3F3F46] text-sm">Total Amount</p>
+                    <p className="text-2xl font-bold text-[#1E1B4B]">{formatCurrency(reconciliationReport.summary.total_amount)}</p>
                   </div>
                 </div>
               )}
               {reconciliationReport.reconciled && reconciliationReport.reconciled.length > 0 && (
                 <div className="space-y-2">
                   {reconciliationReport.reconciled.map((item: any) => (
-                    <div key={item.id} className="flex justify-between p-4 rounded-lg bg-white/5">
+                    <div key={item.id} className="flex justify-between p-4 rounded-lg bg-white/60">
                       <div>
-                        <p className="text-white font-medium">
+                        <p className="text-[#1E1B4B] font-medium">
                           {item.first_name} {item.last_name}
                         </p>
-                        <p className="text-white/60 text-sm">
+                        <p className="text-[#3F3F46] text-sm">
                           {item.transaction_number} • {new Date(item.reconciliation_date).toLocaleDateString()}
                         </p>
                         {item.bank_reference && (
-                          <p className="text-white/60 text-xs">Bank Ref: {item.bank_reference}</p>
+                          <p className="text-[#3F3F46] text-xs">Bank Ref: {item.bank_reference}</p>
                         )}
                       </div>
                       <div className="text-right">
-                        <p className="text-white font-bold">{formatCurrency(item.reconciled_amount)}</p>
+                        <p className="text-[#1E1B4B] font-bold">{formatCurrency(item.reconciled_amount)}</p>
                       </div>
                     </div>
                   ))}
@@ -1591,55 +1591,55 @@ const ReconcilePaymentModal: React.FC<{
 
   return (
     <div className="bg-slate-800 rounded-2xl p-6 max-w-md w-full">
-      <h2 className="text-2xl font-bold text-white mb-4">Reconcile Payment</h2>
+      <h2 className="text-2xl font-bold text-[#1E1B4B] mb-4">Reconcile Payment</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-white/60 text-sm mb-2">Transaction ID</label>
+          <label className="block text-[#3F3F46] text-sm mb-2">Transaction ID</label>
           <input
             type="text"
             value={formData.transactionId}
             onChange={(e) => setFormData({ ...formData, transactionId: e.target.value })}
-            className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+            className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             required
           />
         </div>
         <div>
-          <label className="block text-white/60 text-sm mb-2">Reconciliation Date</label>
+          <label className="block text-[#3F3F46] text-sm mb-2">Reconciliation Date</label>
           <input
             type="date"
             value={formData.reconciliationDate}
             onChange={(e) => setFormData({ ...formData, reconciliationDate: e.target.value })}
-            className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+            className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             required
           />
         </div>
         <div>
-          <label className="block text-white/60 text-sm mb-2">Reconciled Amount</label>
+          <label className="block text-[#3F3F46] text-sm mb-2">Reconciled Amount</label>
           <input
             type="number"
             step="0.01"
             value={formData.reconciledAmount}
             onChange={(e) => setFormData({ ...formData, reconciledAmount: e.target.value })}
-            className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+            className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             required
           />
         </div>
         <div>
-          <label className="block text-white/60 text-sm mb-2">Bank Reference</label>
+          <label className="block text-[#3F3F46] text-sm mb-2">Bank Reference</label>
           <input
             type="text"
             value={formData.bankReference}
             onChange={(e) => setFormData({ ...formData, bankReference: e.target.value })}
-            className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+            className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             placeholder="Optional"
           />
         </div>
         <div>
-          <label className="block text-white/60 text-sm mb-2">Notes</label>
+          <label className="block text-[#3F3F46] text-sm mb-2">Notes</label>
           <textarea
             value={formData.notes}
             onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-            className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+            className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             rows={3}
             placeholder="Optional notes"
           />
@@ -1648,13 +1648,13 @@ const ReconcilePaymentModal: React.FC<{
           <button ref={noNativeButtonBackground}
             type="button"
             onClick={onClose}
-            className="appearance-none flex-1 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"
+            className="appearance-none flex-1 px-4 py-2 rounded-lg bg-white/70 hover:bg-white/80 text-[#1E1B4B] transition-colors"
           >
             Cancel
           </button>
           <button
             type="submit"
-            className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white transition-all"
+            className="flex-1 px-4 py-2 rounded-lg bg-gradient-to-r from-[#065F46] to-[#064E3B] hover:from-[#064E3B] hover:to-[#04382B] text-white transition-all"
           >
             Reconcile
           </button>

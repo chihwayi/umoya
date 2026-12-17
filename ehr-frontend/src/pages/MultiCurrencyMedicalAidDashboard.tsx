@@ -172,7 +172,7 @@ const MultiCurrencyMedicalAidDashboard: React.FC = () => {
         </div>
         <button
           onClick={loadAll}
-          className="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800"
+          className="px-4 py-2 rounded-lg bg-[#1E1B4B] text-white text-sm font-medium hover:bg-[#312E81]"
           disabled={loading}
         >
           {loading ? 'Refreshing…' : 'Refresh'}
@@ -419,7 +419,7 @@ const MultiCurrencyMedicalAidDashboard: React.FC = () => {
                   </div>
                   <button
                     onClick={() => submitClaim(c.id)}
-                    className="px-3 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800"
+                    className="px-3 py-2 rounded-lg bg-[#1E1B4B] text-white text-xs font-semibold hover:bg-[#312E81]"
                     disabled={c.status !== 'draft'}
                   >
                     Submit
@@ -481,7 +481,7 @@ const MultiCurrencyMedicalAidDashboard: React.FC = () => {
                   </div>
                   <button
                     onClick={() => processRemittance(r.id)}
-                    className="px-3 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800"
+                    className="px-3 py-2 rounded-lg bg-[#1E1B4B] text-white text-xs font-semibold hover:bg-[#312E81]"
                     disabled={r.status !== 'received'}
                   >
                     Process

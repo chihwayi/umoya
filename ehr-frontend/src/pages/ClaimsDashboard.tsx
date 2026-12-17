@@ -58,16 +58,16 @@ const StatCard: React.FC<{
   subtitle?: string;
   accent: string;
 }> = ({ title, value, icon: Icon, subtitle, accent }) => (
-  <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur">
+  <div className="relative overflow-hidden rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur">
     <div className={`absolute inset-0 bg-gradient-to-br ${accent}`} />
     <div className="relative flex items-center gap-4 p-6">
-      <div className="p-3 rounded-2xl bg-black/10 text-white">
+      <div className="p-3 rounded-2xl bg-black/10 text-[#1E1B4B]">
         <Icon className="w-6 h-6" />
       </div>
       <div className="flex-1">
-        <p className="text-xs uppercase tracking-[0.3em] text-white/60">{title}</p>
-        <p className="text-3xl font-bold text-white mt-1">{value}</p>
-        {subtitle && <p className="text-xs text-white/70 mt-1">{subtitle}</p>}
+        <p className="text-xs uppercase tracking-[0.3em] text-[#3F3F46]">{title}</p>
+        <p className="text-3xl font-bold text-[#1E1B4B] mt-1">{value}</p>
+        {subtitle && <p className="text-xs text-[#3F3F46] mt-1">{subtitle}</p>}
       </div>
     </div>
   </div>
@@ -368,7 +368,7 @@ const ClaimsDashboard: React.FC = () => {
       );
     }
     return (
-      <span className="px-3 py-1 rounded-lg text-xs font-medium border bg-slate-500/20 text-slate-300 border-slate-500/30">
+      <span className="px-3 py-1 rounded-lg text-xs font-medium border bg-slate-500/20 text-[#3F3F46] border-slate-500/30">
         Pending review
       </span>
     );
@@ -376,27 +376,27 @@ const ClaimsDashboard: React.FC = () => {
 
   if (loading && !summary) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center">
-        <div className="text-white text-xl">Loading...</div>
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-[#1E1B4B] text-xl">Loading...</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+    <div className="min-h-screen">
       {/* Header */}
-      <div className="border-b border-white/10 bg-white/5 backdrop-blur">
+      <div className="border-b border-slate-200/70 bg-white/60 backdrop-blur">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <button ref={noNativeButtonBackground}
                 onClick={() => navigate(`/ehr/${tenantSlug}/dashboard`)}
-                className="appearance-none p-2 rounded-lg hover:bg-white/10 transition-colors"
+                className="appearance-none p-2 rounded-lg hover:bg-white/70 transition-colors"
               >
-                <ArrowLeft className="w-5 h-5 text-white" />
+                <ArrowLeft className="w-5 h-5 text-[#1E1B4B]" />
               </button>
               {tenantInfo?.logoUrl && (
-                <div className="h-12 w-12 rounded-xl flex items-center justify-center overflow-hidden border border-white/20 bg-white/5">
+                <div className="h-12 w-12 rounded-xl flex items-center justify-center overflow-hidden border border-slate-200 bg-white/60">
                   <img 
                     src={tenantInfo.logoUrl} 
                     alt={`${tenantInfo.clinicName} Logo`} 
@@ -405,14 +405,14 @@ const ClaimsDashboard: React.FC = () => {
                 </div>
               )}
               <div>
-                <h1 className="text-3xl font-bold text-white">Medical Aid Claims</h1>
-                <p className="text-white/60 mt-1">Manage claims, track status, and analyze performance</p>
+                <h1 className="text-3xl font-bold text-[#1E1B4B]">Medical Aid Claims</h1>
+                <p className="text-[#3F3F46] mt-1">Manage claims, track status, and analyze performance</p>
               </div>
             </div>
             <div className="flex items-center gap-3">
               <button ref={noNativeButtonBackground}
                 onClick={loadDashboardData}
-                className="appearance-none px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors flex items-center gap-2"
+                className="appearance-none px-4 py-2 rounded-lg bg-white/70 hover:bg-white/80 text-[#1E1B4B] transition-colors flex items-center gap-2"
               >
                 <RefreshCw className="w-4 h-4" />
                 Refresh
@@ -420,21 +420,21 @@ const ClaimsDashboard: React.FC = () => {
               <button ref={noNativeButtonBackground}
                 onClick={handleExportCsv}
                 disabled={exporting}
-                className="appearance-none px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors flex items-center gap-2 disabled:opacity-50"
+                className="appearance-none px-4 py-2 rounded-lg bg-white/70 hover:bg-white/80 text-[#1E1B4B] transition-colors flex items-center gap-2 disabled:opacity-50"
               >
                 <Download className="w-4 h-4" />
                 {exporting ? 'Exporting…' : 'Export CSV'}
               </button>
               <button ref={noNativeButtonBackground}
                 onClick={() => setShowImportModal(true)}
-                className="appearance-none px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors flex items-center gap-2"
+                className="appearance-none px-4 py-2 rounded-lg bg-white/70 hover:bg-white/80 text-[#1E1B4B] transition-colors flex items-center gap-2"
               >
                 <Upload className="w-4 h-4" />
                 Import Remittance
               </button>
               <button
                 onClick={() => setActiveTab('create')}
-                className="px-4 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white transition-all flex items-center gap-2"
+                className="px-4 py-2 rounded-lg bg-gradient-to-r from-[#312E81] to-[#4338CA] hover:from-[#312E81] hover:to-[#1E1B4B] text-white transition-all flex items-center gap-2"
               >
                 <Plus className="w-4 h-4" />
                 New Claim
@@ -446,7 +446,7 @@ const ClaimsDashboard: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Tabs */}
-        <div className="flex gap-2 mb-6 border-b border-white/10 overflow-x-auto">
+        <div className="flex gap-2 mb-6 border-b border-slate-200/70 overflow-x-auto">
           {([
             { id: 'overview', label: 'Overview', icon: BarChart3 },
             { id: 'claims', label: 'Claims', icon: FileText },
@@ -465,8 +465,8 @@ const ClaimsDashboard: React.FC = () => {
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`px-6 py-3 font-medium transition-colors flex items-center gap-2 whitespace-nowrap ${
                   activeTab === tab.id
-                    ? 'text-white border-b-2 border-purple-500'
-                    : 'text-white/60 hover:text-white'
+                    ? 'text-[#1E1B4B] border-b-2 border-purple-500'
+                    : 'text-[#3F3F46] hover:text-[#1E1B4B]'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -510,14 +510,14 @@ const ClaimsDashboard: React.FC = () => {
 
             {/* Status Breakdown */}
             {summary.statusBreakdown && summary.statusBreakdown.length > 0 && (
-              <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
-                <h3 className="text-xl font-bold text-white mb-4">Status Breakdown</h3>
+              <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
+                <h3 className="text-xl font-bold text-[#1E1B4B] mb-4">Status Breakdown</h3>
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                   {summary.statusBreakdown.map((item: any) => (
-                    <div key={item.status} className="text-center p-4 rounded-lg bg-white/5">
-                      <p className="text-white/60 text-sm mb-1 capitalize">{item.status}</p>
-                      <p className="text-2xl font-bold text-white">{item.count}</p>
-                      <p className="text-white/60 text-xs mt-1">{formatCurrency(item.total_amount)}</p>
+                    <div key={item.status} className="text-center p-4 rounded-lg bg-white/60">
+                      <p className="text-[#3F3F46] text-sm mb-1 capitalize">{item.status}</p>
+                      <p className="text-2xl font-bold text-[#1E1B4B]">{item.count}</p>
+                      <p className="text-[#3F3F46] text-xs mt-1">{formatCurrency(item.total_amount)}</p>
                     </div>
                   ))}
                 </div>
@@ -526,20 +526,20 @@ const ClaimsDashboard: React.FC = () => {
 
             {/* Provider Breakdown */}
             {summary.providerBreakdown && summary.providerBreakdown.length > 0 && (
-              <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
-                <h3 className="text-xl font-bold text-white mb-4">By Medical Aid Provider</h3>
+              <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
+                <h3 className="text-xl font-bold text-[#1E1B4B] mb-4">By Medical Aid Provider</h3>
                 <div className="space-y-2">
                   {summary.providerBreakdown.map((item: any) => (
-                    <div key={item.medical_aid_provider} className="flex items-center justify-between p-4 rounded-lg bg-white/5">
+                    <div key={item.medical_aid_provider} className="flex items-center justify-between p-4 rounded-lg bg-white/60">
                       <div>
-                        <p className="text-white font-medium capitalize">{item.medical_aid_provider.replace('_', ' ')}</p>
-                        <p className="text-white/60 text-sm">
+                        <p className="text-[#1E1B4B] font-medium capitalize">{item.medical_aid_provider.replace('_', ' ')}</p>
+                        <p className="text-[#3F3F46] text-sm">
                           {item.count} claims • {item.approved_count} approved • {item.rejected_count} rejected
                         </p>
                       </div>
                       <div className="text-right">
-                        <p className="text-white font-bold">{formatCurrency(item.total_amount)}</p>
-                        <p className="text-white/60 text-xs">Approved: {formatCurrency(item.approved_amount)}</p>
+                        <p className="text-[#1E1B4B] font-bold">{formatCurrency(item.total_amount)}</p>
+                        <p className="text-[#3F3F46] text-xs">Approved: {formatCurrency(item.approved_amount)}</p>
                       </div>
                     </div>
                   ))}
@@ -548,35 +548,35 @@ const ClaimsDashboard: React.FC = () => {
             )}
 
             {claimReadinessSummary && (
-              <div className="rounded-2xl border border-red-500/20 bg-white/5 backdrop-blur p-6">
+              <div className="rounded-2xl border border-red-500/20 bg-white/60 backdrop-blur p-6">
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h3 className="text-xl font-bold text-white">Claim Readiness Snapshot</h3>
-                    <p className="text-white/60 text-sm mt-1">Denial-prevention status for draft, rejected, submitted, and processing claims.</p>
+                    <h3 className="text-xl font-bold text-[#1E1B4B]">Claim Readiness Snapshot</h3>
+                    <p className="text-[#3F3F46] text-sm mt-1">Denial-prevention status for draft, rejected, submitted, and processing claims.</p>
                   </div>
                   <button
                     onClick={() => setActiveTab('readiness')}
-                    className="text-purple-400 hover:text-purple-300 text-sm"
+                    className="text-purple-400 hover:text-[#3730A3] text-sm"
                   >
                     Open readiness worklist
                   </button>
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                   <div className="rounded-xl bg-red-500/10 border border-red-500/20 p-4">
-                    <p className="text-sm text-white/60">Blocked</p>
-                    <p className="text-2xl font-bold text-white">{claimReadinessSummary.blocked || 0}</p>
+                    <p className="text-sm text-[#3F3F46]">Blocked</p>
+                    <p className="text-2xl font-bold text-[#1E1B4B]">{claimReadinessSummary.blocked || 0}</p>
                   </div>
                   <div className="rounded-xl bg-amber-500/10 border border-amber-500/20 p-4">
-                    <p className="text-sm text-white/60">At Risk</p>
-                    <p className="text-2xl font-bold text-white">{claimReadinessSummary.atRisk || 0}</p>
+                    <p className="text-sm text-[#3F3F46]">At Risk</p>
+                    <p className="text-2xl font-bold text-[#1E1B4B]">{claimReadinessSummary.atRisk || 0}</p>
                   </div>
                   <div className="rounded-xl bg-blue-500/10 border border-blue-500/20 p-4">
-                    <p className="text-sm text-white/60">Missing Diagnosis</p>
-                    <p className="text-2xl font-bold text-white">{claimReadinessSummary.missingDiagnosis || 0}</p>
+                    <p className="text-sm text-[#3F3F46]">Missing Diagnosis</p>
+                    <p className="text-2xl font-bold text-[#1E1B4B]">{claimReadinessSummary.missingDiagnosis || 0}</p>
                   </div>
                   <div className="rounded-xl bg-purple-500/10 border border-purple-500/20 p-4">
-                    <p className="text-sm text-white/60">Missing Documents</p>
-                    <p className="text-2xl font-bold text-white">{claimReadinessSummary.missingSupportingDocuments || 0}</p>
+                    <p className="text-sm text-[#3F3F46]">Missing Documents</p>
+                    <p className="text-2xl font-bold text-[#1E1B4B]">{claimReadinessSummary.missingSupportingDocuments || 0}</p>
                   </div>
                 </div>
               </div>
@@ -584,12 +584,12 @@ const ClaimsDashboard: React.FC = () => {
 
             {/* Recent Claims */}
             {summary.recentClaims && summary.recentClaims.length > 0 && (
-              <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
+              <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-bold text-white">Recent Claims</h3>
+                  <h3 className="text-xl font-bold text-[#1E1B4B]">Recent Claims</h3>
                   <button
                     onClick={() => setActiveTab('claims')}
-                    className="text-purple-400 hover:text-purple-300 text-sm"
+                    className="text-purple-400 hover:text-[#3730A3] text-sm"
                   >
                     View All
                   </button>
@@ -598,7 +598,7 @@ const ClaimsDashboard: React.FC = () => {
                   {summary.recentClaims.slice(0, 10).map((claim: any) => (
                     <div
                       key={claim.id}
-                      className="flex items-center justify-between p-4 rounded-lg bg-white/5 hover:bg-white/10 transition-colors cursor-pointer"
+                      className="flex items-center justify-between p-4 rounded-lg bg-white/60 hover:bg-white/70 transition-colors cursor-pointer"
                       onClick={() => {
                         setSelectedClaim(claim);
                         setShowClaimDetailModal(true);
@@ -609,17 +609,17 @@ const ClaimsDashboard: React.FC = () => {
                           <FileText className="w-5 h-5 text-purple-400" />
                         </div>
                         <div>
-                          <p className="text-white font-medium">{claim.claimNumber}</p>
-                          <p className="text-white/60 text-sm">
+                          <p className="text-[#1E1B4B] font-medium">{claim.claimNumber}</p>
+                          <p className="text-[#3F3F46] text-sm">
                             {claim.patient?.firstName} {claim.patient?.lastName} • {claim.medicalAidProvider}
                           </p>
                         </div>
                       </div>
                       <div className="flex items-center gap-4">
                         <div className="text-right">
-                          <p className="text-white font-bold">{formatCurrency(claim.claimAmount)}</p>
+                          <p className="text-[#1E1B4B] font-bold">{formatCurrency(claim.claimAmount)}</p>
                           {claim.approvedAmount && (
-                            <p className="text-white/60 text-sm">Approved: {formatCurrency(claim.approvedAmount)}</p>
+                            <p className="text-[#3F3F46] text-sm">Approved: {formatCurrency(claim.approvedAmount)}</p>
                           )}
                         </div>
                         {getReadinessBadge(claimReadinessById[claim.id])}
@@ -641,12 +641,12 @@ const ClaimsDashboard: React.FC = () => {
               <div className="rounded-2xl border border-purple-500/30 bg-purple-500/10 backdrop-blur p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <span className="text-white font-medium">
+                    <span className="text-[#1E1B4B] font-medium">
                       {selectedClaims.size} claim{selectedClaims.size > 1 ? 's' : ''} selected
                     </span>
                     <button
                       onClick={() => setSelectedClaims(new Set())}
-                      className="text-white/60 hover:text-white text-sm"
+                      className="text-[#3F3F46] hover:text-[#1E1B4B] text-sm"
                     >
                       Clear selection
                     </button>
@@ -672,14 +672,14 @@ const ClaimsDashboard: React.FC = () => {
             )}
 
             {/* Filters */}
-            <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
+            <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div>
-                  <label className="block text-white/60 text-sm mb-2">Status</label>
+                  <label className="block text-[#3F3F46] text-sm mb-2">Status</label>
                   <select
                     value={filters.status}
                     onChange={(e) => setFilters({ ...filters, status: e.target.value })}
-                    className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                    className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
                   >
                     <option value="">All Status</option>
                     <option value="draft">Draft</option>
@@ -691,11 +691,11 @@ const ClaimsDashboard: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-white/60 text-sm mb-2">Provider</label>
+                  <label className="block text-[#3F3F46] text-sm mb-2">Provider</label>
                   <select
                     value={filters.provider}
                     onChange={(e) => setFilters({ ...filters, provider: e.target.value })}
-                    className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                    className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
                   >
                     <option value="">All Providers</option>
                     <option value="cimas">CIMAS</option>
@@ -706,45 +706,45 @@ const ClaimsDashboard: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-white/60 text-sm mb-2">From Date</label>
+                  <label className="block text-[#3F3F46] text-sm mb-2">From Date</label>
                   <input
                     type="date"
                     value={filters.dateFrom}
                     onChange={(e) => setFilters({ ...filters, dateFrom: e.target.value })}
-                    className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                    className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
                   />
                 </div>
                 <div>
-                  <label className="block text-white/60 text-sm mb-2">To Date</label>
+                  <label className="block text-[#3F3F46] text-sm mb-2">To Date</label>
                   <input
                     type="date"
                     value={filters.dateTo}
                     onChange={(e) => setFilters({ ...filters, dateTo: e.target.value })}
-                    className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                    className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
                   />
                 </div>
               </div>
               <div className="mt-4">
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-white/60" />
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-[#3F3F46]" />
                   <input
                     type="text"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     placeholder="Search by claim number, patient name, or member number..."
-                    className="w-full pl-10 pr-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/40"
+                    className="w-full pl-10 pr-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B] placeholder-[#9CA3AF]"
                   />
                 </div>
               </div>
             </div>
 
             {/* Claims List */}
-            <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
+            <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
               {claims.length > 0 && (
                 <div className="mb-4 flex items-center justify-between">
                   <button
                     onClick={toggleSelectAll}
-                    className="flex items-center gap-2 text-white/60 hover:text-white text-sm"
+                    className="flex items-center gap-2 text-[#3F3F46] hover:text-[#1E1B4B] text-sm"
                   >
                     {selectedClaims.size === claims.length ? (
                       <CheckSquare className="w-4 h-4" />
@@ -765,38 +765,38 @@ const ClaimsDashboard: React.FC = () => {
                       className={`flex items-center justify-between p-4 rounded-lg transition-colors ${
                         selectedClaims.has(claim.id)
                           ? 'bg-purple-500/20 border-2 border-purple-500/50'
-                          : 'bg-white/5 hover:bg-white/10'
+                          : 'bg-white/60 hover:bg-white/70'
                       }`}
                     >
                       <div className="flex items-center gap-4">
                         <button ref={noNativeButtonBackground}
                           onClick={() => toggleClaimSelection(claim.id)}
-                          className="appearance-none p-1 hover:bg-white/10 rounded transition-colors"
+                          className="appearance-none p-1 hover:bg-white/70 rounded transition-colors"
                         >
                           {selectedClaims.has(claim.id) ? (
                             <CheckSquare className="w-5 h-5 text-purple-400" />
                           ) : (
-                            <Square className="w-5 h-5 text-white/40" />
+                            <Square className="w-5 h-5 text-[#6B7280]" />
                           )}
                         </button>
                         <div className="p-2 rounded-lg bg-purple-500/20">
                           <FileText className="w-5 h-5 text-purple-400" />
                         </div>
                         <div>
-                          <p className="text-white font-medium">{claim.claimNumber}</p>
-                          <p className="text-white/60 text-sm">
+                          <p className="text-[#1E1B4B] font-medium">{claim.claimNumber}</p>
+                          <p className="text-[#3F3F46] text-sm">
                             {claim.patient?.firstName} {claim.patient?.lastName} • {claim.medicalAidProvider} • {new Date(claim.createdAt).toLocaleDateString()}
                           </p>
                         </div>
                       </div>
                       <div className="flex items-center gap-4">
                         <div className="text-right">
-                          <p className="text-white font-bold">{formatCurrency(claim.claimAmount)}</p>
+                          <p className="text-[#1E1B4B] font-bold">{formatCurrency(claim.claimAmount)}</p>
                           {claim.approvedAmount && (
-                            <p className="text-white/60 text-sm">Approved: {formatCurrency(claim.approvedAmount)}</p>
+                            <p className="text-[#3F3F46] text-sm">Approved: {formatCurrency(claim.approvedAmount)}</p>
                           )}
                           {readiness && (
-                            <p className="text-white/50 text-xs mt-1">
+                            <p className="text-[#6B7280] text-xs mt-1">
                               Score {readiness.readinessScore || 0} • {readiness.blockers?.length || 0} blockers • {readiness.warnings?.length || 0} warnings
                             </p>
                           )}
@@ -809,9 +809,9 @@ const ClaimsDashboard: React.FC = () => {
                               setSelectedClaim(claim);
                               setShowClaimDetailModal(true);
                             }}
-                            className="appearance-none p-2 rounded-lg hover:bg-white/10 transition-colors"
+                            className="appearance-none p-2 rounded-lg hover:bg-white/70 transition-colors"
                           >
-                            <Eye className="w-4 h-4 text-white/60" />
+                            <Eye className="w-4 h-4 text-[#3F3F46]" />
                           </button>
                           <div className="flex items-center gap-2">
                             <input
@@ -826,7 +826,7 @@ const ClaimsDashboard: React.FC = () => {
                                 }
                                 setSelectedClaims(newSelection);
                               }}
-                              className="w-4 h-4 rounded border-white/20 bg-white/10 text-purple-600 focus:ring-purple-500"
+                              className="w-4 h-4 rounded border-slate-200 bg-white/70 text-purple-600 focus:ring-purple-500"
                             />
                             {claim.status === 'draft' && (
                               <button
@@ -886,7 +886,7 @@ const ClaimsDashboard: React.FC = () => {
                         </div>
                       </div>
                       {appealClaimId === claim.id && appealData[claim.id] && (
-                        <div className="mt-3 border-t border-white/10 pt-3">
+                        <div className="mt-3 border-t border-slate-200/70 pt-3">
                           <AppealLetterPanel
                             claimId={claim.id}
                             denialReasonCode={claim.denialReason || claim.status_reason || 'DENIED'}
@@ -939,15 +939,15 @@ const ClaimsDashboard: React.FC = () => {
               </div>
             )}
 
-            <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
+            <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h3 className="text-xl font-bold text-white">Denial-Prevention Worklist</h3>
-                  <p className="text-white/60 text-sm mt-1">Prioritize blocked and at-risk claims before submission or resubmission.</p>
+                  <h3 className="text-xl font-bold text-[#1E1B4B]">Denial-Prevention Worklist</h3>
+                  <p className="text-[#3F3F46] text-sm mt-1">Prioritize blocked and at-risk claims before submission or resubmission.</p>
                 </div>
                 <button ref={noNativeButtonBackground}
                   onClick={loadDashboardData}
-                  className="appearance-none px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors flex items-center gap-2"
+                  className="appearance-none px-4 py-2 rounded-lg bg-white/70 hover:bg-white/80 text-[#1E1B4B] transition-colors flex items-center gap-2"
                 >
                   <RefreshCw className="w-4 h-4" />
                   Refresh
@@ -958,28 +958,28 @@ const ClaimsDashboard: React.FC = () => {
                 {claimReadinessWorklist.map((item: any) => (
                   <div
                     key={item.claimId}
-                    className="rounded-xl border border-white/10 bg-white/5 p-4"
+                    className="rounded-xl border border-slate-200/70 bg-white/60 p-4"
                   >
                     <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                       <div className="space-y-2">
                         <div className="flex flex-wrap items-center gap-2">
-                          <p className="text-white font-semibold">{item.claimNumber}</p>
+                          <p className="text-[#1E1B4B] font-semibold">{item.claimNumber}</p>
                           {getReadinessBadge(item)}
                           {getStatusBadge(item.claimStatus || item.status || 'draft')}
                         </div>
-                        <p className="text-white/70 text-sm">
+                        <p className="text-[#3F3F46] text-sm">
                           {item.evidence?.patient?.patientName || 'Unknown patient'}
                           {item.evidence?.patient?.patientNumber ? ` • ${item.evidence.patient.patientNumber}` : ''}
                           {item.financial?.payer ? ` • ${item.financial.payer}` : ''}
                         </p>
-                        <p className="text-white/50 text-xs">
+                        <p className="text-[#6B7280] text-xs">
                           Readiness score {item.readinessScore || 0}
                           {item.financial?.claimAmount ? ` • ${formatCurrency(item.financial.claimAmount)}` : ''}
                         </p>
                         {item.blockers?.length > 0 && (
                           <div className="rounded-lg border border-red-500/20 bg-red-500/10 p-3">
                             <p className="text-xs font-semibold uppercase tracking-wide text-red-300">Blockers</p>
-                            <div className="mt-2 space-y-1 text-sm text-white/80">
+                            <div className="mt-2 space-y-1 text-sm text-[#3F3F46]">
                               {item.blockers.slice(0, 3).map((issue: any) => (
                                 <p key={`${item.claimId}-${issue.code}`}>{issue.message}</p>
                               ))}
@@ -989,7 +989,7 @@ const ClaimsDashboard: React.FC = () => {
                         {item.warnings?.length > 0 && (
                           <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 p-3">
                             <p className="text-xs font-semibold uppercase tracking-wide text-amber-300">Warnings</p>
-                            <div className="mt-2 space-y-1 text-sm text-white/80">
+                            <div className="mt-2 space-y-1 text-sm text-[#3F3F46]">
                               {item.warnings.slice(0, 2).map((issue: any) => (
                                 <p key={`${item.claimId}-${issue.code}`}>{issue.message}</p>
                               ))}
@@ -1016,7 +1016,7 @@ const ClaimsDashboard: React.FC = () => {
                             setSelectedClaim(matchedClaim);
                             setShowClaimDetailModal(true);
                           }}
-                          className="inline-flex items-center justify-center gap-2 rounded-lg bg-purple-600 px-4 py-2 text-sm font-medium text-white hover:bg-purple-700"
+                          className="inline-flex items-center justify-center gap-2 rounded-lg bg-purple-600 px-4 py-2 text-sm font-medium text-[#1E1B4B] hover:bg-purple-700"
                         >
                           <Eye className="w-4 h-4" />
                           Review claim
@@ -1025,7 +1025,7 @@ const ClaimsDashboard: React.FC = () => {
                           <button
                             onClick={() => handleSubmitClaim(item.claimId, 'api')}
                             disabled={item.status === 'blocked'}
-                            className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+                            className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-[#1E1B4B] hover:bg-blue-700 disabled:opacity-50"
                           >
                             <Send className="w-4 h-4" />
                             Submit
@@ -1036,7 +1036,7 @@ const ClaimsDashboard: React.FC = () => {
                   </div>
                 ))}
                 {claimReadinessWorklist.length === 0 && (
-                  <div className="py-12 text-center text-white/60">
+                  <div className="py-12 text-center text-[#3F3F46]">
                     No claim readiness issues found in the current worklist.
                   </div>
                 )}
@@ -1189,42 +1189,42 @@ const AgedClaimsTab: React.FC<{ data: any; loading: boolean; onRefresh: () => vo
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
+      <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h3 className="text-xl font-bold text-white">Aged Claims</h3>
-            <p className="text-white/60 text-sm mt-1">Outstanding (submitted / processing / approved-unpaid) claims by age.</p>
+            <h3 className="text-xl font-bold text-[#1E1B4B]">Aged Claims</h3>
+            <p className="text-[#3F3F46] text-sm mt-1">Outstanding (submitted / processing / approved-unpaid) claims by age.</p>
           </div>
           <button ref={noNativeButtonBackground}
             onClick={onRefresh}
-            className="appearance-none px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors flex items-center gap-2"
+            className="appearance-none px-4 py-2 rounded-lg bg-white/70 hover:bg-white/80 text-[#1E1B4B] transition-colors flex items-center gap-2"
           >
             <RefreshCw className="w-4 h-4" /> Refresh
           </button>
         </div>
 
         {loading ? (
-          <p className="text-white/50 py-8 text-center">Loading aged claims…</p>
+          <p className="text-[#6B7280] py-8 text-center">Loading aged claims…</p>
         ) : (
           <>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
               {AGED_BUCKETS.map((b) => (
-                <div key={b.key} className="bg-white/5 rounded-lg p-4 border border-white/10">
-                  <p className="text-white/60 text-xs mb-1">{b.label}</p>
-                  <p className="text-lg font-bold text-white">{money(totals?.[b.key]?.amount)}</p>
-                  <p className="text-white/40 text-xs">{totals?.[b.key]?.count ?? 0} claims</p>
+                <div key={b.key} className="bg-white/60 rounded-lg p-4 border border-slate-200/70">
+                  <p className="text-[#3F3F46] text-xs mb-1">{b.label}</p>
+                  <p className="text-lg font-bold text-[#1E1B4B]">{money(totals?.[b.key]?.amount)}</p>
+                  <p className="text-[#6B7280] text-xs">{totals?.[b.key]?.count ?? 0} claims</p>
                 </div>
               ))}
               <div className="bg-purple-500/10 rounded-lg p-4 border border-purple-500/30">
-                <p className="text-white/60 text-xs mb-1">Total Outstanding</p>
-                <p className="text-lg font-bold text-white">{money(data?.totalOutstanding)}</p>
+                <p className="text-[#3F3F46] text-xs mb-1">Total Outstanding</p>
+                <p className="text-lg font-bold text-[#1E1B4B]">{money(data?.totalOutstanding)}</p>
               </div>
             </div>
 
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-white/50 text-left border-b border-white/10">
+                  <tr className="text-[#6B7280] text-left border-b border-slate-200/70">
                     <th className="py-2 pr-4">Provider</th>
                     {AGED_BUCKETS.map((b) => (
                       <th key={b.key} className="py-2 px-4 text-right">{b.label}</th>
@@ -1233,15 +1233,15 @@ const AgedClaimsTab: React.FC<{ data: any; loading: boolean; onRefresh: () => vo
                 </thead>
                 <tbody>
                   {byProvider.length === 0 ? (
-                    <tr><td colSpan={5} className="py-8 text-center text-white/40">No outstanding claims.</td></tr>
+                    <tr><td colSpan={5} className="py-8 text-center text-[#6B7280]">No outstanding claims.</td></tr>
                   ) : (
                     byProvider.map((row: any) => (
-                      <tr key={row.provider} className="border-b border-white/5">
-                        <td className="py-3 pr-4 text-white capitalize">{String(row.provider || '').replace(/_/g, ' ')}</td>
+                      <tr key={row.provider} className="border-b border-slate-200/60">
+                        <td className="py-3 pr-4 text-[#1E1B4B] capitalize">{String(row.provider || '').replace(/_/g, ' ')}</td>
                         {AGED_BUCKETS.map((b) => (
-                          <td key={b.key} className="py-3 px-4 text-right text-white/80">
+                          <td key={b.key} className="py-3 px-4 text-right text-[#3F3F46]">
                             {money(row.buckets?.[b.key]?.amount)}
-                            <span className="text-white/30 text-xs ml-1">({row.buckets?.[b.key]?.count ?? 0})</span>
+                            <span className="text-[#6B7280] text-xs ml-1">({row.buckets?.[b.key]?.count ?? 0})</span>
                           </td>
                         ))}
                       </tr>
@@ -1300,46 +1300,46 @@ const ImportRemittanceModal: React.FC<{
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-      <div className="w-full max-w-2xl rounded-2xl bg-slate-900 border border-white/10 p-6 max-h-[90vh] overflow-y-auto">
+      <div className="ug-modal w-full max-w-2xl rounded-2xl border border-slate-200/70 p-6 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-xl font-bold text-white">Import Remittance</h3>
-          <button onClick={onClose} className="text-white/50 hover:text-white"><X className="w-5 h-5" /></button>
+          <h3 className="text-xl font-bold text-[#1E1B4B]">Import Remittance</h3>
+          <button onClick={onClose} className="text-[#6B7280] hover:text-[#1E1B4B]"><X className="w-5 h-5" /></button>
         </div>
 
-        <label className="block text-white/60 text-sm mb-2">Remittance Reference (optional)</label>
+        <label className="block text-[#3F3F46] text-sm mb-2">Remittance Reference (optional)</label>
         <input
           value={reference}
           onChange={(e) => setReference(e.target.value)}
           placeholder="e.g. CIMAS-2026-06-01"
-          className="w-full mb-4 px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white placeholder-white/30"
+          className="w-full mb-4 px-3 py-2 rounded-lg bg-white/60 border border-slate-200/70 text-[#1E1B4B] placeholder-[#9CA3AF]"
         />
 
-        <label className="block text-white/60 text-sm mb-2">
+        <label className="block text-[#3F3F46] text-sm mb-2">
           Remittance CSV (headers: claim_number, paid_amount, claimed_amount, status, reason)
         </label>
-        <input type="file" accept=".csv,text/csv" onChange={onFile} className="mb-2 text-white/70 text-sm" />
+        <input type="file" accept=".csv,text/csv" onChange={onFile} className="mb-2 text-[#3F3F46] text-sm" />
         <textarea
           value={csv}
           onChange={(e) => setCsv(e.target.value)}
           rows={8}
           placeholder="claim_number,claimed_amount,paid_amount,status,reason&#10;CLM00000001,100.00,80.00,short_paid,Tariff cap"
-          className="w-full mb-4 px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white placeholder-white/30 font-mono text-xs"
+          className="w-full mb-4 px-3 py-2 rounded-lg bg-white/60 border border-slate-200/70 text-[#1E1B4B] placeholder-[#9CA3AF] font-mono text-xs"
         />
 
         {result && (
-          <div className="mb-4 rounded-lg bg-white/5 border border-white/10 p-4 text-sm text-white/80">
-            <p className="font-semibold text-white mb-1">Reconciliation summary</p>
+          <div className="mb-4 rounded-lg bg-white/60 border border-slate-200/70 p-4 text-sm text-[#3F3F46]">
+            <p className="font-semibold text-[#1E1B4B] mb-1">Reconciliation summary</p>
             <p>Lines: {result.totalLines} · Matched: {result.matched} · Unmatched: {result.unmatched}</p>
             <p>Paid: {formatCurrency(result.totalPaid)} · Shortfall: {formatCurrency(result.totalShortfall)}</p>
           </div>
         )}
 
         <div className="flex justify-end gap-3">
-          <button ref={noNativeButtonBackground} onClick={onClose} className="appearance-none px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white">Close</button>
+          <button ref={noNativeButtonBackground} onClick={onClose} className="appearance-none px-4 py-2 rounded-lg bg-white/70 hover:bg-white/80 text-[#1E1B4B]">Close</button>
           <button
             onClick={result ? onSuccess : handleImport}
             disabled={loading}
-            className="px-4 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 text-white disabled:opacity-50"
+            className="px-4 py-2 rounded-lg bg-gradient-to-r from-[#312E81] to-[#4338CA] text-white disabled:opacity-50"
           >
             {loading ? 'Importing…' : result ? 'Done' : 'Import & Reconcile'}
           </button>
@@ -1562,12 +1562,12 @@ const CreateClaimTab: React.FC<{
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
-        <h3 className="text-xl font-bold text-white mb-4">Create Medical Aid Claim</h3>
+      <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
+        <h3 className="text-xl font-bold text-[#1E1B4B] mb-4">Create Medical Aid Claim</h3>
         
         {/* Source Selection */}
         <div className="mb-6">
-          <label className="block text-white/60 text-sm mb-2">Claim Source</label>
+          <label className="block text-[#3F3F46] text-sm mb-2">Claim Source</label>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {(['bill', 'appointment', 'procedure', 'itemised'] as const).map((source) => (
               <button ref={noNativeButtonBackground}
@@ -1575,8 +1575,8 @@ const CreateClaimTab: React.FC<{
                 onClick={() => setClaimSource(source)}
                 className={`px-4 py-3 rounded-lg transition-colors capitalize ${
                   claimSource === source
-                    ? 'bg-purple-500/20 border-2 border-purple-500 text-white'
-                    : 'bg-white/5 hover:bg-white/10 border-2 border-transparent text-white/60'
+                    ? 'bg-purple-500/20 border-2 border-purple-500 text-[#1E1B4B]'
+                    : 'bg-white/60 hover:bg-white/70 border-2 border-transparent text-[#3F3F46]'
                 }`}
               >
                 {source === 'appointment'
@@ -1594,7 +1594,7 @@ const CreateClaimTab: React.FC<{
         {/* Bill Selection */}
         {claimSource === 'bill' && (
           <div className="mb-6">
-            <label className="block text-white/60 text-sm mb-2">Select Bill</label>
+            <label className="block text-[#3F3F46] text-sm mb-2">Select Bill</label>
             <div className="space-y-2 max-h-64 overflow-y-auto">
               {bills.map((bill) => (
                 <div
@@ -1603,17 +1603,17 @@ const CreateClaimTab: React.FC<{
                   className={`p-4 rounded-lg cursor-pointer transition-colors ${
                     selectedBill?.id === bill.id
                       ? 'bg-purple-500/20 border-2 border-purple-500'
-                      : 'bg-white/5 hover:bg-white/10 border-2 border-transparent'
+                      : 'bg-white/60 hover:bg-white/70 border-2 border-transparent'
                   }`}
                 >
                   <div className="flex justify-between items-center">
                     <div>
-                      <p className="text-white font-medium">{bill.billNumber}</p>
-                      <p className="text-white/60 text-sm">
+                      <p className="text-[#1E1B4B] font-medium">{bill.billNumber}</p>
+                      <p className="text-[#3F3F46] text-sm">
                         {bill.patient?.firstName} {bill.patient?.lastName} • {new Date(bill.billDate).toLocaleDateString()}
                       </p>
                     </div>
-                    <p className="text-white font-bold">{formatCurrency(bill.totalAmount)}</p>
+                    <p className="text-[#1E1B4B] font-bold">{formatCurrency(bill.totalAmount)}</p>
                   </div>
                 </div>
               ))}
@@ -1624,9 +1624,9 @@ const CreateClaimTab: React.FC<{
         {/* Appointment Selection */}
         {claimSource === 'appointment' && (
           <div className="mb-6">
-            <label className="block text-white/60 text-sm mb-2">Select Completed Appointment</label>
+            <label className="block text-[#3F3F46] text-sm mb-2">Select Completed Appointment</label>
             {loadingData ? (
-              <div className="text-white/60 text-center py-8">Loading appointments...</div>
+              <div className="text-[#3F3F46] text-center py-8">Loading appointments...</div>
             ) : (
               <div className="space-y-2 max-h-64 overflow-y-auto">
                 {appointments.map((appointment) => (
@@ -1636,19 +1636,19 @@ const CreateClaimTab: React.FC<{
                     className={`p-4 rounded-lg cursor-pointer transition-colors ${
                       selectedAppointment?.id === appointment.id
                         ? 'bg-purple-500/20 border-2 border-purple-500'
-                        : 'bg-white/5 hover:bg-white/10 border-2 border-transparent'
+                        : 'bg-white/60 hover:bg-white/70 border-2 border-transparent'
                     }`}
                   >
                     <div className="flex justify-between items-center">
                       <div>
-                        <p className="text-white font-medium">
+                        <p className="text-[#1E1B4B] font-medium">
                           {appointment.patient?.firstName} {appointment.patient?.lastName}
                         </p>
-                        <p className="text-white/60 text-sm">
+                        <p className="text-[#3F3F46] text-sm">
                           {appointment.appointmentType} • {new Date(appointment.appointmentDate).toLocaleDateString()}
                         </p>
                       </div>
-                      <p className="text-white font-bold">{formatCurrency(appointment.feeAmount || 0)}</p>
+                      <p className="text-[#1E1B4B] font-bold">{formatCurrency(appointment.feeAmount || 0)}</p>
                     </div>
                   </div>
                 ))}
@@ -1661,22 +1661,22 @@ const CreateClaimTab: React.FC<{
         {claimSource === 'procedure' && (
           <div className="mb-6">
             <div className="mb-4">
-              <label className="block text-white/60 text-sm mb-2">Procedure Type</label>
+              <label className="block text-[#3F3F46] text-sm mb-2">Procedure Type</label>
               <select
                 value={procedureType}
                 onChange={(e) => {
                   setProcedureType(e.target.value as 'lab' | 'imaging');
                   setSelectedProcedure(null);
                 }}
-                className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
               >
                 <option value="lab">Lab Test</option>
                 <option value="imaging">Imaging Study</option>
               </select>
             </div>
-            <label className="block text-white/60 text-sm mb-2">Select Completed Procedure</label>
+            <label className="block text-[#3F3F46] text-sm mb-2">Select Completed Procedure</label>
             {loadingData ? (
-              <div className="text-white/60 text-center py-8">Loading procedures...</div>
+              <div className="text-[#3F3F46] text-center py-8">Loading procedures...</div>
             ) : (
               <div className="space-y-2 max-h-64 overflow-y-auto">
                 {procedures
@@ -1688,19 +1688,19 @@ const CreateClaimTab: React.FC<{
                       className={`p-4 rounded-lg cursor-pointer transition-colors ${
                         selectedProcedure?.id === procedure.id
                           ? 'bg-purple-500/20 border-2 border-purple-500'
-                          : 'bg-white/5 hover:bg-white/10 border-2 border-transparent'
+                          : 'bg-white/60 hover:bg-white/70 border-2 border-transparent'
                       }`}
                     >
                       <div className="flex justify-between items-center">
                         <div>
-                          <p className="text-white font-medium">
+                          <p className="text-[#1E1B4B] font-medium">
                             {procedure.patient?.firstName} {procedure.patient?.lastName}
                           </p>
-                          <p className="text-white/60 text-sm">
+                          <p className="text-[#3F3F46] text-sm">
                             {procedure.testName || procedure.studyType} • {new Date(procedure.createdAt).toLocaleDateString()}
                           </p>
                         </div>
-                        <p className="text-white font-bold">{formatCurrency(procedure.feeAmount || procedure.price || 0)}</p>
+                        <p className="text-[#1E1B4B] font-bold">{formatCurrency(procedure.feeAmount || procedure.price || 0)}</p>
                       </div>
                     </div>
                   ))}
@@ -1713,16 +1713,16 @@ const CreateClaimTab: React.FC<{
         {claimSource === 'itemised' && (
           <div className="mb-6 space-y-4">
             <div className="relative">
-              <label className="block text-white/60 text-sm mb-2">Patient *</label>
+              <label className="block text-[#3F3F46] text-sm mb-2">Patient *</label>
               {selectedPatient ? (
                 <div className="flex items-center justify-between p-3 rounded-lg bg-purple-500/20 border-2 border-purple-500">
-                  <p className="text-white">
+                  <p className="text-[#1E1B4B]">
                     {selectedPatient.firstName} {selectedPatient.lastName}
                     {selectedPatient.patientNumber ? ` · ${selectedPatient.patientNumber}` : ''}
                   </p>
                   <button
                     onClick={() => { setSelectedPatient(null); setPatientQuery(''); }}
-                    className="text-white/60 hover:text-white"
+                    className="text-[#3F3F46] hover:text-[#1E1B4B]"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -1734,18 +1734,18 @@ const CreateClaimTab: React.FC<{
                     value={patientQuery}
                     onChange={(e) => setPatientQuery(e.target.value)}
                     placeholder="Type name, phone, or patient number…"
-                    className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/30"
+                    className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B] placeholder-[#9CA3AF]"
                   />
                   {patientResults.length > 0 && (
-                    <div className="absolute z-10 mt-1 w-full rounded-lg bg-slate-800 border border-white/10 max-h-56 overflow-y-auto">
+                    <div className="absolute z-10 mt-1 w-full rounded-lg bg-slate-800 border border-slate-200/70 max-h-56 overflow-y-auto">
                       {patientResults.map((patient) => (
                         <button ref={noNativeButtonBackground}
                           key={patient.id}
                           onClick={() => { setSelectedPatient(patient); setPatientResults([]); }}
-                          className="appearance-none w-full text-left px-4 py-2 text-white hover:bg-white/10"
+                          className="appearance-none w-full text-left px-4 py-2 text-[#1E1B4B] hover:bg-white/70"
                         >
                           {patient.firstName} {patient.lastName}
-                          {patient.patientNumber ? <span className="text-white/40"> · {patient.patientNumber}</span> : null}
+                          {patient.patientNumber ? <span className="text-[#6B7280]"> · {patient.patientNumber}</span> : null}
                         </button>
                       ))}
                     </div>
@@ -1756,13 +1756,13 @@ const CreateClaimTab: React.FC<{
 
             <div className="relative">
               <div className="flex items-center justify-between mb-2">
-                <label className="block text-white/60 text-sm">
-                  Tariff Codes <span className="text-white/30">(AHFoZ schedule)</span>
+                <label className="block text-[#3F3F46] text-sm">
+                  Tariff Codes <span className="text-[#6B7280]">(AHFoZ schedule)</span>
                 </label>
                 <select
                   value={tariffSchedule}
                   onChange={(e) => setTariffSchedule(e.target.value as any)}
-                  className="px-2 py-1 rounded bg-white/10 border border-white/20 text-white text-xs"
+                  className="px-2 py-1 rounded bg-white/70 border border-slate-200 text-[#1E1B4B] text-xs"
                 >
                   <option value="all">All schedules</option>
                   <option value="gp">GP</option>
@@ -1774,20 +1774,20 @@ const CreateClaimTab: React.FC<{
                 value={tariffQuery}
                 onChange={(e) => setTariffQuery(e.target.value)}
                 placeholder="Search by code or description…"
-                className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/30"
+                className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B] placeholder-[#9CA3AF]"
               />
               {tariffResults.length > 0 && (
-                <div className="absolute z-10 mt-1 w-full rounded-lg bg-slate-800 border border-white/10 max-h-56 overflow-y-auto">
+                <div className="absolute z-10 mt-1 w-full rounded-lg bg-slate-800 border border-slate-200/70 max-h-56 overflow-y-auto">
                   {tariffResults.map((tariff) => (
                     <button ref={noNativeButtonBackground}
                       key={tariff.id}
                       onClick={() => addTariffLine(tariff)}
-                      className="appearance-none w-full text-left px-4 py-2 hover:bg-white/10 flex justify-between"
+                      className="appearance-none w-full text-left px-4 py-2 hover:bg-white/70 flex justify-between"
                     >
-                      <span className="text-white">
-                        <span className="font-mono text-purple-300">{tariff.code}</span> {tariff.description}
+                      <span className="text-[#1E1B4B]">
+                        <span className="font-mono text-[#3730A3]">{tariff.code}</span> {tariff.description}
                       </span>
-                      <span className="text-white/40">
+                      <span className="text-[#6B7280]">
                         {tariff.defaultAmount != null ? formatCurrency(tariff.defaultAmount) : ''}
                       </span>
                     </button>
@@ -1797,10 +1797,10 @@ const CreateClaimTab: React.FC<{
             </div>
 
             {claimLines.length > 0 && (
-              <div className="rounded-lg border border-white/10 overflow-hidden">
+              <div className="rounded-lg border border-slate-200/70 overflow-hidden">
                 <table className="w-full text-sm">
-                  <thead className="bg-white/5">
-                    <tr className="text-white/50 text-left">
+                  <thead className="bg-white/60">
+                    <tr className="text-[#6B7280] text-left">
                       <th className="py-2 px-3">Code</th>
                       <th className="py-2 px-3">Description</th>
                       <th className="py-2 px-3 w-20">Qty</th>
@@ -1812,16 +1812,16 @@ const CreateClaimTab: React.FC<{
                   </thead>
                   <tbody>
                     {claimLines.map((line, index) => (
-                      <tr key={index} className="border-t border-white/5">
-                        <td className="py-2 px-3 font-mono text-purple-300">{line.tariffCode}</td>
-                        <td className="py-2 px-3 text-white/80">{line.description}</td>
+                      <tr key={index} className="border-t border-slate-200/60">
+                        <td className="py-2 px-3 font-mono text-[#3730A3]">{line.tariffCode}</td>
+                        <td className="py-2 px-3 text-[#3F3F46]">{line.description}</td>
                         <td className="py-2 px-3">
                           <input
                             type="number"
                             min={1}
                             value={line.quantity}
                             onChange={(e) => updateLine(index, { quantity: e.target.value })}
-                            className="w-16 px-2 py-1 rounded bg-white/10 border border-white/20 text-white"
+                            className="w-16 px-2 py-1 rounded bg-white/70 border border-slate-200 text-[#1E1B4B]"
                           />
                         </td>
                         <td className="py-2 px-3">
@@ -1831,7 +1831,7 @@ const CreateClaimTab: React.FC<{
                             step="0.01"
                             value={line.unitAmount}
                             onChange={(e) => updateLine(index, { unitAmount: e.target.value })}
-                            className="w-24 px-2 py-1 rounded bg-white/10 border border-white/20 text-white"
+                            className="w-24 px-2 py-1 rounded bg-white/70 border border-slate-200 text-[#1E1B4B]"
                           />
                         </td>
                         <td className="py-2 px-3">
@@ -1840,22 +1840,22 @@ const CreateClaimTab: React.FC<{
                             value={line.icd10Code}
                             onChange={(e) => updateLine(index, { icd10Code: e.target.value })}
                             placeholder="e.g. K02.1"
-                            className="w-24 px-2 py-1 rounded bg-white/10 border border-white/20 text-white placeholder-white/20"
+                            className="w-24 px-2 py-1 rounded bg-white/70 border border-slate-200 text-[#1E1B4B] placeholder-[#9CA3AF]"
                           />
                         </td>
-                        <td className="py-2 px-3 text-right text-white">
+                        <td className="py-2 px-3 text-right text-[#1E1B4B]">
                           {formatCurrency((Number(line.unitAmount) || 0) * (Number(line.quantity) || 1))}
                         </td>
                         <td className="py-2 px-2">
-                          <button onClick={() => removeLine(index)} className="text-white/40 hover:text-red-400">
+                          <button onClick={() => removeLine(index)} className="text-[#6B7280] hover:text-red-400">
                             <X className="w-4 h-4" />
                           </button>
                         </td>
                       </tr>
                     ))}
                   </tbody>
-                  <tfoot className="bg-white/5">
-                    <tr className="text-white font-bold">
+                  <tfoot className="bg-white/60">
+                    <tr className="text-[#1E1B4B] font-bold">
                       <td colSpan={5} className="py-2 px-3 text-right">Claim Total</td>
                       <td className="py-2 px-3 text-right">{formatCurrency(linesTotal)}</td>
                       <td />
@@ -1871,11 +1871,11 @@ const CreateClaimTab: React.FC<{
         {(selectedBill || selectedAppointment || selectedProcedure || claimSource === 'itemised') && (
           <div className="space-y-4">
             <div>
-              <label className="block text-white/60 text-sm mb-2">Medical Aid Provider *</label>
+              <label className="block text-[#3F3F46] text-sm mb-2">Medical Aid Provider *</label>
               <select
                 value={formData.medicalAidProvider}
                 onChange={(e) => setFormData({ ...formData, medicalAidProvider: e.target.value })}
-                className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
                 required
               >
                 <option value="">Select Provider</option>
@@ -1888,50 +1888,50 @@ const CreateClaimTab: React.FC<{
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-white/60 text-sm mb-2">Member Number *</label>
+                <label className="block text-[#3F3F46] text-sm mb-2">Member Number *</label>
                 <input
                   type="text"
                   value={formData.memberNumber}
                   onChange={(e) => setFormData({ ...formData, memberNumber: e.target.value })}
-                  className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                  className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
                   required
                 />
               </div>
               <div>
-                <label className="block text-white/60 text-sm mb-2">Dependant Code</label>
+                <label className="block text-[#3F3F46] text-sm mb-2">Dependant Code</label>
                 <input
                   type="text"
                   value={formData.dependantCode}
                   onChange={(e) => setFormData({ ...formData, dependantCode: e.target.value })}
                   placeholder="00, 01…"
-                  className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/30"
+                  className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B] placeholder-[#9CA3AF]"
                 />
               </div>
             </div>
             <div>
-              <label className="block text-white/60 text-sm mb-2">Plan Name</label>
+              <label className="block text-[#3F3F46] text-sm mb-2">Plan Name</label>
               <input
                 type="text"
                 value={formData.planName}
                 onChange={(e) => setFormData({ ...formData, planName: e.target.value })}
                 placeholder="e.g. Gold, Standard"
-                className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/30"
+                className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B] placeholder-[#9CA3AF]"
               />
             </div>
             <div>
-              <label className="block text-white/60 text-sm mb-2">Member Name</label>
+              <label className="block text-[#3F3F46] text-sm mb-2">Member Name</label>
               <input
                 type="text"
                 value={formData.memberName}
                 onChange={(e) => setFormData({ ...formData, memberName: e.target.value })}
-                className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
                 placeholder="Auto-filled from patient if empty"
               />
             </div>
             <button
               onClick={handleCreateClaim}
               disabled={loading}
-              className="w-full px-4 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white transition-all disabled:opacity-50"
+              className="w-full px-4 py-2 rounded-lg bg-gradient-to-r from-[#312E81] to-[#4338CA] hover:from-[#312E81] hover:to-[#1E1B4B] text-white transition-all disabled:opacity-50"
             >
               {loading ? 'Creating...' : 'Create Claim'}
             </button>
@@ -2005,15 +2005,15 @@ const PreAuthorizationTab: React.FC<{
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
-        <h3 className="text-xl font-bold text-white mb-4">Create Pre-Authorization</h3>
+      <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
+        <h3 className="text-xl font-bold text-[#1E1B4B] mb-4">Create Pre-Authorization</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-white/60 text-sm mb-2">Medical Aid</label>
+            <label className="block text-[#3F3F46] text-sm mb-2">Medical Aid</label>
             <select
               value={formData.medicalAidName}
               onChange={(e) => setFormData({ ...formData, medicalAidName: e.target.value })}
-              className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+              className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             >
               <option value="cimas">CIMAS</option>
               <option value="premier">Premier</option>
@@ -2024,83 +2024,83 @@ const PreAuthorizationTab: React.FC<{
             </select>
           </div>
           <div>
-            <label className="block text-white/60 text-sm mb-2">Member Number</label>
+            <label className="block text-[#3F3F46] text-sm mb-2">Member Number</label>
             <input
               value={formData.memberNumber}
               onChange={(e) => setFormData({ ...formData, memberNumber: e.target.value })}
-              className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+              className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             />
           </div>
           <div>
-            <label className="block text-white/60 text-sm mb-2">Patient ID (optional)</label>
+            <label className="block text-[#3F3F46] text-sm mb-2">Patient ID (optional)</label>
             <input
               value={formData.patientId}
               onChange={(e) => setFormData({ ...formData, patientId: e.target.value })}
-              className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+              className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             />
           </div>
           <div>
-            <label className="block text-white/60 text-sm mb-2">Requested Amount</label>
+            <label className="block text-[#3F3F46] text-sm mb-2">Requested Amount</label>
             <input
               type="number"
               value={formData.requestedAmount}
               onChange={(e) => setFormData({ ...formData, requestedAmount: e.target.value })}
-              className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+              className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             />
           </div>
           <div>
-            <label className="block text-white/60 text-sm mb-2">Request Type</label>
+            <label className="block text-[#3F3F46] text-sm mb-2">Request Type</label>
             <input
               value={formData.requestType}
               onChange={(e) => setFormData({ ...formData, requestType: e.target.value })}
-              className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+              className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             />
           </div>
           <div>
-            <label className="block text-white/60 text-sm mb-2">Primary Diagnosis</label>
+            <label className="block text-[#3F3F46] text-sm mb-2">Primary Diagnosis</label>
             <input
               value={formData.primaryDiagnosisCode}
               onChange={(e) => setFormData({ ...formData, primaryDiagnosisCode: e.target.value })}
-              className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+              className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             />
           </div>
         </div>
         <div className="mt-4">
-          <label className="block text-white/60 text-sm mb-2">Clinical Notes</label>
+          <label className="block text-[#3F3F46] text-sm mb-2">Clinical Notes</label>
           <textarea
             value={formData.clinicalNotes}
             onChange={(e) => setFormData({ ...formData, clinicalNotes: e.target.value })}
-            className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white min-h-[96px]"
+            className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B] min-h-[96px]"
           />
         </div>
         <button
           onClick={submitPreAuth}
           disabled={loading}
-          className="mt-4 px-4 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white disabled:opacity-50"
+          className="mt-4 px-4 py-2 rounded-lg bg-gradient-to-r from-[#312E81] to-[#4338CA] hover:from-[#312E81] hover:to-[#1E1B4B] text-white disabled:opacity-50"
         >
           {loading ? 'Creating...' : 'Create Pre-Authorization'}
         </button>
       </div>
 
-      <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
-        <h3 className="text-xl font-bold text-white mb-4">Pre-Authorization Worklist</h3>
+      <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
+        <h3 className="text-xl font-bold text-[#1E1B4B] mb-4">Pre-Authorization Worklist</h3>
         <div className="space-y-3">
           {preAuthorizations.map((item: any) => (
-            <div key={item.id} className="rounded-xl border border-white/10 bg-white/5 p-4">
+            <div key={item.id} className="rounded-xl border border-slate-200/70 bg-white/60 p-4">
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
-                  <p className="text-white font-semibold">{item.medical_aid_name || item.medicalAidName}</p>
-                  <p className="text-white/60 text-sm">
+                  <p className="text-[#1E1B4B] font-semibold">{item.medical_aid_name || item.medicalAidName}</p>
+                  <p className="text-[#3F3F46] text-sm">
                     Member: {item.member_number || item.memberNumber} • Requested: {formatCurrency(item.requested_amount || item.requestedAmount || 0)}
                   </p>
-                  <p className="text-white/60 text-xs mt-1">
+                  <p className="text-[#3F3F46] text-xs mt-1">
                     Status: {item.status} {item.external_preauth_id ? `• External: ${item.external_preauth_id}` : ''}
                   </p>
                 </div>
                 {item.status === 'pending' && (
                   <button
                     onClick={() => handleSubmitToPayer(item.id)}
-                    className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white"
+                    className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-[#1E1B4B]"
                   >
                     Submit to Payer
                   </button>
@@ -2109,7 +2109,7 @@ const PreAuthorizationTab: React.FC<{
             </div>
           ))}
           {preAuthorizations.length === 0 && (
-            <p className="text-white/60 text-center py-8">No pre-authorizations available.</p>
+            <p className="text-[#3F3F46] text-center py-8">No pre-authorizations available.</p>
           )}
         </div>
       </div>
@@ -2131,43 +2131,43 @@ const BulkOperationsTab: React.FC<{
   return (
     <div className="space-y-6">
       <div className="rounded-2xl border border-purple-500/30 bg-purple-500/10 backdrop-blur p-6">
-        <h3 className="text-xl font-bold text-white mb-2">Bulk Claim Operations</h3>
-        <p className="text-white/70 text-sm mb-4">
+        <h3 className="text-xl font-bold text-[#1E1B4B] mb-2">Bulk Claim Operations</h3>
+        <p className="text-[#3F3F46] text-sm mb-4">
           Select multiple claims and submit/check status in one action.
         </p>
         <div className="flex flex-wrap gap-3 items-center">
           <button ref={noNativeButtonBackground}
             onClick={toggleSelectAll}
-            className="appearance-none px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white"
+            className="appearance-none px-4 py-2 rounded-lg bg-white/70 hover:bg-white/80 text-[#1E1B4B]"
           >
             {selectedCount === claims.length && claims.length > 0 ? 'Clear All' : 'Select All'}
           </button>
           <button
             onClick={() => onBulkSubmit('api')}
             disabled={selectedCount === 0}
-            className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-50"
+            className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-[#1E1B4B] disabled:opacity-50"
           >
             Submit Selected (API)
           </button>
           <button
             onClick={() => onBulkSubmit('edi')}
             disabled={selectedCount === 0}
-            className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-50"
+            className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-[#1E1B4B] disabled:opacity-50"
           >
             Submit Selected (EDI)
           </button>
           <button
             onClick={onBulkCheckStatus}
             disabled={selectedCount === 0}
-            className="px-4 py-2 rounded-lg bg-yellow-600 hover:bg-yellow-700 text-white disabled:opacity-50"
+            className="px-4 py-2 rounded-lg bg-yellow-600 hover:bg-yellow-700 text-[#1E1B4B] disabled:opacity-50"
           >
             Check Status
           </button>
-          <span className="text-white/70 text-sm">{selectedCount} selected</span>
+          <span className="text-[#3F3F46] text-sm">{selectedCount} selected</span>
         </div>
       </div>
 
-      <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
+      <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
         <div className="space-y-2">
           {claims.map((claim: any) => {
             const readiness = claimReadinessById[claim.id];
@@ -2177,7 +2177,7 @@ const BulkOperationsTab: React.FC<{
                 className={`flex items-center justify-between p-4 rounded-lg border cursor-pointer ${
                   selectedClaims.has(claim.id)
                     ? 'border-purple-500 bg-purple-500/15'
-                    : 'border-white/10 bg-white/5 hover:bg-white/10'
+                    : 'border-slate-200/70 bg-white/60 hover:bg-white/70'
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -2188,14 +2188,14 @@ const BulkOperationsTab: React.FC<{
                     className="w-4 h-4"
                   />
                   <div>
-                    <p className="text-white font-medium">{claim.claimNumber}</p>
-                    <p className="text-white/60 text-xs">
+                    <p className="text-[#1E1B4B] font-medium">{claim.claimNumber}</p>
+                    <p className="text-[#3F3F46] text-xs">
                       {claim.medicalAidProvider} • {formatCurrency(claim.claimAmount)} • {claim.status}
                     </p>
                   </div>
                 </div>
                 {readiness && (
-                  <p className="text-white/60 text-xs">
+                  <p className="text-[#3F3F46] text-xs">
                     Readiness: {readiness.status} ({readiness.readinessScore || 0})
                   </p>
                 )}
@@ -2203,7 +2203,7 @@ const BulkOperationsTab: React.FC<{
             );
           })}
           {claims.length === 0 && (
-            <p className="text-white/60 text-center py-8">No claims available.</p>
+            <p className="text-[#3F3F46] text-center py-8">No claims available.</p>
           )}
         </div>
       </div>
@@ -2348,8 +2348,8 @@ const ApiConfigurationTab: React.FC<{
       <div className="rounded-2xl border border-blue-500/30 bg-blue-500/10 backdrop-blur p-6">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <h3 className="text-xl font-bold text-white">Demo Medical Aid Provider</h3>
-            <p className="text-white/70 text-sm mt-1">
+            <h3 className="text-xl font-bold text-[#1E1B4B]">Demo Medical Aid Provider</h3>
+            <p className="text-[#3F3F46] text-sm mt-1">
               Use this panel to point claims submissions to the new demo provider service.
             </p>
           </div>
@@ -2357,7 +2357,7 @@ const ApiConfigurationTab: React.FC<{
             <button
               onClick={runDemoSetup}
               disabled={loading}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-[#1E1B4B] disabled:opacity-50"
             >
               <CheckCircle className="w-4 h-4" />
               Demo Setup
@@ -2366,25 +2366,25 @@ const ApiConfigurationTab: React.FC<{
               href={demoPortalUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-[#1E1B4B]"
             >
               <ExternalLink className="w-4 h-4" />
               Open Demo Provider Portal
             </a>
           </div>
         </div>
-        <p className="text-white/60 text-xs mt-3">
+        <p className="text-[#3F3F46] text-xs mt-3">
           Demo Setup saves payer API config for the selected provider and runs member verification for <code>MED-1001</code>.
         </p>
       </div>
 
-      <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
+      <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
         <div className="flex flex-wrap gap-2 mb-4">
           {['cimas', 'premier', 'econet_health', 'psmas', 'first_mutual', 'demo_aid'].map((provider) => (
             <button ref={noNativeButtonBackground}
               key={provider}
               onClick={() => applyDemoTemplate(provider)}
-              className="appearance-none px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm"
+              className="appearance-none px-3 py-1.5 rounded-lg bg-white/70 hover:bg-white/80 text-[#1E1B4B] text-sm"
             >
               Use {provider}
             </button>
@@ -2392,19 +2392,19 @@ const ApiConfigurationTab: React.FC<{
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-white/60 text-sm mb-2">Medical Aid Name</label>
+            <label className="block text-[#3F3F46] text-sm mb-2">Medical Aid Name</label>
             <input
               value={formData.medicalAidName}
               onChange={(e) => setFormData({ ...formData, medicalAidName: e.target.value })}
-              className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+              className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             />
           </div>
           <div>
-            <label className="block text-white/60 text-sm mb-2">Provider Type</label>
+            <label className="block text-[#3F3F46] text-sm mb-2">Provider Type</label>
             <select
               value={formData.providerType}
               onChange={(e) => setFormData({ ...formData, providerType: e.target.value })}
-              className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+              className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             >
               <option value="cimas">cimas</option>
               <option value="premier">premier</option>
@@ -2414,106 +2414,106 @@ const ApiConfigurationTab: React.FC<{
             </select>
           </div>
           <div>
-            <label className="block text-white/60 text-sm mb-2">API Base URL</label>
+            <label className="block text-[#3F3F46] text-sm mb-2">API Base URL</label>
             <input
               value={formData.apiBaseUrl}
               onChange={(e) => setFormData({ ...formData, apiBaseUrl: e.target.value })}
-              className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+              className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             />
           </div>
           <div>
-            <label className="block text-white/60 text-sm mb-2">API Key</label>
+            <label className="block text-[#3F3F46] text-sm mb-2">API Key</label>
             <input
               value={formData.apiKey}
               onChange={(e) => setFormData({ ...formData, apiKey: e.target.value })}
-              className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+              className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             />
           </div>
           <div>
-            <label className="block text-white/60 text-sm mb-2">Claim Endpoint</label>
+            <label className="block text-[#3F3F46] text-sm mb-2">Claim Endpoint</label>
             <input
               value={formData.claimSubmissionEndpoint}
               onChange={(e) => setFormData({ ...formData, claimSubmissionEndpoint: e.target.value })}
-              className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+              className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             />
           </div>
           <div>
-            <label className="block text-white/60 text-sm mb-2">Status Endpoint</label>
+            <label className="block text-[#3F3F46] text-sm mb-2">Status Endpoint</label>
             <input
               value={formData.statusCheckEndpoint}
               onChange={(e) => setFormData({ ...formData, statusCheckEndpoint: e.target.value })}
-              className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+              className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             />
           </div>
           <div>
-            <label className="block text-white/60 text-sm mb-2">Preauth Endpoint</label>
+            <label className="block text-[#3F3F46] text-sm mb-2">Preauth Endpoint</label>
             <input
               value={formData.preauthEndpoint}
               onChange={(e) => setFormData({ ...formData, preauthEndpoint: e.target.value })}
-              className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+              className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             />
           </div>
           <div>
-            <label className="block text-white/60 text-sm mb-2">Member Verify Endpoint</label>
+            <label className="block text-[#3F3F46] text-sm mb-2">Member Verify Endpoint</label>
             <input
               value={formData.memberVerificationEndpoint}
               onChange={(e) => setFormData({ ...formData, memberVerificationEndpoint: e.target.value })}
-              className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+              className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             />
           </div>
         </div>
         <button
           onClick={saveConfiguration}
           disabled={loading}
-          className="mt-4 px-4 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white disabled:opacity-50"
+          className="mt-4 px-4 py-2 rounded-lg bg-gradient-to-r from-[#312E81] to-[#4338CA] hover:from-[#312E81] hover:to-[#1E1B4B] text-white disabled:opacity-50"
         >
           Save API Configuration
         </button>
       </div>
 
-      <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
-        <h3 className="text-lg font-bold text-white mb-4">Member Verification Test</h3>
+      <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
+        <h3 className="text-lg font-bold text-[#1E1B4B] mb-4">Member Verification Test</h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <input
             value={verifyData.medicalAidName}
             onChange={(e) => setVerifyData({ ...verifyData, medicalAidName: e.target.value })}
-            className="px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+            className="px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             placeholder="medical aid name"
           />
           <input
             value={verifyData.memberNumber}
             onChange={(e) => setVerifyData({ ...verifyData, memberNumber: e.target.value })}
-            className="px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+            className="px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             placeholder="member number"
           />
           <button
             onClick={verifyMember}
             disabled={loading}
-            className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-50"
+            className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-[#1E1B4B] disabled:opacity-50"
           >
             Verify Member
           </button>
         </div>
         {verifyResult && (
-          <pre className="mt-4 p-4 rounded-lg bg-black/30 border border-white/10 text-xs text-white/80 overflow-auto">
+          <pre className="mt-4 p-4 rounded-lg bg-black/30 border border-slate-200/70 text-xs text-[#3F3F46] overflow-auto">
             {JSON.stringify(verifyResult, null, 2)}
           </pre>
         )}
       </div>
 
-      <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
-        <h3 className="text-lg font-bold text-white mb-4">Saved Configurations</h3>
+      <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
+        <h3 className="text-lg font-bold text-[#1E1B4B] mb-4">Saved Configurations</h3>
         <div className="space-y-3">
           {configurations.map((config: any) => (
-            <div key={config.id} className="rounded-lg border border-white/10 bg-white/5 p-4">
-              <p className="text-white font-medium">{config.medicalAidName}</p>
-              <p className="text-white/60 text-sm">
+            <div key={config.id} className="rounded-lg border border-slate-200/70 bg-white/60 p-4">
+              <p className="text-[#1E1B4B] font-medium">{config.medicalAidName}</p>
+              <p className="text-[#3F3F46] text-sm">
                 {config.providerType} • {config.apiBaseUrl} • {config.authenticationType}
               </p>
             </div>
           ))}
           {configurations.length === 0 && (
-            <p className="text-white/60">No saved configurations yet. You can still use environment fallback demo integration.</p>
+            <p className="text-[#3F3F46]">No saved configurations yet. You can still use environment fallback demo integration.</p>
           )}
         </div>
       </div>
@@ -2532,30 +2532,30 @@ const AnalyticsTab: React.FC<{
 }> = ({ analytics, filters, onFiltersChange, onLoad }) => {
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
+      <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
         <div className="grid grid-cols-2 gap-4 mb-4">
           <div>
-            <label className="block text-white/60 text-sm mb-2">From Date</label>
+            <label className="block text-[#3F3F46] text-sm mb-2">From Date</label>
             <input
               type="date"
               value={filters.dateFrom}
               onChange={(e) => onFiltersChange({ ...filters, dateFrom: e.target.value })}
-              className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+              className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             />
           </div>
           <div>
-            <label className="block text-white/60 text-sm mb-2">To Date</label>
+            <label className="block text-[#3F3F46] text-sm mb-2">To Date</label>
             <input
               type="date"
               value={filters.dateTo}
               onChange={(e) => onFiltersChange({ ...filters, dateTo: e.target.value })}
-              className="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+              className="w-full px-4 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
             />
           </div>
         </div>
         <button
           onClick={onLoad}
-          className="px-4 py-2 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white"
+          className="px-4 py-2 rounded-lg bg-gradient-to-r from-[#312E81] to-[#4338CA] hover:from-[#312E81] hover:to-[#1E1B4B] text-white"
         >
           Load Analytics
         </button>
@@ -2564,32 +2564,32 @@ const AnalyticsTab: React.FC<{
       {analytics && (
         <div className="space-y-6">
           <div className="grid grid-cols-3 gap-4">
-            <div className="p-6 rounded-lg bg-white/5">
-              <p className="text-white/60 text-sm">Success Rate</p>
-              <p className="text-3xl font-bold text-white">{analytics.successRate}%</p>
+            <div className="p-6 rounded-lg bg-white/60">
+              <p className="text-[#3F3F46] text-sm">Success Rate</p>
+              <p className="text-3xl font-bold text-[#1E1B4B]">{analytics.successRate}%</p>
             </div>
-            <div className="p-6 rounded-lg bg-white/5">
-              <p className="text-white/60 text-sm">Avg Turnaround</p>
-              <p className="text-3xl font-bold text-white">{analytics.turnaroundTime?.avg} days</p>
+            <div className="p-6 rounded-lg bg-white/60">
+              <p className="text-[#3F3F46] text-sm">Avg Turnaround</p>
+              <p className="text-3xl font-bold text-[#1E1B4B]">{analytics.turnaroundTime?.avg} days</p>
             </div>
-            <div className="p-6 rounded-lg bg-white/5">
-              <p className="text-white/60 text-sm">Rejection Reasons</p>
-              <p className="text-3xl font-bold text-white">{analytics.rejectionReasons?.length || 0}</p>
+            <div className="p-6 rounded-lg bg-white/60">
+              <p className="text-[#3F3F46] text-sm">Rejection Reasons</p>
+              <p className="text-3xl font-bold text-[#1E1B4B]">{analytics.rejectionReasons?.length || 0}</p>
             </div>
           </div>
 
           {analytics.monthlyTrend && analytics.monthlyTrend.length > 0 && (
-            <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6">
-              <h3 className="text-xl font-bold text-white mb-4">Monthly Trend</h3>
+            <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur p-6">
+              <h3 className="text-xl font-bold text-[#1E1B4B] mb-4">Monthly Trend</h3>
               <div className="space-y-2">
                 {analytics.monthlyTrend.map((item: any, index: number) => (
-                  <div key={index} className="flex justify-between p-4 rounded-lg bg-white/5">
-                    <p className="text-white">
+                  <div key={index} className="flex justify-between p-4 rounded-lg bg-white/60">
+                    <p className="text-[#1E1B4B]">
                       {new Date(item.month).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
                     </p>
                     <div className="text-right">
-                      <p className="text-white font-bold">{item.claim_count} claims</p>
-                      <p className="text-white/60 text-sm">
+                      <p className="text-[#1E1B4B] font-bold">{item.claim_count} claims</p>
+                      <p className="text-[#3F3F46] text-sm">
                         {formatCurrency(item.total_amount)} • {item.approved_count} approved
                       </p>
                     </div>
@@ -2701,20 +2701,20 @@ const ClaimDetailModal: React.FC<{
   return (
     <div className="bg-slate-800 rounded-2xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-2xl font-bold text-white">Claim Details</h2>
-        <button ref={noNativeButtonBackground} onClick={onClose} className="appearance-none p-2 rounded-lg hover:bg-white/10 transition-colors">
-          <XCircle className="w-5 h-5 text-white/60" />
+        <h2 className="text-2xl font-bold text-[#1E1B4B]">Claim Details</h2>
+        <button ref={noNativeButtonBackground} onClick={onClose} className="appearance-none p-2 rounded-lg hover:bg-white/70 transition-colors">
+          <XCircle className="w-5 h-5 text-[#3F3F46]" />
         </button>
       </div>
 
       <div className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <p className="text-white/60 text-sm">Claim Number</p>
-            <p className="text-white font-medium">{claim.claimNumber}</p>
+            <p className="text-[#3F3F46] text-sm">Claim Number</p>
+            <p className="text-[#1E1B4B] font-medium">{claim.claimNumber}</p>
           </div>
           <div>
-            <p className="text-white/60 text-sm">Status</p>
+            <p className="text-[#3F3F46] text-sm">Status</p>
             <span className={`px-2 py-1 rounded-lg text-xs font-medium ${claim.status === 'approved' ? 'bg-green-500/20 text-green-400' : claim.status === 'rejected' ? 'bg-red-500/20 text-red-400' : 'bg-yellow-500/20 text-yellow-400'}`}>
               {claim.status}
             </span>
@@ -2722,15 +2722,15 @@ const ClaimDetailModal: React.FC<{
         </div>
 
         <div>
-          <p className="text-white/60 text-sm">Patient</p>
-          <p className="text-white font-medium">
+          <p className="text-[#3F3F46] text-sm">Patient</p>
+          <p className="text-[#1E1B4B] font-medium">
             {claim.patient?.firstName} {claim.patient?.lastName}
           </p>
         </div>
 
         <div>
-          <p className="text-white/60 text-sm">Medical Aid Provider</p>
-          <p className="text-white font-medium capitalize flex items-center gap-2">
+          <p className="text-[#3F3F46] text-sm">Medical Aid Provider</p>
+          <p className="text-[#1E1B4B] font-medium capitalize flex items-center gap-2">
             {claim.medicalAidProvider?.replace('_', ' ')}
             {claim.apiResponseData?.submission?.sandbox && (
               <span
@@ -2745,13 +2745,13 @@ const ClaimDetailModal: React.FC<{
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <p className="text-white/60 text-sm">Claim Amount</p>
-            <p className="text-white font-bold text-xl">{formatCurrency(claim.claimAmount)}</p>
+            <p className="text-[#3F3F46] text-sm">Claim Amount</p>
+            <p className="text-[#1E1B4B] font-bold text-xl">{formatCurrency(claim.claimAmount)}</p>
           </div>
           {claim.approvedAmount && (
             <div>
-              <p className="text-white/60 text-sm">Approved Amount</p>
-              <p className="text-white font-bold text-xl">{formatCurrency(claim.approvedAmount)}</p>
+              <p className="text-[#3F3F46] text-sm">Approved Amount</p>
+              <p className="text-[#1E1B4B] font-bold text-xl">{formatCurrency(claim.approvedAmount)}</p>
             </div>
           )}
         </div>
@@ -2759,24 +2759,24 @@ const ClaimDetailModal: React.FC<{
         {claim.rejectionReason && (
           <div className="p-4 rounded-lg bg-red-500/20 border border-red-500/30">
             <p className="text-red-400 font-medium mb-1">Rejection Reason</p>
-            <p className="text-white/80 text-sm">{claim.rejectionReason}</p>
+            <p className="text-[#3F3F46] text-sm">{claim.rejectionReason}</p>
           </div>
         )}
 
-        <div className="rounded-lg border border-white/10 bg-white/5 p-4">
+        <div className="rounded-lg border border-slate-200/70 bg-white/60 p-4">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-white/60 text-sm">Claim readiness</p>
-              <p className="text-white font-medium">
+              <p className="text-[#3F3F46] text-sm">Claim readiness</p>
+              <p className="text-[#1E1B4B] font-medium">
                 {loadingReadiness ? 'Loading readiness...' : `Score ${claimReadiness?.readinessScore || 0}`}
               </p>
             </div>
             {loadingReadiness ? (
-              <span className="px-2 py-1 rounded-lg text-xs font-medium bg-slate-500/20 text-slate-300">
+              <span className="px-2 py-1 rounded-lg text-xs font-medium bg-slate-500/20 text-[#3F3F46]">
                 Checking
               </span>
             ) : !claimReadiness ? (
-              <span className="px-2 py-1 rounded-lg text-xs font-medium bg-slate-500/20 text-slate-300">
+              <span className="px-2 py-1 rounded-lg text-xs font-medium bg-slate-500/20 text-[#3F3F46]">
                 Unavailable
               </span>
             ) : readinessStatus === 'ready' ? (
@@ -2799,7 +2799,7 @@ const ClaimDetailModal: React.FC<{
               {claimReadiness.blockers?.length > 0 && (
                 <div className="rounded-lg border border-red-500/20 bg-red-500/10 p-3">
                   <p className="text-xs font-semibold uppercase tracking-wide text-red-300">Blockers</p>
-                  <div className="mt-2 space-y-1 text-sm text-white/80">
+                  <div className="mt-2 space-y-1 text-sm text-[#3F3F46]">
                     {claimReadiness.blockers.map((issue: any) => (
                       <p key={issue.code}>{issue.message}</p>
                     ))}
@@ -2809,7 +2809,7 @@ const ClaimDetailModal: React.FC<{
               {claimReadiness.warnings?.length > 0 && (
                 <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 p-3">
                   <p className="text-xs font-semibold uppercase tracking-wide text-amber-300">Warnings</p>
-                  <div className="mt-2 space-y-1 text-sm text-white/80">
+                  <div className="mt-2 space-y-1 text-sm text-[#3F3F46]">
                     {claimReadiness.warnings.map((issue: any) => (
                       <p key={issue.code}>{issue.message}</p>
                     ))}
@@ -2818,8 +2818,8 @@ const ClaimDetailModal: React.FC<{
               )}
               {claimReadiness.missingDocuments?.length > 0 && (
                 <div className="rounded-lg border border-purple-500/20 bg-purple-500/10 p-3">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-purple-300">Missing documents</p>
-                  <div className="mt-2 space-y-1 text-sm text-white/80">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[#3730A3]">Missing documents</p>
+                  <div className="mt-2 space-y-1 text-sm text-[#3F3F46]">
                     {claimReadiness.missingDocuments.map((issue: any) => (
                       <p key={issue.code}>{issue.message}</p>
                     ))}
@@ -2833,8 +2833,8 @@ const ClaimDetailModal: React.FC<{
         <div className="rounded-lg border border-cyan-500/20 bg-cyan-500/10 p-4">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-cyan-100 text-sm">Financial clearance</p>
-              <p className="text-white font-medium">
+              <p className="text-[#1E40AF] text-sm">Financial clearance</p>
+              <p className="text-[#1E1B4B] font-medium">
                 {loadingFinancialClearance
                   ? 'Loading financial clearance...'
                   : financialClearance?.financialClearance?.assessmentStatus || 'Unavailable'}
@@ -2857,22 +2857,22 @@ const ClaimDetailModal: React.FC<{
             <div className="mt-4 space-y-3">
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <p className="text-white/60">Recommended action</p>
-                  <p className="text-white">{financialClearance.financialClearance?.recommendedAction || '—'}</p>
+                  <p className="text-[#3F3F46]">Recommended action</p>
+                  <p className="text-[#1E1B4B]">{financialClearance.financialClearance?.recommendedAction || '—'}</p>
                 </div>
                 <div>
-                  <p className="text-white/60">Coverage status</p>
-                  <p className="text-white">{financialClearance.financial?.coverageStatus || '—'}</p>
+                  <p className="text-[#3F3F46]">Coverage status</p>
+                  <p className="text-[#1E1B4B]">{financialClearance.financial?.coverageStatus || '—'}</p>
                 </div>
                 <div>
-                  <p className="text-white/60">Expected patient portion</p>
-                  <p className="text-white">
+                  <p className="text-[#3F3F46]">Expected patient portion</p>
+                  <p className="text-[#1E1B4B]">
                     {formatCurrency(financialClearance.financial?.patientResponsibilityEstimate || 0)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-white/60">Expected payer amount</p>
-                  <p className="text-white">
+                  <p className="text-[#3F3F46]">Expected payer amount</p>
+                  <p className="text-[#1E1B4B]">
                     {formatCurrency(financialClearance.financial?.expectedPayerAmount || 0)}
                   </p>
                 </div>
@@ -2881,7 +2881,7 @@ const ClaimDetailModal: React.FC<{
               {financialClearance.financialClearance?.blockers?.length > 0 && (
                 <div className="rounded-lg border border-red-500/20 bg-red-500/10 p-3">
                   <p className="text-xs font-semibold uppercase tracking-wide text-red-300">Financial blockers</p>
-                  <div className="mt-2 space-y-1 text-sm text-white/80">
+                  <div className="mt-2 space-y-1 text-sm text-[#3F3F46]">
                     {financialClearance.financialClearance.blockers.map((issue: any) => (
                       <p key={issue.code || issue.message}>{issue.message || issue.code}</p>
                     ))}
@@ -2892,7 +2892,7 @@ const ClaimDetailModal: React.FC<{
               {financialClearance.denialPrediction?.topDrivers?.length > 0 && (
                 <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 p-3">
                   <p className="text-xs font-semibold uppercase tracking-wide text-amber-300">Denial drivers</p>
-                  <div className="mt-2 space-y-1 text-sm text-white/80">
+                  <div className="mt-2 space-y-1 text-sm text-[#3F3F46]">
                     {financialClearance.denialPrediction.topDrivers.map((driver: any) => (
                       <p key={driver.code || driver.label || driver}>{driver.label || driver.message || driver.code || String(driver)}</p>
                     ))}
@@ -2900,10 +2900,10 @@ const ClaimDetailModal: React.FC<{
                 </div>
               )}
 
-              <div className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-white/5 p-3">
+              <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-200/70 bg-white/60 p-3">
                 <div>
-                  <p className="text-white text-sm font-medium">Prior-authorization draft</p>
-                  <p className="text-white/60 text-xs">
+                  <p className="text-[#1E1B4B] text-sm font-medium">Prior-authorization draft</p>
+                  <p className="text-[#3F3F46] text-xs">
                     Generate a payer-ready draft from the current claim readiness evidence.
                   </p>
                 </div>
@@ -2918,12 +2918,12 @@ const ClaimDetailModal: React.FC<{
               </div>
 
               {priorAuthorizationDraft && (
-                <div className="rounded-lg border border-cyan-500/20 bg-slate-900/40 p-3 text-sm text-white/80">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-cyan-300">Draft summary</p>
+                <div className="rounded-lg border border-[#A5B4FC] bg-[#E0E7FF]/60 p-3 text-sm text-[#3F3F46]">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[#3730A3]">Draft summary</p>
                   <div className="mt-2 space-y-1">
-                    <p><span className="text-white/60">Request type:</span> {priorAuthorizationDraft.requestType || '—'}</p>
-                    <p><span className="text-white/60">Clinical summary:</span> {priorAuthorizationDraft.clinicalSummary || '—'}</p>
-                    <p><span className="text-white/60">Medical necessity:</span> {priorAuthorizationDraft.medicalNecessityStatement || '—'}</p>
+                    <p><span className="text-[#3F3F46]">Request type:</span> {priorAuthorizationDraft.requestType || '—'}</p>
+                    <p><span className="text-[#3F3F46]">Clinical summary:</span> {priorAuthorizationDraft.clinicalSummary || '—'}</p>
+                    <p><span className="text-[#3F3F46]">Medical necessity:</span> {priorAuthorizationDraft.medicalNecessityStatement || '—'}</p>
                   </div>
                 </div>
               )}
@@ -2932,7 +2932,7 @@ const ClaimDetailModal: React.FC<{
         </div>
 
         {/* Status History Section */}
-        <div className="border-t border-white/10 pt-4">
+        <div className="border-t border-slate-200/70 pt-4">
           <button
             onClick={() => {
               setShowStatusHistory(!showStatusHistory);
@@ -2940,7 +2940,7 @@ const ClaimDetailModal: React.FC<{
                 loadStatusHistory();
               }
             }}
-            className="flex items-center gap-2 text-white/60 hover:text-white transition-colors mb-2"
+            className="flex items-center gap-2 text-[#3F3F46] hover:text-[#1E1B4B] transition-colors mb-2"
           >
             <History className="w-4 h-4" />
             <span className="text-sm font-medium">Status History</span>
@@ -2950,15 +2950,15 @@ const ClaimDetailModal: React.FC<{
           {showStatusHistory && (
             <div className="mt-4 space-y-3">
               {loadingHistory ? (
-                <div className="text-white/60 text-center py-4">Loading history...</div>
+                <div className="text-[#3F3F46] text-center py-4">Loading history...</div>
               ) : statusHistory.length === 0 ? (
-                <div className="text-white/60 text-center py-4">No status history available</div>
+                <div className="text-[#3F3F46] text-center py-4">No status history available</div>
               ) : (
                 <div className="space-y-2">
                   {statusHistory.map((history: any, index: number) => (
                     <div
                       key={history.id || index}
-                      className="p-3 rounded-lg bg-white/5 border border-white/10"
+                      className="p-3 rounded-lg bg-white/60 border border-slate-200/70"
                     >
                       <div className="flex items-start justify-between">
                         <div className="flex-1">
@@ -2974,23 +2974,23 @@ const ClaimDetailModal: React.FC<{
                             </span>
                             {history.previousStatus && (
                               <>
-                                <span className="text-white/40">←</span>
-                                <span className="text-white/60 text-xs">{history.previousStatus}</span>
+                                <span className="text-[#6B7280]">←</span>
+                                <span className="text-[#3F3F46] text-xs">{history.previousStatus}</span>
                               </>
                             )}
                           </div>
                           {history.changeReason && (
-                            <p className="text-white/80 text-sm mt-1">{history.changeReason}</p>
+                            <p className="text-[#3F3F46] text-sm mt-1">{history.changeReason}</p>
                           )}
                           {history.changedByName && (
-                            <p className="text-white/60 text-xs mt-1">By: {history.changedByName}</p>
+                            <p className="text-[#3F3F46] text-xs mt-1">By: {history.changedByName}</p>
                           )}
                         </div>
                         <div className="text-right">
-                          <p className="text-white/60 text-xs">
+                          <p className="text-[#3F3F46] text-xs">
                             {new Date(history.createdAt).toLocaleDateString()}
                           </p>
-                          <p className="text-white/40 text-xs">
+                          <p className="text-[#6B7280] text-xs">
                             {new Date(history.createdAt).toLocaleTimeString()}
                           </p>
                         </div>
@@ -3004,29 +3004,29 @@ const ClaimDetailModal: React.FC<{
         </div>
 
         {showResubmitForm && claim.status === 'rejected' && (
-          <div className="p-4 rounded-lg bg-white/5 border border-white/10 space-y-3">
-            <h4 className="text-white font-medium">Update Claim Information</h4>
+          <div className="p-4 rounded-lg bg-white/60 border border-slate-200/70 space-y-3">
+            <h4 className="text-[#1E1B4B] font-medium">Update Claim Information</h4>
             <div>
-              <label className="block text-white/60 text-sm mb-1">Member Number</label>
+              <label className="block text-[#3F3F46] text-sm mb-1">Member Number</label>
               <input
                 type="text"
                 value={resubmitData.memberNumber}
                 onChange={(e) => setResubmitData({ ...resubmitData, memberNumber: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                className="w-full px-3 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
               />
             </div>
             <div>
-              <label className="block text-white/60 text-sm mb-1">Member Name</label>
+              <label className="block text-[#3F3F46] text-sm mb-1">Member Name</label>
               <input
                 type="text"
                 value={resubmitData.memberName}
                 onChange={(e) => setResubmitData({ ...resubmitData, memberName: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white"
+                className="w-full px-3 py-2 rounded-lg bg-white/70 border border-slate-200 text-[#1E1B4B]"
               />
             </div>
             <button
               onClick={() => onResubmit(claim.id, resubmitData)}
-              className="w-full px-4 py-2 rounded-lg bg-green-600 hover:bg-green-700 text-white"
+              className="w-full px-4 py-2 rounded-lg bg-green-600 hover:bg-green-700 text-[#1E1B4B]"
             >
               Prepare for Resubmission
             </button>
@@ -3039,7 +3039,7 @@ const ClaimDetailModal: React.FC<{
               <button
                 onClick={() => onSubmit(claim.id, 'api')}
                 disabled={submitBlocked}
-                className="flex-1 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center gap-2 disabled:opacity-50"
+                className="flex-1 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-[#1E1B4B] flex items-center justify-center gap-2 disabled:opacity-50"
                 title="Submit via API"
               >
                 <Send className="w-4 h-4" />
@@ -3048,7 +3048,7 @@ const ClaimDetailModal: React.FC<{
               <button
                 onClick={() => onSubmit(claim.id, 'edi')}
                 disabled={submitBlocked}
-                className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-700 text-white flex items-center justify-center gap-2 disabled:opacity-50"
+                className="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-700 text-[#1E1B4B] flex items-center justify-center gap-2 disabled:opacity-50"
                 title="Submit via EDI"
               >
                 <Upload className="w-4 h-4" />
@@ -3072,7 +3072,7 @@ const ClaimDetailModal: React.FC<{
                   showError(error.response?.data?.message || 'Failed to check status', 'error');
                 }
               }}
-              className="flex-1 px-4 py-2 rounded-lg bg-yellow-600 hover:bg-yellow-700 text-white flex items-center justify-center gap-2"
+              className="flex-1 px-4 py-2 rounded-lg bg-yellow-600 hover:bg-yellow-700 text-[#1E1B4B] flex items-center justify-center gap-2"
             >
               <RefreshCw className="w-4 h-4" />
               Check Status
@@ -3081,7 +3081,7 @@ const ClaimDetailModal: React.FC<{
           {claim.status === 'rejected' && !showResubmitForm && (
             <button
               onClick={() => setShowResubmitForm(true)}
-              className="flex-1 px-4 py-2 rounded-lg bg-green-600 hover:bg-green-700 text-white flex items-center justify-center gap-2"
+              className="flex-1 px-4 py-2 rounded-lg bg-green-600 hover:bg-green-700 text-[#1E1B4B] flex items-center justify-center gap-2"
             >
               <RotateCcw className="w-4 h-4" />
               Resubmit
@@ -3089,7 +3089,7 @@ const ClaimDetailModal: React.FC<{
           )}
           <button ref={noNativeButtonBackground}
             onClick={onClose}
-            className="appearance-none px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white"
+            className="appearance-none px-4 py-2 rounded-lg bg-white/70 hover:bg-white/80 text-[#1E1B4B]"
           >
             Close
           </button>
