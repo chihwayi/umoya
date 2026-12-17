@@ -2962,7 +2962,7 @@ const PostVisitDoctorWorkspace: React.FC = () => {
                                     type="button"
                                     onClick={() => handleReassignDiarization(segment, selectedRole)}
                                     disabled={!hasPendingChange || workingActionKey === `diarization:${segment.id}`}
-                                    className="rounded-md bg-slate-900 px-2 py-1 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
+                                    className="rounded-md bg-[#1E1B4B] px-2 py-1 text-xs font-semibold text-white hover:bg-[#312E81] disabled:opacity-50"
                                   >
                                     {workingActionKey === `diarization:${segment.id}` ? 'Saving…' : 'Apply'}
                                   </button>
@@ -3024,7 +3024,7 @@ const PostVisitDoctorWorkspace: React.FC = () => {
                         type="button"
                         onClick={() => handleReviewArtifact('visit_summary')}
                         disabled={workingActionKey === 'review:visit_summary' || !visitSummaryArtifact}
-                        className="mt-3 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+                        className="mt-3 rounded-lg bg-[#1E1B4B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#312E81] disabled:opacity-60"
                       >
                         <CheckCircle2 className="mr-1 inline h-3.5 w-3.5" />
                         Accept Summary
@@ -3052,7 +3052,7 @@ const PostVisitDoctorWorkspace: React.FC = () => {
                         type="button"
                         onClick={() => handleReviewArtifact('recommendation_bundle')}
                         disabled={workingActionKey === 'review:recommendation_bundle' || !recommendationArtifact}
-                        className="mt-3 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+                        className="mt-3 rounded-lg bg-[#1E1B4B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#312E81] disabled:opacity-60"
                       >
                         <CheckCircle2 className="mr-1 inline h-3.5 w-3.5" />
                         Accept Bundle
@@ -3095,7 +3095,7 @@ const PostVisitDoctorWorkspace: React.FC = () => {
                           }
                         }}
                         disabled={workingActionKey === 'draft:clinical_note' || !selectedSessionId}
-                        className="mt-3 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+                        className="mt-3 rounded-lg bg-[#1E1B4B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#312E81] disabled:opacity-60"
                       >
                         {workingActionKey === 'draft:clinical_note' ? 'Generating…' : 'Generate note draft'}
                       </button>
@@ -3150,7 +3150,7 @@ const PostVisitDoctorWorkspace: React.FC = () => {
                           }
                         }}
                         disabled={workingActionKey === 'draft:referral_letter' || !selectedSessionId}
-                        className="mt-3 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+                        className="mt-3 rounded-lg bg-[#1E1B4B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#312E81] disabled:opacity-60"
                       >
                         {workingActionKey === 'draft:referral_letter' ? 'Generating…' : 'Generate referral letter'}
                       </button>
@@ -3712,7 +3712,7 @@ const PostVisitDoctorWorkspace: React.FC = () => {
                         type="button"
                         onClick={handleExecuteVoiceCommand}
                         disabled={!selectedSessionId || workingActionKey === 'voice-command:execute'}
-                        className="rounded-md bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+                        className="rounded-md bg-[#1E1B4B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#312E81] disabled:opacity-60"
                       >
                         <Mic className="mr-1 inline h-3.5 w-3.5" />
                         {workingActionKey === 'voice-command:execute' ? 'Executing…' : 'Execute'}

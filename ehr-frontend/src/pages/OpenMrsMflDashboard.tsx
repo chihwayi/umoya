@@ -64,7 +64,7 @@ const TabButton: React.FC<{
     className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium transition ${
       active
         ? 'border-cyan-600 bg-cyan-500/10 text-cyan-200'
-        : 'border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-700 hover:text-white'
+        : 'border-slate-200 bg-white/70 text-[#3F3F46] hover:border-slate-200 hover:text-[#1E1B4B]'
     }`}
   >
     {icon}
@@ -200,27 +200,27 @@ const OpenMrsMflDashboard: React.FC<OpenMrsMflDashboardProps> = ({ tenantSlug: t
   const totalFacilityPages = Math.max(1, Math.ceil(facilitiesTotal / facilityFilters.limit));
 
   return (
-    <div className="min-h-screen bg-slate-950 px-4 py-6 text-slate-100 sm:px-6 lg:px-8">
+    <div className="border border-slate-300 min-h-screen bg-white/80 px-4 py-6 text-[#1E1B4B] sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl space-y-6">
-        <div className="flex flex-col gap-4 rounded-3xl border border-slate-800 bg-slate-900/80 p-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white/70 p-6 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <button
               type="button"
               onClick={() => navigate(`/ehr/${tenantSlug}`)}
-              className="mb-4 inline-flex items-center gap-2 rounded-lg border border-slate-800 px-3 py-2 text-sm text-slate-300 hover:text-white"
+              className="mb-4 inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm text-[#3F3F46] hover:text-[#1E1B4B]"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to EHR
             </button>
-            <h1 className="text-3xl font-semibold text-white">OpenMRS FHIR & Kenya MFL</h1>
-            <p className="mt-2 max-w-3xl text-sm text-slate-400">
+            <h1 className="text-3xl font-semibold text-[#1E1B4B]">OpenMRS FHIR & Kenya MFL</h1>
+            <p className="mt-2 max-w-3xl text-sm text-[#6B7280]">
               Manage OpenMRS patient cross-links, review sync activity, and keep tenant facility references aligned with the Kenya Master Facility List.
             </p>
           </div>
           <button
             type="button"
             onClick={() => void refreshAll()}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-700 px-4 py-2 text-sm font-medium text-slate-200 hover:border-slate-600 hover:text-white"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-[#1E1B4B] hover:border-slate-600 hover:text-[#1E1B4B]"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
             Refresh
@@ -235,26 +235,26 @@ const OpenMrsMflDashboard: React.FC<OpenMrsMflDashboardProps> = ({ tenantSlug: t
 
         {tab === 'links' && (
           <div className="grid gap-6 xl:grid-cols-[360px_minmax(0,1fr)]">
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-              <h2 className="text-lg font-semibold text-white">Link Patient to OpenMRS</h2>
+            <div className="rounded-2xl border border-slate-200 bg-white/70 p-5">
+              <h2 className="text-lg font-semibold text-[#1E1B4B]">Link Patient to OpenMRS</h2>
               <div className="mt-4 space-y-3">
                 <input
                   value={linkForm.patientId}
                   onChange={(event) => setLinkForm((current) => ({ ...current, patientId: event.target.value }))}
                   placeholder="Patient ID"
-                  className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none"
+                  className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none"
                 />
                 <input
                   value={linkForm.openmrsUuid}
                   onChange={(event) => setLinkForm((current) => ({ ...current, openmrsUuid: event.target.value }))}
                   placeholder="OpenMRS UUID"
-                  className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none"
+                  className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none"
                 />
                 <input
                   value={linkForm.openmrsBaseUrl}
                   onChange={(event) => setLinkForm((current) => ({ ...current, openmrsBaseUrl: event.target.value }))}
                   placeholder="https://openmrs.example.org"
-                  className="w-full rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none"
+                  className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none"
                 />
                 <button
                   type="button"
@@ -267,13 +267,13 @@ const OpenMrsMflDashboard: React.FC<OpenMrsMflDashboardProps> = ({ tenantSlug: t
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/80">
-              <div className="border-b border-slate-800 px-5 py-4">
-                <h2 className="text-lg font-semibold text-white">Linked Patients</h2>
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white/70">
+              <div className="border-b border-slate-200 px-5 py-4">
+                <h2 className="text-lg font-semibold text-[#1E1B4B]">Linked Patients</h2>
               </div>
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-slate-800 text-sm">
-                  <thead className="bg-slate-950/60 text-left text-slate-400">
+                <table className="min-w-full divide-y divide-slate-200 text-sm">
+                  <thead className="border border-slate-300 bg-white/80/60 text-left text-[#6B7280]">
                     <tr>
                       <th className="px-4 py-3 font-medium">Patient ID</th>
                       <th className="px-4 py-3 font-medium">OpenMRS UUID</th>
@@ -282,11 +282,11 @@ const OpenMrsMflDashboard: React.FC<OpenMrsMflDashboardProps> = ({ tenantSlug: t
                       <th className="px-4 py-3 font-medium">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800">
+                  <tbody className="divide-y divide-slate-200">
                     {links.map((row) => (
-                      <tr key={row.id} className="hover:bg-slate-950/40">
-                        <td className="px-4 py-3 text-white">{row.patientId}</td>
-                        <td className="px-4 py-3 text-slate-300">{row.openmrsUuid}</td>
+                      <tr key={row.id} className="border border-slate-300 hover:bg-white/80/40">
+                        <td className="px-4 py-3 text-[#1E1B4B]">{row.patientId}</td>
+                        <td className="px-4 py-3 text-[#3F3F46]">{row.openmrsUuid}</td>
                         <td className="px-4 py-3">
                           <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${
                             row.syncStatus === 'synced'
@@ -298,13 +298,13 @@ const OpenMrsMflDashboard: React.FC<OpenMrsMflDashboardProps> = ({ tenantSlug: t
                             {row.syncStatus}
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-slate-400">{row.lastSyncedAt ? new Date(row.lastSyncedAt).toLocaleString() : 'Never'}</td>
+                        <td className="px-4 py-3 text-[#6B7280]">{row.lastSyncedAt ? new Date(row.lastSyncedAt).toLocaleString() : 'Never'}</td>
                         <td className="px-4 py-3">
                           <div className="flex flex-wrap gap-2">
                             <button
                               type="button"
                               onClick={() => void handlePush(row.patientId)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-200 hover:text-white"
+                              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-[#1E1B4B] hover:text-[#1E1B4B]"
                             >
                               <Send className="h-3.5 w-3.5" />
                               Push
@@ -312,7 +312,7 @@ const OpenMrsMflDashboard: React.FC<OpenMrsMflDashboardProps> = ({ tenantSlug: t
                             <button
                               type="button"
                               onClick={() => void handlePull(row.patientId)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-200 hover:text-white"
+                              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-[#1E1B4B] hover:text-[#1E1B4B]"
                             >
                               <RefreshCw className="h-3.5 w-3.5" />
                               Pull
@@ -336,14 +336,14 @@ const OpenMrsMflDashboard: React.FC<OpenMrsMflDashboardProps> = ({ tenantSlug: t
         )}
 
         {tab === 'logs' && (
-          <div className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+          <div className="space-y-4 rounded-2xl border border-slate-200 bg-white/70 p-5">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-              <h2 className="text-lg font-semibold text-white">OpenMRS Sync Logs</h2>
+              <h2 className="text-lg font-semibold text-[#1E1B4B]">OpenMRS Sync Logs</h2>
               <div className="flex flex-wrap gap-3">
                 <select
                   value={logFilters.direction}
                   onChange={(event) => setLogFilters((current) => ({ ...current, direction: event.target.value, page: 1 }))}
-                  className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none"
+                  className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none"
                 >
                   <option value="">All directions</option>
                   <option value="push">Push</option>
@@ -352,7 +352,7 @@ const OpenMrsMflDashboard: React.FC<OpenMrsMflDashboardProps> = ({ tenantSlug: t
                 <button
                   type="button"
                   onClick={() => void loadLogs()}
-                  className="rounded-xl border border-slate-700 px-4 py-2 text-sm font-medium text-slate-200 hover:text-white"
+                  className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-[#1E1B4B] hover:text-[#1E1B4B]"
                 >
                   Apply
                 </button>
@@ -360,8 +360,8 @@ const OpenMrsMflDashboard: React.FC<OpenMrsMflDashboardProps> = ({ tenantSlug: t
             </div>
 
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-slate-800 text-sm">
-                <thead className="bg-slate-950/60 text-left text-slate-400">
+              <table className="min-w-full divide-y divide-slate-200 text-sm">
+                <thead className="border border-slate-300 bg-white/80/60 text-left text-[#6B7280]">
                   <tr>
                     <th className="px-4 py-3 font-medium">Direction</th>
                     <th className="px-4 py-3 font-medium">Resource</th>
@@ -371,9 +371,9 @@ const OpenMrsMflDashboard: React.FC<OpenMrsMflDashboardProps> = ({ tenantSlug: t
                     <th className="px-4 py-3 font-medium">Synced</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800">
+                <tbody className="divide-y divide-slate-200">
                   {logs.map((row) => (
-                    <tr key={row.id} className="hover:bg-slate-950/40">
+                    <tr key={row.id} className="border border-slate-300 hover:bg-white/80/40">
                       <td className="px-4 py-3">
                         <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${
                           row.direction === 'push' ? 'bg-cyan-500/15 text-cyan-300' : 'bg-violet-500/15 text-violet-300'
@@ -381,11 +381,11 @@ const OpenMrsMflDashboard: React.FC<OpenMrsMflDashboardProps> = ({ tenantSlug: t
                           {row.direction}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-white">{row.resourceType}</td>
-                      <td className="px-4 py-3 text-slate-300">{row.status}</td>
-                      <td className="px-4 py-3 text-slate-300">{row.patientId || '-'}</td>
-                      <td className="px-4 py-3 text-slate-400">{row.errorMessage || '-'}</td>
-                      <td className="px-4 py-3 text-slate-400">{new Date(row.syncedAt).toLocaleString()}</td>
+                      <td className="px-4 py-3 text-[#1E1B4B]">{row.resourceType}</td>
+                      <td className="px-4 py-3 text-[#3F3F46]">{row.status}</td>
+                      <td className="px-4 py-3 text-[#3F3F46]">{row.patientId || '-'}</td>
+                      <td className="px-4 py-3 text-[#6B7280]">{row.errorMessage || '-'}</td>
+                      <td className="px-4 py-3 text-[#6B7280]">{new Date(row.syncedAt).toLocaleString()}</td>
                     </tr>
                   ))}
                   {!logs.length && (
@@ -399,14 +399,14 @@ const OpenMrsMflDashboard: React.FC<OpenMrsMflDashboardProps> = ({ tenantSlug: t
               </table>
             </div>
 
-            <div className="flex items-center justify-between text-sm text-slate-400">
+            <div className="flex items-center justify-between text-sm text-[#6B7280]">
               <span>Page {logFilters.page} of {totalLogPages}</span>
               <div className="flex gap-2">
                 <button
                   type="button"
                   disabled={logFilters.page <= 1}
                   onClick={() => setLogFilters((current) => ({ ...current, page: current.page - 1 }))}
-                  className="rounded-lg border border-slate-700 px-3 py-1.5 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-lg border border-slate-200 px-3 py-1.5 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Previous
                 </button>
@@ -414,7 +414,7 @@ const OpenMrsMflDashboard: React.FC<OpenMrsMflDashboardProps> = ({ tenantSlug: t
                   type="button"
                   disabled={logFilters.page >= totalLogPages}
                   onClick={() => setLogFilters((current) => ({ ...current, page: current.page + 1 }))}
-                  className="rounded-lg border border-slate-700 px-3 py-1.5 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-lg border border-slate-200 px-3 py-1.5 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Next
                 </button>
@@ -424,26 +424,26 @@ const OpenMrsMflDashboard: React.FC<OpenMrsMflDashboardProps> = ({ tenantSlug: t
         )}
 
         {tab === 'facilities' && (
-          <div className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+          <div className="space-y-4 rounded-2xl border border-slate-200 bg-white/70 p-5">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-              <h2 className="text-lg font-semibold text-white">Kenya MFL Facilities</h2>
+              <h2 className="text-lg font-semibold text-[#1E1B4B]">Kenya MFL Facilities</h2>
               <div className="flex flex-wrap gap-3">
                 <input
                   value={facilityFilters.search}
                   onChange={(event) => setFacilityFilters((current) => ({ ...current, search: event.target.value, page: 1 }))}
                   placeholder="Search name or MFL code"
-                  className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none"
+                  className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none"
                 />
                 <input
                   value={facilityFilters.county}
                   onChange={(event) => setFacilityFilters((current) => ({ ...current, county: event.target.value, page: 1 }))}
                   placeholder="County"
-                  className="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-sm text-white outline-none"
+                  className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => void loadFacilities()}
-                  className="rounded-xl border border-slate-700 px-4 py-2 text-sm font-medium text-slate-200 hover:text-white"
+                  className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-[#1E1B4B] hover:text-[#1E1B4B]"
                 >
                   Apply
                 </button>
@@ -459,8 +459,8 @@ const OpenMrsMflDashboard: React.FC<OpenMrsMflDashboardProps> = ({ tenantSlug: t
             </div>
 
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-slate-800 text-sm">
-                <thead className="bg-slate-950/60 text-left text-slate-400">
+              <table className="min-w-full divide-y divide-slate-200 text-sm">
+                <thead className="border border-slate-300 bg-white/80/60 text-left text-[#6B7280]">
                   <tr>
                     <th className="px-4 py-3 font-medium">MFL Code</th>
                     <th className="px-4 py-3 font-medium">Facility</th>
@@ -470,17 +470,17 @@ const OpenMrsMflDashboard: React.FC<OpenMrsMflDashboardProps> = ({ tenantSlug: t
                     <th className="px-4 py-3 font-medium">Active</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800">
+                <tbody className="divide-y divide-slate-200">
                   {facilities.map((row) => (
-                    <tr key={row.id} className="hover:bg-slate-950/40">
-                      <td className="px-4 py-3 text-white">{row.mflCode}</td>
-                      <td className="px-4 py-3 text-slate-300">{row.facilityName}</td>
-                      <td className="px-4 py-3 text-slate-300">{row.county || '-'}</td>
-                      <td className="px-4 py-3 text-slate-300">{row.facilityType || '-'}</td>
-                      <td className="px-4 py-3 text-slate-300">{row.phone || '-'}</td>
+                    <tr key={row.id} className="border border-slate-300 hover:bg-white/80/40">
+                      <td className="px-4 py-3 text-[#1E1B4B]">{row.mflCode}</td>
+                      <td className="px-4 py-3 text-[#3F3F46]">{row.facilityName}</td>
+                      <td className="px-4 py-3 text-[#3F3F46]">{row.county || '-'}</td>
+                      <td className="px-4 py-3 text-[#3F3F46]">{row.facilityType || '-'}</td>
+                      <td className="px-4 py-3 text-[#3F3F46]">{row.phone || '-'}</td>
                       <td className="px-4 py-3">
                         <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${
-                          row.isActive ? 'bg-emerald-500/15 text-emerald-300' : 'bg-slate-700 text-slate-300'
+                          row.isActive ? 'bg-emerald-500/15 text-emerald-300' : 'bg-slate-700 text-[#3F3F46]'
                         }`}>
                           {row.isActive ? 'Active' : 'Inactive'}
                         </span>
@@ -498,14 +498,14 @@ const OpenMrsMflDashboard: React.FC<OpenMrsMflDashboardProps> = ({ tenantSlug: t
               </table>
             </div>
 
-            <div className="flex items-center justify-between text-sm text-slate-400">
+            <div className="flex items-center justify-between text-sm text-[#6B7280]">
               <span>Page {facilityFilters.page} of {totalFacilityPages}</span>
               <div className="flex gap-2">
                 <button
                   type="button"
                   disabled={facilityFilters.page <= 1}
                   onClick={() => setFacilityFilters((current) => ({ ...current, page: current.page - 1 }))}
-                  className="rounded-lg border border-slate-700 px-3 py-1.5 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-lg border border-slate-200 px-3 py-1.5 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Previous
                 </button>
@@ -513,7 +513,7 @@ const OpenMrsMflDashboard: React.FC<OpenMrsMflDashboardProps> = ({ tenantSlug: t
                   type="button"
                   disabled={facilityFilters.page >= totalFacilityPages}
                   onClick={() => setFacilityFilters((current) => ({ ...current, page: current.page + 1 }))}
-                  className="rounded-lg border border-slate-700 px-3 py-1.5 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-lg border border-slate-200 px-3 py-1.5 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Next
                 </button>

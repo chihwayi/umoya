@@ -85,11 +85,11 @@ const StatCard: React.FC<{ label: string; value: string | number; icon: React.Re
   icon,
   tone,
 }) => (
-  <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
+  <div className="rounded-2xl border border-slate-200 bg-white/70 p-4">
     <div className="flex items-center justify-between gap-3">
       <div>
-        <p className="text-xs uppercase tracking-wide text-slate-400">{label}</p>
-        <p className="mt-2 text-2xl font-semibold text-white">{value}</p>
+        <p className="text-xs uppercase tracking-wide text-[#6B7280]">{label}</p>
+        <p className="mt-2 text-2xl font-semibold text-[#1E1B4B]">{value}</p>
       </div>
       <div className={`rounded-xl p-3 ${tone}`}>{icon}</div>
     </div>
@@ -108,7 +108,7 @@ const TabButton: React.FC<{
     className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium transition ${
       active
         ? 'border-cyan-600 bg-cyan-500/10 text-cyan-200'
-        : 'border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-700 hover:text-white'
+        : 'border-slate-200 bg-white/70 text-[#3F3F46] hover:border-slate-200 hover:text-[#1E1B4B]'
     }`}
   >
     {icon}
@@ -297,20 +297,20 @@ const SaInteropDashboard: React.FC<SaInteropDashboardProps> = ({ tenantSlug: ten
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="min-h-screen ">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <button
               type="button"
               onClick={() => navigate(`/ehr/${tenantSlug}/dashboard`)}
-              className="mb-3 inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-sm text-slate-300 transition hover:border-slate-700 hover:text-white"
+              className="mb-3 inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm text-[#3F3F46] transition hover:border-slate-200 hover:text-[#1E1B4B]"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to dashboard
             </button>
-            <h1 className="text-3xl font-semibold tracking-tight text-white">SA National Interop</h1>
-            <p className="mt-2 max-w-3xl text-sm text-slate-400">
+            <h1 className="text-3xl font-semibold tracking-tight text-[#1E1B4B]">SA National Interop</h1>
+            <p className="mt-2 max-w-3xl text-sm text-[#6B7280]">
               NHLS lab ingestion, TIER.net HIV exports, and ETR.net TB case notifications from live tenant data.
             </p>
           </div>
@@ -318,7 +318,7 @@ const SaInteropDashboard: React.FC<SaInteropDashboardProps> = ({ tenantSlug: ten
           <button
             type="button"
             onClick={() => void refreshAll()}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/80 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-700 hover:text-white"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/70 px-4 py-2 text-sm font-medium text-[#1E1B4B] transition hover:border-slate-200 hover:text-[#1E1B4B]"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
             Refresh
@@ -352,14 +352,14 @@ const SaInteropDashboard: React.FC<SaInteropDashboardProps> = ({ tenantSlug: ten
           />
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
+        <div className="rounded-2xl border border-slate-200 bg-white/70 p-4">
           <div className="mb-4 flex flex-wrap gap-2">
             <TabButton active={tab === 'nhls'} icon={<DatabaseZap className="h-4 w-4" />} label="NHLS Results" onClick={() => setTab('nhls')} />
             <TabButton active={tab === 'tierNet'} icon={<FileCode2 className="h-4 w-4" />} label="TIER.net" onClick={() => setTab('tierNet')} />
             <TabButton active={tab === 'etrNet'} icon={<FileJson2 className="h-4 w-4" />} label="ETR.net" onClick={() => setTab('etrNet')} />
           </div>
 
-          <div className="mb-6 h-72 rounded-2xl border border-slate-800 bg-slate-950/60 p-3">
+          <div className="mb-6 h-72 rounded-2xl border border-slate-200 bg-white/80/60 p-3">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
@@ -377,37 +377,37 @@ const SaInteropDashboard: React.FC<SaInteropDashboardProps> = ({ tenantSlug: ten
           {tab === 'nhls' && (
             <div className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
               <div className="space-y-6">
-                <section className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+                <section className="rounded-2xl border border-slate-200 bg-white/80/60 p-4">
                   <div className="mb-3 flex items-center justify-between gap-3">
                     <div>
-                      <h2 className="text-lg font-semibold text-white">Unlinked Results</h2>
-                      <p className="text-sm text-slate-400">Results waiting for manual patient matching.</p>
+                      <h2 className="text-lg font-semibold text-[#1E1B4B]">Unlinked Results</h2>
+                      <p className="text-sm text-[#6B7280]">Results waiting for manual patient matching.</p>
                     </div>
-                    <span className="rounded-full border border-slate-700 px-3 py-1 text-xs text-slate-300">
+                    <span className="rounded-full border border-slate-200 px-3 py-1 text-xs text-[#3F3F46]">
                       {pendingResults.length} pending
                     </span>
                   </div>
                   <div className="space-y-3">
                     {pendingResults.length === 0 && (
-                      <div className="rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-3 text-sm text-slate-400">
+                      <div className="rounded-xl border border-slate-200 bg-white/70 px-4 py-3 text-sm text-[#6B7280]">
                         No unlinked NHLS results found.
                       </div>
                     )}
                     {pendingResults.map((row) => (
-                      <div key={row.id} className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+                      <div key={row.id} className="rounded-xl border border-slate-200 bg-white/70 p-4">
                         <div className="grid gap-3 lg:grid-cols-[1fr_auto]">
                           <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
                             <div>
                               <p className="text-xs uppercase tracking-wide text-slate-500">Lab number</p>
-                              <p className="text-sm font-medium text-white">{row.nhlsLabNumber}</p>
+                              <p className="text-sm font-medium text-[#1E1B4B]">{row.nhlsLabNumber}</p>
                             </div>
                             <div>
                               <p className="text-xs uppercase tracking-wide text-slate-500">Test</p>
-                              <p className="text-sm font-medium text-white">{row.testName}</p>
+                              <p className="text-sm font-medium text-[#1E1B4B]">{row.testName}</p>
                             </div>
                             <div>
                               <p className="text-xs uppercase tracking-wide text-slate-500">Result</p>
-                              <p className="text-sm font-medium text-white">
+                              <p className="text-sm font-medium text-[#1E1B4B]">
                                 {row.resultValue || 'N/A'} {row.resultUnit || ''}
                               </p>
                             </div>
@@ -417,11 +417,11 @@ const SaInteropDashboard: React.FC<SaInteropDashboardProps> = ({ tenantSlug: ten
                             </div>
                             <div>
                               <p className="text-xs uppercase tracking-wide text-slate-500">Resulted</p>
-                              <p className="text-sm font-medium text-white">{row.resultedAt ? new Date(row.resultedAt).toLocaleString() : 'N/A'}</p>
+                              <p className="text-sm font-medium text-[#1E1B4B]">{row.resultedAt ? new Date(row.resultedAt).toLocaleString() : 'N/A'}</p>
                             </div>
                             <div>
                               <p className="text-xs uppercase tracking-wide text-slate-500">NHLS patient ID</p>
-                              <p className="text-sm font-medium text-white">{row.nhlsPatientId || 'N/A'}</p>
+                              <p className="text-sm font-medium text-[#1E1B4B]">{row.nhlsPatientId || 'N/A'}</p>
                             </div>
                           </div>
                           <div className="flex min-w-[230px] flex-col gap-2">
@@ -431,7 +431,7 @@ const SaInteropDashboard: React.FC<SaInteropDashboardProps> = ({ tenantSlug: ten
                                 setLinkPatientIds((current) => ({ ...current, [row.id]: event.target.value }))
                               }
                               placeholder="Enter patient ID"
-                              className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-cyan-500"
+                              className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none focus:border-cyan-500"
                             />
                             <button
                               type="button"
@@ -448,13 +448,13 @@ const SaInteropDashboard: React.FC<SaInteropDashboardProps> = ({ tenantSlug: ten
                   </div>
                 </section>
 
-                <section className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+                <section className="rounded-2xl border border-slate-200 bg-white/80/60 p-4">
                   <div className="mb-3 flex items-center justify-between gap-3">
                     <div>
-                      <h2 className="text-lg font-semibold text-white">Patient NHLS Results</h2>
-                      <p className="text-sm text-slate-400">Search a patient ID to review linked NHLS results.</p>
+                      <h2 className="text-lg font-semibold text-[#1E1B4B]">Patient NHLS Results</h2>
+                      <p className="text-sm text-[#6B7280]">Search a patient ID to review linked NHLS results.</p>
                     </div>
-                    <span className="rounded-full border border-slate-700 px-3 py-1 text-xs text-slate-300">
+                    <span className="rounded-full border border-slate-200 px-3 py-1 text-xs text-[#3F3F46]">
                       {abnormalPatientResults} abnormal
                     </span>
                   </div>
@@ -463,19 +463,19 @@ const SaInteropDashboard: React.FC<SaInteropDashboardProps> = ({ tenantSlug: ten
                       value={patientSearchId}
                       onChange={(event) => setPatientSearchId(event.target.value)}
                       placeholder="Search patient ID"
-                      className="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-cyan-500"
+                      className="flex-1 rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none focus:border-cyan-500"
                     />
                     <button
                       type="button"
                       onClick={() => void loadPatientResults()}
-                      className="rounded-xl border border-slate-700 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-slate-600 hover:text-white"
+                      className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-[#1E1B4B] transition hover:border-slate-600 hover:text-[#1E1B4B]"
                     >
                       Search
                     </button>
                   </div>
                   <div className="overflow-x-auto">
                     <table className="min-w-full text-sm">
-                      <thead className="text-left text-slate-400">
+                      <thead className="text-left text-[#6B7280]">
                         <tr>
                           <th className="pb-2 pr-4">Resulted</th>
                           <th className="pb-2 pr-4">Lab #</th>
@@ -487,12 +487,12 @@ const SaInteropDashboard: React.FC<SaInteropDashboardProps> = ({ tenantSlug: ten
                       </thead>
                       <tbody>
                         {patientResults.map((row) => (
-                          <tr key={row.id} className="border-t border-slate-800">
-                            <td className="py-3 pr-4 text-slate-300">{row.resultedAt ? new Date(row.resultedAt).toLocaleDateString() : 'N/A'}</td>
-                            <td className="py-3 pr-4 text-white">{row.nhlsLabNumber}</td>
-                            <td className="py-3 pr-4 text-white">{row.testName}</td>
-                            <td className="py-3 pr-4 text-white">{row.resultValue || 'N/A'} {row.resultUnit || ''}</td>
-                            <td className="py-3 pr-4 text-slate-300">{row.referenceRange || 'N/A'}</td>
+                          <tr key={row.id} className="border-t border-slate-200">
+                            <td className="py-3 pr-4 text-[#3F3F46]">{row.resultedAt ? new Date(row.resultedAt).toLocaleDateString() : 'N/A'}</td>
+                            <td className="py-3 pr-4 text-[#1E1B4B]">{row.nhlsLabNumber}</td>
+                            <td className="py-3 pr-4 text-[#1E1B4B]">{row.testName}</td>
+                            <td className="py-3 pr-4 text-[#1E1B4B]">{row.resultValue || 'N/A'} {row.resultUnit || ''}</td>
+                            <td className="py-3 pr-4 text-[#3F3F46]">{row.referenceRange || 'N/A'}</td>
                             <td className="py-3 pr-4">
                               <span className={`rounded-full px-2 py-1 text-xs font-medium ${
                                 row.abnormalFlag ? 'bg-amber-500/15 text-amber-300' : 'bg-emerald-500/15 text-emerald-300'
@@ -515,15 +515,15 @@ const SaInteropDashboard: React.FC<SaInteropDashboardProps> = ({ tenantSlug: ten
                 </section>
               </div>
 
-              <section className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
-                <h2 className="text-lg font-semibold text-white">Manual HL7 Ingest</h2>
-                <p className="mt-1 text-sm text-slate-400">Paste raw NHLS ORU HL7 and store one result row per OBX segment.</p>
+              <section className="rounded-2xl border border-slate-200 bg-white/80/60 p-4">
+                <h2 className="text-lg font-semibold text-[#1E1B4B]">Manual HL7 Ingest</h2>
+                <p className="mt-1 text-sm text-[#6B7280]">Paste raw NHLS ORU HL7 and store one result row per OBX segment.</p>
                 <textarea
                   value={hl7Input}
                   onChange={(event) => setHl7Input(event.target.value)}
                   placeholder="Paste raw HL7 ORU^R01 message here"
                   rows={16}
-                  className="mt-4 w-full rounded-2xl border border-slate-700 bg-slate-950 px-3 py-3 text-sm text-white outline-none focus:border-cyan-500"
+                  className="mt-4 w-full rounded-2xl border border-slate-200 bg-white/80 px-3 py-3 text-sm text-[#1E1B4B] outline-none focus:border-cyan-500"
                 />
                 <button
                   type="button"
@@ -534,7 +534,7 @@ const SaInteropDashboard: React.FC<SaInteropDashboardProps> = ({ tenantSlug: ten
                   Ingest HL7
                 </button>
                 {lastIngestCount !== null && (
-                  <p className="mt-3 text-sm text-slate-300">Last ingest stored {lastIngestCount} parsed result row(s).</p>
+                  <p className="mt-3 text-sm text-[#3F3F46]">Last ingest stored {lastIngestCount} parsed result row(s).</p>
                 )}
               </section>
             </div>
@@ -542,15 +542,15 @@ const SaInteropDashboard: React.FC<SaInteropDashboardProps> = ({ tenantSlug: ten
 
           {tab === 'tierNet' && (
             <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
-              <section className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
-                <h2 className="text-lg font-semibold text-white">Generate Exports</h2>
-                <p className="mt-1 text-sm text-slate-400">Build TIER.net v2 XML from real HIV enrollment and visit data.</p>
+              <section className="rounded-2xl border border-slate-200 bg-white/80/60 p-4">
+                <h2 className="text-lg font-semibold text-[#1E1B4B]">Generate Exports</h2>
+                <p className="mt-1 text-sm text-[#6B7280]">Build TIER.net v2 XML from real HIV enrollment and visit data.</p>
                 <div className="mt-4 space-y-3">
                   <input
                     value={tierPatientId}
                     onChange={(event) => setTierPatientId(event.target.value)}
                     placeholder="Patient ID"
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-cyan-500"
+                    className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none focus:border-cyan-500"
                   />
                   <button
                     type="button"
@@ -563,7 +563,7 @@ const SaInteropDashboard: React.FC<SaInteropDashboardProps> = ({ tenantSlug: ten
                   <button
                     type="button"
                     onClick={() => void handleBatchExport()}
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-700 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:border-slate-600 hover:text-white"
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-[#1E1B4B] transition hover:border-slate-600 hover:text-[#1E1B4B]"
                   >
                     <RefreshCw className="h-4 w-4" />
                     Batch Export All ART Patients
@@ -571,19 +571,19 @@ const SaInteropDashboard: React.FC<SaInteropDashboardProps> = ({ tenantSlug: ten
                 </div>
               </section>
 
-              <section className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+              <section className="rounded-2xl border border-slate-200 bg-white/80/60 p-4">
                 <div className="mb-3 flex items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-lg font-semibold text-white">Export History</h2>
-                    <p className="text-sm text-slate-400">Latest stored TIER.net XML exports.</p>
+                    <h2 className="text-lg font-semibold text-[#1E1B4B]">Export History</h2>
+                    <p className="text-sm text-[#6B7280]">Latest stored TIER.net XML exports.</p>
                   </div>
-                  <span className="rounded-full border border-slate-700 px-3 py-1 text-xs text-slate-300">
+                  <span className="rounded-full border border-slate-200 px-3 py-1 text-xs text-[#3F3F46]">
                     {tierExports.length} exports
                   </span>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="min-w-full text-sm">
-                    <thead className="text-left text-slate-400">
+                    <thead className="text-left text-[#6B7280]">
                       <tr>
                         <th className="pb-2 pr-4">Patient</th>
                         <th className="pb-2 pr-4">Export Date</th>
@@ -595,17 +595,17 @@ const SaInteropDashboard: React.FC<SaInteropDashboardProps> = ({ tenantSlug: ten
                     </thead>
                     <tbody>
                       {tierExports.map((row) => (
-                        <tr key={row.id} className="border-t border-slate-800">
-                          <td className="py-3 pr-4 text-white">{row.patientId}</td>
-                          <td className="py-3 pr-4 text-slate-300">{row.exportDate}</td>
-                          <td className="py-3 pr-4 text-slate-300">{row.exportType}</td>
-                          <td className="py-3 pr-4 text-slate-300">{row.exportStatus}</td>
-                          <td className="py-3 pr-4 text-slate-300">{row.submittedAt ? new Date(row.submittedAt).toLocaleString() : 'N/A'}</td>
+                        <tr key={row.id} className="border-t border-slate-200">
+                          <td className="py-3 pr-4 text-[#1E1B4B]">{row.patientId}</td>
+                          <td className="py-3 pr-4 text-[#3F3F46]">{row.exportDate}</td>
+                          <td className="py-3 pr-4 text-[#3F3F46]">{row.exportType}</td>
+                          <td className="py-3 pr-4 text-[#3F3F46]">{row.exportStatus}</td>
+                          <td className="py-3 pr-4 text-[#3F3F46]">{row.submittedAt ? new Date(row.submittedAt).toLocaleString() : 'N/A'}</td>
                           <td className="py-3 pr-4">
                             <button
                               type="button"
                               onClick={() => void handleDownloadExport(row.id)}
-                              className="rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-slate-600 hover:text-white"
+                              className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-[#1E1B4B] transition hover:border-slate-600 hover:text-[#1E1B4B]"
                             >
                               Download XML
                             </button>
@@ -628,15 +628,15 @@ const SaInteropDashboard: React.FC<SaInteropDashboardProps> = ({ tenantSlug: ten
 
           {tab === 'etrNet' && (
             <div className="grid gap-6 xl:grid-cols-[0.85fr_1.15fr]">
-              <section className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
-                <h2 className="text-lg font-semibold text-white">Notify TB Case</h2>
-                <p className="mt-1 text-sm text-slate-400">Submit a live ETR.net notification or store a real failed record if unreachable.</p>
+              <section className="rounded-2xl border border-slate-200 bg-white/80/60 p-4">
+                <h2 className="text-lg font-semibold text-[#1E1B4B]">Notify TB Case</h2>
+                <p className="mt-1 text-sm text-[#6B7280]">Submit a live ETR.net notification or store a real failed record if unreachable.</p>
                 <div className="mt-4 space-y-3">
                   <input
                     value={tbCaseId}
                     onChange={(event) => setTbCaseId(event.target.value)}
                     placeholder="TB Case ID"
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-cyan-500"
+                    className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-[#1E1B4B] outline-none focus:border-cyan-500"
                   />
                   <button
                     type="button"
@@ -649,19 +649,19 @@ const SaInteropDashboard: React.FC<SaInteropDashboardProps> = ({ tenantSlug: ten
                 </div>
               </section>
 
-              <section className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+              <section className="rounded-2xl border border-slate-200 bg-white/80/60 p-4">
                 <div className="mb-3 flex items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-lg font-semibold text-white">Notification History</h2>
-                    <p className="text-sm text-slate-400">Latest ETR.net notification attempts and outcomes.</p>
+                    <h2 className="text-lg font-semibold text-[#1E1B4B]">Notification History</h2>
+                    <p className="text-sm text-[#6B7280]">Latest ETR.net notification attempts and outcomes.</p>
                   </div>
-                  <span className="rounded-full border border-slate-700 px-3 py-1 text-xs text-slate-300">
+                  <span className="rounded-full border border-slate-200 px-3 py-1 text-xs text-[#3F3F46]">
                     {etrNotifications.length} records
                   </span>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="min-w-full text-sm">
-                    <thead className="text-left text-slate-400">
+                    <thead className="text-left text-[#6B7280]">
                       <tr>
                         <th className="pb-2 pr-4">TB Case</th>
                         <th className="pb-2 pr-4">Date</th>
@@ -672,11 +672,11 @@ const SaInteropDashboard: React.FC<SaInteropDashboardProps> = ({ tenantSlug: ten
                     </thead>
                     <tbody>
                       {etrNotifications.map((row) => (
-                        <tr key={row.id} className="border-t border-slate-800">
-                          <td className="py-3 pr-4 text-white">{row.tbCaseId || 'N/A'}</td>
-                          <td className="py-3 pr-4 text-slate-300">{row.notificationDate}</td>
-                          <td className="py-3 pr-4 text-slate-300">{row.etrReference || 'N/A'}</td>
-                          <td className="py-3 pr-4 text-slate-300">{row.exportStatus}</td>
+                        <tr key={row.id} className="border-t border-slate-200">
+                          <td className="py-3 pr-4 text-[#1E1B4B]">{row.tbCaseId || 'N/A'}</td>
+                          <td className="py-3 pr-4 text-[#3F3F46]">{row.notificationDate}</td>
+                          <td className="py-3 pr-4 text-[#3F3F46]">{row.etrReference || 'N/A'}</td>
+                          <td className="py-3 pr-4 text-[#3F3F46]">{row.exportStatus}</td>
                           <td className="py-3 pr-4 text-rose-300">{row.errorMessage || 'None'}</td>
                         </tr>
                       ))}

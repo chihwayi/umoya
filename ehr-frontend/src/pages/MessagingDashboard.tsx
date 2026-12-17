@@ -194,7 +194,7 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
       received: 'bg-purple-500/20 text-purple-300',
     };
     return (
-      <span className={`px-2 py-0.5 rounded text-xs font-medium ${colors[status] ?? 'bg-slate-700 text-slate-300'}`}>
+      <span className={`px-2 py-0.5 rounded text-xs font-medium ${colors[status] ?? 'bg-slate-700 text-[#3F3F46]'}`}>
         {status}
       </span>
     );
@@ -207,19 +207,19 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
   ];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="min-h-screen ">
       {/* Header */}
-      <div className="bg-slate-900/80 border-b border-slate-800 px-6 py-4">
+      <div className="bg-white/70 border-b border-slate-200 px-6 py-4">
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate(-1)}
-            className="text-slate-400 hover:text-slate-100 transition-colors"
+            className="text-[#6B7280] hover:text-[#1E1B4B] transition-colors"
           >
             <ArrowLeft size={20} />
           </button>
           <div>
             <h1 className="text-xl font-semibold">Africa's Talking — SMS & USSD</h1>
-            <p className="text-sm text-slate-400">{tenantSlug}</p>
+            <p className="text-sm text-[#6B7280]">{tenantSlug}</p>
           </div>
         </div>
 
@@ -231,8 +231,8 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
               onClick={() => setActiveTab(t.key)}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                 activeTab === t.key
-                  ? 'bg-blue-600 text-white'
-                  : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800'
+                  ? 'bg-blue-600 text-[#1E1B4B]'
+                  : 'text-[#6B7280] hover:text-[#1E1B4B] hover:bg-[#1E1B4B]'
               }`}
             >
               {t.icon}
@@ -247,32 +247,32 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
         {activeTab === 'send' && (
           <div className="space-y-6">
             {/* Send SMS panel */}
-            <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-6">
+            <div className="bg-white/70 border border-slate-200 rounded-xl p-6">
               <h2 className="text-base font-semibold mb-4 flex items-center gap-2">
                 <Send size={16} className="text-blue-400" />
                 Send SMS
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1">Recipient phone number</label>
+                  <label className="block text-xs text-[#6B7280] mb-1">Recipient phone number</label>
                   <input
                     type="text"
                     value={smsTo}
                     onChange={(e) => setSmsTo(e.target.value)}
                     placeholder="+254712345678"
-                    className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
+                    className="w-full bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:border-blue-500"
                   />
                 </div>
                 <div className="md:col-span-1" />
                 <div className="md:col-span-2">
-                  <label className="block text-xs text-slate-400 mb-1">Message</label>
+                  <label className="block text-xs text-[#6B7280] mb-1">Message</label>
                   <textarea
                     value={smsMessage}
                     onChange={(e) => setSmsMessage(e.target.value)}
                     rows={3}
                     maxLength={160}
                     placeholder="Message text (160 chars)"
-                    className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500 resize-none"
+                    className="w-full bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:border-blue-500 resize-none"
                   />
                   <div className="text-right text-xs text-slate-500 mt-1">{smsMessage.length}/160</div>
                 </div>
@@ -288,14 +288,14 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
             </div>
 
             {/* Message Logs */}
-            <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-6">
+            <div className="bg-white/70 border border-slate-200 rounded-xl p-6">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-base font-semibold">Message Logs</h2>
                 <div className="flex items-center gap-2">
                   <select
                     value={logsChannel}
                     onChange={(e) => { setLogsChannel(e.target.value); setLogsPage(1); }}
-                    className="bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-slate-100"
+                    className="bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-[#1E1B4B]"
                   >
                     <option value="">All channels</option>
                     <option value="sms">SMS</option>
@@ -305,7 +305,7 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
                   <button
                     onClick={fetchLogs}
                     disabled={logsLoading}
-                    className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors"
+                    className="p-2 rounded-lg bg-[#1E1B4B] hover:bg-slate-700 transition-colors"
                   >
                     <RefreshCw size={14} className={logsLoading ? 'animate-spin' : ''} />
                   </button>
@@ -315,7 +315,7 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="text-slate-400 text-xs border-b border-slate-800">
+                    <tr className="text-[#6B7280] text-xs border-b border-slate-200">
                       <th className="text-left py-2 pr-3">Channel</th>
                       <th className="text-left py-2 pr-3">Dir</th>
                       <th className="text-left py-2 pr-3">Phone</th>
@@ -326,7 +326,7 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
                   </thead>
                   <tbody>
                     {logs.map((log) => (
-                      <tr key={log.id} className="border-b border-slate-800/50 hover:bg-slate-800/30">
+                      <tr key={log.id} className="border-b border-slate-200/50 hover:bg-[#1E1B4B]/30">
                         <td className="py-2 pr-3 capitalize">{log.channel}</td>
                         <td className="py-2 pr-3">
                           <span className={`text-xs ${log.direction === 'outbound' ? 'text-blue-400' : 'text-purple-400'}`}>
@@ -334,11 +334,11 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
                           </span>
                         </td>
                         <td className="py-2 pr-3 font-mono text-xs">{log.phoneNumber}</td>
-                        <td className="py-2 pr-3 text-slate-400 max-w-xs truncate" title={log.messageText}>
+                        <td className="py-2 pr-3 text-[#6B7280] max-w-xs truncate" title={log.messageText}>
                           {log.messageText}
                         </td>
                         <td className="py-2 pr-3">{statusBadge(log.status)}</td>
-                        <td className="py-2 text-xs text-slate-400">
+                        <td className="py-2 text-xs text-[#6B7280]">
                           {new Date(log.sentAt).toLocaleString()}
                         </td>
                       </tr>
@@ -356,13 +356,13 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
 
               {/* Pagination */}
               {logsTotal > 20 && (
-                <div className="flex items-center justify-between mt-4 text-sm text-slate-400">
+                <div className="flex items-center justify-between mt-4 text-sm text-[#6B7280]">
                   <span>{logsTotal} total</span>
                   <div className="flex gap-2">
                     <button
                       onClick={() => setLogsPage((p) => Math.max(1, p - 1))}
                       disabled={logsPage === 1}
-                      className="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-40"
+                      className="px-3 py-1 rounded bg-[#1E1B4B] hover:bg-slate-700 disabled:opacity-40"
                     >
                       Prev
                     </button>
@@ -370,7 +370,7 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
                     <button
                       onClick={() => setLogsPage((p) => p + 1)}
                       disabled={logsPage * 20 >= logsTotal}
-                      className="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-40"
+                      className="px-3 py-1 rounded bg-[#1E1B4B] hover:bg-slate-700 disabled:opacity-40"
                     >
                       Next
                     </button>
@@ -404,7 +404,7 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
                 <button
                   onClick={fetchTemplates}
                   disabled={templatesLoading}
-                  className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors"
+                  className="p-2 rounded-lg bg-[#1E1B4B] hover:bg-slate-700 transition-colors"
                 >
                   <RefreshCw size={14} className={templatesLoading ? 'animate-spin' : ''} />
                 </button>
@@ -413,27 +413,27 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
 
             {/* Edit form */}
             {editingTemplate && (
-              <div className="bg-slate-900/60 border border-blue-500/30 rounded-xl p-6">
+              <div className="bg-white/70 border border-blue-500/30 rounded-xl p-6">
                 <h3 className="text-sm font-semibold mb-4">
                   {editingTemplate.id ? 'Edit Template' : 'New Template'}
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                   <div>
-                    <label className="block text-xs text-slate-400 mb-1">Template Key</label>
+                    <label className="block text-xs text-[#6B7280] mb-1">Template Key</label>
                     <input
                       type="text"
                       value={editingTemplate.templateKey ?? ''}
                       onChange={(e) => setEditingTemplate((t) => ({ ...t!, templateKey: e.target.value }))}
-                      className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
+                      className="w-full bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:border-blue-500"
                       placeholder="appointment_reminder"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs text-slate-400 mb-1">Channel</label>
+                    <label className="block text-xs text-[#6B7280] mb-1">Channel</label>
                     <select
                       value={editingTemplate.channel ?? 'sms'}
                       onChange={(e) => setEditingTemplate((t) => ({ ...t!, channel: e.target.value }))}
-                      className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100"
+                      className="w-full bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-[#1E1B4B]"
                     >
                       <option value="sms">SMS</option>
                       <option value="ussd">USSD</option>
@@ -442,23 +442,23 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs text-slate-400 mb-1">Language</label>
+                    <label className="block text-xs text-[#6B7280] mb-1">Language</label>
                     <input
                       type="text"
                       value={editingTemplate.language ?? 'en'}
                       onChange={(e) => setEditingTemplate((t) => ({ ...t!, language: e.target.value }))}
-                      className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
+                      className="w-full bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:border-blue-500"
                     />
                   </div>
                   <div className="md:col-span-3">
-                    <label className="block text-xs text-slate-400 mb-1">
+                    <label className="block text-xs text-[#6B7280] mb-1">
                       Body Template (use {'{{variableName}}'} for placeholders)
                     </label>
                     <textarea
                       value={editingTemplate.bodyTemplate ?? ''}
                       onChange={(e) => setEditingTemplate((t) => ({ ...t!, bodyTemplate: e.target.value }))}
                       rows={4}
-                      className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-blue-500 resize-none font-mono"
+                      className="w-full bg-[#1E1B4B] border border-slate-200 rounded-lg px-3 py-2 text-sm text-[#1E1B4B] focus:outline-none focus:border-blue-500 resize-none font-mono"
                       placeholder="Hello {{patientName}}, your appointment is on {{appointmentDate}}."
                     />
                   </div>
@@ -482,10 +482,10 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
             )}
 
             {/* Templates list */}
-            <div className="bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden">
+            <div className="bg-white/70 border border-slate-200 rounded-xl overflow-hidden">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-slate-400 text-xs border-b border-slate-800 bg-slate-900/50">
+                  <tr className="text-[#6B7280] text-xs border-b border-slate-200 bg-slate-900/50">
                     <th className="text-left px-4 py-3">Key</th>
                     <th className="text-left px-4 py-3">Channel</th>
                     <th className="text-left px-4 py-3">Lang</th>
@@ -496,11 +496,11 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
                 </thead>
                 <tbody>
                   {templates.map((tmpl) => (
-                    <tr key={tmpl.id} className="border-b border-slate-800/50 hover:bg-slate-800/30">
+                    <tr key={tmpl.id} className="border-b border-slate-200/50 hover:bg-[#1E1B4B]/30">
                       <td className="px-4 py-2 font-mono text-xs text-blue-300">{tmpl.templateKey}</td>
                       <td className="px-4 py-2 capitalize">{tmpl.channel}</td>
                       <td className="px-4 py-2 uppercase text-xs">{tmpl.language}</td>
-                      <td className="px-4 py-2 text-slate-400 text-xs max-w-xs truncate" title={tmpl.bodyTemplate}>
+                      <td className="px-4 py-2 text-[#6B7280] text-xs max-w-xs truncate" title={tmpl.bodyTemplate}>
                         {tmpl.bodyTemplate}
                       </td>
                       <td className="px-4 py-2">
@@ -537,23 +537,23 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-base font-semibold">USSD Sessions</h2>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-[#6B7280] mt-0.5">
                   Sessions initiated via Africa's Talking USSD gateway
                 </p>
               </div>
               <button
                 onClick={fetchSessions}
                 disabled={sessionsLoading}
-                className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors"
+                className="p-2 rounded-lg bg-[#1E1B4B] hover:bg-slate-700 transition-colors"
               >
                 <RefreshCw size={14} className={sessionsLoading ? 'animate-spin' : ''} />
               </button>
             </div>
 
-            <div className="bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden">
+            <div className="bg-white/70 border border-slate-200 rounded-xl overflow-hidden">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-slate-400 text-xs border-b border-slate-800 bg-slate-900/50">
+                  <tr className="text-[#6B7280] text-xs border-b border-slate-200 bg-slate-900/50">
                     <th className="text-left px-4 py-3">Phone</th>
                     <th className="text-left px-4 py-3">Session ID</th>
                     <th className="text-left px-4 py-3">Service Code</th>
@@ -564,25 +564,25 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
                 </thead>
                 <tbody>
                   {sessions.map((s) => (
-                    <tr key={s.id} className="border-b border-slate-800/50 hover:bg-slate-800/30">
+                    <tr key={s.id} className="border-b border-slate-200/50 hover:bg-[#1E1B4B]/30">
                       <td className="px-4 py-2 font-mono text-xs">{s.phoneNumber}</td>
-                      <td className="px-4 py-2 font-mono text-xs text-slate-400 max-w-[160px] truncate" title={s.sessionId}>
+                      <td className="px-4 py-2 font-mono text-xs text-[#6B7280] max-w-[160px] truncate" title={s.sessionId}>
                         {s.sessionId}
                       </td>
                       <td className="px-4 py-2 text-xs">{s.serviceCode ?? '—'}</td>
-                      <td className="px-4 py-2 text-xs text-slate-300">{s.currentMenu ?? '—'}</td>
+                      <td className="px-4 py-2 text-xs text-[#3F3F46]">{s.currentMenu ?? '—'}</td>
                       <td className="px-4 py-2">
                         <span
                           className={`text-xs px-2 py-0.5 rounded font-medium ${
                             s.ended
-                              ? 'bg-slate-700 text-slate-400'
+                              ? 'bg-slate-700 text-[#6B7280]'
                               : 'bg-emerald-500/20 text-emerald-300'
                           }`}
                         >
                           {s.ended ? 'Ended' : 'Active'}
                         </span>
                       </td>
-                      <td className="px-4 py-2 text-xs text-slate-400">
+                      <td className="px-4 py-2 text-xs text-[#6B7280]">
                         {new Date(s.createdAt).toLocaleString()}
                       </td>
                     </tr>
@@ -600,13 +600,13 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
 
             {/* Pagination */}
             {sessionsTotal > 20 && (
-              <div className="flex items-center justify-between text-sm text-slate-400">
+              <div className="flex items-center justify-between text-sm text-[#6B7280]">
                 <span>{sessionsTotal} total</span>
                 <div className="flex gap-2">
                   <button
                     onClick={() => setSessionsPage((p) => Math.max(1, p - 1))}
                     disabled={sessionsPage === 1}
-                    className="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-40"
+                    className="px-3 py-1 rounded bg-[#1E1B4B] hover:bg-slate-700 disabled:opacity-40"
                   >
                     Prev
                   </button>
@@ -614,7 +614,7 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
                   <button
                     onClick={() => setSessionsPage((p) => p + 1)}
                     disabled={sessionsPage * 20 >= sessionsTotal}
-                    className="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-40"
+                    className="px-3 py-1 rounded bg-[#1E1B4B] hover:bg-slate-700 disabled:opacity-40"
                   >
                     Next
                   </button>
@@ -623,9 +623,9 @@ export default function MessagingDashboard({ tenantSlug, token }: MessagingDashb
             )}
 
             {/* Webhook info */}
-            <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-4 text-xs text-slate-400">
-              <p className="font-medium text-slate-300 mb-1">USSD Callback URL</p>
-              <code className="bg-slate-800 px-2 py-1 rounded font-mono">
+            <div className="bg-white/70 border border-slate-200 rounded-xl p-4 text-xs text-[#6B7280]">
+              <p className="font-medium text-[#3F3F46] mb-1">USSD Callback URL</p>
+              <code className="bg-[#1E1B4B] px-2 py-1 rounded font-mono">
                 POST {'{EHR_BASE_URL}'}/at/ussd/callback?tenantId={'{tenantId}'}
               </code>
               <p className="mt-2">Configure this URL in your Africa's Talking dashboard under USSD → Callback URL.</p>

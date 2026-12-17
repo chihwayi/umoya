@@ -128,11 +128,11 @@ const StatCard: React.FC<{ label: string; value: string | number; icon: React.Re
   icon,
   tone,
 }) => (
-  <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
+  <div className="rounded-2xl border border-slate-200 bg-white/70 p-4">
     <div className="flex items-center justify-between gap-3">
       <div>
-        <p className="text-xs uppercase tracking-wide text-slate-400">{label}</p>
-        <p className="mt-2 text-2xl font-semibold text-white">{value}</p>
+        <p className="text-xs uppercase tracking-wide text-[#6B7280]">{label}</p>
+        <p className="mt-2 text-2xl font-semibold text-[#1E1B4B]">{value}</p>
       </div>
       <div className={`rounded-xl p-3 ${tone}`}>{icon}</div>
     </div>
@@ -151,7 +151,7 @@ const TabButton: React.FC<{
     className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium transition ${
       active
         ? 'border-cyan-600 bg-cyan-500/10 text-cyan-200'
-        : 'border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-700 hover:text-white'
+        : 'border-slate-200 bg-white/70 text-[#3F3F46] hover:border-slate-200 hover:text-[#1E1B4B]'
     }`}
   >
     {icon}
@@ -627,27 +627,27 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="min-h-screen ">
       <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => navigate(`/ehr/${tenantSlug}`)}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-sm text-slate-200 hover:border-slate-700 hover:text-white"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm text-[#1E1B4B] hover:border-slate-200 hover:text-[#1E1B4B]"
             >
               <ArrowLeft className="h-4 w-4" />
               Back
             </button>
             <div>
-              <h1 className="text-2xl font-semibold text-white">DHIS2 Tracker + DATIM</h1>
-              <p className="text-sm text-slate-400">Individual TEI enrollment, stage events, and DATIM MER 3.0 submission workflow.</p>
+              <h1 className="text-2xl font-semibold text-[#1E1B4B]">DHIS2 Tracker + DATIM</h1>
+              <p className="text-sm text-[#6B7280]">Individual TEI enrollment, stage events, and DATIM MER 3.0 submission workflow.</p>
             </div>
           </div>
           <button
             type="button"
             onClick={() => void refreshAll()}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-sm text-slate-200 hover:border-slate-700 hover:text-white"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm text-[#1E1B4B] hover:border-slate-200 hover:text-[#1E1B4B]"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
             Refresh
@@ -660,7 +660,7 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
           <StatCard label="Indicator Mappings" value={mappings.length} icon={<GitMerge className="h-5 w-5 text-violet-200" />} tone="bg-violet-500/10" />
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
+        <div className="rounded-2xl border border-slate-200 bg-white/70 p-4">
           <div className="mb-4 flex flex-wrap gap-2">
             <TabButton active={tab === 'tracker'} icon={<Route className="h-4 w-4" />} label="DHIS2 Tracker" onClick={() => setTab('tracker')} />
             <TabButton active={tab === 'datim'} icon={<Database className="h-4 w-4" />} label="DATIM MER" onClick={() => setTab('datim')} />
@@ -675,8 +675,8 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
           {tab === 'tracker' && (
             <div className="space-y-6">
               <div className="grid gap-6 xl:grid-cols-2">
-                <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4">
-                  <h2 className="text-sm font-semibold text-white">Enroll HIV Patient</h2>
+                <div className="rounded-2xl border border-slate-200 bg-white/80 p-4">
+                  <h2 className="text-sm font-semibold text-[#1E1B4B]">Enroll HIV Patient</h2>
                   <div className="mt-4 grid gap-3 md:grid-cols-2">
                     {[
                       ['Patient ID', hivEnrollmentForm.patientId, 'patientId'],
@@ -688,7 +688,7 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                       ['Sex', hivEnrollmentForm.sex, 'sex'],
                       ['ART Start Date', hivEnrollmentForm.artStartDate, 'artStartDate'],
                     ].map(([label, value, key]) => (
-                      <label key={key} className="space-y-1 text-xs text-slate-400">
+                      <label key={key} className="space-y-1 text-xs text-[#6B7280]">
                         <span>{label}</span>
                         <input
                           type={key.toLowerCase().includes('date') || key === 'dob' ? 'date' : 'text'}
@@ -696,7 +696,7 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                           onChange={(event) =>
                             setHivEnrollmentForm((current) => ({ ...current, [key]: event.target.value }))
                           }
-                          className="w-full rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-sm text-white outline-none focus:border-cyan-600"
+                          className="w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2 text-sm text-[#1E1B4B] outline-none focus:border-[#4338CA]"
                         />
                       </label>
                     ))}
@@ -704,14 +704,14 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                   <button
                     type="button"
                     onClick={() => void handleHivEnroll()}
-                    className="mt-4 rounded-xl bg-cyan-600 px-4 py-2 text-sm font-medium text-white hover:bg-cyan-500"
+                    className="mt-4 rounded-xl bg-cyan-600 px-4 py-2 text-sm font-medium text-[#1E1B4B] hover:bg-cyan-500"
                   >
                     Enroll HIV Patient
                   </button>
                 </div>
 
-                <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4">
-                  <h2 className="text-sm font-semibold text-white">Enroll TB Patient</h2>
+                <div className="rounded-2xl border border-slate-200 bg-white/80 p-4">
+                  <h2 className="text-sm font-semibold text-[#1E1B4B]">Enroll TB Patient</h2>
                   <div className="mt-4 grid gap-3 md:grid-cols-2">
                     {[
                       ['Patient ID', tbEnrollmentForm.patientId, 'patientId'],
@@ -723,7 +723,7 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                       ['Sex', tbEnrollmentForm.sex, 'sex'],
                       ['TB Category', tbEnrollmentForm.tbCategory, 'tbCategory'],
                     ].map(([label, value, key]) => (
-                      <label key={key} className="space-y-1 text-xs text-slate-400">
+                      <label key={key} className="space-y-1 text-xs text-[#6B7280]">
                         <span>{label}</span>
                         <input
                           type={key.toLowerCase().includes('date') || key === 'dob' ? 'date' : 'text'}
@@ -731,7 +731,7 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                           onChange={(event) =>
                             setTbEnrollmentForm((current) => ({ ...current, [key]: event.target.value }))
                           }
-                          className="w-full rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-sm text-white outline-none focus:border-cyan-600"
+                          className="w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2 text-sm text-[#1E1B4B] outline-none focus:border-[#4338CA]"
                         />
                       </label>
                     ))}
@@ -739,7 +739,7 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                   <button
                     type="button"
                     onClick={() => void handleTbEnroll()}
-                    className="mt-4 rounded-xl bg-cyan-600 px-4 py-2 text-sm font-medium text-white hover:bg-cyan-500"
+                    className="mt-4 rounded-xl bg-cyan-600 px-4 py-2 text-sm font-medium text-[#1E1B4B] hover:bg-cyan-500"
                   >
                     Enroll TB Patient
                   </button>
@@ -747,32 +747,32 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
               </div>
 
               <div className="grid gap-6 xl:grid-cols-3">
-                <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4 xl:col-span-1">
-                  <h2 className="text-sm font-semibold text-white">Look Up TEI</h2>
+                <div className="rounded-2xl border border-slate-200 bg-white/80 p-4 xl:col-span-1">
+                  <h2 className="text-sm font-semibold text-[#1E1B4B]">Look Up TEI</h2>
                   <div className="mt-3 flex gap-2">
                     <input
                       value={teiLookupId}
                       onChange={(event) => setTeiLookupId(event.target.value)}
                       placeholder="National ID"
-                      className="flex-1 rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-sm text-white outline-none focus:border-cyan-600"
+                      className="flex-1 rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2 text-sm text-[#1E1B4B] outline-none focus:border-[#4338CA]"
                     />
                     <button
                       type="button"
                       onClick={() => void handleLookupTei()}
-                      className="rounded-xl border border-slate-700 px-3 py-2 text-sm text-slate-200 hover:text-white"
+                      className="rounded-xl border border-slate-200 px-3 py-2 text-sm text-[#1E1B4B] hover:text-[#1E1B4B]"
                     >
                       Search
                     </button>
                   </div>
                   {teiLookupResult && (
-                    <pre className="mt-4 overflow-auto rounded-xl border border-slate-800 bg-slate-900 p-3 text-xs text-slate-300">
+                    <pre className="mt-4 overflow-auto rounded-xl border border-slate-200 bg-[#1E1B4B] p-3 text-xs text-[#3F3F46]">
                       {JSON.stringify(teiLookupResult, null, 2)}
                     </pre>
                   )}
                 </div>
 
-                <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4">
-                  <h2 className="text-sm font-semibold text-white">Push ART Visit Event</h2>
+                <div className="rounded-2xl border border-slate-200 bg-white/80 p-4">
+                  <h2 className="text-sm font-semibold text-[#1E1B4B]">Push ART Visit Event</h2>
                   <div className="mt-4 grid gap-3">
                     {[
                       ['TEI UID', artVisitForm.teiUid, 'teiUid'],
@@ -784,13 +784,13 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                       ['Regimen', artVisitForm.regimen, 'regimen'],
                       ['Weight', artVisitForm.weight, 'weight'],
                     ].map(([label, value, key]) => (
-                      <label key={key} className="space-y-1 text-xs text-slate-400">
+                      <label key={key} className="space-y-1 text-xs text-[#6B7280]">
                         <span>{label}</span>
                         <input
                           type={key.toLowerCase().includes('date') ? 'date' : 'text'}
                           value={String(value)}
                           onChange={(event) => setArtVisitForm((current) => ({ ...current, [key]: event.target.value }))}
-                          className="w-full rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-sm text-white outline-none focus:border-cyan-600"
+                          className="w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2 text-sm text-[#1E1B4B] outline-none focus:border-[#4338CA]"
                         />
                       </label>
                     ))}
@@ -798,14 +798,14 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                   <button
                     type="button"
                     onClick={() => void handleArtVisit()}
-                    className="mt-4 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500"
+                    className="mt-4 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-medium text-[#1E1B4B] hover:bg-emerald-500"
                   >
                     Push ART Visit
                   </button>
                 </div>
 
-                <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4">
-                  <h2 className="text-sm font-semibold text-white">Push TB Visit Event</h2>
+                <div className="rounded-2xl border border-slate-200 bg-white/80 p-4">
+                  <h2 className="text-sm font-semibold text-[#1E1B4B]">Push TB Visit Event</h2>
                   <div className="mt-4 grid gap-3">
                     {[
                       ['TEI UID', tbVisitForm.teiUid, 'teiUid'],
@@ -816,13 +816,13 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                       ['Smear Result', tbVisitForm.smearResult, 'smearResult'],
                       ['Outcome', tbVisitForm.outcome, 'outcome'],
                     ].map(([label, value, key]) => (
-                      <label key={key} className="space-y-1 text-xs text-slate-400">
+                      <label key={key} className="space-y-1 text-xs text-[#6B7280]">
                         <span>{label}</span>
                         <input
                           type={key.toLowerCase().includes('date') ? 'date' : 'text'}
                           value={String(value)}
                           onChange={(event) => setTbVisitForm((current) => ({ ...current, [key]: event.target.value }))}
-                          className="w-full rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-sm text-white outline-none focus:border-cyan-600"
+                          className="w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2 text-sm text-[#1E1B4B] outline-none focus:border-[#4338CA]"
                         />
                       </label>
                     ))}
@@ -830,7 +830,7 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                   <button
                     type="button"
                     onClick={() => void handleTbVisit()}
-                    className="mt-4 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500"
+                    className="mt-4 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-medium text-[#1E1B4B] hover:bg-emerald-500"
                   >
                     Push TB Visit
                   </button>
@@ -842,25 +842,25 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
           {tab === 'datim' && (
             <div className="space-y-6">
               <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
-                <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4">
-                  <h2 className="text-sm font-semibold text-white">Preview and Submit DATIM MER 3.0</h2>
+                <div className="rounded-2xl border border-slate-200 bg-white/80 p-4">
+                  <h2 className="text-sm font-semibold text-[#1E1B4B]">Preview and Submit DATIM MER 3.0</h2>
                   <div className="mt-4 grid gap-3 md:grid-cols-2">
-                    <label className="space-y-1 text-xs text-slate-400">
+                    <label className="space-y-1 text-xs text-[#6B7280]">
                       <span>Period</span>
                       <input
                         value={datimForm.period}
                         onChange={(event) => setDatimForm((current) => ({ ...current, period: event.target.value }))}
                         placeholder="202403 or 2024Q1"
-                        className="w-full rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-sm text-white outline-none focus:border-cyan-600"
+                        className="w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2 text-sm text-[#1E1B4B] outline-none focus:border-[#4338CA]"
                       />
                     </label>
-                    <label className="space-y-1 text-xs text-slate-400">
+                    <label className="space-y-1 text-xs text-[#6B7280]">
                       <span>Org Unit UID</span>
                       <input
                         value={datimForm.orgUnitUid}
                         onChange={(event) => setDatimForm((current) => ({ ...current, orgUnitUid: event.target.value }))}
                         placeholder="DHIS2 org unit UID"
-                        className="w-full rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-sm text-white outline-none focus:border-cyan-600"
+                        className="w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2 text-sm text-[#1E1B4B] outline-none focus:border-[#4338CA]"
                       />
                     </label>
                   </div>
@@ -868,7 +868,7 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                     <button
                       type="button"
                       onClick={() => void handlePreview()}
-                      className="rounded-xl border border-slate-700 px-4 py-2 text-sm text-slate-200 hover:text-white"
+                      className="rounded-xl border border-slate-200 px-4 py-2 text-sm text-[#1E1B4B] hover:text-[#1E1B4B]"
                     >
                       Preview
                     </button>
@@ -884,7 +884,7 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                     <button
                       type="button"
                       onClick={() => void handleSubmitDatim()}
-                      className="rounded-xl bg-cyan-600 px-4 py-2 text-sm font-medium text-white hover:bg-cyan-500"
+                      className="rounded-xl bg-cyan-600 px-4 py-2 text-sm font-medium text-[#1E1B4B] hover:bg-cyan-500"
                     >
                       Submit to DATIM
                     </button>
@@ -899,13 +899,13 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                           <span className="rounded-full bg-violet-800/50 px-2 py-0.5 text-xs text-violet-400">{narrativeData.model}</span>
                         )}
                       </div>
-                      <p className="text-sm leading-relaxed text-slate-200">{narrativeData.narrative}</p>
+                      <p className="text-sm leading-relaxed text-[#1E1B4B]">{narrativeData.narrative}</p>
                       {narrativeData.anomalies.length > 0 && (
                         <div className="mt-3 grid gap-1">
                           {narrativeData.anomalies.map((a) => (
-                            <div key={a.indicator} className="flex items-center justify-between rounded-lg bg-slate-900/60 px-3 py-1.5 text-xs">
-                              <span className="font-medium text-slate-300">{a.indicator}</span>
-                              <span className="text-slate-400">{a.current} <span className={a.pctChange >= 0 ? 'text-emerald-400' : 'text-red-400'}>{a.pctChange >= 0 ? `+${a.pctChange}%` : `${a.pctChange}%`}</span> vs {a.previous}</span>
+                            <div key={a.indicator} className="flex items-center justify-between rounded-lg bg-white/70 px-3 py-1.5 text-xs">
+                              <span className="font-medium text-[#3F3F46]">{a.indicator}</span>
+                              <span className="text-[#6B7280]">{a.current} <span className={a.pctChange >= 0 ? 'text-emerald-400' : 'text-red-400'}>{a.pctChange >= 0 ? `+${a.pctChange}%` : `${a.pctChange}%`}</span> vs {a.previous}</span>
                             </div>
                           ))}
                         </div>
@@ -913,16 +913,16 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                     </div>
                   )}
 
-                  <div className="mt-4 overflow-hidden rounded-2xl border border-slate-800">
-                    <table className="min-w-full divide-y divide-slate-800 text-sm">
-                      <thead className="bg-slate-900 text-slate-300">
+                  <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200">
+                    <table className="min-w-full divide-y divide-slate-200 text-sm">
+                      <thead className="bg-[#1E1B4B] text-[#3F3F46]">
                         <tr>
                           <th className="px-3 py-2 text-left font-medium">Indicator</th>
                           <th className="px-3 py-2 text-left font-medium">Disaggregate</th>
                           <th className="px-3 py-2 text-right font-medium">Value</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-800 bg-slate-950 text-slate-200">
+                      <tbody className="border border-slate-300 divide-y divide-slate-200 bg-white/80 text-[#1E1B4B]">
                         {previewRows.map((row) => (
                           <tr key={`${row.indicator}-${row.disaggregate}`}>
                             <td className="px-3 py-2">{row.indicator}</td>
@@ -942,8 +942,8 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4">
-                  <h2 className="text-sm font-semibold text-white">Submission Trend</h2>
+                <div className="rounded-2xl border border-slate-200 bg-white/80 p-4">
+                  <h2 className="text-sm font-semibold text-[#1E1B4B]">Submission Trend</h2>
                   <div className="mt-4 h-72">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={submissionChartData}>
@@ -958,9 +958,9 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                 </div>
               </div>
 
-              <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950">
-                <table className="min-w-full divide-y divide-slate-800 text-sm">
-                  <thead className="bg-slate-900 text-slate-300">
+              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white/80">
+                <table className="min-w-full divide-y divide-slate-200 text-sm">
+                  <thead className="bg-[#1E1B4B] text-[#3F3F46]">
                     <tr>
                       <th className="px-3 py-2 text-left font-medium">Period</th>
                       <th className="px-3 py-2 text-left font-medium">Org Unit</th>
@@ -969,7 +969,7 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                       <th className="px-3 py-2 text-left font-medium">Submitted</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800 bg-slate-950 text-slate-200">
+                  <tbody className="border border-slate-300 divide-y divide-slate-200 bg-white/80 text-[#1E1B4B]">
                     {submissions.map((row) => (
                       <tr key={row.id}>
                         <td className="px-3 py-2">{row.period}</td>
@@ -994,8 +994,8 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
 
           {tab === 'mappings' && (
             <div className="space-y-6">
-              <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4">
-                <h2 className="text-sm font-semibold text-white">Add or Update Indicator Mapping</h2>
+              <div className="rounded-2xl border border-slate-200 bg-white/80 p-4">
+                <h2 className="text-sm font-semibold text-[#1E1B4B]">Add or Update Indicator Mapping</h2>
                 <div className="mt-4 grid gap-3 md:grid-cols-3">
                   {[
                     ['MER Indicator', mappingForm.merIndicator, 'merIndicator'],
@@ -1005,12 +1005,12 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                     ['Period Type', mappingForm.periodType, 'periodType'],
                     ['Notes', mappingForm.notes, 'notes'],
                   ].map(([label, value, key]) => (
-                    <label key={key} className="space-y-1 text-xs text-slate-400">
+                    <label key={key} className="space-y-1 text-xs text-[#6B7280]">
                       <span>{label}</span>
                       <input
                         value={String(value)}
                         onChange={(event) => setMappingForm((current) => ({ ...current, [key]: event.target.value }))}
-                        className="w-full rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-sm text-white outline-none focus:border-cyan-600"
+                        className="w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2 text-sm text-[#1E1B4B] outline-none focus:border-[#4338CA]"
                       />
                     </label>
                   ))}
@@ -1018,15 +1018,15 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                 <button
                   type="button"
                   onClick={() => void handleUpsertMapping()}
-                  className="mt-4 rounded-xl bg-cyan-600 px-4 py-2 text-sm font-medium text-white hover:bg-cyan-500"
+                  className="mt-4 rounded-xl bg-cyan-600 px-4 py-2 text-sm font-medium text-[#1E1B4B] hover:bg-cyan-500"
                 >
                   Save Mapping
                 </button>
               </div>
 
-              <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950">
-                <table className="min-w-full divide-y divide-slate-800 text-sm">
-                  <thead className="bg-slate-900 text-slate-300">
+              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white/80">
+                <table className="min-w-full divide-y divide-slate-200 text-sm">
+                  <thead className="bg-[#1E1B4B] text-[#3F3F46]">
                     <tr>
                       <th className="px-3 py-2 text-left font-medium">Indicator</th>
                       <th className="px-3 py-2 text-left font-medium">Disaggregate</th>
@@ -1035,7 +1035,7 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                       <th className="px-3 py-2 text-left font-medium">Period Type</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800 bg-slate-950 text-slate-200">
+                  <tbody className="border border-slate-300 divide-y divide-slate-200 bg-white/80 text-[#1E1B4B]">
                     {mappings.map((row) => (
                       <tr key={row.id}>
                         <td className="px-3 py-2">{row.merIndicator}</td>
@@ -1059,7 +1059,7 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
           )}
           {tab === 'aggregate' && (
             <div className="space-y-5">
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-[#6B7280]">
                 Select a clinical domain and reporting period, then push aggregate data to DHIS2.
                 All 18 profiles are sourced directly from live EHR clinical data.
               </p>
@@ -1070,7 +1070,7 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                   <select
                     value={selectedProfile}
                     onChange={e => setSelectedProfile(e.target.value)}
-                    className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white outline-none focus:border-cyan-600"
+                    className="w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2 text-sm text-[#1E1B4B] outline-none focus:border-[#4338CA]"
                   >
                     {aggregateProfiles.map(p => (
                       <option key={p.key} value={p.key}>{p.label} ({p.period})</option>
@@ -1084,14 +1084,14 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                     value={aggregatePeriod}
                     onChange={e => setAggregatePeriod(e.target.value)}
                     placeholder="202605"
-                    className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white outline-none focus:border-cyan-600"
+                    className="w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2 text-sm text-[#1E1B4B] outline-none focus:border-[#4338CA]"
                   />
                 </div>
                 <div className="flex items-end">
                   <button
                     onClick={sendAggregateReport}
                     disabled={aggregateLoading}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-cyan-500 disabled:opacity-50"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-600 px-4 py-2 text-sm font-semibold text-[#1E1B4B] transition hover:bg-cyan-500 disabled:opacity-50"
                   >
                     {aggregateLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                     Send to DHIS2
@@ -1108,15 +1108,15 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                     <span className={`text-sm font-bold ${aggregateResult.status === 'ERROR' ? 'text-red-300' : 'text-emerald-300'}`}>
                       {aggregateResult.status}
                     </span>
-                    {aggregateResult.profile && <span className="text-xs text-slate-400">— {aggregateResult.profile}</span>}
-                    {aggregateResult.period && <span className="text-xs text-slate-400">period {aggregateResult.period}</span>}
+                    {aggregateResult.profile && <span className="text-xs text-[#6B7280]">— {aggregateResult.profile}</span>}
+                    {aggregateResult.period && <span className="text-xs text-[#6B7280]">period {aggregateResult.period}</span>}
                   </div>
-                  <p className="text-xs text-slate-300">{aggregateResult.message}</p>
+                  <p className="text-xs text-[#3F3F46]">{aggregateResult.message}</p>
                   {aggregateResult.dataValues != null && (
-                    <p className="mt-1 text-xs text-slate-400">{aggregateResult.dataValues} data values submitted</p>
+                    <p className="mt-1 text-xs text-[#6B7280]">{aggregateResult.dataValues} data values submitted</p>
                   )}
                   {aggregateResult.imported != null && (
-                    <p className="mt-1 text-xs text-slate-400">
+                    <p className="mt-1 text-xs text-[#6B7280]">
                       Imported: {aggregateResult.imported} · Updated: {aggregateResult.updated ?? 0} · Ignored: {aggregateResult.ignored ?? 0}
                     </p>
                   )}
@@ -1133,7 +1133,7 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                             <div key={i} className="rounded-lg border border-yellow-700/30 bg-yellow-900/20 px-3 py-2 text-xs">
                               <span className="font-semibold text-yellow-300">{v.ruleName}</span>
                               <span className="ml-2 text-yellow-200/70">{v.description}</span>
-                              <span className="ml-2 text-slate-400">({v.leftValue} {v.operator.replace(/_/g,' ')} {v.rightValue})</span>
+                              <span className="ml-2 text-[#6B7280]">({v.leftValue} {v.operator.replace(/_/g,' ')} {v.rightValue})</span>
                             </div>
                           ))}
                         </div>
@@ -1143,8 +1143,8 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                 </div>
               )}
 
-              <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4">
-                <h3 className="mb-3 text-sm font-semibold text-white">All Available Profiles</h3>
+              <div className="rounded-2xl border border-slate-200 bg-white/80 p-4">
+                <h3 className="mb-3 text-sm font-semibold text-[#1E1B4B]">All Available Profiles</h3>
                 <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                   {aggregateProfiles.map(p => (
                     <button
@@ -1153,7 +1153,7 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                       className={`rounded-xl border px-3 py-2 text-left text-xs transition ${
                         selectedProfile === p.key
                           ? 'border-cyan-600 bg-cyan-500/10 text-cyan-200'
-                          : 'border-slate-800 text-slate-400 hover:border-slate-600 hover:text-white'
+                          : 'border-slate-200 text-[#6B7280] hover:border-slate-600 hover:text-[#1E1B4B]'
                       }`}
                     >
                       <span className="block font-semibold">{p.label}</span>
@@ -1175,13 +1175,13 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                     value={benchmarkPeriod}
                     onChange={e => setBenchmarkPeriod(e.target.value)}
                     placeholder="202605"
-                    className="w-48 rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white outline-none focus:border-cyan-600"
+                    className="w-48 rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2 text-sm text-[#1E1B4B] outline-none focus:border-[#4338CA]"
                   />
                 </div>
                 <button
                   onClick={loadBenchmarks}
                   disabled={benchmarkLoading}
-                  className="inline-flex items-center gap-2 rounded-xl bg-cyan-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-cyan-500 disabled:opacity-50"
+                  className="inline-flex items-center gap-2 rounded-xl bg-cyan-600 px-4 py-2 text-sm font-semibold text-[#1E1B4B] transition hover:bg-cyan-500 disabled:opacity-50"
                 >
                   {benchmarkLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
                   Pull from DHIS2
@@ -1193,7 +1193,7 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                 )}
               </div>
 
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-[#6B7280]">
                 This pulls your facility's key performance indicators directly from DHIS2 analytics.
                 Values reflect data already submitted to DHIS2 — configure credentials to see live benchmarks.
               </p>
@@ -1209,9 +1209,9 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                   {/* Org unit context */}
                   {(benchmarkData.districtOrgUnit || benchmarkData.nationalOrgUnit) && (
                     <div className="flex flex-wrap gap-3 text-xs text-slate-500">
-                      {benchmarkData.facilityOrgUnit && <span>Facility: <span className="font-mono text-slate-400">{benchmarkData.facilityOrgUnit}</span></span>}
-                      {benchmarkData.districtOrgUnit && <span>District: <span className="font-mono text-slate-400">{benchmarkData.districtOrgUnit}</span></span>}
-                      {benchmarkData.nationalOrgUnit && <span>National: <span className="font-mono text-slate-400">{benchmarkData.nationalOrgUnit}</span></span>}
+                      {benchmarkData.facilityOrgUnit && <span>Facility: <span className="font-mono text-[#6B7280]">{benchmarkData.facilityOrgUnit}</span></span>}
+                      {benchmarkData.districtOrgUnit && <span>District: <span className="font-mono text-[#6B7280]">{benchmarkData.districtOrgUnit}</span></span>}
+                      {benchmarkData.nationalOrgUnit && <span>National: <span className="font-mono text-[#6B7280]">{benchmarkData.nationalOrgUnit}</span></span>}
                     </div>
                   )}
 
@@ -1239,15 +1239,15 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                         : 'No benchmark';
 
                       return (
-                        <div key={ind.dataElement} className="grid grid-cols-1 sm:grid-cols-4 gap-2 rounded-xl border border-slate-800 bg-slate-950 px-4 py-3 items-center">
+                        <div key={ind.dataElement} className="grid grid-cols-1 sm:grid-cols-4 gap-2 rounded-xl border border-slate-200 bg-white/80 px-4 py-3 items-center">
                           <div className="col-span-1">
-                            <p className="text-xs font-semibold text-white">{ind.label}</p>
+                            <p className="text-xs font-semibold text-[#1E1B4B]">{ind.label}</p>
                             <p className="text-[10px] text-slate-600">{ind.unit}</p>
                           </div>
                           <div className="text-center">
                             {ind.facilityValue !== null ? (
                               <div>
-                                <span className="text-xl font-black text-white">{ind.facilityValue.toLocaleString()}</span>
+                                <span className="text-xl font-black text-[#1E1B4B]">{ind.facilityValue.toLocaleString()}</span>
                                 <span className={`ml-1.5 text-xs font-bold ${trendColor}`} title={trendLabel}>{trendIcon}</span>
                               </div>
                             ) : (
@@ -1256,14 +1256,14 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                           </div>
                           <div className="text-center">
                             {ind.districtAvg !== null ? (
-                              <span className="text-sm font-semibold text-slate-300">{ind.districtAvg.toLocaleString()}</span>
+                              <span className="text-sm font-semibold text-[#3F3F46]">{ind.districtAvg.toLocaleString()}</span>
                             ) : (
                               <span className="text-xs text-slate-600">—</span>
                             )}
                           </div>
                           <div className="text-center">
                             {ind.nationalAvg !== null ? (
-                              <span className="text-sm font-semibold text-slate-400">{ind.nationalAvg.toLocaleString()}</span>
+                              <span className="text-sm font-semibold text-[#6B7280]">{ind.nationalAvg.toLocaleString()}</span>
                             ) : (
                               <span className="text-xs text-slate-600">—</span>
                             )}
@@ -1295,9 +1295,9 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
           {tab === 'subscriptions' && (
             <div className="space-y-6">
               {/* Add / Edit form */}
-              <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4">
-                <h2 className="text-sm font-semibold text-white">Subscribe to Programme Indicator</h2>
-                <p className="mt-1 text-xs text-slate-400">
+              <div className="rounded-2xl border border-slate-200 bg-white/80 p-4">
+                <h2 className="text-sm font-semibold text-[#1E1B4B]">Subscribe to Programme Indicator</h2>
+                <p className="mt-1 text-xs text-[#6B7280]">
                   Enter a DHIS2 programme indicator code. The system will poll DHIS2 periodically and surface an alert when the value crosses your threshold.
                 </p>
                 <div className="mt-4 grid gap-3 md:grid-cols-3">
@@ -1306,22 +1306,22 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                     ['Indicator Name', subscriptionForm.indicatorName, 'indicatorName', 'Display name'],
                     ['Threshold Value', subscriptionForm.thresholdValue, 'thresholdValue', '0'],
                   ].map(([label, value, key, placeholder]) => (
-                    <label key={key} className="space-y-1 text-xs text-slate-400">
+                    <label key={key} className="space-y-1 text-xs text-[#6B7280]">
                       <span>{label}</span>
                       <input
                         value={String(value)}
                         placeholder={placeholder}
                         onChange={(e) => setSubscriptionForm((s) => ({ ...s, [key]: e.target.value }))}
-                        className="w-full rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-sm text-white outline-none focus:border-cyan-600"
+                        className="w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2 text-sm text-[#1E1B4B] outline-none focus:border-[#4338CA]"
                       />
                     </label>
                   ))}
-                  <label className="space-y-1 text-xs text-slate-400">
+                  <label className="space-y-1 text-xs text-[#6B7280]">
                     <span>Threshold Operator</span>
                     <select
                       value={subscriptionForm.thresholdOperator}
                       onChange={(e) => setSubscriptionForm((s) => ({ ...s, thresholdOperator: e.target.value }))}
-                      className="w-full rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-sm text-white outline-none focus:border-cyan-600"
+                      className="w-full rounded-xl border border-slate-200 bg-[#1E1B4B] px-3 py-2 text-sm text-[#1E1B4B] outline-none focus:border-[#4338CA]"
                     >
                       <option value="above">Above</option>
                       <option value="below">Below</option>
@@ -1336,13 +1336,13 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                     onChange={(e) => setSubscriptionForm((s) => ({ ...s, alertEnabled: e.target.checked }))}
                     className="rounded"
                   />
-                  <label htmlFor="alertEnabled" className="text-xs text-slate-400">Alert enabled</label>
+                  <label htmlFor="alertEnabled" className="text-xs text-[#6B7280]">Alert enabled</label>
                 </div>
                 <div className="mt-4 flex flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={() => void handleUpsertSubscription()}
-                    className="rounded-xl bg-cyan-600 px-4 py-2 text-sm font-medium text-white hover:bg-cyan-500"
+                    className="rounded-xl bg-cyan-600 px-4 py-2 text-sm font-medium text-[#1E1B4B] hover:bg-cyan-500"
                   >
                     Save Subscription
                   </button>
@@ -1350,7 +1350,7 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                     type="button"
                     onClick={() => void handleCheckSubscriptions()}
                     disabled={checkLoading}
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-700 px-4 py-2 text-sm text-slate-200 hover:text-white disabled:opacity-50"
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-sm text-[#1E1B4B] hover:text-[#1E1B4B] disabled:opacity-50"
                   >
                     {checkLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <BellRing className="h-4 w-4" />}
                     Check Now
@@ -1360,14 +1360,14 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
 
               {/* Check results */}
               {checkResults.length > 0 && (
-                <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4">
-                  <h3 className="mb-3 text-sm font-semibold text-white">Latest Check Results</h3>
+                <div className="rounded-2xl border border-slate-200 bg-white/80 p-4">
+                  <h3 className="mb-3 text-sm font-semibold text-[#1E1B4B]">Latest Check Results</h3>
                   <div className="space-y-2">
                     {checkResults.map((r) => (
-                      <div key={r.indicatorCode} className={`flex items-center justify-between rounded-xl border px-4 py-2 text-sm ${r.breached ? 'border-red-800 bg-red-950/30' : 'border-slate-800 bg-slate-900'}`}>
-                        <span className="font-medium text-slate-200">{r.indicatorCode}</span>
+                      <div key={r.indicatorCode} className={`flex items-center justify-between rounded-xl border px-4 py-2 text-sm ${r.breached ? 'border-red-800 bg-red-950/30' : 'border-slate-200 bg-slate-900'}`}>
+                        <span className="font-medium text-[#1E1B4B]">{r.indicatorCode}</span>
                         <div className="flex items-center gap-3">
-                          <span className="text-slate-400">{r.value.toLocaleString()}</span>
+                          <span className="text-[#6B7280]">{r.value.toLocaleString()}</span>
                           {r.breached
                             ? <span className="flex items-center gap-1 text-red-400"><AlertTriangle className="h-4 w-4" /> Threshold breached</span>
                             : <span className="flex items-center gap-1 text-emerald-400"><CheckCircle2 className="h-4 w-4" /> Within threshold</span>
@@ -1380,9 +1380,9 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
               )}
 
               {/* Subscriptions list */}
-              <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950">
-                <table className="min-w-full divide-y divide-slate-800 text-sm">
-                  <thead className="bg-slate-900 text-slate-300">
+              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white/80">
+                <table className="min-w-full divide-y divide-slate-200 text-sm">
+                  <thead className="bg-[#1E1B4B] text-[#3F3F46]">
                     <tr>
                       <th className="px-3 py-2 text-left font-medium">Indicator</th>
                       <th className="px-3 py-2 text-left font-medium">Threshold</th>
@@ -1392,7 +1392,7 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                       <th className="px-3 py-2 text-left font-medium">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800 bg-slate-950 text-slate-200">
+                  <tbody className="border border-slate-300 divide-y divide-slate-200 bg-white/80 text-[#1E1B4B]">
                     {subscriptions.map((sub) => (
                       <tr key={sub.id}>
                         <td className="px-3 py-2">
@@ -1435,18 +1435,18 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
             <div className="space-y-6">
               {/* Period selector */}
               <div className="flex items-center gap-3">
-                <span className="text-slate-400 text-sm">Period:</span>
+                <span className="text-[#6B7280] text-sm">Period:</span>
                 <input
                   type="text"
                   value={extendedMerPeriod}
                   onChange={(e) => setExtendedMerPeriod(e.target.value)}
                   placeholder="e.g. 202606 or 2026Q2"
-                  className="bg-slate-800 border border-slate-700 text-slate-200 rounded px-3 py-1.5 text-sm w-36"
+                  className="bg-[#1E1B4B] border border-slate-200 text-[#1E1B4B] rounded px-3 py-1.5 text-sm w-36"
                 />
                 <button
                   onClick={() => loadExtendedMer(extendedMerPeriod)}
                   disabled={extendedMerLoading}
-                  className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-1.5 rounded text-sm font-medium disabled:opacity-50"
+                  className="bg-blue-600 hover:bg-blue-700 text-[#1E1B4B] px-4 py-1.5 rounded text-sm font-medium disabled:opacity-50"
                 >
                   {extendedMerLoading ? 'Loading…' : 'Load'}
                 </button>
@@ -1471,42 +1471,42 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                 return (
                   <div className="space-y-6">
                     {/* TB-HIV indicators */}
-                    <div className="bg-slate-800 border border-slate-700 rounded-lg overflow-hidden">
-                      <div className="px-4 py-3 border-b border-slate-700">
-                        <h3 className="text-slate-200 font-semibold text-sm uppercase tracking-wider">TB-HIV Indicators</h3>
+                    <div className="bg-[#1E1B4B] border border-slate-200 rounded-lg overflow-hidden">
+                      <div className="px-4 py-3 border-b border-slate-200">
+                        <h3 className="text-[#1E1B4B] font-semibold text-sm uppercase tracking-wider">TB-HIV Indicators</h3>
                       </div>
                       <table className="w-full text-sm">
                         <thead>
-                          <tr className="border-b border-slate-700">
-                            <th className="text-left px-4 py-2 text-slate-400 font-medium">Indicator</th>
-                            <th className="text-right px-4 py-2 text-slate-400 font-medium">Value</th>
-                            <th className="text-right px-4 py-2 text-slate-400 font-medium">Denom</th>
-                            <th className="text-right px-4 py-2 text-slate-400 font-medium">Coverage</th>
+                          <tr className="border-b border-slate-200">
+                            <th className="text-left px-4 py-2 text-[#6B7280] font-medium">Indicator</th>
+                            <th className="text-right px-4 py-2 text-[#6B7280] font-medium">Value</th>
+                            <th className="text-right px-4 py-2 text-[#6B7280] font-medium">Denom</th>
+                            <th className="text-right px-4 py-2 text-[#6B7280] font-medium">Coverage</th>
                           </tr>
                         </thead>
                         <tbody>
-                          <tr className="border-b border-slate-700/50">
-                            <td className="px-4 py-2.5 text-slate-200 font-medium">TX_TB</td>
-                            <td className="px-4 py-2.5 text-right text-slate-300">{tb.txTb.total.toLocaleString()}</td>
-                            <td className="px-4 py-2.5 text-right text-slate-400">{tb.txTbD.total.toLocaleString()}</td>
+                          <tr className="border-b border-slate-200/50">
+                            <td className="px-4 py-2.5 text-[#1E1B4B] font-medium">TX_TB</td>
+                            <td className="px-4 py-2.5 text-right text-[#3F3F46]">{tb.txTb.total.toLocaleString()}</td>
+                            <td className="px-4 py-2.5 text-right text-[#6B7280]">{tb.txTbD.total.toLocaleString()}</td>
                             <td className="px-4 py-2.5 text-right">{coverageBadge(tb.coverage)}</td>
                           </tr>
-                          <tr className="border-b border-slate-700/50">
-                            <td className="px-4 py-2.5 text-slate-200 font-medium">TB_STAT</td>
-                            <td className="px-4 py-2.5 text-right text-slate-300">{tb.tbStat.numerator.toLocaleString()}</td>
-                            <td className="px-4 py-2.5 text-right text-slate-400">{tb.tbStat.denominator.toLocaleString()}</td>
+                          <tr className="border-b border-slate-200/50">
+                            <td className="px-4 py-2.5 text-[#1E1B4B] font-medium">TB_STAT</td>
+                            <td className="px-4 py-2.5 text-right text-[#3F3F46]">{tb.tbStat.numerator.toLocaleString()}</td>
+                            <td className="px-4 py-2.5 text-right text-[#6B7280]">{tb.tbStat.denominator.toLocaleString()}</td>
                             <td className="px-4 py-2.5 text-right">{coverageBadge(tb.tbStat.coverage)}</td>
                           </tr>
-                          <tr className="border-b border-slate-700/50">
-                            <td className="px-4 py-2.5 text-slate-200 font-medium">TB_ART</td>
-                            <td className="px-4 py-2.5 text-right text-slate-300">{tb.tbArt.total.toLocaleString()}</td>
-                            <td className="px-4 py-2.5 text-right text-slate-400">{tb.tbStat.numerator.toLocaleString()}</td>
+                          <tr className="border-b border-slate-200/50">
+                            <td className="px-4 py-2.5 text-[#1E1B4B] font-medium">TB_ART</td>
+                            <td className="px-4 py-2.5 text-right text-[#3F3F46]">{tb.tbArt.total.toLocaleString()}</td>
+                            <td className="px-4 py-2.5 text-right text-[#6B7280]">{tb.tbStat.numerator.toLocaleString()}</td>
                             <td className="px-4 py-2.5 text-right">{coverageBadge(tb.tbArt.coverage)}</td>
                           </tr>
                           <tr>
-                            <td className="px-4 py-2.5 text-slate-200 font-medium">TB_PREV</td>
-                            <td className="px-4 py-2.5 text-right text-slate-300">{tb.tbPrev.total.toLocaleString()}</td>
-                            <td className="px-4 py-2.5 text-right text-slate-400">—</td>
+                            <td className="px-4 py-2.5 text-[#1E1B4B] font-medium">TB_PREV</td>
+                            <td className="px-4 py-2.5 text-right text-[#3F3F46]">{tb.tbPrev.total.toLocaleString()}</td>
+                            <td className="px-4 py-2.5 text-right text-[#6B7280]">—</td>
                             <td className="px-4 py-2.5 text-right text-slate-500">—</td>
                           </tr>
                         </tbody>
@@ -1514,40 +1514,40 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                     </div>
 
                     {/* PMTCT indicators */}
-                    <div className="bg-slate-800 border border-slate-700 rounded-lg overflow-hidden">
-                      <div className="px-4 py-3 border-b border-slate-700">
-                        <h3 className="text-slate-200 font-semibold text-sm uppercase tracking-wider">PMTCT Indicators</h3>
+                    <div className="bg-[#1E1B4B] border border-slate-200 rounded-lg overflow-hidden">
+                      <div className="px-4 py-3 border-b border-slate-200">
+                        <h3 className="text-[#1E1B4B] font-semibold text-sm uppercase tracking-wider">PMTCT Indicators</h3>
                       </div>
                       <div className="px-4 py-4 grid grid-cols-2 gap-6">
                         <div>
-                          <div className="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-2">PMTCT_EID</div>
-                          <div className="text-slate-200 text-sm">Early (≤2 months): <span className="text-teal-400 font-semibold">{pmtct.eid.early}</span></div>
-                          <div className="text-slate-200 text-sm mt-1">Late (2–12 months): <span className="text-teal-400 font-semibold">{pmtct.eid.late}</span></div>
+                          <div className="text-[#6B7280] text-xs font-semibold uppercase tracking-wider mb-2">PMTCT_EID</div>
+                          <div className="text-[#1E1B4B] text-sm">Early (≤2 months): <span className="text-teal-400 font-semibold">{pmtct.eid.early}</span></div>
+                          <div className="text-[#1E1B4B] text-sm mt-1">Late (2–12 months): <span className="text-teal-400 font-semibold">{pmtct.eid.late}</span></div>
                         </div>
                         <div>
-                          <div className="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-2">PMTCT_FO</div>
-                          <div className="text-slate-200 text-sm">HIV-free: <span className="text-teal-400 font-semibold">{pmtct.fo.hivFree}</span>{foTotal > 0 && <span className="text-slate-500 ml-1">({((pmtct.fo.hivFree / foTotal) * 100).toFixed(1)}%)</span>}</div>
-                          <div className="text-slate-200 text-sm mt-0.5">HIV-infected: <span className="text-red-400 font-semibold">{pmtct.fo.hivInfected}</span></div>
-                          <div className="text-slate-200 text-sm mt-0.5">Deceased: <span className="text-red-400 font-semibold">{pmtct.fo.deceased}</span> · LTFU: <span className="text-amber-400 font-semibold">{pmtct.fo.ltfu}</span></div>
+                          <div className="text-[#6B7280] text-xs font-semibold uppercase tracking-wider mb-2">PMTCT_FO</div>
+                          <div className="text-[#1E1B4B] text-sm">HIV-free: <span className="text-teal-400 font-semibold">{pmtct.fo.hivFree}</span>{foTotal > 0 && <span className="text-slate-500 ml-1">({((pmtct.fo.hivFree / foTotal) * 100).toFixed(1)}%)</span>}</div>
+                          <div className="text-[#1E1B4B] text-sm mt-0.5">HIV-infected: <span className="text-red-400 font-semibold">{pmtct.fo.hivInfected}</span></div>
+                          <div className="text-[#1E1B4B] text-sm mt-0.5">Deceased: <span className="text-red-400 font-semibold">{pmtct.fo.deceased}</span> · LTFU: <span className="text-amber-400 font-semibold">{pmtct.fo.ltfu}</span></div>
                         </div>
                       </div>
                     </div>
 
                     {/* HTS_SELF */}
-                    <div className="bg-slate-800 border border-slate-700 rounded-lg px-4 py-4">
-                      <div className="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-3">HTS_SELF — Self-Tests Distributed</div>
+                    <div className="bg-[#1E1B4B] border border-slate-200 rounded-lg px-4 py-4">
+                      <div className="text-[#6B7280] text-xs font-semibold uppercase tracking-wider mb-3">HTS_SELF — Self-Tests Distributed</div>
                       <div className="flex items-center gap-6 flex-wrap">
                         <div className="text-center">
-                          <div className="text-2xl font-bold text-slate-100">{hts.total.toLocaleString()}</div>
-                          <div className="text-slate-400 text-xs mt-0.5">Total</div>
+                          <div className="text-2xl font-bold text-[#1E1B4B]">{hts.total.toLocaleString()}</div>
+                          <div className="text-[#6B7280] text-xs mt-0.5">Total</div>
                         </div>
                         <div className="text-center">
                           <div className="text-xl font-semibold text-pink-400">{hts.female.toLocaleString()}</div>
-                          <div className="text-slate-400 text-xs mt-0.5">Female {hts.total > 0 && `(${((hts.female / hts.total) * 100).toFixed(1)}%)`}</div>
+                          <div className="text-[#6B7280] text-xs mt-0.5">Female {hts.total > 0 && `(${((hts.female / hts.total) * 100).toFixed(1)}%)`}</div>
                         </div>
                         <div className="text-center">
                           <div className="text-xl font-semibold text-blue-400">{hts.male.toLocaleString()}</div>
-                          <div className="text-slate-400 text-xs mt-0.5">Male {hts.total > 0 && `(${((hts.male / hts.total) * 100).toFixed(1)}%)`}</div>
+                          <div className="text-[#6B7280] text-xs mt-0.5">Male {hts.total > 0 && `(${((hts.male / hts.total) * 100).toFixed(1)}%)`}</div>
                         </div>
                       </div>
                     </div>
@@ -1562,24 +1562,24 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
             <div className="space-y-6 p-6">
               <div className="flex items-center gap-4 flex-wrap">
                 <div>
-                  <label className="text-xs text-slate-400 block mb-1">Period (YYYYMM)</label>
+                  <label className="text-xs text-[#6B7280] block mb-1">Period (YYYYMM)</label>
                   <input
                     value={validationPeriod}
                     onChange={e => setValidationPeriod(e.target.value)}
-                    className="bg-slate-800 border border-slate-600 rounded px-3 py-1 text-sm w-28 text-white"
+                    className="bg-[#1E1B4B] border border-slate-600 rounded px-3 py-1 text-sm w-28 text-[#1E1B4B]"
                     maxLength={6}
                   />
                 </div>
                 <button
                   onClick={loadValidation}
-                  className="flex items-center gap-1 bg-slate-700 hover:bg-slate-600 text-white px-3 py-2 rounded text-sm"
+                  className="flex items-center gap-1 bg-slate-700 hover:bg-slate-600 text-[#1E1B4B] px-3 py-2 rounded text-sm"
                 >
                   <Activity className="h-4 w-4" /> Load Report
                 </button>
                 <button
                   onClick={runValidation}
                   disabled={validationLoading}
-                  className="flex items-center gap-1 bg-teal-600 hover:bg-teal-500 text-white px-3 py-2 rounded text-sm disabled:opacity-50"
+                  className="flex items-center gap-1 bg-teal-600 hover:bg-teal-500 text-[#1E1B4B] px-3 py-2 rounded text-sm disabled:opacity-50"
                 >
                   <Activity className="h-4 w-4" /> {validationLoading ? 'Running…' : 'Run Validation Pull'}
                 </button>
@@ -1589,25 +1589,25 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                 <>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     {[
-                      { label: 'Elements Checked', val: validationReport.total_checked, color: 'text-white' },
+                      { label: 'Elements Checked', val: validationReport.total_checked, color: 'text-[#1E1B4B]' },
                       { label: 'OK', val: validationReport.ok, color: 'text-teal-400' },
                       { label: 'Warnings (>20%)', val: validationReport.warnings, color: 'text-yellow-400' },
                       { label: 'Critical (>50%)', val: validationReport.critical, color: 'text-red-400' },
                     ].map(c => (
-                      <div key={c.label} className="bg-slate-800 rounded-lg p-4">
-                        <div className="text-xs text-slate-400">{c.label}</div>
+                      <div key={c.label} className="bg-[#1E1B4B] rounded-lg p-4">
+                        <div className="text-xs text-[#6B7280]">{c.label}</div>
                         <div className={`text-2xl font-bold ${c.color}`}>{c.val ?? 0}</div>
                       </div>
                     ))}
                   </div>
 
                   {validationReport.outliers?.length > 0 ? (
-                    <div className="bg-slate-800 rounded-lg p-4">
-                      <h3 className="text-sm font-semibold text-slate-300 mb-3">Outlier Data Elements</h3>
+                    <div className="bg-[#1E1B4B] rounded-lg p-4">
+                      <h3 className="text-sm font-semibold text-[#3F3F46] mb-3">Outlier Data Elements</h3>
                       <div className="overflow-x-auto">
                         <table className="w-full text-sm">
                           <thead>
-                            <tr className="text-slate-400 text-xs border-b border-slate-700">
+                            <tr className="text-[#6B7280] text-xs border-b border-slate-200">
                               <th className="text-left py-2 pr-4">Data Element</th>
                               <th className="text-right py-2 pr-4">DHIS2</th>
                               <th className="text-right py-2 pr-4">Local EHR</th>
@@ -1617,10 +1617,10 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                           </thead>
                           <tbody>
                             {validationReport.outliers.map((o: any, i: number) => (
-                              <tr key={i} className={`border-b border-slate-700/50 ${o.severity === 'critical' ? 'bg-red-900/20' : ''}`}>
-                                <td className="py-2 pr-4 text-slate-200">{o.name}</td>
-                                <td className="py-2 pr-4 text-right text-slate-300">{o.dhis2?.toLocaleString() ?? '—'}</td>
-                                <td className="py-2 pr-4 text-right text-slate-300">{o.local?.toLocaleString() ?? '—'}</td>
+                              <tr key={i} className={`border-b border-slate-200/50 ${o.severity === 'critical' ? 'bg-red-900/20' : ''}`}>
+                                <td className="py-2 pr-4 text-[#1E1B4B]">{o.name}</td>
+                                <td className="py-2 pr-4 text-right text-[#3F3F46]">{o.dhis2?.toLocaleString() ?? '—'}</td>
+                                <td className="py-2 pr-4 text-right text-[#3F3F46]">{o.local?.toLocaleString() ?? '—'}</td>
                                 <td className={`py-2 pr-4 text-right font-bold ${Math.abs(o.deviation_pct) > 50 ? 'text-red-400' : 'text-yellow-400'}`}>
                                   {o.deviation_pct > 0 ? '+' : ''}{o.deviation_pct?.toFixed(1)}%
                                 </td>
@@ -1636,7 +1636,7 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
                       </div>
                     </div>
                   ) : (
-                    <div className="bg-slate-800 rounded-lg p-8 text-center text-slate-400">
+                    <div className="bg-[#1E1B4B] rounded-lg p-8 text-center text-[#6B7280]">
                       {validationReport.total_checked > 0
                         ? '✓ All data elements within acceptable deviation thresholds.'
                         : 'No validation data. Run a validation pull to compare DHIS2 vs local EHR values.'}
@@ -1646,7 +1646,7 @@ const Dhis2DatimDashboard: React.FC<Dhis2DatimDashboardProps> = ({ tenantSlug: t
               )}
 
               {!validationReport && !validationLoading && (
-                <div className="bg-slate-800 rounded-lg p-8 text-center text-slate-400">
+                <div className="bg-[#1E1B4B] rounded-lg p-8 text-center text-[#6B7280]">
                   Click "Load Report" to view cached validation results, or "Run Validation Pull" to fetch fresh data from DHIS2.
                 </div>
               )}

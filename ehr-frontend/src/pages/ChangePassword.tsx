@@ -77,48 +77,45 @@ const ChangePassword: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen overflow-hidden bg-[#080E1A] px-4 py-8 text-[#E8F0FF]">
-      <div className="pointer-events-none fixed inset-0">
-        <div className="absolute inset-x-0 top-[-10rem] mx-auto h-[30rem] w-[30rem] rounded-full bg-[#0AA98A]/18 blur-3xl" />
-        <div className="absolute right-[-8rem] top-[16rem] h-[22rem] w-[22rem] rounded-full bg-[#3B9EFF]/16 blur-3xl" />
-        <div className="absolute bottom-[-8rem] left-[-6rem] h-[20rem] w-[20rem] rounded-full bg-[#E8614D]/10 blur-3xl" />
-      </div>
+    <div className="ug-login-page">
+      <div className="ug-blob ug-blob-a" aria-hidden="true" />
+      <div className="ug-blob ug-blob-b" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-md items-center">
-        <div className="w-full rounded-[36px] border border-[#253A58] bg-[linear-gradient(180deg,rgba(14,24,41,0.98),rgba(8,14,26,0.99))] p-8 shadow-[0_35px_120px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+      <div className="w-full" style={{ maxWidth: 480 }}>
+        <div className="ug-card ug-login-card">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#0AA98A]/30 bg-[#0AA98A]/12 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#7DE8CA]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white bg-white/70 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#3730A3]">
               <Sparkles className="h-4 w-4" />
               Security update
             </div>
-            <div className="mt-5 inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-[linear-gradient(135deg,rgba(0,200,150,0.14),rgba(43,127,255,0.14))]">
-              <Shield className="h-8 w-8 text-[#BCEAD8]" />
+            <div className="mt-5 inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-white bg-[#D1FAE5]">
+              <Shield className="h-8 w-8 text-[#065F46]" />
             </div>
-            <h1 style={{ fontFamily: '"Fraunces", serif' }} className="mt-4 text-3xl text-white">
+            <h1 className="ug-login-heading mt-4 text-3xl">
               Update Password
             </h1>
-            <p className="mt-2 text-sm text-[#AFC1DF]">Set a secure password for your account</p>
+            <p className="mt-2 text-sm text-[#3F3F46]">Set a secure password for your account</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label className="mb-2 block text-sm font-semibold text-[#D8E5F8]">
+              <label className="ug-login-label">
                 Current Password
               </label>
               <div className="relative">
-                <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#5D789B]" />
+                <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#6B7280]" />
                 <input
                   type={showPasswords.current ? 'text' : 'password'}
                   required
                   value={formData.currentPassword}
                   onChange={(e) => setFormData({ ...formData, currentPassword: e.target.value })}
-                  className="w-full rounded-2xl border border-[#253A58] bg-[#091320] py-3.5 pl-12 pr-12 text-sm text-white outline-none transition placeholder:text-[#4A6080] focus:border-[#3B9EFF] focus:ring-2 focus:ring-[#3B9EFF]/20"
+                  className="ug-login-input pr-12"
                   placeholder="Enter current password"
                 />
                 <button
                   type="button"
                   onClick={() => togglePasswordVisibility('current')}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#6886AC] hover:text-[#C9D9F3] transition-colors"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#1E1B4B] transition-colors"
                 >
                   {showPasswords.current ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
@@ -126,23 +123,23 @@ const ChangePassword: React.FC = () => {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-semibold text-[#D8E5F8]">
+              <label className="ug-login-label">
                 New Password
               </label>
               <div className="relative">
-                <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#5D789B]" />
+                <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#6B7280]" />
                 <input
                   type={showPasswords.new ? 'text' : 'password'}
                   required
                   value={formData.newPassword}
                   onChange={(e) => setFormData({ ...formData, newPassword: e.target.value })}
-                  className="w-full rounded-2xl border border-[#253A58] bg-[#091320] py-3.5 pl-12 pr-12 text-sm text-white outline-none transition placeholder:text-[#4A6080] focus:border-[#3B9EFF] focus:ring-2 focus:ring-[#3B9EFF]/20"
+                  className="ug-login-input pr-12"
                   placeholder="Enter new password"
                 />
                 <button
                   type="button"
                   onClick={() => togglePasswordVisibility('new')}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#6886AC] hover:text-[#C9D9F3] transition-colors"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#1E1B4B] transition-colors"
                 >
                   {showPasswords.new ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
@@ -150,12 +147,12 @@ const ChangePassword: React.FC = () => {
             </div>
 
             {formData.newPassword && (
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-4 space-y-2">
-                <h4 className="mb-2 text-sm font-semibold text-[#D8E5F8]">Password Requirements</h4>
+              <div className="rounded-2xl border border-white bg-white/60 p-4 space-y-2">
+                <h4 className="mb-2 text-sm font-semibold text-[#1E1B4B]">Password Requirements</h4>
                 {passwordRequirements.map((req, index) => (
                   <div key={index} className="flex items-center gap-2">
-                    <CheckCircle className={`h-4 w-4 ${req.met ? 'text-[#2ED9A4]' : 'text-[#4A6080]'}`} />
-                    <span className={`text-sm ${req.met ? 'text-[#A3EFD8]' : 'text-[#8AA2C5]'}`}>
+                    <CheckCircle className={`h-4 w-4 ${req.met ? 'text-[#065F46]' : 'text-[#9CA3AF]'}`} />
+                    <span className={`text-sm ${req.met ? 'text-[#065F46]' : 'text-[#3F3F46]'}`}>
                       {req.text}
                     </span>
                   </div>
@@ -164,40 +161,40 @@ const ChangePassword: React.FC = () => {
             )}
 
             <div>
-              <label className="mb-2 block text-sm font-semibold text-[#D8E5F8]">
+              <label className="ug-login-label">
                 Confirm New Password
               </label>
               <div className="relative">
-                <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#5D789B]" />
+                <Lock className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#6B7280]" />
                 <input
                   type={showPasswords.confirm ? 'text' : 'password'}
                   required
                   value={formData.confirmPassword}
                   onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                  className={`w-full rounded-2xl py-3.5 pl-12 pr-12 text-sm text-white outline-none transition placeholder:text-[#4A6080] focus:ring-2 ${
+                  className={`ug-login-input pr-12 ${
                     formData.confirmPassword && !passwordsMatch
-                      ? 'border border-red-400 bg-[#200F1A] focus:border-red-400 focus:ring-red-400/20'
-                      : 'border border-[#253A58] bg-[#091320] focus:border-[#3B9EFF] focus:ring-[#3B9EFF]/20'
+                      ? 'border-[#F9A8D4] focus:border-[#9D174D] focus:ring-[#9D174D]/20'
+                      : ''
                   }`}
                   placeholder="Confirm new password"
                 />
                 <button
                   type="button"
                   onClick={() => togglePasswordVisibility('confirm')}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#6886AC] hover:text-[#C9D9F3] transition-colors"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#1E1B4B] transition-colors"
                 >
                   {showPasswords.confirm ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
               </div>
               {formData.confirmPassword && !passwordsMatch && (
-                <p className="mt-1 text-sm text-red-300">Passwords do not match</p>
+                <p className="mt-1 text-sm text-[#9D174D]">Passwords do not match</p>
               )}
             </div>
 
             <button
               type="submit"
               disabled={loading || !isPasswordValid || !passwordsMatch}
-              className="w-full rounded-2xl bg-gradient-to-r from-[#0AA98A] to-[#0BBE8A] px-4 py-3.5 text-sm font-semibold text-white shadow-[0_12px_35px_rgba(0,200,150,0.3)] transition hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-[#0AA98A]/35 disabled:cursor-not-allowed disabled:opacity-55"
+              className="ug-btn-primary w-full px-4 py-3.5 text-sm font-semibold shadow-[0_14px_30px_rgba(67,56,202,0.35)] transition disabled:cursor-not-allowed disabled:opacity-55"
             >
               {loading ? (
                 <div className="flex items-center justify-center gap-2">

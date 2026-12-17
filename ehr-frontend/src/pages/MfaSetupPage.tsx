@@ -61,32 +61,32 @@ const MfaSetupPage: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#080E1A] px-4 text-[#E8F0FF]">
-      <form onSubmit={finish} className="w-full max-w-lg rounded-2xl border border-white/10 bg-[#0A1525] p-6 shadow-2xl">
+    <div className="ug-login-page"><div className="ug-blob ug-blob-a" aria-hidden="true" /><div className="ug-blob ug-blob-b" aria-hidden="true" />
+      <form onSubmit={finish} className="ug-card ug-login-card" style={{ maxWidth: 480 }}>
         <div className="mb-5 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0AA98A]/15 text-[#7DE8CA]">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#D1FAE5] text-[#065F46]">
             <ShieldCheck className="h-6 w-6" />
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7A9AB8]">Multi-factor authentication</p>
-            <h1 className="text-xl font-bold text-white">{secret ? 'Set up authenticator' : 'Verify authenticator'}</h1>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#3730A3]">Multi-factor authentication</p>
+            <h1 className="ug-login-heading text-xl font-bold">{secret ? 'Set up authenticator' : 'Verify authenticator'}</h1>
           </div>
         </div>
 
         {secret && (
-          <div className="mb-5 rounded-xl border border-white/10 bg-white/[0.04] p-4">
-            <p className="text-sm font-semibold text-white">Secret</p>
-            <p className="mt-2 break-all rounded-lg bg-[#07101D] px-3 py-2 font-mono text-sm text-[#7DE8CA]">{secret}</p>
-            {otpauthUrl && <p className="mt-3 break-all text-xs leading-5 text-[#9DB2D1]">{otpauthUrl}</p>}
+          <div className="mb-5 rounded-xl border border-white bg-white/60 p-4">
+            <p className="text-sm font-semibold text-[#1E1B4B]">Secret</p>
+            <p className="mt-2 break-all rounded-lg bg-white/80 border border-slate-200 px-3 py-2 font-mono text-sm text-[#065F46]">{secret}</p>
+            {otpauthUrl && <p className="mt-3 break-all text-xs leading-5 text-[#3F3F46]">{otpauthUrl}</p>}
           </div>
         )}
 
-        <label className="block text-sm font-semibold text-[#D8E5F8]">
+        <label className="ug-login-label block text-sm font-semibold">
           Authenticator code
           <div className="relative mt-2">
-            <KeyRound className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[#5D789B]" />
+            <KeyRound className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[#6B7280]" />
             <input
-              className="w-full rounded-xl border border-[#253A58] bg-[#091320] py-3 pl-11 pr-4 text-white outline-none focus:border-[#3B9EFF]"
+              className="w-full rounded-xl border border-slate-300 bg-white/80 py-3 pl-11 pr-4 text-[#1E1B4B] outline-none focus:border-[#4338CA] focus:ring-2 focus:ring-[#4338CA]/20"
               inputMode="numeric"
               maxLength={6}
               value={code}
@@ -95,7 +95,7 @@ const MfaSetupPage: React.FC = () => {
           </div>
         </label>
 
-        <button disabled={loading || code.trim().length < 6} className="mt-5 w-full rounded-xl bg-[#0AA98A] px-4 py-3 text-sm font-bold text-[#051119] disabled:opacity-60">
+        <button disabled={loading || code.trim().length < 6} className="ug-btn-primary mt-5 w-full px-4 py-3 text-sm font-bold disabled:opacity-60">
           {loading ? 'Verifying...' : 'Verify and continue'}
         </button>
       </form>
