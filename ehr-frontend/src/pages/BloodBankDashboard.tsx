@@ -953,7 +953,7 @@ const BloodBankDashboard: React.FC<BloodBankDashboardProps> = ({ embedded = fals
                               type="button"
                               onClick={() => handleRecordVitals(transfusion)}
                               disabled={actionTransfusionId === transfusion.id}
-                              className="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-black disabled:opacity-60"
+                              className="px-3 py-1.5 rounded-lg bg-[#1E1B4B] text-white text-sm font-semibold hover:bg-[#312E81] disabled:opacity-60"
                             >
                               Record Vitals
                             </button>

@@ -319,12 +319,12 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
   if (!currentUser) return null;
 
   return (
-    <div className={`${embedded ? '' : 'min-h-screen '}bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-slate-100`}>
+    <div className={`${embedded ? '' : 'min-h-screen '}ug-card`}>
       {!embedded && (
-      <header className="sticky top-0 z-30 border-b border-slate-700/60 bg-slate-900/80 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-white/60 bg-[#1E1B4B]/95 text-white backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4">
           <div className="flex items-center gap-3">
-            <div className="rounded-2xl bg-gradient-to-r from-red-500 to-rose-600 p-2 shadow-lg">
+            <div className="rounded-2xl bg-gradient-to-r from-[#9D174D] to-[#831843] p-2 shadow-lg">
               <HeartPulse className="h-6 w-6 text-white" />
             </div>
             <div>
@@ -338,19 +338,19 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
             <button
               onClick={handleRefresh}
               disabled={refreshing}
-              className="rounded-xl border border-slate-700 px-3 py-2 text-sm font-semibold text-slate-200 hover:bg-slate-800 disabled:opacity-60"
+              className="rounded-xl border border-slate-300 bg-white/70 px-3 py-2 text-sm font-semibold text-[#1E1B4B] hover:bg-white disabled:opacity-60"
             >
               <RefreshCw className={`mr-2 inline h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} /> Refresh
             </button>
             <button
               onClick={() => setShowEncounterModal(true)}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-500 to-rose-600 px-4 py-2 text-sm font-semibold text-white shadow hover:from-red-600 hover:to-rose-700"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#9D174D] to-[#831843] px-4 py-2 text-sm font-semibold text-white shadow hover:from-[#831843] hover:to-[#6B0F38]"
             >
               <Plus className="h-4 w-4" /> New Encounter
             </button>
             <button
               onClick={handleLogout}
-              className="rounded-xl border border-slate-700 px-3 py-2 text-sm font-semibold text-slate-200 hover:bg-slate-800"
+              className="rounded-xl border border-slate-300 bg-white/70 px-3 py-2 text-sm font-semibold text-[#1E1B4B] hover:bg-white"
             >
               <LogOut className="h-4 w-4" />
             </button>
@@ -362,12 +362,12 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
       <main className="mx-auto max-w-7xl px-4 py-8">
         {/* Summary cards */}
         <section className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-          <div className="rounded-3xl bg-gradient-to-br from-slate-800 to-slate-900 p-5 shadow-lg border border-slate-700/60">
+          <div className="ug-card rounded-3xl p-5">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-slate-300">Total Encounters</h3>
+              <h3 className="text-sm font-semibold text-[#3F3F46]">Total Encounters</h3>
               <HeartPulse className="h-5 w-5 text-rose-400" />
             </div>
-            <p className="mt-4 text-3xl font-bold text-white">{totalEncounters}</p>
+            <p className="mt-4 text-3xl font-bold text-[#1E1B4B]">{totalEncounters}</p>
             <p className="text-xs text-slate-400">Across all cardiology pathways</p>
           </div>
 
@@ -401,18 +401,18 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
 
         {/* SNOMED-driven insights */}
         <section className="mt-6 grid gap-5 lg:grid-cols-3">
-          <div className="rounded-3xl border border-slate-700/60 bg-slate-900/80 p-5 shadow-lg">
+          <div className="ug-card rounded-3xl p-5">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-semibold text-slate-200 flex items-center gap-2">
+              <h3 className="text-sm font-semibold text-[#1E1B4B] flex items-center gap-2">
                 <HeartPulse className="h-5 w-5 text-rose-300" />
                 Top SNOMED complaints
               </h3>
             </div>
             <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
               {(summary?.chiefComplaintMix ?? []).map((item, index) => (
-                <div key={`${item.concept_id ?? item.term}-${index}`} className="flex items-center justify-between text-sm text-slate-200">
+                <div key={`${item.concept_id ?? item.term}-${index}`} className="flex items-center justify-between text-sm text-[#1E1B4B]">
                   <div>
-                    <p className="font-medium text-white">{item.term}</p>
+                    <p className="font-medium text-[#1E1B4B]">{item.term}</p>
                     <p className="text-xs text-slate-400">{item.concept_id ?? 'Uncoded'}</p>
                   </div>
                   <span className="inline-flex items-center justify-center rounded-full bg-rose-500/10 px-3 py-1 text-xs font-semibold text-rose-200 border border-rose-500/40">
@@ -426,18 +426,18 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
             </div>
           </div>
 
-          <div className="rounded-3xl border border-slate-700/60 bg-slate-900/80 p-5 shadow-lg">
+          <div className="ug-card rounded-3xl p-5">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-semibold text-slate-200 flex items-center gap-2">
+              <h3 className="text-sm font-semibold text-[#1E1B4B] flex items-center gap-2">
                 <TrendingUp className="h-5 w-5 text-sky-300" />
                 Symptom clusters
               </h3>
             </div>
             <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
               {(summary?.symptomMix ?? []).map((item, index) => (
-                <div key={`${item.concept_id ?? item.term}-${index}`} className="flex items-center justify-between text-sm text-slate-200">
+                <div key={`${item.concept_id ?? item.term}-${index}`} className="flex items-center justify-between text-sm text-[#1E1B4B]">
                   <div>
-                    <p className="font-medium text-white">{item.term}</p>
+                    <p className="font-medium text-[#1E1B4B]">{item.term}</p>
                     <p className="text-xs text-slate-400">{item.concept_id ?? 'Uncoded'}</p>
                   </div>
                   <span className="inline-flex items-center justify-center rounded-full bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-200 border border-sky-500/40">
@@ -449,18 +449,18 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
             </div>
           </div>
 
-          <div className="rounded-3xl border border-slate-700/60 bg-slate-900/80 p-5 shadow-lg">
+          <div className="ug-card rounded-3xl p-5">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-semibold text-slate-200 flex items-center gap-2">
+              <h3 className="text-sm font-semibold text-[#1E1B4B] flex items-center gap-2">
                 <Microscope className="h-5 w-5 text-indigo-300" />
                 Pending diagnostics
               </h3>
             </div>
             <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
               {(summary?.diagnosticBacklog ?? []).map((item, index) => (
-                <div key={`${item.concept_id ?? item.term}-${index}`} className="flex items-center justify-between text-sm text-slate-200">
+                <div key={`${item.concept_id ?? item.term}-${index}`} className="flex items-center justify-between text-sm text-[#1E1B4B]">
                   <div>
-                    <p className="font-medium text-white">{item.term}</p>
+                    <p className="font-medium text-[#1E1B4B]">{item.term}</p>
                     <p className="text-xs text-slate-400">{item.concept_id ?? 'Uncoded'}</p>
                   </div>
                   <span className="inline-flex items-center justify-center rounded-full bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-200 border border-indigo-500/40">
@@ -477,12 +477,12 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
 
         {/* Finance snapshot */}
         <section className="mt-6 grid gap-5 md:grid-cols-3">
-          <div className="rounded-3xl border border-slate-700/60 bg-slate-900/80 p-5 shadow-lg">
+          <div className="ug-card rounded-3xl p-5">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-slate-300">Revenue captured</h3>
+              <h3 className="text-sm font-semibold text-[#3F3F46]">Revenue captured</h3>
               <CreditCard className="h-5 w-5 text-rose-300" />
             </div>
-            <p className="mt-4 text-3xl font-bold text-white">${totalFees.toFixed(2)}</p>
+            <p className="mt-4 text-3xl font-bold text-[#1E1B4B]">${totalFees.toFixed(2)}</p>
             <p className="text-xs text-slate-400">Total fees assessed for cardiology services</p>
           </div>
           <div className="rounded-3xl border border-amber-500/40 bg-amber-900/40 p-5 shadow-lg">
@@ -493,9 +493,9 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
             <p className="mt-4 text-3xl font-bold text-amber-50">${outstandingFees.toFixed(2)}</p>
             <p className="text-xs text-amber-100/70">Requires Accounts clearance before proceeding</p>
           </div>
-          <div className="rounded-3xl border border-slate-700/60 bg-slate-900/80 p-5 shadow-lg">
+          <div className="ug-card rounded-3xl p-5">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-slate-300">Risk mix</h3>
+              <h3 className="text-sm font-semibold text-[#3F3F46]">Risk mix</h3>
               <Shield className="h-5 w-5 text-sky-300" />
             </div>
             <div className="mt-3 flex flex-wrap gap-2 text-xs">
@@ -503,7 +503,7 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
                 <span className="rounded-lg bg-slate-800 px-3 py-1 text-slate-400">No risk data yet</span>
               )}
               {(summary?.riskMix ?? []).map((risk) => (
-                <span key={risk.risk_score} className="rounded-lg bg-slate-800 px-3 py-1 text-slate-200">
+                <span key={risk.risk_score} className="rounded-lg bg-slate-800 px-3 py-1 text-[#1E1B4B]">
                   {risk.risk_score === 'unknown' ? 'Unspecified' : risk.risk_score.replace('_', ' ')} · {risk.count}
                 </span>
               ))}
@@ -512,9 +512,9 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
         </section>
 
         {/* Filters */}
-        <section className="mt-10 rounded-3xl border border-slate-700/60 bg-slate-900/80 p-6 shadow-lg">
+        <section className="mt-10 ug-card rounded-3xl p-6">
           <div className="mb-4 flex flex-wrap items-center gap-4">
-            <h2 className="flex items-center gap-2 text-lg font-semibold text-white">
+            <h2 className="flex items-center gap-2 text-lg font-semibold text-[#1E1B4B]">
               <Filter className="h-5 w-5 text-rose-300" /> Encounter filters
             </h2>
           </div>
@@ -526,13 +526,13 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
                 value={filters.search}
                 onChange={handleSearchChange}
                 placeholder="Search patients or finance reference"
-                className="w-full rounded-xl border border-slate-700/60 bg-slate-900/60 py-2.5 pl-10 pr-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-200/20"
+                className="w-full rounded-xl border border-slate-300 bg-white/80 py-2.5 pl-10 pr-3 text-sm text-[#1E1B4B] placeholder:text-slate-500 focus:border-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-200/20"
               />
             </div>
             <select
               value={filters.paymentStatus}
               onChange={(event) => handleFilterChange('paymentStatus', event.target.value)}
-              className="w-full rounded-xl border border-slate-700/60 bg-slate-900/60 px-3 py-2.5 text-sm text-slate-100 focus:border-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-200/20"
+              className="w-full rounded-xl border border-slate-300 bg-white/80 px-3 py-2.5 text-sm text-[#1E1B4B] focus:border-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-200/20"
             >
               <option value="all">All payment states</option>
               <option value="awaiting_payment">Awaiting payment</option>
@@ -541,7 +541,7 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
             <select
               value={filters.careStatus}
               onChange={(event) => handleFilterChange('careStatus', event.target.value)}
-              className="w-full rounded-xl border border-slate-700/60 bg-slate-900/60 px-3 py-2.5 text-sm text-slate-100 focus:border-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-200/20"
+              className="w-full rounded-xl border border-slate-300 bg-white/80 px-3 py-2.5 text-sm text-[#1E1B4B] focus:border-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-200/20"
             >
               <option value="all">All care statuses</option>
               <option value="awaiting_payment">Awaiting payment</option>
@@ -553,7 +553,7 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
             <select
               value={filters.riskScore}
               onChange={(event) => handleFilterChange('riskScore', event.target.value)}
-              className="w-full rounded-xl border border-slate-700/60 bg-slate-900/60 px-3 py-2.5 text-sm text-slate-100 focus:border-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-200/20"
+              className="w-full rounded-xl border border-slate-300 bg-white/80 px-3 py-2.5 text-sm text-[#1E1B4B] focus:border-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-200/20"
             >
               <option value="all">All risk levels</option>
               <option value="low">Low</option>
@@ -565,17 +565,17 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
         </section>
 
         {/* Encounter table */}
-        <section className="mt-8 rounded-3xl border border-slate-700/60 bg-slate-900/80 p-6 shadow-xl">
+        <section className="ug-card mt-8 rounded-3xl p-6">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-semibold text-white">Encounter queue</h2>
+              <h2 className="text-lg font-semibold text-[#1E1B4B]">Encounter queue</h2>
               <p className="text-xs text-slate-400">
                 Finance gating locks any encounter with outstanding payments. Use the actions to progress once cleared.
               </p>
             </div>
             <button
               onClick={() => setShowEncounterModal(true)}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-500 to-rose-600 px-4 py-2 text-sm font-semibold text-white shadow hover:from-red-600 hover:to-rose-700"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#9D174D] to-[#831843] px-4 py-2 text-sm font-semibold text-white shadow hover:from-[#831843] hover:to-[#6B0F38]"
             >
               <Plus className="h-4 w-4" /> Add encounter
             </button>
@@ -583,7 +583,7 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
 
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-slate-700/60 text-sm">
-              <thead className="bg-slate-900/60 text-slate-300">
+              <thead className="bg-white/60 text-[#3F3F46]">
                 <tr>
                   <th className="px-4 py-3 text-left font-semibold">Patient</th>
                   <th className="px-4 py-3 text-left font-semibold">Encounter</th>
@@ -608,9 +608,9 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
                   const riskBadge = encounter.risk_score ?? 'moderate';
 
                   return (
-                    <tr key={encounter.id} className="hover:bg-slate-900/60">
+                    <tr key={encounter.id} className="hover:bg-white/80">
                       <td className="px-4 py-4">
-                        <div className="font-semibold text-white">{encounter.patient_name || 'Unknown patient'}</div>
+                        <div className="font-semibold text-[#1E1B4B]">{encounter.patient_name || 'Unknown patient'}</div>
                         <div className="text-xs text-slate-400">{encounter.patient_number || '—'}</div>
                         {encounter.visit_reason && (
                           <div className="mt-1 text-xs text-slate-400">Reason: {encounter.visit_reason}</div>
@@ -649,7 +649,7 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
                           )}
                       </td>
                       <td className="px-4 py-4">
-                        <div className="text-slate-200">{encounterTypeLabels[encounter.encounter_type] || encounter.encounter_type}</div>
+                        <div className="text-[#1E1B4B]">{encounterTypeLabels[encounter.encounter_type] || encounter.encounter_type}</div>
                         <div className="text-xs text-slate-400">{encounterDate}</div>
                         {encounter.cardiologist_name && (
                           <div className="mt-1 flex items-center gap-1 text-xs text-slate-400">
@@ -660,7 +660,7 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
                       <td className="px-4 py-4">
                         <span
                           className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold ${
-                            riskColors[riskBadge] || 'bg-slate-800 text-slate-200 border-slate-600'
+                            riskColors[riskBadge] || 'bg-slate-800 text-[#1E1B4B] border-slate-600'
                           }`}
                         >
                           <Shield className="h-3 w-3" />
@@ -670,7 +670,7 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
                       <td className="px-4 py-4">
                         <span
                           className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold ${
-                            careStatusColors[careBadge] || 'bg-slate-800 text-slate-200 border-slate-600'
+                            careStatusColors[careBadge] || 'bg-slate-800 text-[#1E1B4B] border-slate-600'
                           }`}
                         >
                           <Calendar className="h-3 w-3" />
@@ -681,7 +681,7 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
                         <div className="flex flex-col gap-1">
                           <span
                             className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold ${
-                              paymentStatusColors[paymentBadge] || 'bg-slate-800 text-slate-200 border-slate-600'
+                              paymentStatusColors[paymentBadge] || 'bg-slate-800 text-[#1E1B4B] border-slate-600'
                             }`}
                           >
                             <CreditCard className="h-3 w-3" />
@@ -700,7 +700,7 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
                           <button
                             onClick={() => handleStatusChange(encounter, 'in_progress')}
                             disabled={encounter.care_status === 'in_progress' || encounter.care_status === 'completed'}
-                            className="inline-flex items-center gap-1 rounded-lg border border-slate-700/60 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-800 disabled:opacity-50"
+                            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white/70 px-3 py-1.5 text-xs font-semibold text-[#1E1B4B] hover:bg-white disabled:opacity-50"
                           >
                             <Activity className="h-3 w-3" /> Begin
                           </button>
@@ -729,8 +729,8 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
 
         {/* Upcoming follow-ups */}
         <section className="mt-8 grid gap-5 md:grid-cols-2">
-          <div className="rounded-3xl border border-slate-700/60 bg-slate-900/80 p-6 shadow-lg">
-            <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-200">
+          <div className="ug-card rounded-3xl p-6">
+            <h3 className="flex items-center gap-2 text-sm font-semibold text-[#1E1B4B]">
               <TrendingUp className="h-4 w-4 text-rose-300" /> Upcoming follow-ups
             </h3>
             <div className="mt-4 space-y-3">
@@ -738,8 +738,8 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
                 <p className="text-sm text-slate-400">No follow-up plans documented yet.</p>
               )}
               {(summary?.upcomingFollowUps ?? []).map((item) => (
-                <div key={item.id} className="rounded-2xl border border-slate-700/60 bg-slate-900/70 px-4 py-3">
-                  <div className="flex items-center justify-between text-sm text-slate-200">
+                <div key={item.id} className="rounded-2xl border border-white bg-white/60 px-4 py-3">
+                  <div className="flex items-center justify-between text-sm text-[#1E1B4B]">
                     <span>{item.patient_name || 'Patient'}</span>
                     <span className="text-xs text-slate-400">{format(new Date(item.encounter_date), 'dd MMM yyyy')}</span>
                   </div>
@@ -751,17 +751,17 @@ const CardiologyDashboard: React.FC<CardiologyDashboardProps> = ({ embedded = fa
             </div>
           </div>
 
-          <div className="rounded-3xl border border-slate-700/60 bg-slate-900/80 p-6 shadow-lg">
-            <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-200">
-              <User className="h-4 w-4 text-slate-300" /> Recent encounters
+          <div className="ug-card rounded-3xl p-6">
+            <h3 className="flex items-center gap-2 text-sm font-semibold text-[#1E1B4B]">
+              <User className="h-4 w-4 text-[#3730A3]" /> Recent encounters
             </h3>
             <div className="mt-4 space-y-3">
               {(summary?.recentEncounters ?? []).length === 0 && (
                 <p className="text-sm text-slate-400">No recent encounters logged.</p>
               )}
               {(summary?.recentEncounters ?? []).map((item) => (
-                <div key={item.id} className="rounded-2xl border border-slate-700/60 bg-slate-900/70 px-4 py-3 text-sm">
-                  <div className="flex items-center justify-between text-slate-200">
+                <div key={item.id} className="rounded-2xl border border-white bg-white/60 px-4 py-3 text-sm">
+                  <div className="flex items-center justify-between text-[#1E1B4B]">
                     <span>{item.patient_name || 'Patient'}</span>
                     <span className="text-xs text-slate-400">{format(new Date(item.encounter_date), 'dd MMM yyyy HH:mm')}</span>
                   </div>
